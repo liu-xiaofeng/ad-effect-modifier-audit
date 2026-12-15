@@ -1,0 +1,35 @@
+UNSEAL RECORD, P4 (main session). Started 2026-11-21 16:24 EST.
+
+Before unsealing:
+  - Human consensus built by scripts/build_consensus.py (sha256 cfe1601a..., A2): 60/60 abstracts, 0 unresolved, 0 missing.
+    Signed statements present: adjudication 1, reviewer0 1, reviewer1 1.
+  - Safeguard (scripts/safeguard_select.py, sha256 579a4bc2..., A2), results/safeguard_selection.txt
+    sha256 d25e108d66faff20df06715a88fc5d30756379b63c38facb46760e883cb7e1be:
+    production = full_q38_v1.1_r2 (switch from relay; relay kappa 0.500 < 0.60).
+    So the PREREGISTERED analysis is confirm_q38_r2 (A1 version).
+  - Main text = confirm_ensemble_v1 (A3.4; the corresponding author retained A3, provenance/note_A3_retained_20261121.txt).
+  - Descriptive items of A3.4: results/ensemble_descriptive.txt
+    sha256 ef36ca7b9303489987920c56ed2274ec0d81891532c6fe3bed77ec48d384a706.
+  - Integrity: all 121 confirmation sealed files listed in CONFIRMATION_RUN_RECORD / A1_RUN_RECORD / A3_RUN_RECORD
+    match their recorded sha256. The 43 unlisted SEALED files are D rehearsals only.
+    freeze_p4.verify(FROZEN_REQUIRED + PIPELINE_FILES) = True.
+  - The SEALED/analysis.txt files (not A1) are superseded by addendum A1 and are not used.
+Order of reading: F-R2 / F-ME / F-null -> Fig 3 (E1 r*) -> Fig 4, for ensemble_v1 and q38_r2. After that, the
+sensitivity variants and the other annotators.
+
+Read 2026-11-21 16:27 EST: confirm_ensemble_v1/SEALED_A1/analysis.txt (main text) and confirm_q38_r2/SEALED_A1/analysis.txt
+(preregistered). Readings against the frozen rules (prespecified_P4_main.txt sections 1.5, 5, 6; D21):
+  - Fig 1 kill (< 150 testable): not met (ensemble 427, Qwen 390).
+  - E1 flip (95% CI includes 1): NOT triggered.
+      ensemble r* 0.289 [<0.25, 0.370]; Qwen r* 0.290 [<0.25, 0.361].
+      Every section 5 sensitivity CI excludes 1 (range of r* 0.257-0.417).
+  - E2: interaction_reported r* < 0.25 (sum O 0) vs other 0.390 [0.276, 0.548].
+      The prespecified difference CI is undefined (censored at the grid floor in every resample).
+      The 'subgroup-only claims are the problem' sub-claim is DROPPED (the D21 rule): the data do not show it, and the
+      point estimates go the other way.
+  - F4 kill (F4a CI includes 0 AND no persisting F4b heterogeneity): NOT triggered.
+      F4a NH_Black -0.057 [-0.096, -0.019]; Hispanic -0.163 [-0.211, -0.113] (Qwen: -0.053 / -0.144, CIs exclude 0).
+  - A3 material difference (flip status differs, or |delta r*| > 0.25): NO (delta 0.001, both no flip).
+      The main text reports ensemble_v1 without the two-analysis sentence.
+  - No story-breaking result.
+Post-hoc (not prespecified) aggregate breakdown: scripts/posthoc/e2_breakdown.py -> results/posthoc_E2_breakdown.txt.

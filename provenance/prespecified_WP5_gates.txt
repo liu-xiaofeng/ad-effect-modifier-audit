@@ -1,0 +1,103 @@
+PRE-SPECIFICATION: P4 WP5, calibration gates of the P4 execution layer (Fig 2 "Instrument"), D role only
+Written 2026-11-20, BEFORE the gate simulation was run. A smoke run (30 / 20 draws, one chunk per template) checked
+only that the code runs and that the fast path equals the executor; its outputs were deleted.
+Approval: corresponding author, 2026-11-20. This is work package WP5 of plan.md section 0.2.
+No published claim is tested. No C1, C2 or E data are used.
+
+1. CODE
+  main/engine/p4_core.py      execution layer (wraps the engine snapshot; design: main/grammar/P4_records.md)
+  main/scripts/p4_gates.py    this simulation
+  main/scripts/test_p4_core.py  unit tests on synthetic data. The last run printed ALL PASS (48 checks), including:
+                              P4 R2 / R1 / ME p-values equal to the frozen modification / association tests of the snapshot to < 1e-12.
+
+2. DATA
+  D role only, one row per person.
+  This run uses the reference D tables, read-only (env P4_D_SOURCE=ref). The P4 D
+  tables (WP4, main/engine/fig3/data/D) were still being built.
+  The gates are re-run unchanged on the P4 D tables before the P4 prespecification is frozen. Both results are
+  reported.
+  Real X and M and the real cohort x tracer chunks are kept; only Y is simulated. Chunks and eligibility come from
+  p4_core.chunk / sample, which are the snapshot rules.
+  Confirmation-sized samples: each draw subsamples the chunk to round(n x (C1 + C2) / D) of its cohort, using
+  registry role counts only. The E cohorts are not represented, so confirmation power is conservative.
+
+3. TEMPLATES (compiled by p4_core.compile_claim from fixed annotations; fixed before any run)
+  A  amyloid -> tau meta-ROI              M sex (women stronger)                    [pilot A]
+  B  tau -> MMSE                          M amyloid status (A+ stronger)            [pilot B]
+  C  amyloid -> CDR-SB slope              M APOE e4 (carriers stronger)             [pilot C]
+  D  amyloid -> hippocampus / ICV         M sex (women stronger)                    [pilot D]
+  E  tau -> CDR-SB                        M APOE e4 (carriers stronger)             [pilot E]
+  F  amyloid -> progression (binary)      M sex (women stronger)                    [pilot F]
+  G  amyloid -> tau meta-ROI              M age, continuous (older stronger)        new: continuous M
+  H  tau -> CDR-SB                        M education, continuous (lower stronger)  new: continuous M
+  I  amyloid -> hippocampus / ICV         M clinical stage {MCI, Dementia} vs CN     new: levels M
+  J  amyloid -> tau meta-ROI              M clinical stage Dementia vs MCI           new: levels M, restricted sample
+  K  sex (worse in women) -> tau meta-ROI M amyloid status (A+ stronger)            new: group-valued X
+  All are harmful direction. Hippocampal templates use hippocampus_icv_ratio only.
+
+4. WORLDS (per chunk; main-effects model Y ~ 1 + z(X) + M fitted once on the real Y, with z(M) for a continuous M)
+  W0   fitted values + residuals permuted over the chunk. Binary Y: Bernoulli(fitted probability).
+  W0h  residuals permuted within modifier groups (continuous M: within tertiles). Not run for binary Y.
+  W1   W0 + c x h1 x z(X) x M. Two families of c:
+         sd:  c = delta x sd(residual), delta in {0.1, 0.2, 0.3} (binary: logit scale, {0.2, 0.4, 0.6});
+         rel: c = r x |fitted main-effect coefficient of z(X)|, r in {0.25, 0.5, 1.0}.
+       Each is run at D size and at confirmation size.
+  W2   log-Y main-effects model; Y* = exp(mean + k(fitted - mean) + permuted log residuals), k in {1, 3}.
+       Run for templates whose Y is positive by definition.
+  EQ   W0 + an interaction of exactly +-0.15 on the z(Y) scale (solved per chunk). Binary Y: +-log 1.5 on the logit
+       scale.
+  Draws: W0, W0h and W2 1,000 per chunk; W1 400 per setting (binary 200); EQ 400 per sign. Seed 20261121.
+  Fast path: the fixed design is solved directly per draw. The first 10 draws of W0 and of W1 sd 0.3 in every chunk
+  are re-run through p4_core.execute, and the maximum |dp| is reported.
+
+5. READINGS (as p4_core)
+  R2 = product term, one-sided in the claimed direction.
+  R2 with scale reading = min(e raw, e log) at the claim level; at the chunk level, both scales must reject.
+  ME = z(X) on the same rows.
+  R1-in / R1-out = z(X) within the named group / its complement, in the claimed direction.
+  Chunk e = mixture LR (snapshot grid). Claim e = product over the chunks of the template, per draw index.
+
+6. GATES
+  G1 R2 size. For every template, in W0 and in W0h:
+     - the chunk-pooled R2 rejection rate (alpha 0.10) is in [0.05, 0.15];
+     - the claim-level e >= 10 rate is <= 0.10, both raw and with the scale reading.
+  G2 scale. W2 k = 1: the chunk-pooled rate of R2 rejecting on both scales is <= 0.15. k = 3 is descriptive.
+  G5 equivalence. Pooled TOST at margin 0.15 SD (binary log 1.5), alpha 0.05. The rate of "no modification
+     supported" at +delta and at -delta is <= 0.07 for every template.
+  Descriptive, no gate:
+     G3 the R1 pattern under no interaction ("significant in the named group, not in the other");
+     G4 power: chunk-mean R2, claim-level R2 with the scale reading at e >= 10 and at e >= 100, and paired ME
+        claim-level, at D size and at confirmation size;
+     the "no modification supported" rate at b = 0.
+  A failed gate is reported as failed. p4_core is not changed inside this run. Any fix is a logged change followed
+  by a full re-run.
+
+7. HASHES (sha256, recorded 2026-11-20 before the full run)
+  013aa57ea46a5b9294fc26eb72080038885e0a43b42ed58da12a9d20758cc906  main/engine/p4_core.py
+  d3994815314e1fdcb8f8f59c293b5a679402779d938678e06ad5872724bfbe68  main/scripts/p4_gates.py
+  cecf3ac06fe86b48c0b3e0cc4673e3198367b3f824f73ffbce62d19670c9e494  main/scripts/test_p4_core.py
+  aeb4848c89585cf92cf4163adb4e18b2c2073e7f428d55f9270d3fa658137455  main/grammar/concept_columns_P4.json
+  4678b16cd13cedf0a70be709c0bfd772fb7ae3871d11af66ea7e42e61404e2b0  main/grammar/polarity_P4.json
+  7b390a83416bac8f89eec4bc53402c12398e140bebc4977d39d39cbc63530010  main/grammar/P4_records.md
+  6ea157fbdaad7df7e64d946bbf3f1221fa0e16b8a79836d7e80fcdd48785ddd7  main/engine/SNAPSHOT.txt
+  e75ec0b844218e0d1fbfca1ab5fefab39064a809e760ea5d44c9c9f96b45cf65  main/scripts/run_cpu.sbatch
+
+AMENDMENT 1 (2026-11-20 21:10, before any output existed)
+  The first full run (Slurm 34083887) crashed in the verification helper: an ineligible draw had no 'eq_b' key.
+  It wrote no result file. Fix: such draws are skipped by the |dp| check. Nothing else changed, and p4_core is
+  unchanged.
+  018c4a242f6821ca0c4e670454bf6b19c611e1dc4966df17c8bee6e19925dd51  main/scripts/p4_gates.py
+
+AMENDMENT 2 (2026-11-20 21:25, POST-HOC, written after the run of record, Slurm 34084473)
+  Result of record: results/WP5_gates.txt. G1 failed for J in W0h (chunk-pooled R2 0.168). G5 failed for H at
+  +delta (0.083). Both worlds have outcome variance that differs across M, which inflates OLS model-based SEs.
+  Diagnostic added: option --hc3 re-runs the same seeds and the same draws with HC3 variance for every OLS
+  reading. The HC3 fast path matches statsmodels to < 1e-12 on synthetic data, and draws are re-checked against
+  p4_core.execute(cov="HC3").
+  The output is labelled POST-HOC (results/WP5_gates_HC3.txt). It informs the main session's decision on the
+  primary variance estimator and replaces nothing. p4_core is unchanged.
+  f344505c21ad13638cf5439c4efaa0c0f20541ec76c98f9e1edd47170cd64169  main/scripts/p4_gates.py
+
+NOTE 3 (2026-11-21). The outputs of the two development runs (34084473 model-based; 34084858 HC3) were moved to
+results/dev_reftables/ so that the run of record on the P4 tables (prespecified_WP5_gates_record.txt) cannot overwrite
+them. Their content is unchanged. The expected_power smoke log on the reference D tables is in the same folder.

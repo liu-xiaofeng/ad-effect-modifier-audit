@@ -1,0 +1,448 @@
+PRESPECIFICATION (DRAFT): P4, effect-modifier ("precision") claims in AD imaging, tested in cohorts the authors never used
+DRAFT written 2026-11-21 by the main session. It is frozen by scripts/freeze_p4.py --freeze only after:
+  - every file in FILES TO FREEZE exists;
+  - the end-to-end rehearsal on D (section 9) has run;
+  - the corresponding author has seen this draft.
+No C1, C2 or E table exists while this file is a draft (addendum_registry_P4.txt).
+Approvals:
+  - corresponding author 2026-11-20 (C1 + C2 + E; human raters; collaborator);
+  - annotator route: corresponding author 2026-11-21 (addendum_WP2_annotator.txt, sections 6–7).
+Target: Nat Commun (fallback Alzheimer's & Dementia). Every analysis maps to Fig 1–4 below. Design decisions D1–D24 are
+in decisions_design_20261121.txt; this file is the analysis of record and repeats what is binding.
+
+0. STORY AND CLAIMS
+  Half of AD imaging abstracts make effect-modifier claims ("stronger in women / ε4 carriers / amyloid-positive").
+  P4 tests them as interactions in cohorts their authors never used, against the paired main effect from the same
+  abstract, and asks three things:
+  - do they hold?
+  - if not, is the reason power, or the claim itself?
+  - do they transport to Black and Hispanic older adults?
+  Fig 1 Anatomy · Fig 2 Instrument · Fig 3 Replication (primary endpoint E1) · Fig 4 Transport.
+
+1. CORPUS AND ANNOTATION (Fig 1)
+  1.1 Frame
+    - PubMed 2015–2026, AD + PET / structural-MRI terms, English, journal articles, no reviews.
+    - S1 prescreen-positive pool: 2,567 abstracts (pilot/lit; main/lit/corpus_S1P.jsonl).
+    - The frame is DEFINED as prescreen-positive. Prescreen recall is reported as a limitation (pilot: 0/40 testable
+      among negatives, CP upper 0.088).
+  1.2 Guideline v1.1 (main/lit/GUIDELINE_P4_v1.1.md).
+  1.3 PRODUCTION annotator
+    - Run full_claude_relay_v1.1: the model served as claude-opus-5-5 through a commercial API gateway (relay), guideline in the corresponding author
+      message (addendum sections 6–7).
+    - Sensitivity annotators: full_q38_v1.1 (Qwen3.8-27B) and full_gemma4_v1.1 (Gemma 4 31B).
+    - The pilot gate failures (Qwen 0.791, Gemma 0.739) and the relay's pilot agreement (0.521) are reported.
+  1.4 HUMAN ROUND
+    - 60 abstracts (forms/human_round_v1.1): 40 pilot double-coded + 20 fresh. Two independent human annotators,
+      then adjudication to a consensus.
+    - Agreement reported for each annotator vs the consensus: κ for any modification claim and for any testable
+      claim, plus claim-level modifier / form / evidence. Reported overall and on the 20 fresh abstracts.
+    - Safeguard (addendum section 7): if the relay κ (any testable) is < 0.60, or more than 0.10 below the best
+      local model, production switches to that local model.
+    - The human round does not block the freeze. The safeguard is applied when the human data arrive, BEFORE the
+      first confirmation test is unblinded. If the human data are not in by then, the confirmation runs are executed
+      for ALL THREE annotators' claim lists. Only the safeguard-selected list is primary, and the selection uses
+      human data only.
+  1.5 Fig 1 endpoints, production annotation, Clopper-Pearson 95% CIs:
+    - share of abstracts with ≥ 1 modification claim (M-sub / M-cont / M-null);
+    - share of claimed modifications without a direction (U-nodirection among M-sub + M-cont + U-nodirection);
+    - evidence-type distribution;
+    - testable share by modifier family;
+    - untestable reasons.
+    The same quantities are given for each sensitivity annotator.
+    Kill: fewer than 150 testable claims → narrow to families with ≥ 30.
+
+2. CLAIM COMPILATION (deterministic; scripts/compile_corpus.py)
+  - Families: sex, apoe4, race_ethnicity, age, education_reserve, amyloid, clinical_stage.
+  - Forms: M-sub, M-cont, M-null are tested; S-only appears in Fig 1 only.
+  - Source cohorts: rules (a) and (b), D24a–c. When no cohort is named, the source is ADNI.
+  - Testable: the claim compiles (p4_core) on ≥ 1 non-source cohort, using the column options of
+    grammar/concept_columns_P4.json and polarity_P4.json.
+  - Paper = abstract (the cluster unit). Several column options are allowed; minimum over options (D24f).
+  - Each testable M-sub / M-cont claim carries a PAIRED MAIN EFFECT (same X, Y, chunks, rows).
+  - Strict mappings are PRIMARY (D25a, b): no proxies, no composite fallback for a named region or sub-region.
+    The "proxy rules" lists (compile_corpus.py --proxy, grammar/concept_columns_P4_proxy.json) are a sensitivity
+    analysis (D25c).
+  - Untestable by rule, each counted and reported:
+    - no column;
+    - modifier group unparsed;
+    - X = M or Y;
+    - sub-region without a column;
+    - AD vs another dementia;
+    - ε2 / ε3 contrasts;
+    - stronger_in missing;
+    - a modifier computed from the outcome (Amendment 8), including amyloid status with any cross-sectional
+      amyloid-PET outcome, and tau status with any cross-sectional tau-PET outcome (D26.9);
+    - rank-deficient designs (Amendment 7, counted at execution).
+
+3. DATA AND ROLES
+  - Registry sha256 85410cc2… (verified by the builder).
+  - Confirmation: C1 + C2 + E. Development: D only (addendum_registry_P4.txt).
+  - Cohorts:
+    - internal: ADNI, ADNI_DOD, A4LEARN, HABS, HABS_HD, MCSA, POINTER, SCAN;
+    - external E: OASIS, AIBL;
+    - HABS_MK excluded.
+  - Builds: scripts/build_tables_p4.py --confirm, gated by freeze_p4.verify. P4 extension columns merge through
+    p4ext.merge_base_ext.
+  - Integrity checks after the build, BEFORE any test (aggregates only):
+    a. people / scans / complete-case counts per cohort and role;
+    b. P4's C2 and E BASE tables must equal the reference build (read-only) byte for byte; a mismatch stops the
+       run until it is explained (D23f);
+    c. OASIS race, EDUC and APOE code mappings may be fixed from category counts only (D23a, WP4 round 3).
+       Nothing else may change.
+
+4. EXECUTION (engine/p4_core.py; D-gated in Fig 2)
+  4.1 Chunks: cohort × tracer family, as in the engine snapshot (n ≥ 30, ≥ 10 per modifier group); source cohorts
+      excluded.
+  4.2 Readings:
+      - R2: one-sided product term in the claimed direction (PRIMARY for M-sub / M-cont);
+      - R1: within the named group;
+      - ME: the paired main effect;
+      - R2pm: either direction (for M-null "modification found");
+      - EQ: pooled TOST at ±0.15 SD (binary: OR ratio within [1/1.5, 1.5]).
+      - Scale reading on R2 and ME (D2). Minimum over options and readings.
+  4.3 Variance: HC3 for OLS; model-based for logistic (D1). Adjustment: none (D3).
+      Multi-level modifiers handled as in D4.
+      A rank-deficient design is not estimable (Amendment 7); the chunk is dropped and counted.
+  4.4 e-values: mixture likelihood-ratio e-values (frozen grid of the engine snapshot), product over chunks. e-BH at q = 0.10 within
+      three families:
+      - F-R2: all testable M-sub / M-cont claims;
+      - F-ME: their paired main effects;
+      - F-null: M-null claims (R2pm).
+  4.5 Verdicts per claim (D5, D6, D9, D10):
+      - replicated / bounded small / inconclusive (R2 and ME);
+      - for M-null: no modification supported / modification found / inconclusive;
+      - pooling D18 + D19.
+
+5. FIG 3 ENDPOINTS (D21, D22)
+  - E1 PRIMARY: implied relative modification size r*, solving Σ P_i(r) = Σ O_i.
+    - r grid 0.25 / 0.5 / 0.75 / 1 / 1.5 × the claim's own ME;
+    - P_i from scripts/expected_power.py, ≥ 1,000 draws per r per claim, on the claim's own eligible non-source
+      chunks;
+    - 95% CI: cluster bootstrap over papers, 2,000 resamples, seed 20261121.
+  - E2: r* by evidence type: interaction_reported vs the rest. Difference with the same bootstrap.
+  - E3: raw paired rates (O vs Q), and the verdict distributions for R2 and ME.
+  - Kill / flip:
+    - E1 95% CI includes 1 → headline "AD modification claims behave as stated"; Fig 4 leads;
+    - E1 < 1 and E2 shows no difference → drop the evidence-type sub-claim.
+  - Sensitivity:
+    - model-based variance;
+    - + age + sex (+ education);
+    - instrument-equivalent subset (D13);
+    - vascular claims without ADNI (D15);
+    - |ME_i| ≥ 0.10 SD only;
+    - primary column only (D24f);
+    - e ≥ 10 threshold instead of the e-BH depth;
+    - each sensitivity annotator's claim list;
+    - excluding M-sub claims whose stronger_in group is the larger group in the chunk.
+
+6. FIG 4 ENDPOINTS (D20, D26)
+  - Strata: NH_White, NH_Black, Hispanic, inside HABS_HD, ADNI and SCAN (the cohorts with ≥ 2 groups of ≥ 45 D
+    people). A stratum enters a chunk if it has ≥ 30 people.
+  - Claims: the paired main effects of the testable claims only (D26.4), whose eligible cohorts include one of these.
+  - Rows: X, Y and race observed. The claim's own modifier is not required (D26.5).
+  - F4a PRIMARY, power-equalised transport gap.
+    - For group G in {NH_Black, Hispanic}: the within-G discovery rate of the paired MEs minus the within-NH_White
+      rate.
+    - In each chunk, whichever stratum is larger is subsampled to the smaller one's n (D26.1), using 200
+      subsamples, seed 20261121.
+    - e-BH runs within one family per G, and within each subsample for the subsampled stratum, with rates averaged
+      over subsamples (D26.7).
+    - Paired over claims; cluster bootstrap over papers.
+  - F4b, heterogeneity: R2 with race as M (G vs NH_White) on each paired ME, two-sided via R2pm, e-BH per G.
+    - For each discovery with a continuous outcome: entropy-balancing reweighting of NH_White to G on age, sex,
+      education, APOE ε4 and diagnosis, then re-estimate. Binary outcomes are reported unweighted and labelled so
+      (D26.6).
+    - Reported: the share of heterogeneity that persists after reweighting (CI excludes 0).
+  - F4c, tracer defeater: for tau outcomes in PI-2620 chunks, F4b is repeated with tau_choroid_plexus_suvr as an
+    adjustment covariate (ext2; WP4 round 4). On D, PI-2620 choroid median 1.24 vs temporal 1.08.
+    - The same adjustment in MK-6240 and flortaucipir chunks is descriptive only.
+  - Kill: F4a CI includes 0 AND no F4b heterogeneity persists after reweighting → Fig 4 becomes one panel,
+    "findings transport".
+
+7. FIG 2 (INSTRUMENT, D only; already run, record runs)
+  - G1–G4: job 34087024 (HC3), with model-based sensitivity 34087025.
+  - G5: 34087761 (D18), plus F under D19 (34088218).
+  - Files: results/WP5_gates.txt, WP5_G5_rerun.txt, WP5_G5_rerun_D19_seed20261123.txt, and
+    prespecified_WP5_gates_record.txt with Amendments 1–4 (plus D24's amendment).
+  - Reported:
+    - G3 ("significant in one group, not in the other" with no interaction);
+    - the raw-scale artefact;
+    - power tables at confirmation size;
+    - the invalid run 34086666, in the Supplement.
+
+8. INTEGRITY
+  - Outputs are aggregates only (DUA).
+  - Every change after the freeze is a dated, labelled addendum written before its output exists. The prespecified
+    analysis stays the analysis of record. No selection on C1 / C2 / E (hard rule 3).
+  - The order of unblinding: integrity counts → safeguard selection (human data) → F-R2 / F-ME / F-null → Fig 3 →
+    Fig 4.
+  - Story-breaking results (E1 flip, F4 kill) are reported to the corresponding author immediately.
+
+9. REHEARSAL BEFORE THE FREEZE (D only)
+  - The whole pipeline (compile → chunks → readings → e-BH → verdicts → P_i(r) → r* → F4) runs end to end on D,
+    using D as a stand-in for the confirmation set and the D source exclusion.
+  - Only timing, error counts and pipeline integrity are inspected. No D result is used to change any rule; if a
+    rule is changed anyway, that is recorded.
+
+10. KNOWN DEVIATIONS (disclosed)
+  - The annotator gate failed for two local models.
+  - Production uses an unverifiable relay model chosen by the corresponding author.
+  - The pilot reference annotation is itself a model annotation.
+  - The Fig 3 endpoint was changed from the plan's raw-rate difference to r* (D21) before any confirmation data
+    existed, because of power.
+  - G1 / G5 fixes (D1, D18, D19) came after failed gates on D.
+
+11. NOTES ADDED BEFORE THE FREEZE
+  - D27: a CONTINUOUS amyloid modifier with a cross-sectional amyloid-PET outcome is untestable for the same
+    reason as D26.9 (near-collinear copy of Y); likewise for tau. No claim in any of the six frozen lists has this
+    combination (WP5, 2026-11-21), so p4_core is not changed. If a later list contained one, it would be untestable.
+  - ADagent/shared/paths.py is imported by common.py but lies outside the project folder, so freeze_p4 cannot
+    hash it. Its sha256 at the freeze is 37e050568f872786235de63e81ab7bd04bdb02bdd2e27b7bdaf582e9c3a575a7;
+    run_confirm logs and checks it manually before execution.
+  - The D rehearsal results are sealed in confirm/rehearsal_D_relay/SEALED/ and were never opened.
+  - Claim lists: the r2 lists (consistency repair, addendum_WP2_annotator.txt section 8; strict and proxy, all
+    three annotators) are PRIMARY. The r1 lists are a sensitivity analysis.
+    The production annotator is the relay r2 list, subject to the section 7 safeguard.
+    Testable (strict / proxy): relay 334 / 458, Qwen 390 / 535, Gemma 398 / 590.
+  - The human-round sheets arrived BEFORE the freeze (2026-11-21). The main session computed preliminary,
+    descriptive checks (results/human_round_prelim.txt): x_equals_m 0 / 0; R0 vs R1 κ 0.90 on any modification
+    claim; per-reviewer κ for each model. These numbers were not used to change any rule.
+    The safeguard rule (section 7) was written before any human data existed and is unchanged. It is computed on
+    the ADJUDICATED consensus (forms/adjudication_v1.1, pending) before unblinding.
+    Signed statements from both reviewers and the adjudication statement are pending. Until they are on file,
+    these data are not called a human annotation.
+  - The corresponding author approved the freeze on 2026-11-21.
+
+FILES TO FREEZE:
+  main/lit/GUIDELINE_P4_v1.1.md
+  main/lit/corpus_S1P.jsonl
+  main/provenance/addendum_registry_P4.txt
+  main/provenance/addendum_WP2_annotator.txt
+  main/provenance/decisions_design_20261121.txt
+  main/provenance/prespecified_WP5_gates_record.txt
+  main/claims/full_claude_relay_v1.1_r2/claims.jsonl
+  main/claims/full_claude_relay_v1.1_r2/summary.json
+  main/claims/full_claude_relay_v1.1_r2/fig1_tables.txt
+  main/claims/full_claude_relay_v1.1_r2_proxy/claims.jsonl
+  main/claims/full_claude_relay_v1.1_r2_proxy/summary.json
+  main/claims/full_claude_relay_v1.1_r2_proxy/fig1_tables.txt
+  main/claims/full_q38_v1.1_r2/claims.jsonl
+  main/claims/full_q38_v1.1_r2/summary.json
+  main/claims/full_q38_v1.1_r2/fig1_tables.txt
+  main/claims/full_q38_v1.1_r2_proxy/claims.jsonl
+  main/claims/full_q38_v1.1_r2_proxy/summary.json
+  main/claims/full_q38_v1.1_r2_proxy/fig1_tables.txt
+  main/claims/full_gemma4_v1.1_r2/claims.jsonl
+  main/claims/full_gemma4_v1.1_r2/summary.json
+  main/claims/full_gemma4_v1.1_r2/fig1_tables.txt
+  main/claims/full_gemma4_v1.1_r2_proxy/claims.jsonl
+  main/claims/full_gemma4_v1.1_r2_proxy/summary.json
+  main/claims/full_gemma4_v1.1_r2_proxy/fig1_tables.txt
+  main/claims/full_claude_relay_v1.1/claims.jsonl
+  main/claims/full_claude_relay_v1.1/summary.json
+  main/claims/full_claude_relay_v1.1/fig1_tables.txt
+  main/claims/full_claude_relay_v1.1_proxy/claims.jsonl
+  main/claims/full_claude_relay_v1.1_proxy/summary.json
+  main/claims/full_claude_relay_v1.1_proxy/fig1_tables.txt
+  main/claims/full_q38_v1.1/claims.jsonl
+  main/claims/full_q38_v1.1/summary.json
+  main/claims/full_q38_v1.1/fig1_tables.txt
+  main/claims/full_q38_v1.1_proxy/claims.jsonl
+  main/claims/full_q38_v1.1_proxy/summary.json
+  main/claims/full_q38_v1.1_proxy/fig1_tables.txt
+  main/claims/full_gemma4_v1.1/claims.jsonl
+  main/claims/full_gemma4_v1.1/summary.json
+  main/claims/full_gemma4_v1.1/fig1_tables.txt
+  main/claims/full_gemma4_v1.1_proxy/claims.jsonl
+  main/claims/full_gemma4_v1.1_proxy/summary.json
+  main/claims/full_gemma4_v1.1_proxy/fig1_tables.txt
+  main/runs/full_claude_relay_v1.1/_run_meta.json
+  main/runs/full_q38_v1.1/_run_meta.json
+  main/runs/full_gemma4_v1.1/_run_meta.json
+  main/runs/full_claude_relay_v1.1_r2/_run_meta.json
+  main/runs/full_claude_relay_v1.1_r2/_repair_meta.json
+  main/runs/full_claude_relay_v1.1_r2/_repair_summary.json
+  main/runs/full_q38_v1.1_r2/_run_meta.json
+  main/runs/full_q38_v1.1_r2/_repair_meta.json
+  main/runs/full_q38_v1.1_r2/_repair_summary.json
+  main/runs/full_gemma4_v1.1_r2/_run_meta.json
+  main/runs/full_gemma4_v1.1_r2/_repair_meta.json
+  main/runs/full_gemma4_v1.1_r2/_repair_summary.json
+  main/scripts/repair_consistency.py
+  main/scripts/human_ingest.py
+  main/forms/reviewer0/coding_sheet_reviewer0.csv
+  main/forms/reviewer1/coding_sheet_R1.csv
+  main/runs/human_R0/a00018.json
+  main/runs/human_R0/a00105.json
+  main/runs/human_R0/a00126.json
+  main/runs/human_R0/a00154.json
+  main/runs/human_R0/a00181.json
+  main/runs/human_R0/a00223.json
+  main/runs/human_R0/a00252.json
+  main/runs/human_R0/a00257.json
+  main/runs/human_R0/a00333.json
+  main/runs/human_R0/a00370.json
+  main/runs/human_R0/a00412.json
+  main/runs/human_R0/a00435.json
+  main/runs/human_R0/a00477.json
+  main/runs/human_R0/a00515.json
+  main/runs/human_R0/a00601.json
+  main/runs/human_R0/a00640.json
+  main/runs/human_R0/a00681.json
+  main/runs/human_R0/a00716.json
+  main/runs/human_R0/a00730.json
+  main/runs/human_R0/a00735.json
+  main/runs/human_R0/a00746.json
+  main/runs/human_R0/a00765.json
+  main/runs/human_R0/a00781.json
+  main/runs/human_R0/a00806.json
+  main/runs/human_R0/a00834.json
+  main/runs/human_R0/a00893.json
+  main/runs/human_R0/a00975.json
+  main/runs/human_R0/a00995.json
+  main/runs/human_R0/a01083.json
+  main/runs/human_R0/a01118.json
+  main/runs/human_R0/a01127.json
+  main/runs/human_R0/a01244.json
+  main/runs/human_R0/a01265.json
+  main/runs/human_R0/a01318.json
+  main/runs/human_R0/a01355.json
+  main/runs/human_R0/a01359.json
+  main/runs/human_R0/a01420.json
+  main/runs/human_R0/a01460.json
+  main/runs/human_R0/a01489.json
+  main/runs/human_R0/a01498.json
+  main/runs/human_R0/a01530.json
+  main/runs/human_R0/a01549.json
+  main/runs/human_R0/a01559.json
+  main/runs/human_R0/a01562.json
+  main/runs/human_R0/a01569.json
+  main/runs/human_R0/a01608.json
+  main/runs/human_R0/a01619.json
+  main/runs/human_R0/a01645.json
+  main/runs/human_R0/a01711.json
+  main/runs/human_R0/a01753.json
+  main/runs/human_R0/a01754.json
+  main/runs/human_R0/a01763.json
+  main/runs/human_R0/a01765.json
+  main/runs/human_R0/a01885.json
+  main/runs/human_R0/a01968.json
+  main/runs/human_R0/a02040.json
+  main/runs/human_R0/a02343.json
+  main/runs/human_R0/a02351.json
+  main/runs/human_R0/a02362.json
+  main/runs/human_R0/a02535.json
+  main/runs/human_R1/a00018.json
+  main/runs/human_R1/a00105.json
+  main/runs/human_R1/a00126.json
+  main/runs/human_R1/a00154.json
+  main/runs/human_R1/a00181.json
+  main/runs/human_R1/a00223.json
+  main/runs/human_R1/a00252.json
+  main/runs/human_R1/a00257.json
+  main/runs/human_R1/a00333.json
+  main/runs/human_R1/a00370.json
+  main/runs/human_R1/a00412.json
+  main/runs/human_R1/a00435.json
+  main/runs/human_R1/a00477.json
+  main/runs/human_R1/a00515.json
+  main/runs/human_R1/a00601.json
+  main/runs/human_R1/a00640.json
+  main/runs/human_R1/a00681.json
+  main/runs/human_R1/a00716.json
+  main/runs/human_R1/a00730.json
+  main/runs/human_R1/a00735.json
+  main/runs/human_R1/a00746.json
+  main/runs/human_R1/a00765.json
+  main/runs/human_R1/a00781.json
+  main/runs/human_R1/a00806.json
+  main/runs/human_R1/a00834.json
+  main/runs/human_R1/a00893.json
+  main/runs/human_R1/a00975.json
+  main/runs/human_R1/a00995.json
+  main/runs/human_R1/a01083.json
+  main/runs/human_R1/a01118.json
+  main/runs/human_R1/a01127.json
+  main/runs/human_R1/a01244.json
+  main/runs/human_R1/a01265.json
+  main/runs/human_R1/a01318.json
+  main/runs/human_R1/a01355.json
+  main/runs/human_R1/a01359.json
+  main/runs/human_R1/a01420.json
+  main/runs/human_R1/a01460.json
+  main/runs/human_R1/a01489.json
+  main/runs/human_R1/a01498.json
+  main/runs/human_R1/a01530.json
+  main/runs/human_R1/a01549.json
+  main/runs/human_R1/a01559.json
+  main/runs/human_R1/a01562.json
+  main/runs/human_R1/a01569.json
+  main/runs/human_R1/a01608.json
+  main/runs/human_R1/a01619.json
+  main/runs/human_R1/a01645.json
+  main/runs/human_R1/a01711.json
+  main/runs/human_R1/a01753.json
+  main/runs/human_R1/a01754.json
+  main/runs/human_R1/a01763.json
+  main/runs/human_R1/a01765.json
+  main/runs/human_R1/a01885.json
+  main/runs/human_R1/a01968.json
+  main/runs/human_R1/a02040.json
+  main/runs/human_R1/a02343.json
+  main/runs/human_R1/a02351.json
+  main/runs/human_R1/a02362.json
+  main/runs/human_R1/a02535.json
+  main/grammar/concept_columns_P4.json
+  main/grammar/concept_columns_P4_proxy.json
+  main/grammar/polarity_P4.json
+  main/grammar/availability_P4_main.json
+  main/grammar/P4_records.md
+  pilot/scripts/analyze_pilot.py
+  pilot/grammar/availability_P4.json
+  main/engine/p4_core.py
+  main/engine/SNAPSHOT.txt
+  main/engine/fig3/scripts/harmonise/common.py
+  main/engine/fig3/scripts/harmonise/exec_core.py
+  main/engine/fig3/scripts/harmonise/p4ext.py
+  main/engine/fig3/scripts/harmonise/p4ext_labels.py
+  main/engine/fig3/scripts/harmonise/build_tables.py
+  main/engine/fig3/scripts/harmonise/labels_adni.py
+  main/engine/fig3/scripts/harmonise/labels_adni_dod.py
+  main/engine/fig3/scripts/harmonise/labels_a4learn.py
+  main/engine/fig3/scripts/harmonise/labels_habs.py
+  main/engine/fig3/scripts/harmonise/labels_habs_hd.py
+  main/engine/fig3/scripts/harmonise/labels_mcsa.py
+  main/engine/fig3/scripts/harmonise/labels_pointer.py
+  main/engine/fig3/scripts/harmonise/labels_scan.py
+  main/engine/fig3/scripts/harmonise/labels_oasis.py
+  main/engine/fig3/scripts/harmonise/labels_aibl.py
+  main/engine/fig3/scripts/stats/evalues.py
+  main/engine/fig3/grammar/amyloid_cutoffs.json
+  main/engine/fig3/grammar/fig3_columns.json
+  main/engine/fig2_typed/scripts/typed_core.py
+  main/engine/fig2_typed/grammar/columns.json
+  main/engine/fig2_typed/grammar/polarity.json
+  main/engine/fig2_typed/grammar/subgroups.json
+  main/scripts/build_tables_p4.py
+  main/scripts/freeze_p4.py
+  main/scripts/build_D.sbatch
+  main/scripts/run_cpu.sbatch
+  main/scripts/compile_corpus.py
+  main/scripts/expected_power.py
+  main/scripts/run_confirm.py
+  main/scripts/analyze_main.py
+  main/scripts/p4_gates.py
+  main/results/WP5_gates.txt
+  main/results/WP5_gates_MODELBASED.txt
+  main/results/WP5_G5_rerun.txt
+  main/results/WP5_G5_rerun_MODELBASED.txt
+  main/results/WP5_G5_rerun_D19_seed20261123.txt
+  main/scripts/test_p4_core.py
+  main/scripts/test_compile_corpus.py
+  main/scripts/test_expected_power.py
+  main/scripts/test_run_confirm.py
+  main/scripts/test_wp4_pinned.py
+  main/scripts/fixtures/evalues_before_D18.json
+  main/scripts/dev/template_compile_hash.py
+  main/results/WP5_template_compile_hash_before_D24.json
+

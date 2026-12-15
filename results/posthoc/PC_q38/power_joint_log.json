@@ -1,0 +1,9 @@
+{
+ "claims": 272,
+ "exceptions": 0,
+ "usable": 266,
+ "verify_max_dp": 1.8029496784421895e-08,
+ "self_check_pass": true,
+ "thresholds": 13,
+ "wall_sec": 385.0181634426117
+}

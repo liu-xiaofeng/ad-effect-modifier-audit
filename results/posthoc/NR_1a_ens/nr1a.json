@@ -1,0 +1,1491 @@
+{
+ "paired": 281,
+ "audited": 281,
+ "attrition": {
+  "audited": 281,
+  "Q9 strict or related": 185,
+  "and Q2-Q4 same": 38,
+  "and Q7 respected or no_limit (NR-1a set)": 11,
+  "Q7 respected or no_limit among Q9 strict or related": 73,
+  "NR-1a set by Q9": {
+   "strict": 11
+  },
+  "NR-1a set by Q7": {
+   "no_limit": 10,
+   "respected": 1
+  }
+ },
+ "family_counts": {
+  "sex": 5,
+  "amyloid": 2,
+  "age": 2,
+  "clinical_stage": 1,
+  "apoe4": 1
+ },
+ "MA_flags_ebh": {
+  "R2": {
+   "m": 281,
+   "R": 6,
+   "t": 468.33333333333326,
+   "readings_without_chunk": 0
+  },
+  "ME": {
+   "m": 281,
+   "R": 145,
+   "t": 19.379310344827587,
+   "readings_without_chunk": 0
+  }
+ },
+ "MA_decision_set": {
+  "contrast": {
+   "n": 185,
+   "papers": 137,
+   "O": 3,
+   "Q": 102,
+   "diff": -0.5351351351351351,
+   "ci": [
+    -0.6182795698924731,
+    -0.4585635359116022
+   ]
+  },
+  "rstar": {
+   "claims": 165,
+   "without_P": 6,
+   "rstar": 0.2622989119605836,
+   "bound": null,
+   "O": 2.0,
+   "expected_r1": 46.536999998498786,
+   "ci": [
+    -Infinity,
+    0.3247736381288358
+   ],
+   "text": "r* = 0.262  95% CI [<0.25, 0.325]  (sum O 2)"
+  }
+ },
+ "NR1a": {
+  "n": 11,
+  "affected": 0,
+  "ebh": {
+   "R2": {
+    "m": 11,
+    "R": 0,
+    "t": 110.0,
+    "readings_without_chunk": 0
+   },
+   "ME": {
+    "m": 11,
+    "R": 9,
+    "t": 12.222222222222221,
+    "readings_without_chunk": 0
+   }
+  },
+  "contrast": {
+   "n": 11,
+   "papers": 10,
+   "O": 0,
+   "Q": 9,
+   "diff": -0.8181818181818182,
+   "ci": [
+    -1.0,
+    -0.5384615384615384
+   ]
+  },
+  "rstar": {
+   "claims": 11,
+   "without_P": 0,
+   "rstar": null,
+   "bound": "<0.25",
+   "O": 0.0,
+   "expected_r1": 7.052524936572501,
+   "ci": [
+    -Infinity,
+    -Infinity
+   ],
+   "text": "r* = <0.25  95% CI [<0.25, <0.25]  (sum O 0)",
+   "t": 110.0
+  }
+ },
+ "NR1a_with_MA_flags": {
+  "contrast": {
+   "n": 11,
+   "papers": 10,
+   "O": 0,
+   "Q": 9,
+   "diff": -0.8181818181818182,
+   "ci": [
+    -1.0,
+    -0.5384615384615384
+   ]
+  },
+  "rstar": {
+   "claims": 11,
+   "without_P": 0,
+   "rstar": null,
+   "bound": "<0.25",
+   "O": 0.0,
+   "expected_r1": 7.023999999967365,
+   "ci": [
+    -Infinity,
+    -Infinity
+   ],
+   "text": "r* = <0.25  95% CI [<0.25, <0.25]  (sum O 0)",
+   "t": 468.33333333333326
+  }
+ },
+ "items": {
+  "age": {
+   "n_tests": 15,
+   "n_abstracts": 13,
+   "items": {
+    "Q1 claim": {
+     "n": 15,
+     "agree": 1.0,
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "consensus": {
+      "yes": 15
+     }
+    },
+    "Q2 exposure": {
+     "n": 15,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "close": 8,
+      "same": 7
+     }
+    },
+    "Q3 outcome": {
+     "n": 15,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "same": 8,
+      "close": 7
+     }
+    },
+    "Q4 modifier": {
+     "n": 15,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "same": 13,
+      "close": 2
+     }
+    },
+    "Q5 X-Y direction": {
+     "n": 15,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "agrees": 13,
+      "not_stated": 1,
+      "reversed": 1
+     }
+    },
+    "Q6 stronger in": {
+     "n": 15,
+     "agree": 1.0,
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "consensus": {
+      "agrees": 15
+     }
+    },
+    "Q7 population": {
+     "n": 15,
+     "agree": 0.9333333333333333,
+     "kappa": 0.868421052631579,
+     "kappa_ci": [
+      0.5139285714285713,
+      1.0
+     ],
+     "consensus": {
+      "broader": 10,
+      "no_limit": 4,
+      "different": 1
+     }
+    },
+    "Q8 own cohort in test": {
+     "n": 15,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "no": 10,
+      "cannot_tell": 5
+     }
+    },
+    "Q9 OVERALL": {
+     "n": 15,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "related": 11,
+      "not_a_test": 2,
+      "strict": 2
+     }
+    },
+    "Q10 reasons": {
+     "n": 15,
+     "agree": 0.6666666666666666,
+     "kappa": 0.6250000000000001,
+     "kappa_ci": [
+      0.3048327137546468,
+      1.0
+     ],
+     "consensus": {
+      "population": 11,
+      "coding": 8,
+      "measure": 6,
+      "(none)": 2,
+      "region": 2,
+      "direction": 1,
+      "time": 1
+     }
+    },
+    "Q9 strict vs other": {
+     "n": 15,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "Q9 not_a_test vs other": {
+     "n": 15,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "amyloid": {
+   "n_tests": 75,
+   "n_abstracts": 58,
+   "items": {
+    "Q1 claim": {
+     "n": 75,
+     "agree": 0.9466666666666667,
+     "kappa": 0.576271186440678,
+     "kappa_ci": [
+      0.0,
+      1.0
+     ],
+     "consensus": {
+      "yes": 68,
+      "no": 7
+     }
+    },
+    "Q2 exposure": {
+     "n": 68,
+     "agree": 0.9852941176470589,
+     "kappa": 0.971392511569205,
+     "kappa_ci": [
+      0.9028997739867891,
+      1.0
+     ],
+     "consensus": {
+      "close": 35,
+      "same": 32,
+      "(blank)": 7,
+      "different": 1
+     }
+    },
+    "Q3 outcome": {
+     "n": 68,
+     "agree": 0.9264705882352942,
+     "kappa": 0.8516579406631763,
+     "kappa_ci": [
+      0.7071619376676858,
+      0.9662927552596803
+     ],
+     "consensus": {
+      "same": 37,
+      "close": 30,
+      "(blank)": 7,
+      "different": 1
+     }
+    },
+    "Q4 modifier": {
+     "n": 68,
+     "agree": 0.9264705882352942,
+     "kappa": 0.8192450824029772,
+     "kappa_ci": [
+      0.6215874101950052,
+      0.9666670937980524
+     ],
+     "consensus": {
+      "same": 47,
+      "close": 20,
+      "(blank)": 7,
+      "different": 1
+     }
+    },
+    "Q5 X-Y direction": {
+     "n": 68,
+     "agree": 0.9852941176470589,
+     "kappa": 0.9563262684649969,
+     "kappa_ci": [
+      0.8192863211554803,
+      1.0
+     ],
+     "consensus": {
+      "agrees": 54,
+      "not_stated": 9,
+      "(blank)": 7,
+      "reversed": 5
+     }
+    },
+    "Q6 stronger in": {
+     "n": 68,
+     "agree": 0.9411764705882353,
+     "kappa": 0.7084673097534835,
+     "kappa_ci": [
+      0.35300363317464256,
+      1.0
+     ],
+     "consensus": {
+      "agrees": 59,
+      "(blank)": 7,
+      "reversed": 6,
+      "not_stated": 3
+     }
+    },
+    "Q7 population": {
+     "n": 68,
+     "agree": 0.9705882352941176,
+     "kappa": 0.9477325134511914,
+     "kappa_ci": [
+      0.8631244921961556,
+      1.0
+     ],
+     "consensus": {
+      "broader": 39,
+      "no_limit": 23,
+      "(blank)": 7,
+      "different": 5,
+      "respected": 1
+     }
+    },
+    "Q8 own cohort in test": {
+     "n": 75,
+     "agree": 0.9733333333333334,
+     "kappa": 0.489795918367347,
+     "kappa_ci": [
+      0.0,
+      1.0
+     ],
+     "consensus": {
+      "no": 73,
+      "cannot_tell": 2
+     }
+    },
+    "Q9 OVERALL": {
+     "n": 75,
+     "agree": 0.9066666666666666,
+     "kappa": 0.8198970840480274,
+     "kappa_ci": [
+      0.6750531391882562,
+      0.9345425924004601
+     ],
+     "consensus": {
+      "related": 41,
+      "not_a_test": 30,
+      "strict": 4
+     }
+    },
+    "Q10 reasons": {
+     "n": 75,
+     "agree": 0.7466666666666667,
+     "kappa": 0.7363552266419982,
+     "kappa_ci": [
+      0.6175544824716792,
+      0.8479145935248152
+     ],
+     "consensus": {
+      "population": 48,
+      "measure": 38,
+      "direction": 25,
+      "region": 24,
+      "coding": 22,
+      "time": 10,
+      "no_claim": 7,
+      "other": 4,
+      "construct": 3,
+      "(none)": 2
+     }
+    },
+    "Q9 strict vs other": {
+     "n": 75,
+     "agree": 0.9733333333333334,
+     "kappa": 0.6543778801843323,
+     "kappa_ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "Q9 not_a_test vs other": {
+     "n": 75,
+     "agree": 0.9333333333333333,
+     "kappa": 0.8585439456808752,
+     "kappa_ci": [
+      0.7134382876899998,
+      0.9677691116123597
+     ]
+    }
+   }
+  },
+  "apoe4": {
+   "n_tests": 43,
+   "n_abstracts": 33,
+   "items": {
+    "Q1 claim": {
+     "n": 43,
+     "agree": 1.0,
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "consensus": {
+      "yes": 43
+     }
+    },
+    "Q2 exposure": {
+     "n": 43,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "same": 30,
+      "close": 12,
+      "different": 1
+     }
+    },
+    "Q3 outcome": {
+     "n": 43,
+     "agree": 0.9534883720930233,
+     "kappa": 0.9071274298056156,
+     "kappa_ci": [
+      0.6829079221024769,
+      1.0
+     ],
+     "consensus": {
+      "close": 23,
+      "same": 20
+     }
+    },
+    "Q4 modifier": {
+     "n": 43,
+     "agree": 0.9767441860465116,
+     "kappa": 0.9193245778611631,
+     "kappa_ci": [
+      0.6469909502262446,
+      1.0
+     ],
+     "consensus": {
+      "same": 35,
+      "close": 8
+     }
+    },
+    "Q5 X-Y direction": {
+     "n": 43,
+     "agree": 0.9302325581395349,
+     "kappa": 0.5425531914893615,
+     "kappa_ci": [
+      -0.03960396039604031,
+      1.0
+     ],
+     "consensus": {
+      "agrees": 38,
+      "not_stated": 4,
+      "reversed": 1
+     }
+    },
+    "Q6 stronger in": {
+     "n": 43,
+     "agree": 0.9302325581395349,
+     "kappa": -0.03200000000000131,
+     "kappa_ci": [
+      -0.07493211610486893,
+      0.0
+     ],
+     "consensus": {
+      "agrees": 40,
+      "not_stated": 3
+     }
+    },
+    "Q7 population": {
+     "n": 43,
+     "agree": 0.9069767441860465,
+     "kappa": 0.7724867724867724,
+     "kappa_ci": [
+      0.548978824763445,
+      0.9454545454545453
+     ],
+     "consensus": {
+      "broader": 32,
+      "no_limit": 10,
+      "different": 1
+     }
+    },
+    "Q8 own cohort in test": {
+     "n": 43,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "no": 41,
+      "cannot_tell": 2
+     }
+    },
+    "Q9 OVERALL": {
+     "n": 43,
+     "agree": 0.8372093023255814,
+     "kappa": 0.5466867469879519,
+     "kappa_ci": [
+      0.22380955932810223,
+      0.7943617395540158
+     ],
+     "consensus": {
+      "related": 32,
+      "not_a_test": 10,
+      "strict": 1
+     }
+    },
+    "Q10 reasons": {
+     "n": 43,
+     "agree": 0.627906976744186,
+     "kappa": 0.600232423009878,
+     "kappa_ci": [
+      0.42698637166087366,
+      0.7472769412270298
+     ],
+     "consensus": {
+      "population": 33,
+      "measure": 18,
+      "coding": 13,
+      "region": 12,
+      "direction": 8,
+      "other": 5,
+      "time": 5,
+      "construct": 1,
+      "(none)": 1
+     }
+    },
+    "Q9 strict vs other": {
+     "n": 43,
+     "agree": 0.9767441860465116,
+     "kappa": 0.655999999999999,
+     "kappa_ci": [
+      0.6262626262626265,
+      0.6575342465753422
+     ]
+    },
+    "Q9 not_a_test vs other": {
+     "n": 43,
+     "agree": 0.8604651162790697,
+     "kappa": 0.5409252669039144,
+     "kappa_ci": [
+      0.16427109811896276,
+      0.8293838481338482
+     ]
+    }
+   }
+  },
+  "clinical_stage": {
+   "n_tests": 50,
+   "n_abstracts": 37,
+   "items": {
+    "Q1 claim": {
+     "n": 50,
+     "agree": 0.98,
+     "kappa": 0.6575342465753422,
+     "kappa_ci": [
+      0.0,
+      1.0
+     ],
+     "consensus": {
+      "yes": 48,
+      "no": 2
+     }
+    },
+    "Q2 exposure": {
+     "n": 48,
+     "agree": 0.9791666666666666,
+     "kappa": 0.9464285714285713,
+     "kappa_ci": [
+      0.7808417685255922,
+      1.0
+     ],
+     "consensus": {
+      "same": 36,
+      "close": 10,
+      "different": 2,
+      "(blank)": 2
+     }
+    },
+    "Q3 outcome": {
+     "n": 48,
+     "agree": 0.8541666666666666,
+     "kappa": 0.7405405405405404,
+     "kappa_ci": [
+      0.5146689396139112,
+      0.8910488165955941
+     ],
+     "consensus": {
+      "close": 31,
+      "same": 12,
+      "different": 5,
+      "(blank)": 2
+     }
+    },
+    "Q4 modifier": {
+     "n": 48,
+     "agree": 0.7291666666666666,
+     "kappa": 0.5279878971255673,
+     "kappa_ci": [
+      0.2856880493244129,
+      0.7559072912454262
+     ],
+     "consensus": {
+      "close": 28,
+      "same": 18,
+      "(blank)": 2,
+      "different": 2
+     }
+    },
+    "Q5 X-Y direction": {
+     "n": 48,
+     "agree": 0.9375,
+     "kappa": 0.7587939698492463,
+     "kappa_ci": [
+      0.3532429718875502,
+      1.0
+     ],
+     "consensus": {
+      "agrees": 40,
+      "not_stated": 5,
+      "reversed": 3,
+      "(blank)": 2
+     }
+    },
+    "Q6 stronger in": {
+     "n": 48,
+     "agree": 0.9166666666666666,
+     "kappa": 0.4666666666666668,
+     "kappa_ci": [
+      -0.08053691275167868,
+      1.0
+     ],
+     "consensus": {
+      "agrees": 42,
+      "not_stated": 4,
+      "(blank)": 2,
+      "reversed": 2
+     }
+    },
+    "Q7 population": {
+     "n": 48,
+     "agree": 0.8333333333333334,
+     "kappa": 0.7276595744680852,
+     "kappa_ci": [
+      0.504736541442447,
+      0.9209031807436063
+     ],
+     "consensus": {
+      "no_limit": 24,
+      "broader": 12,
+      "respected": 9,
+      "different": 3,
+      "(blank)": 2
+     }
+    },
+    "Q8 own cohort in test": {
+     "n": 50,
+     "agree": 0.98,
+     "kappa": 0.9466950959488273,
+     "kappa_ci": [
+      0.7795083966274127,
+      1.0
+     ],
+     "consensus": {
+      "no": 38,
+      "cannot_tell": 12
+     }
+    },
+    "Q9 OVERALL": {
+     "n": 50,
+     "agree": 0.84,
+     "kappa": 0.7118155619596542,
+     "kappa_ci": [
+      0.49848894496515267,
+      0.8891095601826681
+     ],
+     "consensus": {
+      "related": 25,
+      "not_a_test": 24,
+      "strict": 1
+     }
+    },
+    "Q10 reasons": {
+     "n": 50,
+     "agree": 0.32,
+     "kappa": 0.2963576158940397,
+     "kappa_ci": [
+      0.15672729536086752,
+      0.4358660705286534
+     ],
+     "consensus": {
+      "coding": 39,
+      "measure": 26,
+      "population": 15,
+      "region": 14,
+      "direction": 12,
+      "construct": 10,
+      "time": 4,
+      "other": 4,
+      "no_claim": 2,
+      "(none)": 1
+     }
+    },
+    "Q9 strict vs other": {
+     "n": 50,
+     "agree": 0.92,
+     "kappa": 0.2957746478873245,
+     "kappa_ci": [
+      -0.06151491365777141,
+      1.0
+     ]
+    },
+    "Q9 not_a_test vs other": {
+     "n": 50,
+     "agree": 0.92,
+     "kappa": 0.8379254457050244,
+     "kappa_ci": [
+      0.6507323647920095,
+      0.9615447007930785
+     ]
+    }
+   }
+  },
+  "education_reserve": {
+   "n_tests": 18,
+   "n_abstracts": 17,
+   "items": {
+    "Q1 claim": {
+     "n": 18,
+     "agree": 0.9444444444444444,
+     "kappa": 0.0,
+     "kappa_ci": [
+      0.0,
+      0.0
+     ],
+     "consensus": {
+      "yes": 17,
+      "no": 1
+     }
+    },
+    "Q2 exposure": {
+     "n": 17,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "same": 11,
+      "close": 6,
+      "(blank)": 1
+     }
+    },
+    "Q3 outcome": {
+     "n": 17,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "same": 10,
+      "close": 7,
+      "(blank)": 1
+     }
+    },
+    "Q4 modifier": {
+     "n": 17,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "same": 9,
+      "close": 5,
+      "different": 3,
+      "(blank)": 1
+     }
+    },
+    "Q5 X-Y direction": {
+     "n": 17,
+     "agree": 0.9411764705882353,
+     "kappa": 0.8210526315789474,
+     "kappa_ci": [
+      0.0,
+      1.0
+     ],
+     "consensus": {
+      "agrees": 13,
+      "not_stated": 4,
+      "(blank)": 1
+     }
+    },
+    "Q6 stronger in": {
+     "n": 17,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "agrees": 16,
+      "(blank)": 1,
+      "not_stated": 1
+     }
+    },
+    "Q7 population": {
+     "n": 17,
+     "agree": 0.9411764705882353,
+     "kappa": 0.8827586206896552,
+     "kappa_ci": [
+      0.6104198473282442,
+      1.0
+     ],
+     "consensus": {
+      "broader": 9,
+      "no_limit": 8,
+      "(blank)": 1
+     }
+    },
+    "Q8 own cohort in test": {
+     "n": 18,
+     "agree": 1.0,
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "consensus": {
+      "no": 18
+     }
+    },
+    "Q9 OVERALL": {
+     "n": 18,
+     "agree": 0.9444444444444444,
+     "kappa": 0.8524590163934426,
+     "kappa_ci": [
+      0.0,
+      1.0
+     ],
+     "consensus": {
+      "related": 13,
+      "not_a_test": 5
+     }
+    },
+    "Q10 reasons": {
+     "n": 18,
+     "agree": 0.8333333333333334,
+     "kappa": 0.8211920529801325,
+     "kappa_ci": [
+      0.6,
+      1.0
+     ],
+     "consensus": {
+      "population": 10,
+      "measure": 8,
+      "region": 6,
+      "coding": 5,
+      "direction": 4,
+      "construct": 3,
+      "time": 1,
+      "no_claim": 1,
+      "other": 1
+     }
+    },
+    "Q9 strict vs other": {
+     "n": 18,
+     "agree": 1.0,
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ]
+    },
+    "Q9 not_a_test vs other": {
+     "n": 18,
+     "agree": 0.9444444444444444,
+     "kappa": 0.8524590163934426,
+     "kappa_ci": [
+      0.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "race_ethnicity": {
+   "n_tests": 13,
+   "n_abstracts": 10,
+   "items": {
+    "Q1 claim": {
+     "n": 13,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "yes": 12,
+      "no": 1
+     }
+    },
+    "Q2 exposure": {
+     "n": 12,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "same": 11,
+      "(blank)": 1,
+      "close": 1
+     }
+    },
+    "Q3 outcome": {
+     "n": 12,
+     "agree": 0.75,
+     "kappa": 0.5,
+     "kappa_ci": [
+      0.07407407407407414,
+      1.0
+     ],
+     "consensus": {
+      "close": 7,
+      "same": 5,
+      "(blank)": 1
+     }
+    },
+    "Q4 modifier": {
+     "n": 12,
+     "agree": 0.8333333333333334,
+     "kappa": 0.5555555555555557,
+     "kappa_ci": [
+      0.0,
+      1.0
+     ],
+     "consensus": {
+      "close": 10,
+      "same": 2,
+      "(blank)": 1
+     }
+    },
+    "Q5 X-Y direction": {
+     "n": 12,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "agrees": 11,
+      "(blank)": 1,
+      "reversed": 1
+     }
+    },
+    "Q6 stronger in": {
+     "n": 12,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "agrees": 11,
+      "(blank)": 1,
+      "reversed": 1
+     }
+    },
+    "Q7 population": {
+     "n": 12,
+     "agree": 0.4166666666666667,
+     "kappa": 0.3,
+     "kappa_ci": [
+      0.0816326530612245,
+      0.6999999999999998
+     ],
+     "consensus": {
+      "respected": 7,
+      "broader": 4,
+      "(blank)": 1,
+      "no_limit": 1
+     }
+    },
+    "Q8 own cohort in test": {
+     "n": 13,
+     "agree": 0.9230769230769231,
+     "kappa": 0.6285714285714289,
+     "kappa_ci": [
+      0.0,
+      1.0
+     ],
+     "consensus": {
+      "no": 12,
+      "cannot_tell": 1
+     }
+    },
+    "Q9 OVERALL": {
+     "n": 13,
+     "agree": 0.9230769230769231,
+     "kappa": 0.8142857142857144,
+     "kappa_ci": [
+      0.2820512820512821,
+      1.0
+     ],
+     "consensus": {
+      "related": 10,
+      "not_a_test": 3
+     }
+    },
+    "Q10 reasons": {
+     "n": 13,
+     "agree": 0.6923076923076923,
+     "kappa": 0.6338028169014084,
+     "kappa_ci": [
+      0.34614779874213836,
+      1.0
+     ],
+     "consensus": {
+      "coding": 10,
+      "measure": 6,
+      "population": 4,
+      "direction": 2,
+      "no_claim": 1
+     }
+    },
+    "Q9 strict vs other": {
+     "n": 13,
+     "agree": 0.9230769230769231,
+     "kappa": 0.0,
+     "kappa_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "Q9 not_a_test vs other": {
+     "n": 13,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "sex": {
+   "n_tests": 67,
+   "n_abstracts": 45,
+   "items": {
+    "Q1 claim": {
+     "n": 67,
+     "agree": 0.9850746268656716,
+     "kappa": 0.6598984771573595,
+     "kappa_ci": [
+      0.0,
+      1.0
+     ],
+     "consensus": {
+      "yes": 65,
+      "no": 2
+     }
+    },
+    "Q2 exposure": {
+     "n": 65,
+     "agree": 0.9538461538461539,
+     "kappa": 0.9041297935103246,
+     "kappa_ci": [
+      0.6641307172045635,
+      1.0
+     ],
+     "consensus": {
+      "same": 41,
+      "close": 21,
+      "different": 3,
+      "(blank)": 2
+     }
+    },
+    "Q3 outcome": {
+     "n": 65,
+     "agree": 0.9384615384615385,
+     "kappa": 0.8748796920115496,
+     "kappa_ci": [
+      0.7561715858541281,
+      0.9691718032159266
+     ],
+     "consensus": {
+      "close": 41,
+      "same": 23,
+      "(blank)": 2,
+      "different": 1
+     }
+    },
+    "Q4 modifier": {
+     "n": 65,
+     "agree": 1.0,
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "consensus": {
+      "same": 65,
+      "(blank)": 2
+     }
+    },
+    "Q5 X-Y direction": {
+     "n": 65,
+     "agree": 0.9692307692307692,
+     "kappa": 0.8324742268041236,
+     "kappa_ci": [
+      0.48585956416464904,
+      1.0
+     ],
+     "consensus": {
+      "agrees": 58,
+      "not_stated": 5,
+      "(blank)": 2,
+      "reversed": 2
+     }
+    },
+    "Q6 stronger in": {
+     "n": 65,
+     "agree": 1.0,
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "consensus": {
+      "agrees": 65,
+      "(blank)": 2
+     }
+    },
+    "Q7 population": {
+     "n": 65,
+     "agree": 0.9384615384615385,
+     "kappa": 0.8456973293768545,
+     "kappa_ci": [
+      0.6560394096253392,
+      0.9676494662905814
+     ],
+     "consensus": {
+      "broader": 48,
+      "no_limit": 15,
+      "(blank)": 2,
+      "different": 2
+     }
+    },
+    "Q8 own cohort in test": {
+     "n": 67,
+     "agree": 1.0,
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "consensus": {
+      "no": 64,
+      "cannot_tell": 3
+     }
+    },
+    "Q9 OVERALL": {
+     "n": 67,
+     "agree": 0.9104477611940298,
+     "kappa": 0.826798793623438,
+     "kappa_ci": [
+      0.6773335565600759,
+      0.9402657227609242
+     ],
+     "consensus": {
+      "related": 40,
+      "not_a_test": 22,
+      "strict": 5
+     }
+    },
+    "Q10 reasons": {
+     "n": 67,
+     "agree": 0.7611940298507462,
+     "kappa": 0.7453681710213776,
+     "kappa_ci": [
+      0.609320162616896,
+      0.854247620893463
+     ],
+     "consensus": {
+      "population": 51,
+      "measure": 31,
+      "region": 16,
+      "time": 14,
+      "coding": 14,
+      "direction": 6,
+      "(none)": 5,
+      "construct": 4,
+      "other": 4,
+      "no_claim": 2
+     }
+    },
+    "Q9 strict vs other": {
+     "n": 67,
+     "agree": 0.9850746268656716,
+     "kappa": 0.901033973412112,
+     "kappa_ci": [
+      0.7921081393853668,
+      1.0
+     ]
+    },
+    "Q9 not_a_test vs other": {
+     "n": 67,
+     "agree": 0.9253731343283582,
+     "kappa": 0.819601507808293,
+     "kappa_ci": [
+      0.6270975874283208,
+      0.9619151251360175
+     ]
+    }
+   }
+  },
+  "all": {
+   "n_tests": 281,
+   "n_abstracts": 195,
+   "items": {
+    "Q1 claim": {
+     "n": 281,
+     "agree": 0.9750889679715302,
+     "kappa": 0.6196093598917037,
+     "kappa_ci": [
+      0.24018400821572092,
+      0.8872066616199835
+     ],
+     "consensus": {
+      "yes": 268,
+      "no": 13
+     }
+    },
+    "Q2 exposure": {
+     "n": 268,
+     "agree": 0.9813432835820896,
+     "kappa": 0.9611774249623363,
+     "kappa_ci": [
+      0.9031173971589114,
+      1.0
+     ],
+     "consensus": {
+      "same": 168,
+      "close": 93,
+      "(blank)": 13,
+      "different": 7
+     }
+    },
+    "Q3 outcome": {
+     "n": 268,
+     "agree": 0.9216417910447762,
+     "kappa": 0.8500319761244938,
+     "kappa_ci": [
+      0.7866307574552706,
+      0.9107918239371662
+     ],
+     "consensus": {
+      "close": 146,
+      "same": 115,
+      "(blank)": 13,
+      "different": 7
+     }
+    },
+    "Q4 modifier": {
+     "n": 268,
+     "agree": 0.9216417910447762,
+     "kappa": 0.8008915304606242,
+     "kappa_ci": [
+      0.6966748091395655,
+      0.8898485590488866
+     ],
+     "consensus": {
+      "same": 189,
+      "close": 73,
+      "(blank)": 13,
+      "different": 6
+     }
+    },
+    "Q5 X-Y direction": {
+     "n": 268,
+     "agree": 0.9626865671641791,
+     "kappa": 0.848587570621469,
+     "kappa_ci": [
+      0.7336089649814441,
+      0.9313893390691551
+     ],
+     "consensus": {
+      "agrees": 227,
+      "not_stated": 28,
+      "reversed": 13,
+      "(blank)": 13
+     }
+    },
+    "Q6 stronger in": {
+     "n": 268,
+     "agree": 0.9589552238805971,
+     "kappa": 0.6172422747338359,
+     "kappa_ci": [
+      0.34547325316417377,
+      0.8238066224272992
+     ],
+     "consensus": {
+      "agrees": 248,
+      "(blank)": 13,
+      "not_stated": 11,
+      "reversed": 9
+     }
+    },
+    "Q7 population": {
+     "n": 268,
+     "agree": 0.8992537313432836,
+     "kappa": 0.8222287735849056,
+     "kappa_ci": [
+      0.736840694565271,
+      0.8974725493410628
+     ],
+     "consensus": {
+      "broader": 154,
+      "no_limit": 85,
+      "respected": 17,
+      "(blank)": 13,
+      "different": 12
+     }
+    },
+    "Q8 own cohort in test": {
+     "n": 281,
+     "agree": 0.9857651245551602,
+     "kappa": 0.915284895990353,
+     "kappa_ci": [
+      0.7888983233844138,
+      0.9830568965859109
+     ],
+     "consensus": {
+      "no": 256,
+      "cannot_tell": 25
+     }
+    },
+    "Q9 OVERALL": {
+     "n": 281,
+     "agree": 0.8932384341637011,
+     "kappa": 0.7863442822384429,
+     "kappa_ci": [
+      0.707819529167349,
+      0.8561867816722393
+     ],
+     "consensus": {
+      "related": 172,
+      "not_a_test": 96,
+      "strict": 13
+     }
+    },
+    "Q10 reasons": {
+     "n": 281,
+     "agree": 0.6548042704626335,
+     "kappa": 0.6415297815537173,
+     "kappa_ci": [
+      0.5739569590136062,
+      0.7087256605782901
+     ],
+     "consensus": {
+      "population": 172,
+      "measure": 133,
+      "coding": 111,
+      "region": 74,
+      "direction": 58,
+      "time": 35,
+      "construct": 21,
+      "other": 18,
+      "no_claim": 13,
+      "(none)": 11
+     }
+    },
+    "Q9 strict vs other": {
+     "n": 281,
+     "agree": 0.9679715302491103,
+     "kappa": 0.6931942254033724,
+     "kappa_ci": [
+      0.4567547524566355,
+      0.8621975446823233
+     ]
+    },
+    "Q9 not_a_test vs other": {
+     "n": 281,
+     "agree": 0.9252669039145908,
+     "kappa": 0.825944606671976,
+     "kappa_ci": [
+      0.7483887445573866,
+      0.8950028853885977
+     ]
+    }
+   }
+  }
+ }
+}

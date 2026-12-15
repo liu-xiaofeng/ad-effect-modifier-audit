@@ -1,0 +1,174 @@
+{
+ "abstracts": {
+  "claims": 113,
+  "no_claim": 27
+ },
+ "abstracts_multiple_bundle_sources": 4,
+ "abstracts_naming_outside_bundle_only": 20,
+ "annotator": null,
+ "claim_lines": 350,
+ "claims_sha256": "acc3f87d439bad7c4d0e051aa233cafc5ad993c1d08e3c77e57b5ed906038700",
+ "eligible_nonsource_cohorts_median": 5,
+ "family_by_form": {
+  "age": {
+   "M-cont": 1,
+   "M-null": 5,
+   "M-sub": 7,
+   "S-only": 1,
+   "U-form": 3
+  },
+  "amyloid": {
+   "M-cont": 1,
+   "M-null": 12,
+   "M-sub": 15,
+   "S-only": 14,
+   "U-form": 5,
+   "U-nodirection": 2
+  },
+  "apoe4": {
+   "M-null": 7,
+   "M-sub": 4,
+   "U-form": 1,
+   "U-vague": 1
+  },
+  "clinical_stage": {
+   "M-null": 22,
+   "M-sub": 71,
+   "S-only": 53,
+   "U-form": 15,
+   "U-nodirection": 9,
+   "U-vague": 1
+  },
+  "education_reserve": {
+   "M-cont": 1
+  },
+  "other": {
+   "M-cont": 6,
+   "M-null": 12,
+   "M-sub": 26,
+   "S-only": 9,
+   "U-form": 33,
+   "U-nodirection": 2,
+   "U-vague": 1
+  },
+  "race_ethnicity": {
+   "M-sub": 2,
+   "S-only": 4,
+   "U-form": 1
+  },
+  "sex": {
+   "M-sub": 2,
+   "S-only": 1
+  }
+ },
+ "grammar_file": "concept_columns_P4.json",
+ "guideline_sha256": null,
+ "invalid_reasons": {},
+ "modification_claims_7fam": 150,
+ "no_claim_reasons": {
+  "no claim": 26,
+  "non-human": 1
+ },
+ "outside_bundle_names_top": {
+  "adni3": 5,
+  "amsterdam university medical center": 4,
+  "atherosclerosis risk in communities study": 3,
+  "berkeley aging cohort study": 5,
+  "biofinder": 6,
+  "biofinder-1": 5,
+  "biofinder-2": 5,
+  "centiloid project": 3,
+  "gait": 4,
+  "geneva memory center": 5,
+  "global alzheimer's association interactive network": 5,
+  "imap+": 5,
+  "nct00355498": 3,
+  "nct05623124": 4,
+  "nudad": 5
+ },
+ "run": "screen3_consensus",
+ "source_a_vs_b": {
+  "b_subset_a": 1,
+  "both_empty": 73,
+  "equal": 39
+ },
+ "source_b_extra_from_generic_alias_only": {},
+ "source_rule": {
+  "assumed_ADNI": 53,
+  "named_bundle": 40,
+  "named_outside_bundle": 20
+ },
+ "testable": 74,
+ "testable_by_family": {
+  "age": [
+   6,
+   13
+  ],
+  "amyloid": [
+   14,
+   28
+  ],
+  "apoe4": [
+   8,
+   11
+  ],
+  "clinical_stage": [
+   41,
+   93
+  ],
+  "education_reserve": [
+   1,
+   1
+  ],
+  "race_ethnicity": [
+   2,
+   2
+  ],
+  "sex": [
+   2,
+   2
+  ]
+ },
+ "testable_by_form": {
+  "M-cont": [
+   3,
+   3
+  ],
+  "M-null": [
+   23,
+   46
+  ],
+  "M-sub": [
+   48,
+   101
+  ]
+ },
+ "testable_instrument_equivalent": 42,
+ "testable_multi_column": 36,
+ "testable_papers": 51,
+ "untestable_details_top": {
+  "direction_group_unparsed": 6,
+  "modifier_unparsed": 13,
+  "no_column:cog_domain": 1,
+  "no_column:cog_domain_change": 2,
+  "no_column:genetic_other": 2,
+  "no_column:imaging_other": 4,
+  "no_column:mri_change": 2,
+  "no_column:mri_structure_other": 16,
+  "no_column:neuropsychiatric_sleep": 6,
+  "no_column:other": 9,
+  "no_column:plasma_ptau": 3,
+  "no_column:vascular_metabolic": 3,
+  "no_direction": 1,
+  "other_dementia_contrast": 1,
+  "subregion_no_column:mri_change": 5
+ },
+ "untestable_reasons": {
+  "direction_unclear": 1,
+  "direction_unparsed": 6,
+  "modifier_group_unparsed": 13,
+  "no_column": 50,
+  "other_dementia_contrast": 1,
+  "subregion_no_column": 5
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "label": "confirm_relay_r2/SEALED",
+ "roles": [
+  "C1",
+  "C2",
+  "E"
+ ],
+ "mode": "confirmation",
+ "claims": "full_claude_relay_v1.1_r2",
+ "variant": "primary",
+ "draws": 1000,
+ "workers": 32,
+ "started": "2026-11-21 12:17:04",
+ "tables": {
+  "rows_per_role_cohort": {
+   "C1:A4LEARN": 199,
+   "C1:ADNI": 493,
+   "C1:ADNI_DOD": 49,
+   "C1:HABS": 71,
+   "C1:HABS_HD": 651,
+   "C1:MCSA": 416,
+   "C1:POINTER": 179,
+   "C1:SCAN": 558,
+   "C2:A4LEARN": 199,
+   "C2:ADNI": 480,
+   "C2:ADNI_DOD": 44,
+   "C2:HABS": 67,
+   "C2:HABS_HD": 647,
+   "C2:MCSA": 414,
+   "C2:POINTER": 176,
+   "C2:SCAN": 535,
+   "E:OASIS": 738,
+   "E:AIBL": 673
+  },
+  "columns": 89,
+  "ext2_choroid_rows_HABS_HD": 761
+ },
+ "stages": {
+  "0_load": {
+   "wall_s": 0.3,
+   "maxrss_self_mb": 232.3,
+   "maxrss_children_mb": 0.0
+  },
+  "1_compile": {
+   "wall_s": 0.1,
+   "maxrss_self_mb": 232.7,
+   "maxrss_children_mb": 0.0
+  },
+  "2_execute": {
+   "wall_s": 6.2,
+   "maxrss_self_mb": 236.8,
+   "maxrss_children_mb": 202.8
+  },
+  "3_ebh_verdicts": {
+   "wall_s": 0.0,
+   "maxrss_self_mb": 237.6,
+   "maxrss_children_mb": 202.8
+  },
+  "4_power": {
+   "wall_s": 143.7,
+   "maxrss_self_mb": 239.5,
+   "maxrss_children_mb": 222.9
+  },
+  "5_f4": {
+   "wall_s": 10.2,
+   "maxrss_self_mb": 250.3,
+   "maxrss_children_mb": 222.9
+  }
+ },
+ "compile": {
+  "testable": 334,
+  "recompile_failed": 0,
+  "record_mismatch_vs_stored": 0,
+  "grammar": "concept_columns_P4.json",
+  "claims_sha256": "0125b3a3de9e2b2782d676154e01435d291297b2811a52ba6da86fa01a8533eb"
+ },
+ "execute": {
+  "claims": 334,
+  "exceptions": 0,
+  "exception_kinds": {},
+  "failed_chunk_fits": 7,
+  "claims_with_eligible_R2": 265,
+  "claims_with_eligible_ME": 317,
+  "claims_with_eligible_EQ": 64,
+  "chunks_per_claim_R2_median": 6.0,
+  "cohorts_tested": {
+   "SCAN": "295",
+   "OASIS": "272",
+   "HABS_HD": "247",
+   "HABS": "168",
+   "MCSA": "154",
+   "A4LEARN": "124",
+   "ADNI_DOD": "120",
+   "AIBL": "110",
+   "ADNI": "103",
+   "POINTER": "53"
+  },
+  "sec_per_claim_median": 0.40811753273010254
+ },
+ "ebh": {
+  "family_sizes": {
+   "F-R2": 265,
+   "F-ME": 266,
+   "F-null": 64
+  },
+  "verdict_records": 334
+ },
+ "power": {
+  "jobs": 274,
+  "claims": 265,
+  "vascular_noADNI": 9,
+  "exceptions": 0,
+  "not_usable": 7,
+  "verify_max_dp": 0.5,
+  "capped_chunk_sizes": 0,
+  "thresholds": 13,
+  "draws": 1000,
+  "sec_per_job_median": 9.685739159584045
+ },
+ "f4": {
+  "claims": 321,
+  "f4a_exceptions": 0,
+  "f4b_exceptions": 0,
+  "f4a_eligible": {
+   "NH_Black": 281,
+   "Hispanic": 270
+  },
+  "f4b_eligible": {
+   "NH_Black": 289,
+   "Hispanic": 280
+  },
+  "f4a_chunks_subsampled": {
+   "ref": 1559,
+   "G": 376,
+   "equal": 20
+  },
+  "f4b_binary_not_reweighted": 32,
+  "eb_failures": 46,
+  "f4c": {
+   "eligible": {
+    "PI2620:NH_Black": 44,
+    "PI2620:Hispanic": 44,
+    "MK6240:NH_Black": 25,
+    "MK6240:Hispanic": 0,
+    "AV1451:NH_Black": 31,
+    "AV1451:Hispanic": 8
+   },
+   "exceptions": 0,
+   "eb_failures": 38,
+   "choroid_rows_HABS_HD": 761
+  }
+ },
+ "finished": "2026-11-21 12:19:44"
+}

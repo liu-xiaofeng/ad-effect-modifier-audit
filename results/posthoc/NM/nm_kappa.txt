@@ -1,0 +1,17 @@
+PLAN NM: agreement with the adjudicated human consensus (functions of scripts/safeguard_select.py, sha256 579a4bc2dfcc40de; this script 21e3e77bedcc971c).
+Abstracts: 60 of 60 (fresh 20); left out: 0 []. Code check: full_q38_v1.1_r2 reproduces the stored kappa and CIs (4 of 4).
+
+full_q38_v1.1_r2  (code check)
+  any testable claim  all   kappa 0.815 [0.459, 1.000]  n 60; consensus yes 5, annotator yes 7
+  any testable claim  fresh kappa 1.000 [1.000, 1.000]  n 20; consensus yes 1, annotator yes 1
+  any modification claim  all   kappa 0.734 [0.555, 0.899]  n 60; consensus yes 31, annotator yes 29
+  any modification claim  fresh kappa 0.762 [0.375, 1.000]  n 20; consensus yes 6, annotator yes 6
+  matched lines 53: modifier 49/53; form 45/53; evidence 38/53
+
+full_q4_v1.1_r2
+  any testable claim  all   kappa 0.880 [0.487, 1.000]  n 60; consensus yes 5, annotator yes 4
+  any testable claim  fresh kappa 1.000 [1.000, 1.000]  n 20; consensus yes 1, annotator yes 1
+  any modification claim  all   kappa 0.702 [0.516, 0.867]  n 60; consensus yes 31, annotator yes 24
+  any modification claim  fresh kappa 0.875 [0.583, 1.000]  n 20; consensus yes 6, annotator yes 5
+  matched lines 56: modifier 53/56; form 46/56; evidence 45/56
+

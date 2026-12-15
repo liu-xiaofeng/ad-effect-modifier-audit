@@ -1,0 +1,28 @@
+POST HOC PLAN RO: which tests the single-model annotations share (reader overlap).
+STATUS: APPROVED (2026-12-09). The author chose to present the audit as one whose conclusion does not depend on the
+model that reads, and relayed a second AI's suggestion to state how much the models' tests overlap. Written and
+hashed before scripts/posthoc/ro_overlap.py was run.
+
+Seen before this plan. All results of plans PH to NM, including the paired contrast and r* under each annotation.
+From a second AI's own computation, relayed by the author and not checked here: for the three models of the design,
+515 distinct tests in the union and 75 in the intersection (also in an earlier review, 2026-12-08); with Qwen4, 574
+and 55; within the 55, e-BH gives 0 modifications and 35 main effects under every annotation.
+
+Annotations. Claude Opus 5.5 (confirm_relay_r2), Qwen3.8 (confirm_q38_r2), Gemma 4 (confirm_gemma_r2), the three of
+the design, and Qwen4 (confirm_q4_r2, plan NM). The ensemble is built from them and is not a separate reader.
+Unit. A paired claim (in both F-R2 and F-ME). Test key: the PubMed identifier of the abstract, the compiled R2 and ME
+readings of the claim (all options) and its excluded source cohorts; the TEST key of plan RB with the identifier added.
+Statistics (sealed claim-level results; no new test of participant data).
+  - Paired claims and distinct tests per annotation; union and intersection of the keys over the first three and over
+    all four; tests by the number of annotations that compiled them; pairwise intersections.
+  - Code checks: claims of one annotation with the same key have identical e-values; a shared test has the same
+    e-values under every annotation (the number that differ is reported).
+  - Within the shared tests: e-BH at q = 0.10, separately for the modifications and the main effects, under each
+    annotation; and how many shared tests were discoveries in each annotation's own families.
+Decision rule. Descriptive: every number is reported, whatever it shows. Placement: the union and intersection of
+all four and the within-shared contrast in the Results subsection on the readers; the first-three numbers, the
+pairwise table and the checks in this note of the Supplement. No criterion is attached. If shared tests differ in
+their e-values between annotations, the within-shared contrast is reported per annotation and the difference stated.
+
+Code (sha256, written before this file was hashed):
+  35d2be21ca5efb52aed645505816e5126a5b61e1aa1b85a0ee6785b9ea159af7  main/scripts/posthoc/ro_overlap.py

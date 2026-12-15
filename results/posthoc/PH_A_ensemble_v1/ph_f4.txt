@@ -1,0 +1,48 @@
+POST HOC (provenance/posthoc_PH_plan_20261121.txt), PH-A. Claims ensemble_v1; roles ['C1', 'C2', 'E']; sealed confirm/confirm_ensemble_v1/SEALED.
+Claims with a paired ME: 409. Exceptions: A0 0, A3 0, A3 control 0, A2 0.
+
+A0 reproduction of the sealed F4a: arrays compared 1382; claims not matching in eligibility 0; max |diff| 0; max relative diff 0; per-claim F4a rates identical True -> PASS
+
+A1 composition (rows of the F4 cohorts in these roles; aggregates; amyloid+ = engine definition):
+  ADNI     Hispanic  n    69; age  69.7; educ 16.6; female  55.1% (n 69); APOE e4  39.1% (n 64); impaired  40.6% (n 69); amyloid+  33.8% (n 65)
+  ADNI     NH_Black  n   119; age  70.1; educ 16.0; female  68.1% (n 119); APOE e4  45.2% (n 104); impaired  35.3% (n 119); amyloid+  34.6% (n 107)
+  ADNI     NH_White  n   733; age  73.1; educ 16.3; female  48.4% (n 733); APOE e4  44.2% (n 721); impaired  63.1% (n 732); amyloid+  47.3% (n 640)
+  HABS_HD  Hispanic  n   419; age  58.2; educ 11.6; female  68.5% (n 419); APOE e4  19.3% (n 409); impaired  26.7% (n 408); amyloid+  15.5% (n 406)
+  HABS_HD  NH_Black  n   460; age  58.3; educ 14.9; female  70.0% (n 460); APOE e4  41.4% (n 437); impaired  29.2% (n 455); amyloid+  13.1% (n 435)
+  HABS_HD  NH_White  n   419; age  67.5; educ 15.9; female  56.1% (n 419); APOE e4  30.6% (n 405); impaired  19.9% (n 408); amyloid+  26.6% (n 410)
+  SCAN     Hispanic  n    78; age  66.6; educ 15.9; female  59.0% (n 78); APOE e4  29.0% (n 69); impaired  26.4% (n 72); amyloid+  24.1% (n 58)
+  SCAN     NH_Black  n   164; age  70.6; educ 15.5; female  70.1% (n 164); APOE e4  38.1% (n 134); impaired  31.8% (n 151); amyloid+  23.8% (n 126)
+  SCAN     NH_White  n   700; age  73.0; educ 16.7; female  55.5% (n 699); APOE e4  40.2% (n 634); impaired  35.5% (n 642); amyloid+  38.8% (n 495)
+
+A2 signal decomposition of rho_G - rho_W (numeric / ordered outcomes; first ME option; oriented by the claimed ME direction; chunk weights n_G + n_W; mean over claims; cluster bootstrap over papers):
+  binary-outcome claims set aside: 34
+  NH_Black: claims 313; rho_G +0.1379 [+0.1199, +0.1561]; rho_W +0.1698 [+0.1492, +0.1907]; gap -0.0319 [-0.0453, -0.0180]
+    Shapley (primary): slope part -0.0267 [-0.0424, -0.0096] (share 0.84); design part -0.0052 [-0.0165, +0.0057] (share 0.16)
+    ordering 1: slope part -0.0200 [-0.0367, -0.0011] (share 0.63); design part -0.0119 [-0.0249, -0.0004] (share 0.37)
+    ordering 2: slope part -0.0333 [-0.0489, -0.0176] (share 1.04); design part +0.0014 [-0.0094, +0.0131] (share -0.04)
+    median ratio G/W: SD of X 0.951; SD of Y 0.885; residual SD 0.899; claims with SDx_G < SDx_W 173/313
+    reading (rule fixed in the plan): effect driven
+  Hispanic: claims 304; rho_G +0.1378 [+0.1168, +0.1593]; rho_W +0.1697 [+0.1481, +0.1915]; gap -0.0320 [-0.0495, -0.0146]
+    Shapley (primary): slope part -0.0145 [-0.0363, +0.0065] (share 0.46); design part -0.0174 [-0.0301, -0.0057] (share 0.54)
+    ordering 1: slope part -0.0015 [-0.0241, +0.0211] (share 0.05); design part -0.0305 [-0.0447, -0.0169] (share 0.95)
+    ordering 2: slope part -0.0276 [-0.0493, -0.0072] (share 0.86); design part -0.0044 [-0.0170, +0.0085] (share 0.14)
+    median ratio G/W: SD of X 0.906; SD of Y 0.932; residual SD 0.926; claims with SDx_G < SDx_W 218/304
+    reading (rule fixed in the plan): exposure-range / design driven
+
+A3 exposure-matched F4a (both strata drawn to G's X distribution; otherwise identical to F4a). Amendment PH-1:
+   the comparator is the n-matched CONTROL (same chunks, same per-chunk totals, random draws), so that matched and
+   control differ only in the X distribution; the original F4a is shown for reference.
+  NH_Black: original F4a (all 350 claims) gap -0.057 [-0.096, -0.019] (rates G 0.264, W 0.320); same 341 claims -0.050 [-0.087, -0.012]
+    n-matched control:  gap -0.058 [-0.092, -0.024] (rates G 0.191, W 0.249)
+    exposure-matched:   gap -0.023 [-0.055, +0.010] (rates G 0.188, W 0.211)
+    paired change matched - control +0.035 [+0.022, +0.050]
+    claims lost to matching 9; chunks dropped by matching 57; geometric-mean SDx_W / SDx_G: full strata 1.085, control 1.075, matched 0.978
+    reading (rule of amendment PH-1, matched vs control): largely explained by exposure range
+  Hispanic: original F4a (all 341 claims) gap -0.163 [-0.211, -0.113] (rates G 0.126, W 0.289); same 332 claims -0.159 [-0.215, -0.111]
+    n-matched control:  gap -0.140 [-0.187, -0.097] (rates G 0.060, W 0.201)
+    exposure-matched:   gap -0.073 [-0.107, -0.042] (rates G 0.064, W 0.136)
+    paired change matched - control +0.068 [+0.048, +0.092]
+    claims lost to matching 9; chunks dropped by matching 30; geometric-mean SDx_W / SDx_G: full strata 1.126, control 1.113, matched 0.985
+    reading (rule of amendment PH-1, matched vs control): partly explained by exposure range
+
+wall time 33 s

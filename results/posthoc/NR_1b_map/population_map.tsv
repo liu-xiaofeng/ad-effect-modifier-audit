@@ -1,0 +1,43 @@
+# NR-1b population map (plan NR, provenance/posthoc_NR_nature_review_20261207.txt), written 2026-12-07 on the
+# development side, before any NR-1b run on C1, C2 or E. Ordered rules; the FIRST rule whose pattern is found in the
+# claim's free-text population (claims/<list>/claims.jsonl, annotation.population) gives its code. Patterns are
+# Python regular expressions, case-insensitive. A population that matches no rule is coded ALL and listed in the
+# check sheet (rule 'none (default ALL)').
+# Codes: CU (cognitively unimpaired), MCI, DEM (dementia), IMP (MCI or dementia), ND (CU or MCI), APOS / ANEG (amyloid
+# positive / negative), AGE>=k (age floor stated), ALL (mixed or unrestricted), NONE (not representable by the cohorts;
+# counted, not tested). One code per claim: when a population names several restrictions, the order of the rules
+# decides (a non-AD disease group first, then amyloid status, then clinical stage, then an age floor).
+rule_id	code	pattern	note
+R01	NONE	\bDLB\b|lewy|\bi?RBD\b|\bPDD?\b|parkinson|\bCBS\b|corticobasal|\bMS patients|multiple sclerosis|\bICAS\b|intracranial atherosclerosis|down syndrome|\bDIAD\b|dominantly inherited|EOnonAD|non-?AD dementia|vascular dementia|frontotemporal|\bb?v?FTD\b	a non-AD disease group in the sample (Lewy body / Parkinson, CBS, MS, intracranial atherosclerosis, Down syndrome, dominantly inherited AD, early-onset non-AD, vascular or frontotemporal dementia): not representable
+R02	ND	claim in (the )?non-?demented subgroup	claim made in the non-demented subgroup
+R03	ND	^(?=.*((\ba[βb]|amyloid)( pet)?[- ]?(\+|positiv)))(?=.*((\ba[βb]|amyloid)\s?[-−](?![a-zβ])|(\ba[βb]|amyloid)( pet)?[- ]negativ))(?=.*\bMCI\b)(?!.*(dementia|\bAD\b))	amyloid-positive and -negative groups of CU and MCI (no dementia): amyloid unrestricted, CU or MCI
+R04	ALL	^(?=.*((\ba[βb]|amyloid)( pet)?[- ]?(\+|positiv)))(?=.*((\ba[βb]|amyloid)\s?[-−](?![a-zβ])|(\ba[βb]|amyloid)( pet)?[- ]negativ))|with and without amyloid|mixed (amyloid|a[βb])	amyloid-positive and -negative participants: amyloid status unrestricted
+R05	APOS	(\ba[βb]|amyloid)( pet)?[- ]?(\+|positiv)	amyloid positive (takes precedence over a clinical stage or age floor named with it)
+R06	ANEG	sub-?threshold (\ba[βb]|amyloid)|(\ba[βb]|amyloid)\s?[-−](?![a-zβ])|(\ba[βb]|amyloid)( pet)?[- ]negativ	amyloid negative / below threshold
+R07	CU	(\bCU\b|\bCN\b|cognitively (normal|unimpaired)) at baseline	cognitively unimpaired at baseline
+R08	ND	\bMCI\b[^,;]*(convert|transition|progress)\w*[^,;]*\b(controls?|CN|CU|healthy)\b	MCI (converters) with unimpaired controls
+R09	MCI	\bMCI\b[- ]*(to[- ]|convert\w*|transition\w*|progress\w*)	MCI converting / progressing to dementia
+R10	AGE>=65	(≥|>=)\s?65\b.*\b(mostly|largely|predominantly)\b	age floor 65 with a majority (not a restriction) of one stage
+R11	ALL	\b(mostly|largely|predominantly)\s+(CU|CN|cognitively|non-?demented|nondemented|normal|healthy|unimpaired)\b|\(\s*\d{1,2}\s?% (CU|CN)\b	a majority of one stage is not a restriction
+R12	ALL	^(?=.*(\b(CN|CU|NC|HC|OHC|NCI)\b|cognitively (normal|unimpaired|healthy|intact)|clinically normal|normal (cognition|controls?)|healthy (controls?|elderly|older|adults?|subjects|participants)|\bcontrols?\b|\bSCD\b|\bSCC\b|\bSMC\b|significant memory concern|\bno CI\b|\bunimpaired\b))(?=.*(\b[aelp]?MCI\b|mild(ly)? cognitive(ly)? impair|\bCIND\b|prodromal|(?<!mild )(?<!mildly )cognitive(ly)? impair|(?<!mildly cognitively )\bimpaired\b))(?=.*((?<!non-)(?<!non )(?<!no )(?<!without )\bdementia\b(?![- ]free)|(?<!history of )(?<!risk for )(?<!risk of )(?<!preclinical )\bAD\b(?! (continuum|spectrum|high-risk|high risk|cohorts?))|alzheimer))	unimpaired, MCI / impaired and dementia: all stages
+R13	ALL	^(?=.*(\b(CN|CU|NC|HC|OHC|NCI)\b|cognitively (normal|unimpaired|healthy|intact)|clinically normal|normal (cognition|controls?)|healthy (controls?|elderly|older|adults?|subjects|participants)|\bcontrols?\b|\bSCD\b|\bSCC\b|\bSMC\b|significant memory concern|\bno CI\b|\bunimpaired\b))(?=.*((?<!mild )(?<!mildly )cognitive(ly)? impair|(?<!mildly cognitively )\bimpaired\b))	unimpaired and cognitively impaired
+R14	ALL	^(?=.*(\b(CN|CU|NC|HC|OHC|NCI)\b|cognitively (normal|unimpaired|healthy|intact)|clinically normal|normal (cognition|controls?)|healthy (controls?|elderly|older|adults?|subjects|participants)|\bcontrols?\b|\bSCD\b|\bSCC\b|\bSMC\b|significant memory concern|\bno CI\b|\bunimpaired\b))(?=.*((?<!non-)(?<!non )(?<!no )(?<!without )\bdementia\b(?![- ]free)|(?<!history of )(?<!risk for )(?<!risk of )(?<!preclinical )\bAD\b(?! (continuum|spectrum|high-risk|high risk|cohorts?))|alzheimer))	unimpaired and dementia (no code for CU or dementia without MCI)
+R15	ALL	spectrum|continuum	AD spectrum / continuum
+R16	ND	^(?=.*(\b(CN|CU|NC|HC|OHC|NCI)\b|cognitively (normal|unimpaired|healthy|intact)|clinically normal|normal (cognition|controls?)|healthy (controls?|elderly|older|adults?|subjects|participants)|\bcontrols?\b|\bSCD\b|\bSCC\b|\bSMC\b|significant memory concern|\bno CI\b|\bunimpaired\b))(?=.*(\b[aelp]?MCI\b|mild(ly)? cognitive(ly)? impair|\bCIND\b|prodromal))	unimpaired and MCI
+R17	ND	non-?demented|(?<!with and )without dementia|dementia-free|\bno dementia\b	without dementia
+R18	ALL	\bmixed\b	mixed sample
+R19	IMP	^(?=.*(\b[aelp]?MCI\b|mild(ly)? cognitive(ly)? impair|\bCIND\b|prodromal))(?=.*((?<!non-)(?<!non )(?<!no )(?<!without )\bdementia\b(?![- ]free)|(?<!history of )(?<!risk for )(?<!risk of )(?<!preclinical )\bAD\b(?! (continuum|spectrum|high-risk|high risk|cohorts?))|alzheimer))	MCI and dementia
+R20	IMP	(?<!mild )(?<!mildly )cognitive(ly)? impair|(?<!mildly cognitively )\bimpaired\b|\bearly AD\b	cognitively impaired / early AD
+R21	MCI	\b[aelp]?MCI\b|mild(ly)? cognitive(ly)? impair|\bCIND\b|prodromal	MCI
+R22	DEM	(?<!non-)(?<!non )(?<!no )(?<!without )\bdementia\b(?![- ]free)|(?<!history of )(?<!risk for )(?<!risk of )(?<!preclinical )\bAD\b(?! (continuum|spectrum|high-risk|high risk|cohorts?))|alzheimer	AD dementia
+R23	CU	\b(CN|CU|NC|HC|OHC|NCI)\b|cognitively (normal|unimpaired|healthy|intact)|clinically normal|normal (cognition|controls?)|healthy (controls?|elderly|older|adults?|subjects|participants)|\bcontrols?\b|\bSCD\b|\bSCC\b|\bSMC\b|significant memory concern|\bno CI\b|\bunimpaired\b	cognitively unimpaired
+R24	AGE>=44	\baged? 44\b|\b44\s?[-–]\s?\d{2}\b|(≥|>=)\s?44\b	age floor 44
+R25	AGE>=50	\baged? 50\b|\b50\s?[-–]\s?\d{2}\b|(≥|>=)\s?50\b|\b50\+|\b50 (and|or) (older|over)	age floor 50
+R26	AGE>=55	\baged? 55\b|\b55\s?[-–]\s?\d{2}\b|(≥|>=)\s?55\b|\b55\+|\b55 (and|or) (older|over)	age floor 55
+R27	AGE>=60	\baged? 60\b|\b60\s?[-–]\s?\d{2}\b|(≥|>=)\s?60\b|\b60\+|\b60 (and|or) (older|over)	age floor 60
+R28	AGE>=65	\baged? 65\b|\b65\s?[-–]\s?\d{2}\b|(≥|>=)\s?65\b|\b65\+|\b65 (and|or) (older|over)	age floor 65
+R29	AGE>=70	\baged? 70\b|\b70\s?[-–]\s?\d{2}\b|(≥|>=)\s?70\b|\b70\+|\b70 (and|or) (older|over)	age floor 70
+R30	ALL	memory clinic|cognitive complaints	memory clinic sample
+R31	ALL	population-based|community|UK Biobank|AgeCoDe	population or community sample
+R32	ALL	diverse|multi-ethnic|ethnoracial|African American|\bBlack\b|Hispanic|\bWhite\b|Caucasian|carriers|homozygotes	sample defined by ancestry or genotype groups only
+R33	ALL	older adults|elderly|middle-aged|\badults\b|participants|subjects|individuals|seniors|population	unrestricted sample

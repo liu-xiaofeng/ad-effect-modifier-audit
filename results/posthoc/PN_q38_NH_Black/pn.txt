@@ -1,0 +1,12 @@
+POST HOC PN (provenance/posthoc_PN_permutation_null_20261122.txt). Claims full_q38_v1.1_r2; roles ['C1', 'C2', 'E']; G = NH_Black; K = 200; claims with a paired ME 369
+k = 0 reproduces PH-A3 (PH_A_q38_r2): YES gap_n -0.0529 vs -0.0529; gap_c -0.0694 vs -0.0694; gap_x -0.0414 vs -0.0414; change +0.0280 vs +0.0280
+exceptions over all runs: 0
+
+  gap_n   observed -0.0529; null mean +0.0140 SD 0.0356 95% [-0.0487, +0.0806]; one-sided (lower) permutation p 0.0199; null-centred -0.0668 (z -1.88)
+  gap_c   observed -0.0694; null mean +0.0159 SD 0.0343 95% [-0.0470, +0.0771]; one-sided (lower) permutation p 0.0050; null-centred -0.0853 (z -2.49)
+  gap_x   observed -0.0414; null mean +0.0204 SD 0.0325 95% [-0.0409, +0.0769]; one-sided (lower) permutation p 0.0299; null-centred -0.0618 (z -1.90)
+  change  observed +0.0280; null mean +0.0045 SD 0.0083 95% [-0.0101, +0.0226]; one-sided (upper) permutation p 0.0050; null-centred +0.0235 (z +2.83)
+  share of the control gap closed by matching: raw 0.40; null-centred 0.34
+  readings (fixed in the plan): F4a gap calibrated; matching change exceeds the matching artefact
+
+wall time 1 s (this invocation)

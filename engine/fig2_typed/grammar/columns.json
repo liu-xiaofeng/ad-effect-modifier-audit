@@ -1,0 +1,6 @@
+{
+  "_doc": "Column types the compiler needs (no data values). categorical: allowed levels; binary: coded 0/1; not_usable: identifiers. Every other column of the dictionary is numeric.",
+  "categorical": {"sex": ["Female", "Male"], "amyloid_tracer": ["AV45", "FBB"], "diagnosis": ["CN", "MCI", "Dementia"]},
+  "binary": ["progressed_to_worse_diagnosis"],
+  "not_usable": ["person_code"]
+}

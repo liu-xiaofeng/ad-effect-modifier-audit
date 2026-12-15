@@ -1,0 +1,28 @@
+POST HOC NR-1a (provenance/posthoc_NR_nature_review_20261207.txt) - planned after unsealing - label confirm_q38_r2; claims full_q38_v1.1_r2
+
+paired claims 272; with an audit answer 179 (shared with the ensemble's audited tests by test key, as plan MA S1)
+attrition: audited 179; Q9 strict or related 123; and Q2-Q4 same 25; and Q7 respected or no_limit (NR-1a set) 7; Q7 respected or no_limit among Q9 strict or related 51
+NR-1a set by consensus Q9 {'strict': 7}; by Q7 {'no_limit': 6, 'respected': 1}
+NR-1a set by modifier family: {'sex': 4, 'clinical_stage': 1, 'amyloid': 1, 'apoe4': 1}
+
+=== NR-1a (e-BH re-run within each family of the subset; source-cleaned) ===
+claims 7 (claims whose tests used a confirmed source cohort: 0); e-BH R2: m 7, discoveries 0, depth t 70.0; ME: m 7, discoveries 5, depth t 14.0
+paired contrast: n 7 (6 papers): modifications 0/7 = 0.000 [0.000, 0.410]; main effects 5/7 = 0.714 [0.290, 0.963]; difference -0.714 [-1.000, -0.333]
+implied size (P_i(r) at the subset depth; claims that lost a cohort left out): r* = <0.25  95% CI [<0.25, <0.25]  (sum O 0); claims 7 (without P: 0); expected replications at r = 1: 4.1
+
+--- the same set with the flags of plan MA (e-BH over all paired claims, full-family depth), for comparison ---
+paired contrast: n 7 (6 papers): modifications 0/7 = 0.000 [0.000, 0.410]; main effects 5/7 = 0.714 [0.290, 0.963]; difference -0.714 [-1.000, -0.333]
+implied size: r* = <0.25  95% CI [<0.25, <0.25]  (sum O 0); claims 7 (without P: 0); expected replications at r = 1: 4.0
+
+--- plan-MA decision set (ii), strict + related (reproduction) ---
+e-BH after source cleaning over all paired claims: R2: m 272, discoveries 7, depth t 388.6; ME: m 272, discoveries 135, depth t 20.1
+paired contrast: n 123 (92 papers): modifications 1/123 = 0.008 [0.000, 0.044]; main effects 64/123 = 0.520 [0.428, 0.611]; difference -0.512 [-0.613, -0.421]
+implied size: r* = <0.25  95% CI [<0.25, 0.319]  (sum O 1); claims 113 (without P: 3); expected replications at r = 1: 31.6
+
+=== READING ===
+The plan fixes its reading ('holds' / 'unchanged') on NR-1b; NR-1a is reported as it is.
+For information: NR-1a modification rate below main-effect rate with the 95% CI of the difference below 0: True; upper 95% limit of r* below 1: True (CI [-inf, -inf])
+
+code checks passed: plan-MA source consensus, agreement (all tests) and ens (ii); ens (i) via subset path; q38 S1
+
+per-item audit table: the audit rated the ensemble's tests; see results/posthoc/NR_1a_ens

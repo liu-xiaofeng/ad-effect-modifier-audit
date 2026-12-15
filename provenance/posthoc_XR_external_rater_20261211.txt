@@ -1,0 +1,48 @@
+POST HOC PLAN XR: an annotator outside the author group re-rates a sample of the audited tests.
+STATUS: APPROVED (2026-12-11). Asked which further human annotation would strengthen the paper, the answer recommended
+one rating of audited tests by a person outside the author group, because every human step so far (the reference
+coding, the audit of the ensemble's tests, the source check and the audit of the single-model tests) was done by
+authors; the author agreed, asked for the materials and named the rater. Written and hashed before the sample
+was drawn and before the kit existed.
+
+Question. Does a rater who is not an author, blind to every result, to the models and to the earlier ratings, judge
+the audited tests as the authors' consensus did?
+
+Seen before this plan. All results of the study, including both audits (plan MA: consensus of S.L. and Y.G. on the 281
+paired tests of the ensemble; plan OA: consensus of F.Z. and X.Y., adjudicated by X.L., on 150 tests of the
+single-model annotations).
+
+1. Frames and sample (numpy default_rng(20261211), drawn in this order, without replacement, on the sorted ids):
+   A. 40 of the 281 tests of plan MA (audit ids F...).
+   B. 40 of the 82 tests of plan OA whose plan-RO key is not the key of an ensemble test (audit ids G...; the other 68
+      are ensemble tests, already in frame A).
+   Abstracts are then shuffled with the same generator and renumbered X001...; an abstract drawn in both frames is
+   shown once with all its sampled tests.
+2. Kit (forms/external_check_v1/, built once by scripts/audit/build_external_check_kit.py). Each test is shown exactly
+   as in the kit it came from (its blue columns and its text block are copied unchanged; only the id, the abstract id
+   and the batch change). Guide: the guide of the test audit v2 (guideline v1.1 for audits, with the Appendix A row
+   of amendment OA-A1), with only the counts, file names and batch numbers changed; the build log records the diff.
+   Items Q1 to Q10 and note, same codes and sheet. Two batches. No result, model name, id of the earlier audits,
+   PubMed identifier or earlier rating appears in the kit (guard as in kit v2).
+3. Rater. The external rater, who is not an author and has not taken part in the study. She or he works alone, using only the
+   abstract text and the guide, without AI tools, and signs a statement that includes: not an author; had not seen any
+   result of the study, any model annotation or any earlier rating of these tests; did not discuss the tests with
+   anyone before handing in. A rater who cannot sign it is replaced before starting (amendment). The rater is thanked
+   in the Acknowledgments by name if she or he agrees.
+4. Completeness: scripts/audit/check_mapping_sheet.py, unchanged; missing or invalid entries go back to the rater
+   before any agreement is computed; corrections are logged. No adjudication: the comparison is with the consensus.
+5. Analyses (results/posthoc/XR/; percentile bootstrap over abstracts, 2,000 resamples, seed 20261121; the kappa and
+   bootstrap functions of scripts/audit/agree_mapping.py):
+   X1 (primary). Cohen's kappa and percent agreement for Q9 (strict / related / not_a_test), rater against the
+      consensus (plan MA consensus for frame A, plan OA consensus for frame B), all 80 tests.
+   X2. The same for the two-level judgment "strict or related" against "not a test".
+   X3. X1 and X2 within each frame.
+   X4. The share judged strict or related by the rater and by the consensus on the same tests, and their difference
+      (rater minus consensus) with its CI.
+   X5. Q1 (the abstract makes the claim): agreement and kappa against the plan OA consensus (frame B; plan MA has no
+      consensus Q1).
+6. Reading (descriptive; no criterion changes any number of the paper). Reported whatever it shows: one sentence in
+   the Methods (audits), a paragraph in Supplementary Note 3 (audit) and the numbers of X1 to X5 in the Supplement.
+   If the sheet is not back before submission, the paper goes without it and the result is kept for the revision.
+   The authors' internal notes record the result in every case.
+Output: results/posthoc/XR/.

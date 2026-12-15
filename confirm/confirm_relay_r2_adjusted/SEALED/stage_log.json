@@ -1,0 +1,114 @@
+{
+ "label": "confirm_relay_r2_adjusted/SEALED",
+ "roles": [
+  "C1",
+  "C2",
+  "E"
+ ],
+ "mode": "confirmation",
+ "claims": "full_claude_relay_v1.1_r2",
+ "variant": "adjusted",
+ "draws": 1000,
+ "workers": 32,
+ "started": "2026-11-21 12:16:59",
+ "tables": {
+  "rows_per_role_cohort": {
+   "C1:A4LEARN": 199,
+   "C1:ADNI": 493,
+   "C1:ADNI_DOD": 49,
+   "C1:HABS": 71,
+   "C1:HABS_HD": 651,
+   "C1:MCSA": 416,
+   "C1:POINTER": 179,
+   "C1:SCAN": 558,
+   "C2:A4LEARN": 199,
+   "C2:ADNI": 480,
+   "C2:ADNI_DOD": 44,
+   "C2:HABS": 67,
+   "C2:HABS_HD": 647,
+   "C2:MCSA": 414,
+   "C2:POINTER": 176,
+   "C2:SCAN": 535,
+   "E:OASIS": 738,
+   "E:AIBL": 673
+  },
+  "columns": 89,
+  "ext2_choroid_rows_HABS_HD": 761
+ },
+ "stages": {
+  "0_load": {
+   "wall_s": 0.1,
+   "maxrss_self_mb": 233.6,
+   "maxrss_children_mb": 0.0
+  },
+  "1_compile": {
+   "wall_s": 0.1,
+   "maxrss_self_mb": 233.6,
+   "maxrss_children_mb": 0.0
+  },
+  "2_execute": {
+   "wall_s": 5.1,
+   "maxrss_self_mb": 239.6,
+   "maxrss_children_mb": 206.0
+  },
+  "3_ebh_verdicts": {
+   "wall_s": 0.0,
+   "maxrss_self_mb": 240.6,
+   "maxrss_children_mb": 206.0
+  },
+  "4_power": {
+   "wall_s": 95.7,
+   "maxrss_self_mb": 243.6,
+   "maxrss_children_mb": 226.5
+  }
+ },
+ "compile": {
+  "testable": 334,
+  "recompile_failed": 0,
+  "record_mismatch_vs_stored": 0,
+  "grammar": "concept_columns_P4.json",
+  "claims_sha256": "0125b3a3de9e2b2782d676154e01435d291297b2811a52ba6da86fa01a8533eb"
+ },
+ "execute": {
+  "claims": 334,
+  "exceptions": 0,
+  "exception_kinds": {},
+  "failed_chunk_fits": 7,
+  "claims_with_eligible_R2": 265,
+  "claims_with_eligible_ME": 317,
+  "claims_with_eligible_EQ": 64,
+  "chunks_per_claim_R2_median": 5.0,
+  "cohorts_tested": {
+   "SCAN": "295",
+   "OASIS": "272",
+   "HABS_HD": "247",
+   "HABS": "168",
+   "MCSA": "154",
+   "A4LEARN": "124",
+   "ADNI_DOD": "120",
+   "ADNI": "103"
+  },
+  "sec_per_claim_median": 0.35194456577301025
+ },
+ "ebh": {
+  "family_sizes": {
+   "F-R2": 265,
+   "F-ME": 266,
+   "F-null": 64
+  },
+  "verdict_records": 334
+ },
+ "power": {
+  "jobs": 274,
+  "claims": 265,
+  "vascular_noADNI": 9,
+  "exceptions": 0,
+  "not_usable": 7,
+  "verify_max_dp": 0.0893125228443108,
+  "capped_chunk_sizes": 1,
+  "thresholds": 13,
+  "draws": 1000,
+  "sec_per_job_median": 6.76245903968811
+ },
+ "finished": "2026-11-21 12:18:40"
+}

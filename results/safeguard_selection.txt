@@ -1,0 +1,28 @@
+DECISION: production annotation = full_q38_v1.1_r2 (SWITCH from relay to qwen); rule: relay kappa 0.500 < 0.60.
+Safeguard of addendum_WP2_annotator.txt section 7, implemented by scripts/safeguard_select.py (addendum_A2_safeguard.txt). Reference = adjudicated human consensus (run human_consensus).
+Abstracts: 60 of 60 (fresh 20); left out as unresolved / missing: 0 []
+
+1. PRIMARY: kappa, abstract-level 'any testable claim' (strict frozen compile), vs consensus, 95% bootstrap CI (2,000, seed 20261121)
+  relay  full_claude_relay_v1.1_r2    all   kappa 0.500 [-0.026, 0.848]  n 60; consensus yes 5, annotator yes 6
+  relay  full_claude_relay_v1.1_r2    fresh kappa 1.000 [1.000, 1.000]  n 20; consensus yes 1, annotator yes 1
+  qwen   full_q38_v1.1_r2             all   kappa 0.815 [0.459, 1.000]  n 60; consensus yes 5, annotator yes 7
+  qwen   full_q38_v1.1_r2             fresh kappa 1.000 [1.000, 1.000]  n 20; consensus yes 1, annotator yes 1
+  gemma  full_gemma4_v1.1_r2          all   kappa 0.400 [-0.047, 0.741]  n 60; consensus yes 5, annotator yes 8
+  gemma  full_gemma4_v1.1_r2          fresh kappa 0.000 [0.000, 0.000]  n 20; consensus yes 1, annotator yes 0
+
+2. 'any modification claim' kappa (M-sub / M-cont / M-null)
+  relay  all   kappa 0.466 [0.233, 0.667]  n 60; consensus yes 31, annotator yes 31
+  relay  fresh kappa 0.783 [0.429, 1.000]  n 20; consensus yes 6, annotator yes 8
+  qwen   all   kappa 0.734 [0.555, 0.899]  n 60; consensus yes 31, annotator yes 29
+  qwen   fresh kappa 0.762 [0.375, 1.000]  n 20; consensus yes 6, annotator yes 6
+  gemma  all   kappa 0.699 [0.505, 0.866]  n 60; consensus yes 31, annotator yes 34
+  gemma  fresh kappa 0.565 [0.167, 0.898]  n 20; consensus yes 6, annotator yes 8
+
+3. Claim-level agreement on lines matched to the consensus (same ref or claim-text similarity >= 0.6)
+  relay  matched lines 46: modifier 35/46 [0.61, 0.87]; form 30/46 [0.50, 0.79]; evidence 22/46 [0.33, 0.63]
+  qwen   matched lines 53: modifier 49/53 [0.82, 0.98]; form 45/53 [0.72, 0.93]; evidence 38/53 [0.58, 0.83]
+  gemma  matched lines 71: modifier 66/71 [0.84, 0.98]; form 53/71 [0.63, 0.84]; evidence 48/71 [0.55, 0.78]
+
+4. Rule inputs: relay 0.5000; qwen 0.8154; gemma 0.4000; best local = qwen (tie -> qwen); floor 0.6; margin 0.1.
+5. Provenance (sha256): scripts/safeguard_select.py 579a4bc2dfcc40de; scripts/compile_corpus.py 2803e1c246e569e0; engine/p4_core.py d93650176cf00216; grammar/concept_columns_P4.json d9fc77934777d4ba; grammar/polarity_P4.json 8d62b7e633631a7b; grammar/availability_P4_main.json ec4eae6729e5fbf9
+   claims.jsonl: consensus 355149e19d25a026; relay 0125b3a3de9e2b27; qwen 23392abb581b8522; gemma 6eba6ae962c8b354

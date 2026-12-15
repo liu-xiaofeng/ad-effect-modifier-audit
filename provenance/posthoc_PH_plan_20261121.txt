@@ -1,0 +1,166 @@
+POST-HOC ANALYSIS PLAN PH (main session, 2026-11-21). NOT PRESPECIFIED.
+Written after unsealing (confirm/UNSEAL_RECORD_20261121.txt) and BEFORE any PH code has run on C1 / C2 / E.
+Approval: corresponding author, 2026-11-21.
+
+Rules for every PH analysis
+  - Every PH analysis is labelled "post hoc" wherever it appears. It never replaces or changes a prespecified result:
+    E1, E2, E3, F4a, F4b and F4c stay as unsealed.
+  - Every PH analysis listed here is reported in the Supplement whatever it shows. An analysis that cannot be computed
+    is reported as such. Nothing is added to or dropped from this list after the C run without a dated note giving
+    the reason.
+  - Code is written and debugged on D only, using the D rehearsal outputs (confirm/rehearsal_D_*).
+  - The sha256 of the code is appended to this file before the single C run.
+  - A C re-run is allowed only for a crash or a demonstrable code bug, with a dated note.
+  - Claim lists:
+    - ensemble_v1 (main text);
+    - full_q38_v1.1_r2 (preregistered, chosen by the safeguard).
+    Both use the primary variant (HC3, strict grammar).
+  - Uncertainty:
+    - cluster bootstrap over papers, 2,000 resamples, seed 20261121;
+    - Clopper-Pearson for proportions.
+  - Aggregates only. Composition cells with n < 11 are suppressed.
+
+PH-A  FIG 4 DIAGNOSTICS: why is the within-G discovery rate lower at equal n?
+  A0 Reproduction gate.
+     The PH F4a code, run in mode "n" (the original F4a subsampler), must reproduce the sealed f4.json e_G / e_W
+     arrays exactly for every claim (max |difference| = 0). If it does not, PH-A stops and the mismatch is reported.
+  A1 Composition (descriptive).
+     - Rows: the F4 cohorts (HABS_HD, ADNI, SCAN) in C1 + C2 + E, race_ethnicity in {NH_White, NH_Black, Hispanic}.
+     - Per cohort and stratum:
+       - n;
+       - mean age and mean years of education;
+       - % female;
+       - % APOE e4 carriers;
+       - % impaired (MCI or dementia);
+       - % amyloid positive, by the engine's own amyloid_positive definition, among rows where it is defined.
+  A2 Signal decomposition. Applies to numeric / ordered outcomes only; binary-outcome claims are counted and set aside.
+     - Unit:
+       - the paired ME of each F4a-eligible claim, using its FIRST ME option (primary column);
+       - the same chunk rules as F4a (>= 30 per stratum, eligibility);
+       - full strata, with no subsampling.
+     - Per chunk and stratum s in {G, NH_White}, on the reading's scale (pc.table): SD of X, SD of Y, OLS slope b_s,
+       and correlation rho_s.
+     - Common scale = the pooled (G + NH_White) SDs of the chunk, as in F4b:
+       - common-scale slope beta_s = b_s * SDx_pooled / SDy_pooled;
+       - design factor kappa_s = (SDx_s / SDx_pooled) / (SDy_s / SDy_pooled);
+       - so rho_s = beta_s * kappa_s.
+     - All quantities are oriented by the claimed ME direction s. Pooling across chunks uses the D18 weights
+       n = n_G + n_W.
+     - Gap rho_G - rho_W (the quantity that drives discovery at equal n) is split two ways:
+       - slope part (beta_G - beta_W) * kappa_W, plus design part beta_G * (kappa_G - kappa_W);
+       - the reverse ordering, (beta_G - beta_W) * kappa_G + beta_W * (kappa_G - kappa_W).
+     - Reported: mean over claims of each term with its CI.
+     - Also descriptive: median ratios SDx_G / SDx_W, SDy_G / SDy_W, and residual SD_G / SD_W, plus the share of
+       claims with SDx_G < SDx_W.
+     - Reading, fixed now: "exposure-range / design driven" if the design part is >= 50% of the gap in BOTH orderings
+       AND the slope-part CI includes 0. "Effect driven" if the slope part is >= 50% in both orderings AND its CI
+       excludes 0. Otherwise "mixed".
+  A3 Exposure-matched F4a.
+     - Everything is identical to F4a (all ME options, min over options, product over chunks, 200 subsamples,
+       e-BH per G family and per subsample, paired over claims, cluster bootstrap).
+     - The one difference is how each chunk is subsampled. Both strata are drawn to the SAME X distribution, namely
+       that of G:
+       - Bins:
+         - if X has <= 5 distinct values in the chunk, the bins are those values;
+         - otherwise, the bins are G's X quintiles; NH_White rows are binned on the same edges, with the open ends
+           extended.
+       - Target per bin = floor(f * n_G,bin), where f = min(1, min over bins of n_W,bin / n_G,bin).
+       - Each stratum is drawn without replacement within bins. A chunk is used only if the total is >= 30.
+       - RNG stream [20261121, crc32(claim_id), 1].
+     - Reported:
+       - the matched gap;
+       - its change from the original F4a gap;
+       - the achieved mean SDx_W / SDx_G after matching;
+       - the number of chunks dropped by matching.
+     - Reading, fixed now, with g0 = the F4a gap and g1 = the matched gap:
+       - "largely explained by exposure range" if the g1 CI includes 0 and |g1| <= 0.5 |g0|;
+       - "not explained" if the g1 CI excludes 0 and |g1| >= 0.75 |g0|;
+       - otherwise "partly explained".
+     For NH_Black and Hispanic separately.
+
+PH-B  FIG 3 HIGHLIGHTS (from the unsealed results files; no new model fit)
+  Population: all F-R2 claims (the E3 / E1 population before the usable-P filter).
+  B1 Sign concordance.
+     - Use the first R2 option's pooled standardised estimate, oriented by its h1.
+     - Concordant = the estimate is > 0, i.e. the modification is in the claimed direction.
+     - The paired ME uses the ME option with the same (x, y, scale), oriented by its s.
+     - Reported: share concordant for R2 and ME (CP CI and cluster-bootstrap CI) and the paired difference.
+       Missing or zero estimates are excluded and counted.
+     - Reading, fixed now: R2 "no better than chance" if the CI includes 0.5; "modifications present on average in
+       the claimed direction" if the lower bound is > 0.5.
+  B2 Direct relative size.
+     - r_direct = sum_i (h1 * b_R2,i) / sum_i (s * b_ME,i).
+     - Same options as B1; claims with a numeric / ordered outcome. Binary-outcome claims are reported separately on
+       the log-OR scale.
+     - Cluster-bootstrap CI.
+     - This is a second route to E1's r*, which is calibrated on discoveries. It is shown next to r* with no test.
+  B3 By modifier family. For each family:
+     - n claims;
+     - observed discoveries O;
+     - expected sum P_i(0.5) and sum P_i(1) at the e-BH depth (usable-P claims);
+     - R2 sign concordance;
+     - share with an R2 verdict of bounded_small.
+     Descriptive; no per-family test.
+
+Order: write code -> test on D -> append code hashes here -> one C run (Slurm, CPU) -> report.
+
+AMENDMENT PH-1 (2026-11-21 19:51 EST; after the D test job 34163161, BEFORE any C run)
+Why: the first D run (development data only) showed two design flaws in PH-A.
+  (1) A2: the two orderings of the decomposition disagreed strongly (D, NH_Black: design share 1.11 vs -0.38),
+      because the interaction term (beta_G - beta_W)(kappa_G - kappa_W) is large. The "both orderings" rule could
+      therefore almost only return "mixed".
+      FIX: the reading uses the Shapley (midpoint) split:
+        slope_S  = (beta_G - beta_W)(kappa_G + kappa_W) / 2;
+        design_S = (kappa_G - kappa_W)(beta_G + beta_W) / 2.
+      The two parts sum exactly to the gap. Both orderings are still reported.
+      Rule: "design driven" if the design_S share is >= 0.5 and the slope_S CI includes 0; "effect driven" if the
+      slope_S share is >= 0.5 and its CI excludes 0; otherwise "mixed".
+  (2) A3: matching shrinks the per-chunk n. Matched and original F4a then sit at different power levels, and their
+      discovery-rate gaps cannot be compared (on D, matching lowered both rates).
+      Also, with open-ended extreme bins, NH_White kept a wider X range: the geometric-mean SDx_W / SDx_G went only
+      from 1.15 to 1.09.
+      FIX:
+        - NH_White rows outside G's observed X range are excluded from the bins (closed ends).
+        - An n-matched CONTROL (mode "c") is added: same chunks, same per-chunk totals as the matched draw, but drawn
+          at random from each whole stratum (RNG stream [20261121, crc32(claim_id), 2]).
+        - The reading compares matched (g1) with control (gc), which differ only in the X distribution:
+          - "largely explained" if the g1 CI includes 0 and |g1| <= 0.5 |gc|;
+          - "not explained" if the g1 CI excludes 0 and |g1| >= 0.75 |gc|;
+          - otherwise "partly".
+        - Also reported: the paired change (matched - control), and the original F4a on all claims and on the same
+          claims.
+  No C data were read for this amendment. A0 (exact reproduction) passed on D: 1,120 arrays, max |diff| 0.
+  (3) A0 tolerance (added 20:00 EST, after D test job 34163358, still before any C run).
+      - What happened: on an Intel node, A0 differed from the sealed D rehearsal (made on an AMD node) by max |diff|
+        0.095 in e-values. The first test, on an AMD node, had shown diff 0.
+      - Cause: floating point differs across CPU types. Products of chunk e-values are large numbers, so a tiny
+        relative error can be an absolute diff of 0.095.
+      - FIX: A0 passes if (i) the max relative diff of every e-value is <= 1e-6 AND (ii) the per-claim F4a discovery
+        rates (the e-BH decisions) are IDENTICAL.
+      - Re-test, D job 34163640: max relative diff 2.37e-14; rates identical -> PASS.
+      - The PH-A output records the node name.
+
+CODE FROZEN FOR THE C RUN (2026-11-21 20:00 EST), sha256:
+  8fd637963f86ee52da6fced9fab181432ad63b10802a72e6b579a0ee0e56e665  scripts/posthoc/ph_f4_diag.py
+  68efdc9d956e700cc8afc19fd1f3943af6bed5761d236dc1237e715218b41caf  scripts/posthoc/ph_fig3_highlights.py
+  0068a0b018bc857c16e448c106f3d18d226deaa9bfc03e2342caa3d01a7fc040  scripts/run_confirm.py
+  9945f0bab63310053aff2ca58ceee5e1b4236fd1986fd260975a4c73c6cd4a80  scripts/analyze_main_A1.py
+  d93650176cf0021613374c268fbe6791e97c6ce4ece3d718ef85641648b9e965  engine/p4_core.py
+C runs (one each):
+  PH-A: ensemble_v1 vs confirm/confirm_ensemble_v1/SEALED; full_q38_v1.1_r2 vs confirm/confirm_q38_r2/SEALED.
+        Roles C1,C2,E; Slurm CPU, 32 workers.
+  PH-B: confirm_ensemble_v1 / ensemble_v1 and confirm_q38_r2 / full_q38_v1.1_r2. Reads result files only.
+PH-A ensemble 34164105 q38 34164106
+
+C RUNS DONE (2026-11-21 20:03 EST). Each analysis ran once; there was no re-run.
+  - PH-A: jobs 34164105 and 34164106 COMPLETED, 0 exceptions. A0 PASS on both: max relative diff 0, rates identical.
+  - PH-B: ran on the login node and reads result files only.
+  Output sha256:
+  e5804c12ab612c30954380866cac161f7e0e44dc5eb398c8dd94aa6f762b08ce  results/posthoc/PH_A_ensemble_v1/ph_f4.txt
+  1031cc944a5248d5dc445b679ca7dbeaac87cac9d15768f337a54d960e6b664b  results/posthoc/PH_A_ensemble_v1/ph_f4.json
+  b1483cf094d30c766da7f00cf306e5c2cfaf140093859406895c11f98e13577d  results/posthoc/PH_A_q38_r2/ph_f4.txt
+  92734e536e4f4563a5f42311ef06bc65a63338a7309c4d59acf6b3337b04ecf7  results/posthoc/PH_A_q38_r2/ph_f4.json
+  e8627e33d4359b79c7f9a71a0d99af0372adf34fa730a913e3d319e0c3df759a  results/posthoc/PH_B_ensemble_v1/ph_fig3.txt
+  a460e3325f24e06257aeae81677e4ce060bdc4549b33d2b2727fb9893d87bb99  results/posthoc/PH_B_ensemble_v1/ph_fig3.json
+  7831349c2558501cef0235effae21820f19f072860b95cf974fe3f0c2b02200c  results/posthoc/PH_B_q38_r2/ph_fig3.txt
+  045c006fff0db35baf58ba73cc9df2c22dc59c747accc8ca9ad253b5e67cc151  results/posthoc/PH_B_q38_r2/ph_fig3.json

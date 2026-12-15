@@ -1,0 +1,206 @@
+{
+ "abstracts": {
+  "claims": 1908,
+  "invalid": 1,
+  "no_claim": 7229
+ },
+ "abstracts_multiple_bundle_sources": 35,
+ "abstracts_naming_outside_bundle_only": 265,
+ "annotator": "local-qwen3.8-27b",
+ "claim_lines": 3325,
+ "claims_sha256": "489325ed56d16b60cabefddb98fdef945d5d0c1ac021cce1d6ce8461d4893c2e",
+ "eligible_nonsource_cohorts_median": 4,
+ "family_by_form": {
+  "age": {
+   "M-cont": 7,
+   "M-null": 20,
+   "M-sub": 45,
+   "S-only": 16,
+   "U-form": 8,
+   "U-nodirection": 1,
+   "U-vague": 2
+  },
+  "amyloid": {
+   "M-cont": 13,
+   "M-null": 93,
+   "M-sub": 100,
+   "S-only": 158,
+   "U-form": 39,
+   "U-nodirection": 2,
+   "U-vague": 5
+  },
+  "apoe4": {
+   "M-null": 21,
+   "M-sub": 30,
+   "S-only": 16,
+   "U-form": 13,
+   "U-nodirection": 5,
+   "U-vague": 3
+  },
+  "clinical_stage": {
+   "M-cont": 7,
+   "M-null": 140,
+   "M-sub": 572,
+   "S-only": 689,
+   "U-form": 137,
+   "U-nodirection": 47,
+   "U-vague": 24
+  },
+  "education_reserve": {
+   "M-cont": 6,
+   "M-null": 4,
+   "M-sub": 2,
+   "S-only": 2,
+   "U-form": 1,
+   "U-nodirection": 1
+  },
+  "other": {
+   "M-cont": 92,
+   "M-null": 146,
+   "M-sub": 398,
+   "S-only": 204,
+   "U-form": 94,
+   "U-nodirection": 87,
+   "U-vague": 17
+  },
+  "race_ethnicity": {
+   "M-null": 13,
+   "M-sub": 5,
+   "S-only": 5,
+   "U-form": 2,
+   "U-nodirection": 1
+  },
+  "sex": {
+   "M-null": 12,
+   "M-sub": 8,
+   "S-only": 5,
+   "U-form": 5,
+   "U-nodirection": 1,
+   "U-vague": 1
+  }
+ },
+ "grammar_file": "concept_columns_P4.json",
+ "guideline_sha256": "d0b22ee91314d86e8b77678f4d1a4df9bc3f534881b2c6374f3a093c7193d1be",
+ "invalid_reasons": {
+  "evidence": 1
+ },
+ "modification_claims_7fam": 1098,
+ "no_claim_reasons": {
+  "no claim": 6904,
+  "non-human": 325
+ },
+ "outside_bundle_names_top": {
+  "biofinder": 21,
+  "biofinder-1": 10,
+  "biofinder-2": 26,
+  "blsa": 9,
+  "colbos": 8,
+  "dian": 38,
+  "framingham": 9,
+  "framingham heart study": 10,
+  "imap+": 9,
+  "ppmi": 12,
+  "prevent-ad": 8,
+  "triad": 10,
+  "uk biobank": 34,
+  "vitacog": 7,
+  "wrap": 11
+ },
+ "run": "full_q38_neg_v1.1_r2",
+ "source_a_vs_b": {
+  "a_subset_b": 3,
+  "b_subset_a": 2,
+  "both_empty": 1471,
+  "differ": 2,
+  "equal": 402,
+  "only_a_names_bundle": 14,
+  "only_b_names_bundle": 14
+ },
+ "source_b_extra_from_generic_alias_only": {
+  "SCAN via adrc": 2,
+  "SCAN via adrc/alzheimer's disease research center": 1,
+  "SCAN via alzheimer's disease research center": 4
+ },
+ "source_rule": {
+  "assumed_ADNI": 1206,
+  "named_bundle": 437,
+  "named_outside_bundle": 265
+ },
+ "testable": 124,
+ "testable_by_family": {
+  "age": [
+   12,
+   72
+  ],
+  "amyloid": [
+   29,
+   206
+  ],
+  "apoe4": [
+   9,
+   51
+  ],
+  "clinical_stage": [
+   64,
+   719
+  ],
+  "education_reserve": [
+   2,
+   12
+  ],
+  "race_ethnicity": [
+   3,
+   18
+  ],
+  "sex": [
+   5,
+   20
+  ]
+ },
+ "testable_by_form": {
+  "M-cont": [
+   6,
+   33
+  ],
+  "M-null": [
+   44,
+   303
+  ],
+  "M-sub": [
+   74,
+   762
+  ]
+ },
+ "testable_instrument_equivalent": 68,
+ "testable_multi_column": 62,
+ "testable_papers": 99,
+ "untestable_details_top": {
+  "modifier_unparsed": 209,
+  "no_column:cog_domain": 37,
+  "no_column:csf_tau": 17,
+  "no_column:fluid_other": 60,
+  "no_column:genetic_other": 26,
+  "no_column:imaging_other": 101,
+  "no_column:lifestyle_psychosocial": 20,
+  "no_column:mri_structure_other": 67,
+  "no_column:neuropsychiatric_sleep": 23,
+  "no_column:other": 110,
+  "no_column:plasma_nfl_gfap": 18,
+  "no_column:plasma_ptau": 35,
+  "no_column:treatment": 51,
+  "no_column:vascular_metabolic": 21,
+  "other_dementia_contrast": 115
+ },
+ "untestable_reasons": {
+  "amyloid_cutoff_not_applicable": 6,
+  "direction_unclear": 1,
+  "direction_unparsed": 1,
+  "modifier_from_outcome": 7,
+  "modifier_group_unparsed": 209,
+  "no_column": 629,
+  "other_dementia_contrast": 115,
+  "outcome_not_a_measure": 2,
+  "subregion_no_column": 3,
+  "x_equals_m_or_y": 1
+ }
+}

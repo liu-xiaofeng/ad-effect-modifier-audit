@@ -1,0 +1,113 @@
+NR record, part NR-3 (what r* averages when modifications differ between claims; existing claim-level results, no new
+test). Part of provenance/posthoc_NR_record_20261207.txt; plan provenance/posthoc_NR_nature_review_20261207.txt (sha256
+5ab345a0c0dc23ab09158c93bec4026e2f4652946033a359e4b3fbc74fe63149, verified 2026-12-07 20:22 EST). Dated entries, appended
+in order. No NR-3 model had been fitted to the confirmation results when the entries before the run entry were written
+(the checks below reproduce only numbers already sealed by plans PH-B, SR and PC and by the A1 analysis). Aggregates only.
+
+2026-12-07 20:44 EST  Script scripts/posthoc/nr3_hetero.py written. It imports, unchanged:
+            scripts/analyze_main_A1.py                   9945f0bab63310053aff2ca58ceee5e1b4236fd1986fd260975a4c73c6cd4a80
+            scripts/expected_power_A1.py (through it)    8113b808b0276c5619a28c1dbec8e804edab121c49ce1e84cf0184ca22bb8eb9
+            paper/figures/figdata_claims.py (build only, for the claim-by-claim check)
+                                                         94ae03fb32fb31d602b8e6c57b22d85617e66186f62b1cca1fd1f3dbf3c965e0
+            and reads, unchanged:
+            confirm/confirm_ensemble_v1/SEALED/claims_results.jsonl   2df10e4ec5a52c73d375694f1a3954cab0707051d33eb5e978884645c6afb90f
+            confirm/confirm_ensemble_v1/SEALED/families_verdicts.json 1ddcf6974b18358c38c729183a9b15b92e48153e471592abc4c7fb2d52736628
+            confirm/confirm_ensemble_v1/SEALED_A1/power.jsonl         c5c69980a10799d08bc1f001888163201ce853cc85d84924f4a257923b42f968
+            confirm/confirm_q38_r2/SEALED/claims_results.jsonl        2e3ccda2112c70f9522fc963aa5ed9078f33d6f738edb56e049062917411631c
+            confirm/confirm_q38_r2/SEALED/families_verdicts.json      a09d877318e87b9d07c44f42d390d4e2a1533347b047b8e294519e07109d3c3d
+            confirm/confirm_q38_r2/SEALED_A1/power.jsonl              11064a95838bc3fd2947bc491ad49a7d36e8847083f26786f9083c1d1cfe3138
+            claims/ensemble_v1/claims.jsonl                           7c66172d2e3f12165eba08c1499cf2b9e054c366259b7ed576543ca0c271e329
+            claims/full_q38_v1.1_r2/claims.jsonl                      23392abb581b852298ec4927795ca665887653a1496e7477e4f54d6bb16005a8
+            results/posthoc/PH_B_ensemble_v1/ph_fig3.json             a460e3325f24e06257aeae81677e4ce060bdc4549b33d2b2727fb9893d87bb99
+            results/posthoc/PH_B_q38_r2/ph_fig3.json                  045c006fff0db35baf58ba73cc9df2c22dc59c747accc8ca9ad253b5e67cc151
+            results/posthoc/SR/sr1.json                               226af6e1a9a75c4d373a329056d9312d5e3471448a3e47ccb84d20ab76fbc1ab
+            results/posthoc/PC_ens/pc.json (f 1.1373)                 21d0e57ff15bb42ccc1716937532e340cb484e4428a2e5535943ce7c315d73d5
+            results/posthoc/PC_q38/pc.json (f 1.1136)                 396c72babfa550e4bdd784e15404926844f9157ccfb8c99016909fc2a9b6f278
+            Details the plan leaves open, fixed here before any NR-3 fit to the confirmation results. None changes the plan.
+  (a) Data. Per F-R2 claim, the pooled standardized estimate of the first R2 option oriented by the claimed h1 and the
+      paired ME of the same columns and scale oriented by the claimed s (the rows of plan PH-B), with their standard
+      errors. The model uses the numeric or ordered outcomes (ensemble 252 claims, 182 papers; Qwen3.8 244, 179). The
+      predictive check uses, as observed, all claims with both estimates for the direction share and the two 90% CI
+      counts (274; 266) and the numeric ones for the direct ratio.
+  (b) Likelihood. The plan's model (b_R2,i ~ N(r_i xi_i, se_R2,i^2), b_ME,i ~ N(xi_i, se_ME,i^2)) leaves the true main
+      effects xi_i open. They are treated as draws from an unrestricted distribution H, independent of r_i, estimated
+      jointly with G by maximum likelihood (NPMLE of H on a grid from the smallest observed main effect - 0.02 to the
+      largest + 0.02, step 0.005). The likelihood of claim i is sum_m h_m N(b_ME,i; xi_m, se_ME,i^2) times the integral
+      of N(b_R2,i; r xi_m, se_R2,i^2) over G; for (a) that integral is pi0 N(b_R2,i; 0, se_R2,i^2) + (1 - pi0)
+      N(b_R2,i; mu xi_m, se_R2,i^2 + tau^2 xi_m^2); for (b) G sits on the 301 points -1, -0.99, ..., 2.
+  (c) Fitting. Block coordinate ascent over G and H until the mean log likelihood gains less than 1e-10, H started at
+      its NPMLE from the main effects alone. NPMLE blocks by a primal-dual interior-point method, stopped at a KKT gap
+      below 1e-7. (a): (pi0, mu, tau) by L-BFGS-B within [0, 1] x [-5, 5] x [0, 5]; the full data from 18 starts (pi0
+      0.1, 0.5, 0.9 x mu 0.1, 0.4, 1.0 x tau 0.05, 0.3), each bootstrap resample from the full-data estimate and 3 fixed
+      starts; |mu| = 5 or tau = 5 is counted as an artificial limit (pi0 = 0 or 1 and tau = 0 are boundaries of the
+      model).
+  (d) Functionals of G: mean r_i, share |r_i| < 0.1, share r_i >= 0.5, share r_i >= 1 ((a) in closed form; (b) sums of
+      grid weights, |r_i| < 0.1 = the points -0.09 to 0.09). Also the mass of (b) by interval and at the grid ends.
+  (e) CIs. Cluster bootstrap over papers with the draws of analyze_main_A1.cluster_boot_mean (2,000 resamples, seed
+      20261121) used as claim multiplicities, each resample refitted; order-statistic percentiles (expected_power_A1._q,
+      as cluster_boot_mean); widened as plan PC, CI_B = est + f (CI - est), f from results/posthoc/PC_{ens,q38}/pc.json;
+      shares clipped to [0, 1]. A refit that raises is recorded as failed and left out of the percentiles; failed and
+      non-converged refits are counted.
+  (f) Posterior-predictive check of the common-size model at the sealed r* (analyze_main_A1.e1 with the A1 power):
+      r_i = r* for every claim; xi_i drawn from its posterior given the claim's two estimates under a flat prior (normal,
+      closed form); replicate R2 and ME estimates with the claims' standard errors (90% CI half-widths as observed);
+      10,000 replicate literatures, seed 20261207. Replications: sum of Bernoulli(P_i(r*)) over the claims with usable
+      P_i (P at the e-BH depth, linear in r between grid points as solve_rstar); its expectation sum P_i(r*) equals the
+      observed count by the definition of r*. Per statistic: observed, predictive mean, 95% predictive interval, and the
+      two-sided predictive P = min(1, 2 min(P(T >= obs), P(T <= obs))).
+  (g) Reading exactly as in the plan, on the upper limit of the widened 95% CI (CI_B) of the mean r_i under (b).
+  (h) The run refuses unless the script's sha256 is in this record and its outputs do not exist yet; it repeats the
+      checks of T2 before fitting anything.
+
+2026-12-07 20:44 EST  Tests (development side, synthetic data, and reproduction of sealed numbers; no NR-3 fit to the
+            confirmation results):
+  T1  Solver. The interior-point NPMLE against 200,000 plain EM iterations on a planted heteroscedastic normal location
+      mixture (250 units with unequal weights, 301 grid points): mean log likelihood within 2.4e-8 (KKT gap 2.9e-8 after
+      17 Newton steps); mean and share |theta| < 0.1 equal to 1e-6. A SQUAREM-accelerated EM written first reached the
+      same optimum but needed about 48,000 iterations; it was replaced before any fit to the confirmation results. BLAS
+      runs one thread per process.
+  T2  nr3_hetero.py check (Slurm job 36086045; again with the final script, job 36087411): PASSED for both annotations.
+      Rows equal figdata_claims.build claim by claim (estimates and 90% limits); every 90% CI = estimate +- 1.6449 SE;
+      the share set equals the set with both estimates. Ensemble: 274 claims with both estimates, 252 numeric (182
+      papers); direct ratio 0.113 (= PH-B); share in the claimed direction 163/274 = 0.595 (= PH-B); 90% CIs entirely in
+      / against the claimed direction 51 / 15 (= SR-1); sealed r* 0.289 on 274 claims (= plan PC); sum P_i(r*) = 6.000
+      = observed replications. Qwen3.8: 266, 244 (179 papers), 0.114, 156/266 = 0.586, 53 / 16, r* 0.290 on 266 claims,
+      sum P_i(r*) = 7.000 = observed.
+  T3  Planted synthetic data (nr3_hetero.py synth, Slurm job 36086204; 252 claims with 400 resamples, and 1,500 claims
+      without). S1, common r = 0.3: mean r_i (a) 0.307 (95% CI 0.266 to 0.346), (b) 0.307 (0.265 to 0.346); with 1,500
+      claims 0.307 and 0.305; shares >= 0.5 and >= 1 at most 0.005. S2, 70% at 0 and 30% N(0.8, 0.2^2) (truth: mean
+      0.240, share |r| < 0.1 0.700, >= 0.5 0.280, >= 1 0.048): 252 claims (a) 0.248 (0.179 to 0.338), 0.761, 0.239,
+      0.156, (b) 0.238 (0.164 to 0.334), 0.758, 0.242, 0.110; 1,500 claims (a) 0.248, 0.690, 0.305, 0.023, (b) 0.245,
+      0.608, 0.311, 0.009. S3, N(0.15, 0.4^2) (truth 0.150, 0.184, 0.191, 0.017): 252 claims (a) 0.083 (0.006 to
+      0.166), (b) 0.082 (0.007 to 0.169), in a sample whose direct ratio was 0.086; 1,500 claims (a) 0.157, 0.209,
+      0.201, 0.021, (b) 0.157, 0.288, 0.192, 0.017. Every planted mean lies inside its bootstrap CI at 252 claims. A
+      common r with the main effects integrated out under a flat prior gave 0.298 and 0.297 in S1 (not used).
+  T4  Grid of H (role D, rehearsal_D_relay_r2, job 36086131): steps 0.01 / 0.005 / 0.0025 gave functionals within
+      0.0015 of each other and within 0.0004 between 0.005 and 0.0025.
+  T5  Development rehearsal (role D; nr3_hetero.py dev --label rehearsal_D_relay_r2 --claims full_claude_relay_v1.1_r2
+      --f 1.137; Slurm job 36086205, and job 36087410 with the final script): full pipeline with 2,000 resamples and
+      the predictive check, 7 minutes on 8 cores; no failed or non-converged refit, none at an artificial limit. The
+      final script reproduced every number of the first D run exactly (its changes since that run: the bound counter,
+      the failure guard of the bootstrap, a least-squares fallback in the Newton step, report wording). D numbers are
+      not reported.
+            sha256 scripts/posthoc/nr3_hetero.py   a01ffcd2d8d406406bfad3140091c51c959f15d794fc395d80239eda096a1a39
+
+2026-12-07 21:02 EST  Single run on the confirmation results: nr3_hetero.py run --workers 8 (Slurm job 36088631, 20:48 to
+            21:02 EST; script sha256 as above, checked by the run). The checks of T2 passed again inside the run. No failed
+            or non-converged refit and none at an artificial limit, in either annotation. Outputs:
+            sha256 results/posthoc/NR_3_ens/nr3.txt    8c77eb60cfca561da93a7fdc1a83155fc508613926c88b5e0a88c18ce686bc0b
+            sha256 results/posthoc/NR_3_ens/nr3.json   583a34433d5f1cac8cb9e09bce1a2c318f4a927e06e252acaf1646ea9e0e2193
+            sha256 results/posthoc/NR_3_q38/nr3.txt    8a026062e71132bf3122a6c3939b9c040cfeb9f92242fbf766b09150505c609b
+            sha256 results/posthoc/NR_3_q38/nr3.json   6b0ee7540e720dadac3c1bc6bf362347cc8b696021ef6f39f1abe75b02743a21
+            Result (aggregates; 95% CI widened by f). Ensemble (252 claims, 182 papers): (a) pi0 0.320, mu 0.273, tau 0.446;
+            mean r_i 0.186 (0.103 to 0.284); share |r_i| < 0.1 0.420 (0.186 to 0.636); >= 0.5 0.208 (0.126 to 0.289);
+            >= 1 0.035 (0.002 to 0.080). (b) mean 0.188 (0.105 to 0.289); |r_i| < 0.1 0.461 (0.108 to 0.689); >= 0.5 0.104
+            (0.034 to 0.380); >= 1 0.104 (0.000 to 0.163); no mass in [0.5, 1). Predictive check at r* 0.289:
+            replications 6 against 6.0 (95% interval 2 to 10); share in direction 0.595 against 0.692 (0.642 to 0.741;
+            P < 0.001); 90% CIs in direction 51 against 60.4 (49 to 72; P 0.12); against direction 15 against 9.9 (5 to
+            16; P 0.11); direct ratio 0.113 against 0.290 (0.177 to 0.404; P 0.002). Qwen3.8 (244 claims, 179 papers):
+            (a) mean 0.196 (0.103 to 0.298), |r_i| < 0.1 0.393, >= 0.5 0.230, >= 1 0.050 (0.007 to 0.105); (b) mean 0.214
+            (0.117 to 0.321), |r_i| < 0.1 0.483, >= 0.5 0.078, >= 1 0.078 (0.021 to 0.138); check at r* 0.290: share
+            0.586 against 0.672 (P 0.002), CIs 53 / 16 against 56.7 / 14.5, direct ratio 0.114 against 0.290 (P < 0.001).
+            Reading (plan NR-3): the upper limit of the mean r_i under (b) is 0.289 (ensemble) and 0.321 (Qwen3.8), below
+            0.5; the Discussion keeps "on average several-fold smaller".

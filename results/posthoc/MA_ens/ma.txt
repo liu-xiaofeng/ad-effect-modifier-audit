@@ -1,0 +1,50 @@
+POST HOC MA - label confirm_ensemble_v1 - claims ensemble_v1 - consensus ratings of the two human annotators
+source consensus: {'agreed': 187, 'joint': 3, 'undetermined_both': 5} (papers)
+
+code check: e-BH without cleaning reproduces the published discoveries (R2 6, ME 149)
+
+=== A1. Consensus categories (281 tests; cluster bootstrap over papers) ===
+strict       13/281 = 0.046 [0.022, 0.073]
+related     172/281 = 0.612 [0.542, 0.682]
+not_a_test   96/281 = 0.342 [0.274, 0.413]
+   within strict: X-Y direction not stated in the abstract (system default) - both raters 2, either rater 3 of 13
+   within related: X-Y direction not stated in the abstract (system default) - both raters 11, either rater 14 of 172
+
+=== A2. Source cleaning ===
+papers with a confirmed source cohort among the ten: 98 of 195; undetermined 5
+claims whose tests used a confirmed source cohort: 19 of 281 (13 papers); by cohort: {'AIBL': 7, 'ADNI': 6, 'HABS': 6, 'OASIS': 3, 'A4LEARN': 3, 'MCSA': 3, 'ADNI_DOD': 1, 'SCAN': 1}
+   R2: discoveries 6 -> 6; e-BH depth t 468.3 -> 468.3; readings left with no chunk 0
+   ME: discoveries 149 -> 145; e-BH depth t 18.9 -> 19.4; readings left with no chunk 0
+   replicated modifications lost 0, gained 0
+
+=== A3. Paired contrast (modification replicated vs main effect detected) ===
+(i) all 281, as published:          n 281 (195 papers): modifications 6/281 = 0.021 [0.008, 0.046]; main effects 149/281 = 0.530 [0.470, 0.590]; difference -0.509 [-0.577, -0.442]
+(i) all 281, source-cleaned: n 281 (195 papers): modifications 6/281 = 0.021 [0.008, 0.046]; main effects 145/281 = 0.516 [0.456, 0.576]; difference -0.495 [-0.560, -0.429]
+(ii) strict + related (decision set), source-cleaned: n 185 (137 papers): modifications 3/185 = 0.016 [0.003, 0.047]; main effects 102/185 = 0.551 [0.477, 0.624]; difference -0.535 [-0.618, -0.459]
+(iii) strict only, source-cleaned: n 13 (12 papers): modifications 0/13 = 0.000 [0.000, 0.247]; main effects 10/13 = 0.769 [0.462, 0.950]; difference -0.769 [-1.000, -0.500]
+
+=== A4. Implied size r* (power not re-simulated; claims with a confirmed source cohort excluded) ===
+(i) all 281, as published: r* = 0.289  95% CI [<0.25, 0.370]  (sum O 6); claims 274 (without P: 7); expected replications at r = 1: 83.0
+(i) all 281, without source-affected claims: r* = 0.291  95% CI [<0.25, 0.373]  (sum O 5); claims 255 (without P: 7); expected replications at r = 1: 70.5
+(ii) strict + related (decision set), without source-affected claims: r* = 0.262  95% CI [<0.25, 0.325]  (sum O 2); claims 165 (without P: 6); expected replications at r = 1: 46.5
+(iii) strict only, without source-affected claims: r* = <0.25  95% CI [<0.25, <0.25]  (sum O 0); claims 13 (without P: 0); expected replications at r = 1: 7.1
+
+=== A5. Replicated modifications ===
+as published: 6; by consensus category {'related': 3, 'not_a_test': 3}; with a confirmed source cohort among the fitted cohorts 1
+source-cleaned: 6; by consensus category {'related': 3, 'not_a_test': 3}; with a confirmed source cohort among the fitted cohorts 1
+
+=== Sensitivity (decision set (ii)) ===
+S1 Qwen3.8 (paired 272; shared with the ensemble by test key 179; in set (ii) 123):
+   n 123 (92 papers): modifications 1/123 = 0.008 [0.000, 0.044]; main effects 64/123 = 0.520 [0.428, 0.611]; difference -0.512 [-0.613, -0.421]
+   r* = <0.25  95% CI [<0.25, 0.319]  (sum O 1); claims 113 (without P: 3); expected replications at r = 1: 31.6
+S2 'unclear' as confirmed (claims of the 5 undetermined papers removed; 4 in set (ii)):
+   n 181 (134 papers): modifications 3/181 = 0.017 [0.003, 0.048]; main effects 101/181 = 0.558 [0.482, 0.632]; difference -0.541 [-0.619, -0.459]
+   r* = 0.263  95% CI [<0.25, 0.327]  (sum O 2); claims 161 (without P: 6); expected replications at r = 1: 45.5
+S3 version families merged (sources pooled within a family, one record per family; 1 claims of set (ii) dropped):
+   n 184 (136 papers): modifications 3/184 = 0.016 [0.003, 0.047]; main effects 101/184 = 0.549 [0.474, 0.622]; difference -0.533 [-0.613, -0.453]
+   r* = 0.262  95% CI [<0.25, 0.324]  (sum O 2); claims 164 (without P: 6); expected replications at r = 1: 45.5
+
+=== READING (plan MA section 8, fixed before any rating) ===
+set (ii): modification rate below main-effect rate with the 95% CI of the difference below 0: True
+set (ii): upper 95% limit of r* below 1: True (CI [-inf, 0.3247736381288358])
+THE PAIRED CONTRAST STANDS: True

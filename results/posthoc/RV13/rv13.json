@@ -1,0 +1,49 @@
+{
+ "RV13-1": {
+  "t": 468.33333333333326,
+  "claims": 274,
+  "expected_r1": 83.0049999972369,
+  "expected_r05": 24.651999997835215,
+  "median_P_r1": 0.015499999994560847,
+  "median_P_r05": 0.001,
+  "n_P80_r1": 70,
+  "n_P80_r05": 10,
+  "share_expected_r1_from_P80": 0.8161195108942398
+ },
+ "RV13-2": {
+  "paired_median_n": 1641.0,
+  "mx2_claims": 232,
+  "mx2_source_median": 366.5,
+  "mx2_test_median": 1680.5
+ },
+ "RV13-3": {
+  "NH_Black": {
+   "claims": 359,
+   "discoveries_claims": 0,
+   "distinct_tests": 200,
+   "discoveries_distinct": 0,
+   "max_ratio_within_group": 1.0,
+   "largest_e": 81.85544456462424,
+   "threshold_first_distinct": 2000.0
+  },
+  "Hispanic": {
+   "claims": 352,
+   "discoveries_claims": 4,
+   "distinct_tests": 196,
+   "discoveries_distinct": 0,
+   "max_ratio_within_group": 1.0,
+   "largest_e": 1044.6691766444883,
+   "threshold_first_distinct": 1960.0
+  }
+ },
+ "RV13-4": {
+  "claims_affected": 0,
+  "O_before": 6,
+  "Q_before": 149,
+  "O_after": 6,
+  "Q_after": 149,
+  "lost_R2": [],
+  "lost_ME": 0,
+  "gained_ME": 0
+ }
+}

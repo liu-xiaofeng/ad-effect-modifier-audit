@@ -1,0 +1,16 @@
+POST HOC RB - label confirm_q38_r2 - claims full_q38_v1.1_r2
+paired claims 272; distinct tests 253 (keys with differing e-values: 0); version families with > 1 record 21; paired claims dropped by STUDY 3
+
+ALL     n 272 papers 194  O 7/272 = 0.026 [0.010, 0.052]  Q 138/272 = 0.507 [0.446, 0.568]  O-Q -0.482 [-0.552, -0.409]
+THR10   n 272 papers 194  O 18/272 = 0.066 [0.040, 0.103]  Q 144/272 = 0.529 [0.468, 0.590]  O-Q -0.463 [-0.530, -0.392]
+THR100  n 272 papers 194  O 12/272 = 0.044 [0.023, 0.076]  Q 131/272 = 0.482 [0.421, 0.543]  O-Q -0.438 [-0.508, -0.364]
+TEST    n 253 papers 186  O 6/253 = 0.024 [0.009, 0.051]  Q 128/253 = 0.506 [0.443, 0.569]  O-Q -0.482 [-0.551, -0.415]  r* 0.28217141427969034  CI [-inf, 0.35118584756674603]
+STUDY   n 269 papers 192  O 6/269 = 0.022 [0.008, 0.048]  Q 137/269 = 0.509 [0.448, 0.571]  O-Q -0.487 [-0.556, -0.417]  r* 0.2799090908957054  CI [-inf, 0.3435463726939469]
+STATED  n  89 papers  74  O 3/89 = 0.034 [0.007, 0.095]  Q 50/89 = 0.562 [0.453, 0.667]  O-Q -0.528 [-0.651, -0.410]  r* 0.3351048015278879  CI [-inf, 0.5202962035681559]
+NAMED   n 153 papers 110  O 4/153 = 0.026 [0.007, 0.066]  Q 78/153 = 0.510 [0.428, 0.591]  O-Q -0.484 [-0.580, -0.391]  r* 0.2847968319411216  CI [-inf, 0.4012897282043921]
+
+READING (rule fixed in the plan): paired contrast holds in every row: True
+discoveries R2: 7 claims, 6 distinct tests
+discoveries ME: 138 claims, 128 distinct tests
+F4b NH_Black: {'claims': 332, 'tests': 283, 'disc': 0, 'disc_tests': 0}
+F4b Hispanic: {'claims': 326, 'tests': 277, 'disc': 4, 'disc_tests': 3}

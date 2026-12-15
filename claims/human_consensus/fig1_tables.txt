@@ -1,0 +1,39 @@
+P4 Fig 1 descriptive tables - run human_consensus (annotator None). Aggregates only; Clopper-Pearson 95% CIs.
+MODEL annotation unless the run is the human round.
+
+Abstracts: 2567 in the corpus; valid 60; invalid 0; missing 2507.
+T1  Abstracts with >= 1 modification claim (M-sub / M-cont / M-null, any modifier): 31/60 = 0.517 [0.384, 0.648]
+T2  Claimed modifications (M-sub / M-cont / U-nodirection) that do not say which group is stronger: 6/65 = 0.092 [0.035, 0.190]
+T3  Evidence type of claimed modifications (M-sub / M-cont / U-nodirection):
+      interaction_reported       24/65 = 0.369 [0.253, 0.498]
+      interaction_methods_only   23/65 = 0.354 [0.239, 0.482]
+      subgroup_contrast          8/65 = 0.123 [0.055, 0.228]
+      comparative_unspecified    10/65 = 0.154 [0.076, 0.265]
+    Evidence of M-null claims:
+      null_test                  1/9 = 0.111 [0.003, 0.482]
+      null_similar               8/9 = 0.889 [0.518, 0.997]
+T4  Testable share by modifier family (M-sub / M-cont / M-null; eligible non-source cohort with X, Y, M):
+      sex                1/8 = 0.125 [0.003, 0.527]
+      apoe4              1/7 = 0.143 [0.004, 0.579]
+      race_ethnicity     0/5 = 0.000 [0.000, 0.522]
+      age                0/1 = 0.000 [0.000, 0.975]
+      education_reserve  0/0
+      amyloid            4/13 = 0.308 [0.091, 0.614]
+      clinical_stage     4/14 = 0.286 [0.084, 0.581]
+      all 7 families     10/48 = 0.208 [0.105, 0.350]
+T5  Untestable reasons (7-family modification claims):
+      no_column                        28/38 = 0.737 [0.569, 0.866]
+      modifier_group_unparsed          5/38 = 0.132 [0.044, 0.281]
+      other_dementia_contrast          3/38 = 0.079 [0.017, 0.214]
+      subregion_no_column              2/38 = 0.053 [0.006, 0.177]
+T6  Claim lines by modifier family x form:
+              M-sub        M-cont        M-null        S-only U-nodirection        U-form       U-vague
+      sex                           8             0             0             0             0             0             1
+      apoe4                         6             0             1             3             0             0             0
+      race_ethnicity                4             0             1             0             0             1             2
+      age                           0             1             0             0             0             0             0
+      education_reserve             0             0             0             0             0             0             1
+      amyloid                       9             2             2             4             1             4             1
+      clinical_stage               10             0             4             7             1             0             1
+      other                        13             6             1             5             4            14             5
+Sources: rule (a) annotator cohorts vs (b) alias matching on the abstract text, abstracts with claims: both_empty 28, equal 12, only_a_names_bundle 1

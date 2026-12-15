@@ -1,0 +1,362 @@
+{
+ "RS-1": {
+  "n": 226,
+  "R1": 96,
+  "ME": 119,
+  "R2": 6,
+  "R1_by_R2": {
+   "inconclusive": 61,
+   "replicated": 4,
+   "bounded_small": 31
+  },
+  "R1_and_ME": 92,
+  "R1_and_ME_by_R2": {
+   "inconclusive": 58,
+   "replicated": 4,
+   "bounded_small": 30
+  },
+  "verdict_flag_mismatch": 0
+ },
+ "RS-2": {
+  "q38": {
+   "n": 218,
+   "R1": 86,
+   "ME": 112,
+   "R2": 6,
+   "R1_by_R2": {
+    "inconclusive": 59,
+    "bounded_small": 23,
+    "replicated": 4
+   },
+   "R1_and_ME": 81,
+   "R1_and_ME_by_R2": {
+    "inconclusive": 56,
+    "bounded_small": 22,
+    "replicated": 3
+   },
+   "verdict_flag_mismatch": 0,
+   "share_replicated": 0.046511627906976744
+  },
+  "relay": {
+   "n": 227,
+   "R1": 98,
+   "ME": 122,
+   "R2": 2,
+   "R1_by_R2": {
+    "inconclusive": 64,
+    "bounded_small": 33,
+    "replicated": 1
+   },
+   "R1_and_ME": 94,
+   "R1_and_ME_by_R2": {
+    "inconclusive": 61,
+    "bounded_small": 32,
+    "replicated": 1
+   },
+   "verdict_flag_mismatch": 0,
+   "share_replicated": 0.01020408163265306
+  },
+  "gemma": {
+   "n": 228,
+   "R1": 105,
+   "ME": 129,
+   "R2": 6,
+   "R1_by_R2": {
+    "inconclusive": 67,
+    "bounded_small": 32,
+    "replicated": 6
+   },
+   "R1_and_ME": 99,
+   "R1_and_ME_by_R2": {
+    "inconclusive": 62,
+    "bounded_small": 32,
+    "replicated": 5
+   },
+   "verdict_flag_mismatch": 0,
+   "share_replicated": 0.05714285714285714
+  },
+  "q4": {
+   "n": 223,
+   "R1": 91,
+   "ME": 116,
+   "R2": 10,
+   "R1_by_R2": {
+    "inconclusive": 54,
+    "replicated": 7,
+    "bounded_small": 30
+   },
+   "R1_and_ME": 82,
+   "R1_and_ME_by_R2": {
+    "inconclusive": 48,
+    "replicated": 6,
+    "bounded_small": 28
+   },
+   "verdict_flag_mismatch": 0,
+   "share_replicated": 0.07692307692307693
+  },
+  "gem4": {
+   "n": 190,
+   "R1": 80,
+   "ME": 95,
+   "R2": 6,
+   "R1_by_R2": {
+    "inconclusive": 55,
+    "replicated": 4,
+    "bounded_small": 21
+   },
+   "R1_and_ME": 74,
+   "R1_and_ME_by_R2": {
+    "inconclusive": 51,
+    "replicated": 3,
+    "bounded_small": 20
+   },
+   "verdict_flag_mismatch": 0,
+   "share_replicated": 0.05
+  },
+  "gpt6": {
+   "n": 207,
+   "R1": 86,
+   "ME": 113,
+   "R2": 3,
+   "R1_by_R2": {
+    "inconclusive": 57,
+    "bounded_small": 27,
+    "replicated": 2
+   },
+   "R1_and_ME": 81,
+   "R1_and_ME_by_R2": {
+    "inconclusive": 53,
+    "bounded_small": 26,
+    "replicated": 2
+   },
+   "verdict_flag_mismatch": 0,
+   "share_replicated": 0.023255813953488372
+  }
+ },
+ "RS-3": {
+  "P_i(1) >= 0.8": {
+   "claims": 70,
+   "expected_r1": 67.74199999952135,
+   "expected_r05": 24.12099999805277,
+   "observed": 6,
+   "verdicts": {
+    "replicated": 6,
+    "bounded_small": 27,
+    "inconclusive": 37
+   }
+  },
+  "rest": {
+   "claims": 204,
+   "expected_r1": 15.262999997715557,
+   "expected_r05": 0.5309999997824341,
+   "observed": 0,
+   "verdicts": {
+    "inconclusive": 145,
+    "bounded_small": 59
+   }
+  },
+  "all": {
+   "claims": 274,
+   "expected_r1": 83.00499999723695,
+   "expected_r05": 24.651999997835205,
+   "observed": 6,
+   "verdicts": {
+    "inconclusive": 182,
+    "replicated": 6,
+    "bounded_small": 86
+   }
+  }
+ },
+ "RS-4": {
+  "strict": 13,
+  "strict_R1_and_ME_by_R2": {
+   "inconclusive": 5,
+   "bounded_small": 1
+  },
+  "claims": {
+   "a01153_c4": {
+    "Q9": "strict",
+    "family": "sex",
+    "x": "apoe4",
+    "y": "amyloid_pet",
+    "cohorts": [
+     "A4LEARN",
+     "AIBL",
+     "HABS",
+     "HABS_HD",
+     "MCSA",
+     "OASIS",
+     "SCAN"
+    ],
+    "verdict_R2": "bounded_small",
+    "verdict_ME": "replicated",
+    "R1_discovered": true,
+    "ME_discovered": true,
+    "n_options_R2": 2,
+    "ME": {
+     "b": 0.27329277334730345,
+     "lo90": 0.24675432590076124,
+     "hi90": 0.29983122079384567,
+     "n": 4483,
+     "k": 12
+    },
+    "R1": {
+     "b": 0.27617510110675686,
+     "lo90": 0.24111949648831454,
+     "hi90": 0.3112307057251992,
+     "n": 2565,
+     "k": 11
+    },
+    "R2": {
+     "b": 0.017492458055521097,
+     "lo90": -0.03723233169433842,
+     "hi90": 0.07221724780538061,
+     "n": 4483,
+     "k": 12
+    }
+   },
+   "a01859_c1": {
+    "Q9": "strict",
+    "family": "sex",
+    "x": "amyloid_pet",
+    "y": "tau_pet",
+    "cohorts": [
+     "A4LEARN",
+     "HABS",
+     "HABS_HD",
+     "OASIS",
+     "POINTER",
+     "SCAN"
+    ],
+    "verdict_R2": "inconclusive",
+    "verdict_ME": "replicated",
+    "R1_discovered": true,
+    "ME_discovered": true,
+    "n_options_R2": 2,
+    "ME": {
+     "b": 0.4347713290494019,
+     "lo90": 0.3725740515989593,
+     "hi90": 0.49696860649984453,
+     "n": 1969,
+     "k": 10
+    },
+    "R1": {
+     "b": 0.43953453613773147,
+     "lo90": 0.35316916184642055,
+     "hi90": 0.5258999104290424,
+     "n": 1127,
+     "k": 8
+    },
+    "R2": {
+     "b": 0.05948709644841254,
+     "lo90": -0.06397348623856791,
+     "hi90": 0.18294767913539298,
+     "n": 1969,
+     "k": 10
+    }
+   }
+  }
+ },
+ "RS-5": {
+  "tests": {
+   "claude": 253,
+   "q38": 263,
+   "gemma": 269,
+   "q4": 250,
+   "gem4": 230,
+   "gpt6": 237
+  },
+  "union": 669,
+  "intersection": 36,
+  "by_count": {
+   "1": 335,
+   "2": 115,
+   "3": 71,
+   "4": 52,
+   "5": 60,
+   "6": 36
+  },
+  "pairwise": {
+   "claude-q38": {
+    "shared": 113,
+    "share_of_smaller": 0.44664031620553357,
+    "jaccard": 0.2803970223325062
+   },
+   "claude-gemma": {
+    "shared": 97,
+    "share_of_smaller": 0.383399209486166,
+    "jaccard": 0.22823529411764706
+   },
+   "claude-q4": {
+    "shared": 107,
+    "share_of_smaller": 0.428,
+    "jaccard": 0.2702020202020202
+   },
+   "claude-gem4": {
+    "shared": 78,
+    "share_of_smaller": 0.3391304347826087,
+    "jaccard": 0.1925925925925926
+   },
+   "claude-gpt6": {
+    "shared": 89,
+    "share_of_smaller": 0.3755274261603376,
+    "jaccard": 0.22194513715710723
+   },
+   "q38-gemma": {
+    "shared": 135,
+    "share_of_smaller": 0.5133079847908745,
+    "jaccard": 0.34005037783375314
+   },
+   "q38-q4": {
+    "shared": 149,
+    "share_of_smaller": 0.596,
+    "jaccard": 0.40934065934065933
+   },
+   "q38-gem4": {
+    "shared": 134,
+    "share_of_smaller": 0.5826086956521739,
+    "jaccard": 0.3732590529247911
+   },
+   "q38-gpt6": {
+    "shared": 141,
+    "share_of_smaller": 0.5949367088607594,
+    "jaccard": 0.39275766016713093
+   },
+   "gemma-q4": {
+    "shared": 115,
+    "share_of_smaller": 0.46,
+    "jaccard": 0.28465346534653463
+   },
+   "gemma-gem4": {
+    "shared": 111,
+    "share_of_smaller": 0.4826086956521739,
+    "jaccard": 0.2860824742268041
+   },
+   "gemma-gpt6": {
+    "shared": 121,
+    "share_of_smaller": 0.510548523206751,
+    "jaccard": 0.3142857142857143
+   },
+   "q4-gem4": {
+    "shared": 118,
+    "share_of_smaller": 0.5130434782608696,
+    "jaccard": 0.3259668508287293
+   },
+   "q4-gpt6": {
+    "shared": 127,
+    "share_of_smaller": 0.5358649789029536,
+    "jaccard": 0.3527777777777778
+   },
+   "gem4-gpt6": {
+    "shared": 145,
+    "share_of_smaller": 0.6304347826086957,
+    "jaccard": 0.4503105590062112
+   }
+  },
+  "shared_min": 78,
+  "shared_max": 149,
+  "share_min": 0.3391304347826087,
+  "share_max": 0.6304347826086957,
+  "tests_with_another_model": 334
+ }
+}

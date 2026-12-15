@@ -1,0 +1,7 @@
+NR record (provenance/posthoc_NR_nature_review_20261207.txt). Dated entries, appended in order; each entry that precedes
+a run on C1, C2 or E gives the SHA-256 of the script(s) and of any frozen table before that run.
+
+2026-12-07  Plan NR hashed: 5ab345a0c0dc23ab09158c93bec4026e2f4652946033a359e4b3fbc74fe63149
+2026-12-07  To avoid concurrent writes, each part keeps its own dated entries in posthoc_NR_record_20261207_<part>.txt
+            (NR1a, NR1b, NR2, NR3, NR4, NR5); those files are part of this record. Work is split into three streams:
+            claim-level analyses (NR-1a, NR-3), the power stage (NR-2, NR-4, NR-1b) and the transport analyses (NR-5).

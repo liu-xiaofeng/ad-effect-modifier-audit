@@ -1,0 +1,3 @@
+claims ensemble_v1: 1520 claimed modifications in the seven families; 861 types
+types by number of abstracts: 1 -> 584 (67.8%), 2 -> 157, >=3 -> 120
+Used in Results (claim types paragraph): 'two thirds of which appeared in a single abstract'.

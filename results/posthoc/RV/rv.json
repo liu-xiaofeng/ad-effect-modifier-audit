@@ -1,0 +1,47 @@
+{
+ "valid": {
+  "claude": 2555,
+  "q38": 2566,
+  "gemma": 2528,
+  "q4": 2486
+ },
+ "all_four": 2437,
+ "claude": {
+  "paired_all": 265,
+  "paired": 252,
+  "replicated": 1,
+  "detected": 131,
+  "tests": 241
+ },
+ "q38": {
+  "paired_all": 272,
+  "paired": 252,
+  "replicated": 7,
+  "detected": 125,
+  "tests": 244
+ },
+ "gemma": {
+  "paired_all": 280,
+  "paired": 261,
+  "replicated": 8,
+  "detected": 147,
+  "tests": 250
+ },
+ "q4": {
+  "paired_all": 257,
+  "paired": 256,
+  "replicated": 10,
+  "detected": 134,
+  "tests": 249
+ },
+ "tests": {
+  "union": 539,
+  "intersection": 55,
+  "by_count": {
+   "3": 86,
+   "2": 108,
+   "1": 290,
+   "4": 55
+  }
+ }
+}

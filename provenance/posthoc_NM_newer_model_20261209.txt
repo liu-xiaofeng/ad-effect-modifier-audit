@@ -1,0 +1,103 @@
+POST HOC PLAN NM: a newer model as a fourth annotator (Qwen4).
+STATUS: APPROVED (2026-12-09). Approved by the author, with effort "high".
+Written and hashed before any Qwen4 output on a corpus abstract existed; the code below was written and tested
+(nm_kappa.py on existing runs only) before this file was hashed.
+
+Why. The paper reports that the main contrast and the implied size r* are similar under every annotation: Claude Opus
+5.5, Gemma 4, Qwen3.8 (prespecified) and the ensemble. All three models were chosen before the freeze. Qwen4 was
+released after the primary results were unsealed (2026-11-21). An annotation by a model that did not exist when the
+analysis was fixed is an out-of-sample check of that statement, and it answers the question of whether the conclusion
+depends on the generation of the model. Qwen4 is the successor of the prespecified annotator, so with the same
+guideline, precision and settings the comparison isolates the model generation.
+
+Seen before this plan. All results of the prespecified analysis, of addenda A1-A3 and of plans PH to NR, including
+r* under each of the four annotations (0.26 to 0.29) and the paired contrasts in Supplementary Tables 5 and 7. Nothing
+produced by Qwen4 on any abstract of this study.
+
+Status of the new annotation (fixed here)
+  - A fourth single-model annotation, reported beside Claude Opus 5.5, Gemma 4 and Qwen3.8.
+  - It does NOT enter the ensemble (built and frozen under addendum A3) and does NOT enter the safeguard (fixed before
+    the human data existed). The main-text annotation stays the ensemble; the prespecified annotation stays Qwen3.8,
+    whatever Qwen4's agreement with the human reference.
+  - Everything listed under "Statistics" is reported, whatever it shows.
+
+Model and serving
+  Model       Qwen4-35B-A3B, revision c93e56b88723044caa5fb44d752795e41f7a0cc8 (llm_weights/Qwen4-35B-A3B), BF16
+              weights as released (not the FP8 checkpoint). Text only: image and video inputs limited to 0.
+  Engine      vLLM 0.35.0rc1.dev651+gf540f8579 (development build; the release used for the other local models,
+              0.33.0, has no Qwen4 support), PyTorch 2.14.0+cu130, environment envs/vllm_q4. The exact version
+              strings and the model revision are written to the run log.
+  Flags       as the Qwen3.8 profile of scripts/annot_worker.sbatch: --dtype bfloat16, --max-model-len 65536,
+              --gpu-memory-utilization 0.92, --max-num-seqs 64, --enable-prefix-caching, reasoning parser of the model
+              (qwen4), MTP speculative decoding with 3 tokens (lossless; if the build cannot run it, it is switched off
+              and noted, which does not change the decoding target); --trust-remote-code (the model's tokenizer is
+              distributed as code); VLLM_USE_FLASHINFER_SAMPLER=0; offline mode.
+  Thinking    on. Qwen3.8 ran at reasoning effort "medium"; Qwen4 offers xhigh / high / low / off, with no "medium".
+              Chosen: "high" (the model's default for common tasks, the level below the maximum, as "medium" was for
+              Qwen3.8). Confirmed by the author.
+  GPU         the BF16 weights (106 GB) need one H200 (tensor parallel 1), or two RTX PRO 6000 or two H100 on one
+              node (tensor parallel 2). Submitted to whichever partition starts first (one job at a time, Slurm
+              singleton). The GPU type is logged; it does not change the model or the settings.
+
+Annotation (client and inputs unchanged)
+  Client      scripts/annotate_local.py, unchanged (sha256 a3bd07b9...): one abstract per request, system = guideline
+              + output note, user = the numbered abstract block; temperature 0, max_tokens 16384; validation against
+              the guideline codes; errors sent back once and the retry accepted as final. 32 workers.
+  Inputs      guideline lit/GUIDELINE_P4_v1.1.md (sha256 d0b22ee9...), corpus lit/corpus_S1P.jsonl (sha256
+              7cd873f7...), 2,567 abstracts. Run name runs/full_q4_v1.1.
+  Repair      scripts/repair_consistency.py, unchanged (sha256 44a46982...), backend local, same serving profile:
+              the one consistency repair turn applied to every model's lists -> runs/full_q4_v1.1_r2.
+  New files   scripts/annot_worker_q4.sbatch (serving profile above; smoke, gate, full run and repair in one job),
+              scripts/repair_worker_q4.sbatch (the repair pass alone, same profile), scripts/posthoc/nm_smoke_gate.py
+              (the gate below) and scripts/posthoc/nm_kappa.py. No existing file is edited; the frozen pipeline files
+              keep their hashes.
+
+Smoke gate (format only; before the full run)
+  The first 40 corpus abstracts (--limit 40). Pass if at least 38 are valid after the retry and no final reply ends
+  at max_tokens (finish reason "length"). Only these counts are looked at; the check is automatic
+  (scripts/posthoc/nm_smoke_gate.py) and the full run continues in the same job when it passes. If it fails, the effort is changed once, from
+  "high" to "low", and the smoke repeated; if it fails again, the arm stops and is reported to the author. A passing
+  smoke run is kept as the start of the full run (the client skips abstracts with a result file); after a change of
+  setting, the smoke files are moved aside and the full run starts empty.
+
+Compilation, agreement and confirmation (frozen code, as for Gemma 4 on 2026-11-21)
+  1. scripts/compile_corpus.py, strict grammar and --proxy -> claims/full_q4_v1.1_r2 and claims/full_q4_v1.1_r2_proxy,
+     with the corpus summaries the compiler writes.
+  2. Agreement with the human reference: scripts/posthoc/nm_kappa.py (new) IMPORTS the functions of
+     scripts/safeguard_select.py (compile_into, indicators, kap_ci) and applies them to full_q4_v1.1_r2 against
+     human_consensus, unchanged: Cohen's kappa for "any testable claim" and "any modification claim", all 60 and the
+     20 fresh abstracts, percentile bootstrap over abstracts (2,000 resamples, seed 20261121). Code check first: the
+     script must reproduce the stored kappa of Qwen3.8 exactly. Output results/posthoc/NM/. Tested before hashing:
+     it reproduced the four stored Qwen3.8 values and CIs, and Gemma 4's stored primary value (0.400).
+  3. scripts/run_confirm.py --roles C1,C2,E: labels confirm_q4_r2 (variants primary, modelbased, adjusted) and
+     confirm_q4_r2_proxy (proxy lists). The freeze gate must verify. Then scripts/run_power_A1.py for each label, and
+     scripts/analyze_main_A1.py --sealed with the same variant set as for Gemma 4.
+  4. The paired-contrast row of Supplementary Table 5 ("All paired claims") with the plan RB code, unchanged.
+
+Statistics (the same as for the other single-model annotations)
+  Corpus: valid abstracts, abstracts with any effect-modifier claim, claims, testable claims, paired claims.
+  Agreement: the four kappa values above with 95% CIs.
+  Confirmation: paired claims and papers; modifications replicated and main effects detected; their difference with a
+  cluster-bootstrap CI; r* with its 95% CI, primary and under every sensitivity analysis of Supplementary Table 7.
+  Run: wall time of the full pass, replies retried, abstracts invalid after the retry, abstracts changed by the repair.
+
+Decision rule (fixed here)
+  "Holds": the 95% CI of the paired difference lies below 0 AND the upper 95% limit of r* (primary) is below 1.
+  If it holds: the statements that the contrast and r* do not depend on the model are extended to four models; the
+    ranges in the abstract, Results and Discussion are updated to include Qwen4, whatever they become; Qwen4 is
+    described as a model released after the results were unsealed and annotated with the same guideline and settings.
+  If it does not hold: the Results report Qwen4 in a sentence of its own with its numbers; the abstract no longer says
+    "whichever model reads", and the Discussion sentence on the reader is qualified. The author decides the wording.
+  In both cases: Fig. 1e and Fig. 3f each gain a row; Supplementary Table 5 gains one row and Supplementary Table 7 a
+  block; the Methods gain one sentence (annotation) and the engine version (software); Supplementary Note 3 gives the
+  run statistics; this plan is listed in Supplementary Table 4. The design sentences ("three language models read")
+  are not changed: the fourth model is a check, not part of the design.
+
+Timing. If the arm is not complete when the author is ready to submit, the paper goes without it and this plan is
+kept for the revision.
+
+Code hashes (sha256, written and tested before this file was hashed; any later change is a dated amendment):
+  050b03fd9502cd8a03fc040bedd2f2fd1cb103d57353bef76da4a17650ece04f  main/scripts/annot_worker_q4.sbatch
+  f9b9866130eb61933ddd0592a97f1a4922f1f7f6638d200ce1edb4f35f4e8b57  main/scripts/repair_worker_q4.sbatch
+  fc14a005b1895c9cffba2773f97c9cbbb7941bba72e9f0d3da1804bf5112c20d  main/scripts/posthoc/nm_smoke_gate.py
+  21e3e77bedcc971c3d8e8ff91fdd31d232be71338f6e03082741a185a74e6ca2  main/scripts/posthoc/nm_kappa.py

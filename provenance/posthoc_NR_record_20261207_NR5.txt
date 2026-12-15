@@ -1,0 +1,125 @@
+NR record, part NR-5 (transport gap by cohort and by outcome type). Part of provenance/posthoc_NR_record_20261207.txt;
+plan provenance/posthoc_NR_nature_review_20261207.txt (sha256 5ab345a0c0dc23ab09158c93bec4026e2f4652946033a359e4b3fbc74fe63149,
+verified 2026-12-07 20:00 EST). Dated entries, appended in order. No confirmation data had been read for NR-5 when the
+entries before the confirmation-run entry were written.
+
+2026-12-07 20:02 EST  Script scripts/posthoc/nr5_transport_bycohort.py written. It imports scripts/posthoc/ph_f4_diag.py
+            (plan PH; sha256 8fd637963f86ee52da6fced9fab181432ad63b10802a72e6b579a0ee0e56e665, as frozen) and
+            scripts/posthoc/pn_null.py (plan PN; sha256 052decac8b13c2ef7e7bd0ecc0c4a972949990f8224919ea89e62e476c71a16f)
+            unchanged, and only sets their module parameters (run_confirm.DF, F4_GROUPS, F4_COHORTS), as pn_null does.
+            Details that the plan leaves open, fixed here before any NR-5 run on any data. None changes the plan.
+  (a) Cohort cells: HABS-HD, ADNI, SCAN, and pooled without HABS-HD (= ADNI and SCAN). run_confirm.F4_COHORTS is set to
+      the cohorts of the cell inside each worker task, so the e-values of a claim are products over the chunks of these
+      cohorts only (a chunk is cohort x tracer family; the C1 and C2 rows of a cohort share a chunk). Everything else as
+      F4a / PH-A3 (200 subsamples, >= 30 per stratum and chunk, min over options), with e-BH per group family and per
+      subsample over the claims eligible in the cell. The cell "all three cohorts" is computed the same way and is the
+      reproduction of PH-A3 and PN (entry (f)).
+  (b) Outcome-type cells (all three cohorts; not crossed with cohort), by the outcome code of the annotation (guideline,
+      section 3.2): PET and MRI = amyloid_pet, amyloid_pet_change, tau_pet, tau_pet_change, fdg_pet, mri_hippocampus,
+      mri_structure_other, mri_change, mri_wmh; cognitive and clinical = cog_global, cog_global_change, cog_domain,
+      cog_domain_change, diagnosis, progression. Any other code belongs to neither cell and is counted (among the claims
+      with a paired main effect, only neuropsychiatric_sleep: 7 ensemble and 3 Qwen3.8 claims; counts from the claim
+      lists, no data). The e-values are those of the cell "all three cohorts"; e-BH is re-run within the claims of the
+      type (the convention for claim subsets of plans MA and NR-1a).
+  (c) Permutation null: the PN labellings themselves (pn_null.permute over the three cohorts within cohort x data split,
+      seed [20261126, g, k], K = 200 per group and annotation), F4_GROUPS = [G]; one labelling serves every cell. k = 0
+      runs both groups at once, as PH-A (same RNG streams). P is one-sided as in PN, (1 + #{null <= observed}) / (K + 1)
+      for the three gaps and (1 + #{null >= observed}) / (K + 1) for the change; if a statistic is undefined in a
+      permutation (no eligible claim), P is taken over the permutations in which it is defined, and that number is given.
+      Share closed, net = (change - null mean of the change) / |control gap|. Readings of PN (P < 0.05) and of PH
+      (amendment PH-1, bootstrap CI of the matched gap) are applied to every cell, as in Supplementary Table 3.
+  (d) Reporting: a cell is reported only with at least 30 claims eligible for the equal-n comparison (the cohort rule of
+      plan CX-1), its matched and control columns only with at least 30 claims in both draws; the claim counts of every
+      cell are given. People: the engine rule (>= 30 per stratum and chunk) applies inside every cell; participant
+      counts per cohort and group are the n of PH-A1, with counts below 11 suppressed.
+  (e) Reading "the Results name the cohort that dominates each group": the dominating cohort of a group is the one that
+      contributes the largest share of that group's participants among the three cohorts (rows of the F4 cohorts in the
+      confirmation roles; the n of PH-A1). The report gives its share and the gap without HABS-HD.
+  (f) Reproduction, inside the single confirmation run: the cell "all three cohorts" must reproduce PH-A3
+      (results/posthoc/PH_A_ensemble_v1 and PH_A_q38_r2, ph_f4.json: gaps with CIs, rates, SD ratios, claim counts,
+      chunks dropped, reading) at k = 0 and the PN record of every k = 0..200 (results/posthoc/PN_{ens,q38}_<G>/
+      records*.jsonl: four gaps and claim counts), with |difference| <= 1e-9 and equal counts (the tolerance of pn_null's
+      own k = 0 check; a changed e-BH decision would move a gap by at least 1/(200 x claims)). A failed reproduction is
+      reported as such and the cohort and outcome-type cells are not used until its cause is found.
+  Outputs: results/posthoc/NR_5_ens/ (ensemble_v1) and results/posthoc/NR_5_q38/ (full_q38_v1.1_r2): observed.json,
+  records/<G>_<k>.json, nr5.txt, nr5.json; job logs in logs/ of the same folders. D tests write only to the shared
+  scratch folder nr5_dtest_20261207/ (aggregates; not released).
+
+2026-12-07 20:44 EST  D tests (development split D only; outputs are aggregates, in the shared scratch folder
+            nr5_dtest_20261207/). Every NR-5 step below ran the final script,
+            sha256 7d4fdb5fd55ed5879d68f6bdab1a3f48b9d7cb47adcf89c2025a48e4d883b97d. Its last edit, made after the test
+            jobs were submitted but before any NR-5 step ran, silences the statsmodels fit warnings inside the worker
+            task (as run_confirm._exec_one does). It changes no value: R1 and T1 compare with the templates run
+            without it.
+  R1  Reproduction (jobs 36084778 ensemble_v1 and 36084779 full_q38_v1.1_r2). References made on D with the unchanged
+      templates: ph_f4_diag.py --roles D (A3; its A0 was not used, there is no sealed D f4.json for these claim lists)
+      and pn_null.py --roles D --K 200 --k0 0 --k1 3 for each group. Then nr5_transport_bycohort.py --roles D:
+      --observed; --group G --k0 1 --k1 3 for each group; --summarize --K 3. Both claim lists, both groups: the cell
+      "all three cohorts" reproduces PH-A3 exactly (gaps with bootstrap CIs, rates, SD ratios: max |diff| 0; claims,
+      chunks dropped and reading equal) and the PN records k = 0..3 exactly (max |diff| 0; claim counts equal) -> PASS.
+      Exceptions 0.
+  T1  (job 36085629) The cohort restriction set inside the workers equals the unchanged _f4a_ph on rows pre-filtered to
+      the cohorts of the set: five cohort sets x three modes x both groups, 59 claims, 1,996 e-value arrays,
+      0 mismatches -> PASS.
+  T2  (job 36085629) pn_null.permute keeps the counts per cohort x data split x label, relabels only group and
+      NH White rows of the three cohorts, and leaves every other row unchanged (3 permutations per group) -> PASS.
+      A first version of this check (job 36084780) compared labels after conversion to strings and flagged the 696 rows
+      with a missing label; the corrected comparison treats missing labels as equal.
+  T3  The two outcome-type cells and "other" partition the eligible claims of the cell "all three cohorts" (ensemble on
+      D, one permutation: 351 = 174 + 170 + 7) -> PASS.
+  Cost: one labelling (one group, five cohort sets, three modes) 88-190 s on 8 workers; observed step 265-299 s;
+      about 1.2 GB per job. On D every cell had at least 68 claims (development data; no confirmation data read).
+  Display note, fixed now (no code change): "share closed, net" divides by |control gap|, as in plan PN, and is
+      meaningless where the control gap is near 0 (on D one cell gave 111). The NR-5 report quotes the share only for
+      cells whose control gap is negative with permutation P < 0.05; the files keep every value.
+
+2026-12-07 20:44 EST  BEFORE THE CONFIRMATION RUN (no NR-5 output on C1, C2 or E exists). SHA-256 of the code to be run:
+  7d4fdb5fd55ed5879d68f6bdab1a3f48b9d7cb47adcf89c2025a48e4d883b97d  scripts/posthoc/nr5_transport_bycohort.py
+  imported unchanged:
+  8fd637963f86ee52da6fced9fab181432ad63b10802a72e6b579a0ee0e56e665  scripts/posthoc/ph_f4_diag.py
+  052decac8b13c2ef7e7bd0ecc0c4a972949990f8224919ea89e62e476c71a16f  scripts/posthoc/pn_null.py
+  0068a0b018bc857c16e448c106f3d18d226deaa9bfc03e2342caa3d01a7fc040  scripts/run_confirm.py
+  9945f0bab63310053aff2ca58ceee5e1b4236fd1986fd260975a4c73c6cd4a80  scripts/analyze_main_A1.py
+  d93650176cf0021613374c268fbe6791e97c6ce4ece3d718ef85641648b9e965  engine/p4_core.py
+  e75ec0b844218e0d1fbfca1ab5fefab39064a809e760ea5d44c9c9f96b45cf65  scripts/run_cpu.sbatch (job wrapper)
+  Run (single run): roles C1,C2,E. ensemble_v1 -> results/posthoc/NR_5_ens (--ph PH_A_ensemble_v1 --pn PN_ens);
+  full_q38_v1.1_r2 -> results/posthoc/NR_5_q38 (--ph PH_A_q38_r2 --pn PN_q38). Per annotation, one --observed job
+  (k = 0) and, per group, 10 jobs of 20 permutations (k 1..200): 8 CPUs, 32 GB, partitions day / scavenge / week,
+  through scripts/run_cpu.sbatch, which requeues a preempted job (a requeue resumes from the per-permutation files and
+  is not a re-run). Then --summarize --K 200 per annotation (aggregate files only), whose reproduction check is part
+  of this run.
+2026-12-07 20:44 EST  Confirmation run submitted: jobs 36088660-36088701 (sbatch via scripts/run_cpu.sbatch):
+   ens observed 36088660   ens NH_Black 1-20 36088661   ens NH_Black 21-40 36088662
+   ens NH_Black 41-60 36088663   ens NH_Black 61-80 36088664   ens NH_Black 81-100 36088665
+   ens NH_Black 101-120 36088666   ens NH_Black 121-140 36088667   ens NH_Black 141-160 36088668
+   ens NH_Black 161-180 36088669   ens NH_Black 181-200 36088670   ens Hispanic 1-20 36088671
+   ens Hispanic 21-40 36088672   ens Hispanic 41-60 36088673   ens Hispanic 61-80 36088674
+   ens Hispanic 81-100 36088675   ens Hispanic 101-120 36088676   ens Hispanic 121-140 36088677
+   ens Hispanic 141-160 36088678   ens Hispanic 161-180 36088679   ens Hispanic 181-200 36088680
+   q38 observed 36088681   q38 NH_Black 1-20 36088682   q38 NH_Black 21-40 36088683
+   q38 NH_Black 41-60 36088684   q38 NH_Black 61-80 36088685   q38 NH_Black 81-100 36088686
+   q38 NH_Black 101-120 36088687   q38 NH_Black 121-140 36088688   q38 NH_Black 141-160 36088689
+   q38 NH_Black 161-180 36088690   q38 NH_Black 181-200 36088691   q38 Hispanic 1-20 36088692
+   q38 Hispanic 21-40 36088693   q38 Hispanic 41-60 36088694   q38 Hispanic 61-80 36088695
+   q38 Hispanic 81-100 36088696   q38 Hispanic 101-120 36088697   q38 Hispanic 121-140 36088698
+   q38 Hispanic 141-160 36088699   q38 Hispanic 161-180 36088700   q38 Hispanic 181-200 36088701
+2026-12-08 02:24 EST  Confirmation run finished. All 42 jobs COMPLETED once (sacct -D: no requeue, no preemption; first
+            start 2026-12-07 20:50, last end 2026-12-08 02:22; partitions scavenge and week); job logs contain no
+            traceback or error; exceptions over all runs and cohort sets 0. Records: 400 per annotation (200 per group),
+            no partial file. Then --summarize --K 200 per annotation (same script, sha256 7d4fdb5f..., unchanged).
+  Reproduction (entry (f)): both annotations, both groups: the cell "all three cohorts" reproduces PH-A3 (max |diff| 0;
+      claims, chunks dropped and reading equal) and the PN records k = 0..200 (201 compared, 0 missing, max |diff| 0,
+      claim counts equal) -> PASS. The cohort and outcome-type cells may be used.
+  Outputs (sha256):
+   ba616e9044587343a810499c27b6ff0f3eec36c08dba8b8e5cad3c6f6fab5150  results/posthoc/NR_5_ens/observed.json
+   005c586f240003e98b6690a6f2a348740a8d62193b2938145947c4112ce5a98b  results/posthoc/NR_5_ens/nr5.txt
+   fcb10c78dca0df4b5f42e700454f946b8b87fa26238a9399a8e617d3098868ad  results/posthoc/NR_5_ens/nr5.json
+   abdbdae9ddafe8c3046b822f685cbef00303f033a296b6d52507a74e41a212f7  results/posthoc/NR_5_ens/records_sha256.txt (400 records)
+   8994ba8d99a27aa3c64a7b9b8f2216a92a4fb7b1eaf7f7e646bd6425d25fc126  results/posthoc/NR_5_q38/observed.json
+   1407cb3311d7325f23aed2c9853980d49591a329060e1bf38b27ccde8193d251  results/posthoc/NR_5_q38/nr5.txt
+   99fc873109e52ef14ab5cff42406510fae3f75bbd36eb278e4fdd48474bee21f  results/posthoc/NR_5_q38/nr5.json
+   8dc397dfbec89bf33f94810dd691e4c1b08c64d2b285191490b65b73ee71cb2b  results/posthoc/NR_5_q38/records_sha256.txt (400 records)
+  Reading of NR-5 (entry (e)): HABS-HD contributes 460 of 743 NH Black (61.9%) and 419 of 566 Hispanic (74.0%)
+      participants of the three cohorts. Without HABS-HD (ADNI and SCAN), ensemble annotation: NH Black equal-n gap
+      -0.018 (-0.076 to 0.038; P 0.144), Hispanic -0.049 (-0.076 to -0.026; P 0.005); Qwen3.8: -0.027 (P 0.100) and
+      -0.018 (P 0.134). Every cell had at least 52 claims (cell rule >= 30 met everywhere).

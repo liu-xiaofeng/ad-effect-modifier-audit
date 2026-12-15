@@ -1,0 +1,7 @@
+Plan RS run log. Plan sha256 8dd95a200cd61da6 (file time 2026-12-13 21:53). Code scripts/posthoc/rs_tabulate.py sha256 59f9f2785278e50a
+(the loader of the audit consensus was corrected before the first complete run: the consensus is keyed by form id, mapped to
+claim ids with the audit key as in ma_audit.py; no output existed before that). Run once, 2026-12-13 21:54; outputs results/posthoc/RS/rs.txt, rs.json.
+All code checks passed: 226 / 96 / 119 / 6 and the MX-1 cross (4 + 88); 70 claims, 83.00 and 24.65; 669 tests, 36 under all six.
+RS-A1: amendment sha 0ba265feb0144e16; code scripts/posthoc/rs_a1.py sha 54bc0cc26d8528b2; run once 2026-12-13 22:46; outputs results/posthoc/RS/rs_a1.{txt,json}; code checks passed (see totals).
+RS-A2: amendments file sha d5a14d0dfda16bd0 (RS-A1 alone: 0ba265feb0144e16); code scripts/posthoc/rs_a2.py sha 3e3a269aeeabf4ce; run once 2026-12-14 11:34; outputs results/posthoc/RS/rs_a2.{txt,json}; code checks passed (669 tests, 36 under all six; depths m / (q R); shared tests have identical e-values).
+RS-A3: amendments file sha 5a9a18f7c62657fa (with RS-A1 and RS-A2: d5a14d0dfda16bd0); code scripts/posthoc/rs_a3.py sha fb85abb5a33dc53c; run once 2026-12-14 13:57; outputs results/posthoc/RS/rs_a3.{txt,json}; code checks passed (669 tests, 21 replicated under at least one annotation, 334 compiled under at least two).

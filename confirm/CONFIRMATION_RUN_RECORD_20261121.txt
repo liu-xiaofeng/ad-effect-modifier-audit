@@ -1,0 +1,82 @@
+CONFIRMATION RUN RECORD, P4 (WP5, 2026-11-21 12:30). No result value appears in this file.
+Pre-run checks: confirm/PRECHECK_confirmation_20261121.txt (freeze_p4.verify True; paths.py sha256 matches the frozen value).
+Roles C1 + C2 + E; frozen code; 1,000 draws; Slurm 32 CPUs, 16 GB, 1 h limit (analyses 4 CPUs).
+Runs (run_confirm.py; label -> job): all COMPLETED, exit 0, 0 exceptions, 0 tracebacks, record mismatch 0.
+  primary candidates (exec, e-BH, power, F4): relay_r2 34131686, q38_r2 34131687, gemma_r2 34131688
+  proxy: 34131689 / 34131693 / 34131697; model-based: 34131690 / 34131694 / 34131698;
+  adjusted: 34131691 / 34131695 / 34131699; r1 strict: 34131692 / 34131696 / 34131700  (relay / Qwen / Gemma)
+Analyses (analyze_main.py --sealed): relay 34131701, Qwen 34131702, Gemma 34131703; 0 warnings, 0 tracebacks, all sections computed.
+Integrity flag (power-stage fast-path check; NOT a result):
+  max |p_fast - p_executor| over the verified draws is 0.09-0.63 in every HC3 run, and about 3e-9 in the model-based runs
+  (D rehearsal HC3: 2.2e-9). Most likely near-leverage-1 rows in some confirmation chunks make HC3 numerically
+  degenerate in planted draws. It affects P_i(r) (E1 expected values) for an unknown number of claims. O_i, e-values,
+  verdicts and F4 come from the executor and are not affected. Not investigated further, because that requires reading
+  a SEALED file.
+Observation (from file hashes only): families_verdicts.json is byte-identical between r1 and r2 for Qwen and for Gemma.
+SEALED files (sha256):
+  0e7648d12df4788671f28b9186750533f0828627088699ddb766a59167a17991  main/confirm/confirm_gemma_r1/SEALED/claims_results.jsonl
+  24c03ac150dc3e1d51ac6616ef82e470ac4f75954be307bc1180f76bdece9cc1  main/confirm/confirm_gemma_r1/SEALED/families_verdicts.json
+  1a730aabcf59ba9015ee3b09590770442e4092db0af7529acf44892129720757  main/confirm/confirm_gemma_r1/SEALED/power.jsonl
+  5962cc573f2841700c8d573bf5b2ff1e25b3c047c6536a7d8c2880fa51b12154  main/confirm/confirm_gemma_r1/SEALED/stage_log.json
+  863577874bcbf45f06eef07779f43f4d5ebaeaf203abbca248ccd1c98405bb26  main/confirm/confirm_gemma_r2/SEALED/analysis.txt
+  43d8b819b54c6aaf773d3f0a830e52835a560c2fb45308536836903f9c4a4a5c  main/confirm/confirm_gemma_r2/SEALED/claims_results.jsonl
+  8d3bff06779a0ab3c8910b4bdbc14065349623d5f5c530df92e03c2da4d48662  main/confirm/confirm_gemma_r2/SEALED/f4.json
+  24c03ac150dc3e1d51ac6616ef82e470ac4f75954be307bc1180f76bdece9cc1  main/confirm/confirm_gemma_r2/SEALED/families_verdicts.json
+  53b29875f360d0124c36b3a2eebe4550258081e39a2bf6e4392c16f5cd3127b6  main/confirm/confirm_gemma_r2/SEALED/power.jsonl
+  aad193c354f14f47db63d9762605aaa9fe8dba4aa8ab5fd1f194c192d2f1c83b  main/confirm/confirm_gemma_r2/SEALED/stage_log.json
+  962a06e296a973023c0ec9ca8db821a9dc30c49ac795384a8b48347588e5d24c  main/confirm/confirm_gemma_r2_adjusted/SEALED/claims_results.jsonl
+  b349dca02cb8c376a9130b2e625b5a48f394d6a6917e880039a1ee8d446085f7  main/confirm/confirm_gemma_r2_adjusted/SEALED/families_verdicts.json
+  ca446464e49053dd43977b6ee6ada27be9d9e9627f648f63f922e9e1be3ed6ae  main/confirm/confirm_gemma_r2_adjusted/SEALED/power.jsonl
+  7824da2b7e4f705a7ef28b76d9b3cf44fb29337787791e95b5ec7812f8f1a7c0  main/confirm/confirm_gemma_r2_adjusted/SEALED/stage_log.json
+  3b9f2736cb34bc97a21ead6348e32f018f0cfc35b24c49e712a0b62fc6df607c  main/confirm/confirm_gemma_r2_modelbased/SEALED/claims_results.jsonl
+  420419f494255e086c86f3898264fb5fa463d4416c788aad52c9c59be2501001  main/confirm/confirm_gemma_r2_modelbased/SEALED/families_verdicts.json
+  4258b11532c304f0f2dab1e9def3a69b7a47fd21b406aca1a21cf1aed59fd395  main/confirm/confirm_gemma_r2_modelbased/SEALED/power.jsonl
+  3f4015b44d4d789ac698cf74da9dbfa989b825c168ee7e30dd6590a7bedcc458  main/confirm/confirm_gemma_r2_modelbased/SEALED/stage_log.json
+  8e2fdca0660085e71ed9610979f932cf004095f9fa69d09b9b7ab4b5ff8b1682  main/confirm/confirm_gemma_r2_proxy/SEALED/claims_results.jsonl
+  5fbd642ed0a5cef0e37b2c7f887a69e2eebe6097913426c0d775b1c459a9ad48  main/confirm/confirm_gemma_r2_proxy/SEALED/families_verdicts.json
+  05df4dea0e12b438bf956eae71ea6f8aaf76966bd9d1d0e7a8d8fd55d3a823ed  main/confirm/confirm_gemma_r2_proxy/SEALED/power.jsonl
+  7e16d7a22f6fe7def64efc520d039778bb5091f405f7ba798cde5930204f1c6c  main/confirm/confirm_gemma_r2_proxy/SEALED/stage_log.json
+  8c6398f6b5be5d3378c6745768dfa1848f63510545c49623f18c29cf178203f0  main/confirm/confirm_q38_r1/SEALED/claims_results.jsonl
+  a09d877318e87b9d07c44f42d390d4e2a1533347b047b8e294519e07109d3c3d  main/confirm/confirm_q38_r1/SEALED/families_verdicts.json
+  8a03e1e3a167c04421a55d2c7f83d0abe7f6fe3e9e26746807b6df6f46fc24f2  main/confirm/confirm_q38_r1/SEALED/power.jsonl
+  4f7919e0c4e463fe0c6e093105477d84398c9e077d9028f4277b177f4be1fed1  main/confirm/confirm_q38_r1/SEALED/stage_log.json
+  824e71555f1fa9ab0feca9cdfdb1fcc421c893fba8afce72f31352587bef1267  main/confirm/confirm_q38_r2/SEALED/analysis.txt
+  2e3ccda2112c70f9522fc963aa5ed9078f33d6f738edb56e049062917411631c  main/confirm/confirm_q38_r2/SEALED/claims_results.jsonl
+  1d4d838466426e376f30d82e503a14cb7990143183acc89abf711ebdeac7d5c3  main/confirm/confirm_q38_r2/SEALED/f4.json
+  a09d877318e87b9d07c44f42d390d4e2a1533347b047b8e294519e07109d3c3d  main/confirm/confirm_q38_r2/SEALED/families_verdicts.json
+  5c0a6939cc2d68f337f8599a8c90a001899b00ab3e4ac2fda31e1070f312e734  main/confirm/confirm_q38_r2/SEALED/power.jsonl
+  ab200d502321ef487a6f3abba35654606235481ab9a7f448d9ab6cc2f3f63633  main/confirm/confirm_q38_r2/SEALED/stage_log.json
+  39dca307357868ec76e75c0c883f7e71fe9b57b4fe5bfdda4ea94516e63ae2c6  main/confirm/confirm_q38_r2_adjusted/SEALED/claims_results.jsonl
+  183ed9ef224e4f413812e620b5f082349b6b99c243f821c91d527018db3aa25b  main/confirm/confirm_q38_r2_adjusted/SEALED/families_verdicts.json
+  7eef4a612eb9a6e69eabc74cfb267fae8d51068a85b584b37a11f61b9cbcf59e  main/confirm/confirm_q38_r2_adjusted/SEALED/power.jsonl
+  53e80232862ea19ba50b209852f0956cc061b3679b76601467b18dc4ebacfb5f  main/confirm/confirm_q38_r2_adjusted/SEALED/stage_log.json
+  a7e26748fd76c9d6f0d215978e49af6adfa5e714159e8e1a1f14c9d542fdf362  main/confirm/confirm_q38_r2_modelbased/SEALED/claims_results.jsonl
+  c6624ff0560670062b6b8245ca73c770b80215e67bcd6b6791297a3aacfb4735  main/confirm/confirm_q38_r2_modelbased/SEALED/families_verdicts.json
+  763e6365e22b228a13dbe44e9449dc4b6e2f1b030d9a40667ac1247169695bcb  main/confirm/confirm_q38_r2_modelbased/SEALED/power.jsonl
+  0246294bd6e83816cf3378e4cb66c090c03f925e007ae8ff8a05004a40989bd5  main/confirm/confirm_q38_r2_modelbased/SEALED/stage_log.json
+  aea8b66514aa3409dc2e5738238a62e8d96971833370c794cd6953fdcb773e4a  main/confirm/confirm_q38_r2_proxy/SEALED/claims_results.jsonl
+  88288087124a4e04d879f95e277741319f89524b70afc7bae41d38ae9739ff7b  main/confirm/confirm_q38_r2_proxy/SEALED/families_verdicts.json
+  2bacbe8855b99b5284c8fd3972272010afac120d86195f237db81b47254b90db  main/confirm/confirm_q38_r2_proxy/SEALED/power.jsonl
+  5565483f26fba19fd96f978ff3a270b9c9efb5c3b8055389fe3afb5aef8b1bbe  main/confirm/confirm_q38_r2_proxy/SEALED/stage_log.json
+  3eb84e886642fccfcdc59ea143ed4354e66b57200bb3000c4eedf7fd92d289e8  main/confirm/confirm_relay_r1/SEALED/claims_results.jsonl
+  8aede996a213f170d00a59e36b56bc10f7b338da2db1572c240877667446f8f9  main/confirm/confirm_relay_r1/SEALED/families_verdicts.json
+  8be5b8142fc67bdfa2a3a2fd13e9d64582d25ca33abbbfa297777e067cdb210f  main/confirm/confirm_relay_r1/SEALED/power.jsonl
+  8e661c49d972d6d0ec157ce10124061f3e4aa5796c0bec735d9ec406ae8251ec  main/confirm/confirm_relay_r1/SEALED/stage_log.json
+  fabe7b494cb30f9f7e6965e772f3ddb14627c62bdd8b8934a1cd29294e8866fe  main/confirm/confirm_relay_r2/SEALED/analysis.txt
+  19e07985069acb7b1be055a90e8b800fd2462938ff0644d8c66aae3bca4acee6  main/confirm/confirm_relay_r2/SEALED/claims_results.jsonl
+  3920ec564ce8d249a58c39971992ca0aa64d5c1b87ff415533ecce724bd79966  main/confirm/confirm_relay_r2/SEALED/f4.json
+  b68693c0b2334a47c9fa2d1f9371bf2fa48d2ae3ce4f1c9e1e2efe0f7263c16c  main/confirm/confirm_relay_r2/SEALED/families_verdicts.json
+  85130bb727c1176dfd6f4ca37fabb1e1e710f66fe51ce7c696d067a6a30ed68f  main/confirm/confirm_relay_r2/SEALED/power.jsonl
+  6eb32c555f5d472e104f6d5e85bb5592fda7649da97ce45a0c531a40357a5f76  main/confirm/confirm_relay_r2/SEALED/stage_log.json
+  212cc21807fee2c8aaafa62ea44bfed07e865798192a0f9633347d182afa9eb1  main/confirm/confirm_relay_r2_adjusted/SEALED/claims_results.jsonl
+  522ad96d7fd596daaa8650793227de78f170067f5961c35a05c33d969bacf9c9  main/confirm/confirm_relay_r2_adjusted/SEALED/families_verdicts.json
+  5599da645900f9be5fc9ac9a8c26b2d3443d2355d3b9345fcac30e1ccddc0147  main/confirm/confirm_relay_r2_adjusted/SEALED/power.jsonl
+  f0a9597a1db5d26116d0880cbc0013a3ad56cc1e2a76784ec6dc08788d8c7926  main/confirm/confirm_relay_r2_adjusted/SEALED/stage_log.json
+  a08f623e6c19325ca42a799796dbe447478afd9fb67fc50704c9ec46c0633ae5  main/confirm/confirm_relay_r2_modelbased/SEALED/claims_results.jsonl
+  8fdc941dfdf5d2e028a673711b69d69a71ab9d86c0a4a6e347dfd584c866cce6  main/confirm/confirm_relay_r2_modelbased/SEALED/families_verdicts.json
+  68f310371ddff7d216279c2841b69430323253f3e6e1b4df3e9449d294e4e05f  main/confirm/confirm_relay_r2_modelbased/SEALED/power.jsonl
+  d1031d3251db9a95f6dad31d76de0e32ba324a086b7246f2ce93e77e615e5a02  main/confirm/confirm_relay_r2_modelbased/SEALED/stage_log.json
+  8e65b8a245d7403aa686f48247376dc995b12675d870faa93f7355288714b741  main/confirm/confirm_relay_r2_proxy/SEALED/claims_results.jsonl
+  fcd81f3763340ae994d523c9d982591231608ebae1ef7b9b0a54529e707efe63  main/confirm/confirm_relay_r2_proxy/SEALED/families_verdicts.json
+  e09c63a1685cdff599eb7b24d2d2a89d5b1606cb13c21d34deb51b2429e74bdc  main/confirm/confirm_relay_r2_proxy/SEALED/power.jsonl
+  2ca1f630839bf5cd7c24e4b7600e06eba110b7e7fe716261946e651b26760b9d  main/confirm/confirm_relay_r2_proxy/SEALED/stage_log.json

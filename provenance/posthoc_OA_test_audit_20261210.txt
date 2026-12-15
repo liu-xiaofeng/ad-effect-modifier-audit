@@ -1,0 +1,87 @@
+POST HOC PLAN OA: human audit of the tests compiled under the four single-model annotations, sampled by how many of
+the annotations compiled them.
+STATUS: APPROVED (2026-12-10). The author asked whether a further human annotation would strengthen the paper; the
+answer recommended adjudicating the tests on which the models disagree, and the author agreed and named the
+annotators. Written and hashed before the sample was drawn, before
+the kit existed and before any rating.
+
+Question. The four single-model annotations (Claude Opus 5.5, Qwen3.8, Gemma 4, Qwen4) share 55 of the 574 tests they
+compile (plan RO); only the 281 paired tests of the ensemble annotation were audited by people (plan MA).
+ (a) Are tests compiled under fewer annotations less often tests of their claims, as judged by people blind to the
+     results, to the model and to the number of annotations that compiled the test?
+ (b) What share of each single-model annotation's tests is a test of its claim (strict or related)?
+ (c) Within each annotation's tests that are judged to test their claim, how many modifications replicated and how
+     many paired main effects were detected?
+
+Seen before this plan. All results of plans PH to RV, including the consensus audit of the ensemble's tests (plan
+MA). Frame sizes, counted from the membership of the paired families and the claim records only (no verdict, e-value,
+estimate or audit judgment was read; scratch script frame_count.py): union 574 tests; compiled under 1, 2, 3 and 4
+annotations: 313, 116, 90, 55; compiled under one annotation only: Claude Opus 5.5 101, Qwen3.8 59, Gemma 4 94,
+Qwen4 59; 314 abstracts; 232 of the 574 tests have the key of an ensemble test (already audited under plan MA).
+
+1. Units and frame. A test is the key of plan RO (PubMed identifier, compiled R2 and ME readings, excluded source
+   cohorts) over the paired claims (in both F-R2 and F-ME) of the four annotations (runs as in
+   scripts/posthoc/ro_overlap.py). For each test, k = the number of the four annotations that compiled it.
+
+2. Sample. Stratified random sample without replacement, numpy default_rng(20261210), strata drawn in this order on
+   the sorted test keys: k = 1 compiled under Claude Opus 5.5 only (18), Qwen3.8 only (18), Gemma 4 only (18),
+   Qwen4 only (18); k = 2 (30); k = 3 (24); k = 4 (24). Total 150. Tests already audited under plan MA are not
+   excluded; they give the agreement between the two pairs of raters (analysis O4).
+
+3. Kit (forms/test_audit_v2/, built by scripts/audit/build_test_audit_v2_kit.py). Abstracts with ids G001...,
+   in a random order (same generator), the sampled tests listed below each abstract, four batches. Each test is
+   displayed exactly as in kit v1.1 (the rendering functions of scripts/audit/build_mapping_audit_kit.py are executed
+   unchanged); for a test compiled under several annotations, the sentence pointer is the union of their pointers
+   and the own-cohort line uses the first record in the order Claude Opus 5.5, Qwen3.8, Gemma 4, Qwen4. Rating sheet
+   with the items Q1 to Q10 and note of kit v1.1, same codes. The guide is GUIDE_mapping_audit_v1.md (v1.1) with only
+   the counts, file names and batch numbers changed; the build log records the diff. The kit shows no result of any
+   kind, no model name, no k, no claim id and no PubMed identifier (guard as in v1.1, extended to model names). The
+   key (audit id -> test key, k, annotations, claim ids) is kept in forms/test_audit_v2_internal/ and never sent.
+
+4. Raters. F.Z. and X.Y., independently, with the guide, using only the abstract text,
+   without AI tools, without discussing individual tests before handing in. Each signs a statement that includes:
+   before this audit they had not seen the result (verdict, e-value or estimate) of any individual claim or test of
+   the study. A rater who cannot sign that line is replaced before starting, and the replacement is recorded here as
+   an amendment. Neither took part in plan MA.
+
+5. Completeness. scripts/audit/check_mapping_sheet.py, unchanged, on each returned sheet. Missing or invalid entries
+   go back to the rater before any agreement is computed; corrections are logged.
+
+6. Adjudication. X.L. adjudicates every test on which the raters differ in Q9 or in Q1, seeing the
+   abstract, the test, both sets of answers and notes, and still blind to the results, the model and k; X.L. gives
+   Q9 and Q10 and signs a statement. Where the raters agree, their common answers are the consensus. X.L. had seen
+   aggregate results of the study (recorded in the authors' internal notes); sensitivity analyses S1 and S2 do without
+   the adjudication.
+
+7. Analyses (consensus Q9 unless stated; cluster bootstrap over abstracts, 2,000 resamples, seed 20261121; plain
+   Python with the functions of scripts/analyze_main_A1.py where they apply).
+   O1 (question a, primary). Shares of strict, related and not_a_test by k (1, 2, 3, 4), with 95% CIs; difference
+      in the share judged strict or related between k = 1 and k = 4, with 95% CI.
+   O2 (question b). For each annotation, the weighted shares of its tests judged strict, related and not_a_test:
+      each sampled test it compiled is weighted by stratum size / stratum sample size (ratio estimator; stratified
+      cluster bootstrap for the CI). The ensemble's shares from plan MA are given alongside.
+   O3 (question c). For each annotation, among its sampled tests judged strict or related: modifications replicated
+      and paired main effects detected in its own sealed families (as in plans RO and RV; no e-BH is re-run), as
+      counts and as weighted rates.
+   O4. Agreement before adjudication: Cohen's kappa for Q9 (three levels) and percent agreement per item, F.Z. vs
+      X.Y.; consensus vs the plan MA consensus on the tests that have the key of an ensemble test (kappa and percent
+      agreement).
+   O5. Q10 reason codes by k, including the share with no claim in the abstract (Q1 = no).
+   O6 (records only, no human input). For each sampled test with k < 4 and each annotation that did not compile it:
+      whether that annotation compiled another paired test from the same abstract in the same modifier family, paired
+      tests from the abstract in other families only, or no paired test from the abstract; cross-tabulated with the
+      consensus Q1.
+   S1, S2. O1 to O3 with the ratings of F.Z. alone and of X.Y. alone instead of the consensus.
+
+8. Reading (fixed now; descriptive, no criterion changes any number of the paper). If the share judged strict or
+   related among k = 1 tests is below that among k = 4 tests with the 95% CI of the difference excluding 0, the paper
+   says that tests compiled under one model only were less often tests of their claims and gives the share with no
+   claim in the abstract; otherwise it says that the share was similar whatever the number of models. Question (c)
+   is described as holding for an annotation if fewer modifications replicated than main effects were detected
+   among its tests judged strict or related.
+
+9. Reporting. Whatever the result: one sentence in the Results (models), one in the Methods, a subsection of
+   Supplementary Note 4 and a Supplementary Table; the author contributions for F.Z., X.Y. and X.L. are changed only
+   with the author's wording. If the sheets are not back before submission, the paper is submitted without this plan
+   and the result is kept for the revision. The authors' internal notes record the result in every case.
+Output: results/posthoc/OA/.

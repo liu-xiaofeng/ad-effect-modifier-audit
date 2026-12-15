@@ -1,0 +1,128 @@
+{
+ "testable_under_rules": 234,
+ "rule_ALL_with_unchanged_chunks": 92,
+ "of_these_same_verdict_as_sealed": 92,
+ "of_these_same_or_sealed_replicated": 92,
+ "by_family": {
+  "age": {
+   "paired": 15,
+   "testable": 13,
+   "replicated": 0,
+   "bounded_small": 7,
+   "inconclusive": 6
+  },
+  "amyloid": {
+   "paired": 75,
+   "testable": 60,
+   "replicated": 0,
+   "bounded_small": 9,
+   "inconclusive": 51
+  },
+  "apoe4": {
+   "paired": 43,
+   "testable": 34,
+   "replicated": 0,
+   "bounded_small": 9,
+   "inconclusive": 25
+  },
+  "clinical_stage": {
+   "paired": 50,
+   "testable": 39,
+   "replicated": 0,
+   "bounded_small": 1,
+   "inconclusive": 38
+  },
+  "education_reserve": {
+   "paired": 18,
+   "testable": 17,
+   "replicated": 0,
+   "bounded_small": 10,
+   "inconclusive": 7
+  },
+  "race_ethnicity": {
+   "paired": 13,
+   "testable": 12,
+   "replicated": 0,
+   "bounded_small": 0,
+   "inconclusive": 12
+  },
+  "sex": {
+   "paired": 67,
+   "testable": 59,
+   "replicated": 0,
+   "bounded_small": 20,
+   "inconclusive": 39
+  }
+ },
+ "by_family_strict_or_related": {
+  "age": {
+   "paired": 13,
+   "testable": 13,
+   "replicated": 0,
+   "bounded_small": 7,
+   "inconclusive": 6
+  },
+  "amyloid": {
+   "paired": 45,
+   "testable": 38,
+   "replicated": 0,
+   "bounded_small": 7,
+   "inconclusive": 31
+  },
+  "apoe4": {
+   "paired": 33,
+   "testable": 25,
+   "replicated": 0,
+   "bounded_small": 7,
+   "inconclusive": 18
+  },
+  "clinical_stage": {
+   "paired": 26,
+   "testable": 18,
+   "replicated": 0,
+   "bounded_small": 1,
+   "inconclusive": 17
+  },
+  "education_reserve": {
+   "paired": 13,
+   "testable": 13,
+   "replicated": 0,
+   "bounded_small": 8,
+   "inconclusive": 5
+  },
+  "race_ethnicity": {
+   "paired": 10,
+   "testable": 10,
+   "replicated": 0,
+   "bounded_small": 0,
+   "inconclusive": 10
+  },
+  "sex": {
+   "paired": 45,
+   "testable": 41,
+   "replicated": 0,
+   "bounded_small": 14,
+   "inconclusive": 27
+  }
+ },
+ "same_claims": {
+  "sex": {
+   "n": 41,
+   "sealed_bounded_small": 25,
+   "bounded_small_under_rules": 14,
+   "of_these_rule_ALL": 6,
+   "bounded_before_not_after": 11,
+   "papers_of_these": 6,
+   "sealed_bounded_small_not_testable": 0
+  },
+  "clinical_stage": {
+   "n": 18,
+   "sealed_bounded_small": 1,
+   "bounded_small_under_rules": 1,
+   "of_these_rule_ALL": 1,
+   "bounded_before_not_after": 0,
+   "papers_of_these": 0,
+   "sealed_bounded_small_not_testable": 2
+  }
+ }
+}

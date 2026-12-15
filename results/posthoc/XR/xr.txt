@@ -1,0 +1,15 @@
+POST HOC XR - external rater vs authors' consensus: 80 tests, 73 abstracts, frames {'MA': 40, 'OA': 40}; kit cells changed by the rater 0
+
+X1 Q9 all                        n  80  agree 0.938 (0.88 to 0.99)  kappa 0.88 (0.78 to 0.98)  rater {'related': 37, 'not_a_test': 38, 'strict': 5}  consensus {'related': 40, 'not_a_test': 38, 'strict': 2}
+X2 SR all                        n  80  agree 0.975 (0.94 to 1.00)  kappa 0.95 (0.87 to 1.00)  rater {'strict_or_related': 42, 'not_a_test': 38}  consensus {'strict_or_related': 42, 'not_a_test': 38}
+Q9 cross rater|consensus all     {'not_a_test|not_a_test': 37, 'not_a_test|related': 1, 'related|not_a_test': 1, 'related|related': 36, 'strict|related': 3, 'strict|strict': 2}
+X4 all                           strict or related: rater 42/80, consensus 42/80; difference +0.000 (-0.04 to 0.04)
+X1 Q9 frame A (plan MA)          n  40  agree 0.925 (0.83 to 1.00)  kappa 0.84 (0.62 to 1.00)  rater {'related': 26, 'not_a_test': 10, 'strict': 4}  consensus {'related': 29, 'not_a_test': 9, 'strict': 2}
+X2 SR frame A (plan MA)          n  40  agree 0.975 (0.92 to 1.00)  kappa 0.93 (0.73 to 1.00)  rater {'strict_or_related': 30, 'not_a_test': 10}  consensus {'strict_or_related': 31, 'not_a_test': 9}
+Q9 cross rater|consensus frame A (plan MA) {'not_a_test|not_a_test': 9, 'not_a_test|related': 1, 'related|related': 26, 'strict|related': 2, 'strict|strict': 2}
+X4 frame A (plan MA)             strict or related: rater 30/40, consensus 31/40; difference -0.025 (-0.08 to 0.00)
+X1 Q9 frame B (plan OA)          n  40  agree 0.950 (0.87 to 1.00)  kappa 0.88 (0.70 to 1.00)  rater {'not_a_test': 28, 'related': 11, 'strict': 1}  consensus {'not_a_test': 29, 'related': 11}
+X2 SR frame B (plan OA)          n  40  agree 0.975 (0.92 to 1.00)  kappa 0.94 (0.79 to 1.00)  rater {'not_a_test': 28, 'strict_or_related': 12}  consensus {'not_a_test': 29, 'strict_or_related': 11}
+Q9 cross rater|consensus frame B (plan OA) {'not_a_test|not_a_test': 28, 'related|not_a_test': 1, 'related|related': 10, 'strict|related': 1}
+X4 frame B (plan OA)             strict or related: rater 12/40, consensus 11/40; difference +0.025 (0.00 to 0.08)
+X5 Q1 frame B                    n  40  agree 0.900 (0.80 to 0.97)  kappa 0.72 (0.42 to 0.94)  rater {'yes': 33, 'no': 7}  consensus {'yes': 29, 'no': 11}

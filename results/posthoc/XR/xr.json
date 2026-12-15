@@ -1,0 +1,227 @@
+{
+ "n_tests": 80,
+ "n_abstracts": 73,
+ "kit_cells_changed": 0,
+ "frames": {
+  "MA": 40,
+  "OA": 40
+ },
+ "X1 Q9 all": {
+  "n": 80,
+  "agree": 0.9375,
+  "agree_ci": [
+   0.8795180722891566,
+   0.9873457278481013
+  ],
+  "kappa": 0.8845931909982689,
+  "kappa_ci": [
+   0.7821919938926779,
+   0.9755402778338715
+  ],
+  "rater": {
+   "related": 37,
+   "not_a_test": 38,
+   "strict": 5
+  },
+  "consensus": {
+   "related": 40,
+   "not_a_test": 38,
+   "strict": 2
+  }
+ },
+ "X2 SR all": {
+  "n": 80,
+  "agree": 0.975,
+  "agree_ci": [
+   0.9358974358974359,
+   1.0
+  ],
+  "kappa": 0.949874686716792,
+  "kappa_ci": [
+   0.8702392989551735,
+   1.0
+  ],
+  "rater": {
+   "strict_or_related": 42,
+   "not_a_test": 38
+  },
+  "consensus": {
+   "strict_or_related": 42,
+   "not_a_test": 38
+  }
+ },
+ "Q9 cross rater|consensus all": {
+  "not_a_test|not_a_test": 37,
+  "not_a_test|related": 1,
+  "related|not_a_test": 1,
+  "related|related": 36,
+  "strict|related": 3,
+  "strict|strict": 2
+ },
+ "X4 all": {
+  "rater": [
+   42,
+   80
+  ],
+  "consensus": [
+   42,
+   80
+  ],
+  "diff": 0.0,
+  "diff_ci": [
+   -0.03751186708860768,
+   0.03703703703703709
+  ]
+ },
+ "X1 Q9 frame A (plan MA)": {
+  "n": 40,
+  "agree": 0.925,
+  "agree_ci": [
+   0.8292682926829268,
+   1.0
+  ],
+  "kappa": 0.8395721925133691,
+  "kappa_ci": [
+   0.6176099227569816,
+   1.0
+  ],
+  "rater": {
+   "related": 26,
+   "not_a_test": 10,
+   "strict": 4
+  },
+  "consensus": {
+   "related": 29,
+   "not_a_test": 9,
+   "strict": 2
+  }
+ },
+ "X2 SR frame A (plan MA)": {
+  "n": 40,
+  "agree": 0.975,
+  "agree_ci": [
+   0.9210526315789473,
+   1.0
+  ],
+  "kappa": 0.9310344827586207,
+  "kappa_ci": [
+   0.7284768211920531,
+   1.0
+  ],
+  "rater": {
+   "strict_or_related": 30,
+   "not_a_test": 10
+  },
+  "consensus": {
+   "strict_or_related": 31,
+   "not_a_test": 9
+  }
+ },
+ "Q9 cross rater|consensus frame A (plan MA)": {
+  "not_a_test|not_a_test": 9,
+  "not_a_test|related": 1,
+  "related|related": 26,
+  "strict|related": 2,
+  "strict|strict": 2
+ },
+ "X4 frame A (plan MA)": {
+  "rater": [
+   30,
+   40
+  ],
+  "consensus": [
+   31,
+   40
+  ],
+  "diff": -0.025000000000000022,
+  "diff_ci": [
+   -0.07894736842105265,
+   0.0
+  ]
+ },
+ "X1 Q9 frame B (plan OA)": {
+  "n": 40,
+  "agree": 0.95,
+  "agree_ci": [
+   0.8749198717948719,
+   1.0
+  ],
+  "kappa": 0.8800599700149924,
+  "kappa_ci": [
+   0.6955387530940593,
+   1.0
+  ],
+  "rater": {
+   "not_a_test": 28,
+   "related": 11,
+   "strict": 1
+  },
+  "consensus": {
+   "not_a_test": 29,
+   "related": 11
+  }
+ },
+ "X2 SR frame B (plan OA)": {
+  "n": 40,
+  "agree": 0.975,
+  "agree_ci": [
+   0.9230769230769231,
+   1.0
+  ],
+  "kappa": 0.9390243902439024,
+  "kappa_ci": [
+   0.7945205479452055,
+   1.0
+  ],
+  "rater": {
+   "not_a_test": 28,
+   "strict_or_related": 12
+  },
+  "consensus": {
+   "not_a_test": 29,
+   "strict_or_related": 11
+  }
+ },
+ "Q9 cross rater|consensus frame B (plan OA)": {
+  "not_a_test|not_a_test": 28,
+  "related|not_a_test": 1,
+  "related|related": 10,
+  "strict|related": 1
+ },
+ "X4 frame B (plan OA)": {
+  "rater": [
+   12,
+   40
+  ],
+  "consensus": [
+   11,
+   40
+  ],
+  "diff": 0.024999999999999967,
+  "diff_ci": [
+   0.0,
+   0.07692307692307693
+  ]
+ },
+ "X5 Q1 frame B": {
+  "n": 40,
+  "agree": 0.9,
+  "agree_ci": [
+   0.8048780487804879,
+   0.975
+  ],
+  "kappa": 0.717314487632509,
+  "kappa_ci": [
+   0.42099928876244674,
+   0.9390781922525104
+  ],
+  "rater": {
+   "yes": 33,
+   "no": 7
+  },
+  "consensus": {
+   "yes": 29,
+   "no": 11
+  }
+ }
+}

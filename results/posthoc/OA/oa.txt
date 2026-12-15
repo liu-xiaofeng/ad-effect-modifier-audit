@@ -1,0 +1,135 @@
+POST HOC OA - human audit of the tests compiled under the four single-model annotations
+plan posthoc_OA_test_audit_20261210.txt (sha256 3508e571...), amendments OA-A1, OA-A2; aggregates only
+
+sample 150 tests, 126 abstracts; strata {'k1_claude': 18, 'k1_q38': 18, 'k1_gemma': 18, 'k1_q4': 18, 'k2': 30, 'k3': 24, 'k4': 24} of frame {'k1_claude': 101, 'k1_q38': 59, 'k1_gemma': 94, 'k1_q4': 59, 'k2': 116, 'k3': 90, 'k4': 55}
+consensus: {'agreed': 131, 'adjudicated': 19}; Q9 {'not_a_test': 77, 'strict': 9, 'related': 64}; Q1 {'yes': 121, 'no': 29}
+
+O1 consensus: shares by k (cluster bootstrap over abstracts)
+  k=1: n 72 (66 abstracts); strict 4 = 0.056 [0.000, 0.130]; related 22 = 0.306 [0.200, 0.417]; not_a_test 46 = 0.639 [0.514, 0.754]; valid 26 = 0.361 [0.246, 0.486]
+  k=2: n 30 (28 abstracts); strict 1 = 0.033 [0.000, 0.103]; related 12 = 0.400 [0.241, 0.586]; not_a_test 17 = 0.567 [0.379, 0.733]; valid 13 = 0.433 [0.267, 0.621]
+  k=3: n 24 (24 abstracts); strict 3 = 0.125 [0.000, 0.250]; related 13 = 0.542 [0.333, 0.750]; not_a_test 8 = 0.333 [0.125, 0.500]; valid 16 = 0.667 [0.500, 0.875]
+  k=4: n 24 (23 abstracts); strict 1 = 0.042 [0.000, 0.115]; related 17 = 0.708 [0.536, 0.875]; not_a_test 6 = 0.250 [0.083, 0.435]; valid 18 = 0.750 [0.565, 0.917]
+  strict or related, k=1 minus k=4: -0.389 [-0.604, -0.154]
+
+O2 consensus: weighted shares per annotation (ratio estimator, stratified cluster bootstrap)
+  Claude Opus 5.5  sampled 71 (tests estimated 266, actual 253); strict 0.072 [0.016, 0.137]; related 0.388 [0.291, 0.492]; not_a_test 0.540 [0.438, 0.643]; valid 0.460 [0.357, 0.562]
+  Qwen3.8          sampled 81 (tests estimated 262, actual 263); strict 0.090 [0.025, 0.162]; related 0.525 [0.414, 0.636]; not_a_test 0.385 [0.272, 0.498]; valid 0.615 [0.502, 0.728]
+  Gemma 4          sampled 73 (tests estimated 267, actual 269); strict 0.037 [0.000, 0.086]; related 0.454 [0.336, 0.578]; not_a_test 0.509 [0.382, 0.629]; valid 0.491 [0.371, 0.618]
+  Qwen4            sampled 75 (tests estimated 240, actual 250); strict 0.057 [0.014, 0.114]; related 0.514 [0.408, 0.625]; not_a_test 0.429 [0.322, 0.539]; valid 0.571 [0.461, 0.678]
+
+O3 consensus: own-family results among the annotation's sampled tests judged strict or related (and all sampled)
+  Claude Opus 5.5  valid n 38: replicated 0, detected 22; weighted replicated 0.000 [0.000, 0.000], detected 0.577 [0.414, 0.724], detected minus replicated +0.577 [0.414, 0.724]
+  Claude Opus 5.5  all   n 71: replicated 0, detected 37; weighted replicated 0.000 [0.000, 0.000], detected 0.497 [0.370, 0.620], detected minus replicated +0.497 [0.370, 0.620]
+                   question (c) holds (replicated < detected among strict or related): True
+  Qwen3.8          valid n 51: replicated 0, detected 29; weighted replicated 0.000 [0.000, 0.000], detected 0.556 [0.418, 0.697], detected minus replicated +0.556 [0.418, 0.697]
+  Qwen3.8          all   n 81: replicated 0, detected 45; weighted replicated 0.000 [0.000, 0.000], detected 0.549 [0.433, 0.658], detected minus replicated +0.549 [0.433, 0.658]
+                   question (c) holds (replicated < detected among strict or related): True
+  Gemma 4          valid n 39: replicated 0, detected 24; weighted replicated 0.000 [0.000, 0.000], detected 0.601 [0.445, 0.755], detected minus replicated +0.601 [0.445, 0.755]
+  Gemma 4          all   n 73: replicated 1, detected 43; weighted replicated 0.020 [0.000, 0.065], detected 0.586 [0.470, 0.702], detected minus replicated +0.567 [0.446, 0.687]
+                   question (c) holds (replicated < detected among strict or related): True
+  Qwen4            valid n 44: replicated 1, detected 26; weighted replicated 0.024 [0.000, 0.078], detected 0.573 [0.425, 0.717], detected minus replicated +0.549 [0.400, 0.696]
+  Qwen4            all   n 75: replicated 3, detected 41; weighted replicated 0.041 [0.000, 0.090], detected 0.532 [0.414, 0.643], detected minus replicated +0.491 [0.368, 0.611]
+                   question (c) holds (replicated < detected among strict or related): True
+
+  ensemble annotation, plan MA consensus (281 paired claims): strict 13/281 = 0.046 [0.025, 0.078]; related 172/281 = 0.612 [0.552, 0.669]; not_a_test 96/281 = 0.342 [0.286, 0.400]; strict or related 185/281 = 0.658 [0.600, 0.714]
+  ADDED, not in the plan: weighted share strict or related, whole k = 1 stratum (313 tests): 0.338 [0.226, 0.448]
+  ADDED, not in the plan: weighted share strict or related, all 574 tests: 0.448 [0.370, 0.525]
+
+O1 F.Z. alone (S1): shares by k (cluster bootstrap over abstracts)
+  k=1: n 72 (66 abstracts); strict 4 = 0.056 [0.000, 0.130]; related 21 = 0.292 [0.183, 0.403]; not_a_test 47 = 0.653 [0.529, 0.764]; valid 25 = 0.347 [0.236, 0.471]
+  k=2: n 30 (28 abstracts); strict 2 = 0.067 [0.000, 0.167]; related 12 = 0.400 [0.233, 0.586]; not_a_test 16 = 0.533 [0.345, 0.700]; valid 14 = 0.467 [0.300, 0.655]
+  k=3: n 24 (24 abstracts); strict 3 = 0.125 [0.000, 0.250]; related 14 = 0.583 [0.375, 0.792]; not_a_test 7 = 0.292 [0.125, 0.458]; valid 17 = 0.708 [0.542, 0.875]
+  k=4: n 24 (23 abstracts); strict 1 = 0.042 [0.000, 0.115]; related 17 = 0.708 [0.536, 0.875]; not_a_test 6 = 0.250 [0.083, 0.435]; valid 18 = 0.750 [0.565, 0.917]
+  strict or related, k=1 minus k=4: -0.403 [-0.617, -0.174]
+
+O2 F.Z. alone (S1): weighted shares per annotation (ratio estimator, stratified cluster bootstrap)
+  Claude Opus 5.5  sampled 71 (tests estimated 266, actual 253); strict 0.072 [0.016, 0.137]; related 0.402 [0.303, 0.501]; not_a_test 0.526 [0.428, 0.629]; valid 0.474 [0.371, 0.572]
+  Qwen3.8          sampled 81 (tests estimated 262, actual 263); strict 0.104 [0.036, 0.183]; related 0.539 [0.430, 0.648]; not_a_test 0.356 [0.249, 0.469]; valid 0.644 [0.531, 0.751]
+  Gemma 4          sampled 73 (tests estimated 267, actual 269); strict 0.037 [0.000, 0.086]; related 0.482 [0.363, 0.603]; not_a_test 0.481 [0.354, 0.602]; valid 0.519 [0.398, 0.646]
+  Qwen4            sampled 75 (tests estimated 240, actual 250); strict 0.073 [0.016, 0.136]; related 0.485 [0.378, 0.595]; not_a_test 0.443 [0.337, 0.552]; valid 0.557 [0.448, 0.663]
+
+O3 F.Z. alone (S1): own-family results among the annotation's sampled tests judged strict or related (and all sampled)
+  Claude Opus 5.5  valid n 39: replicated 0, detected 23; weighted replicated 0.000 [0.000, 0.000], detected 0.589 [0.431, 0.732], detected minus replicated +0.589 [0.431, 0.732]
+  Claude Opus 5.5  all   n 71: replicated 0, detected 37; weighted replicated 0.000 [0.000, 0.000], detected 0.497 [0.370, 0.620], detected minus replicated +0.497 [0.370, 0.620]
+                   question (c) holds (replicated < detected among strict or related): True
+  Qwen3.8          valid n 53: replicated 0, detected 30; weighted replicated 0.000 [0.000, 0.000], detected 0.554 [0.417, 0.694], detected minus replicated +0.554 [0.417, 0.694]
+  Qwen3.8          all   n 81: replicated 0, detected 45; weighted replicated 0.000 [0.000, 0.000], detected 0.549 [0.433, 0.658], detected minus replicated +0.549 [0.433, 0.658]
+                   question (c) holds (replicated < detected among strict or related): True
+  Gemma 4          valid n 41: replicated 0, detected 25; weighted replicated 0.000 [0.000, 0.000], detected 0.595 [0.444, 0.745], detected minus replicated +0.595 [0.444, 0.745]
+  Gemma 4          all   n 73: replicated 1, detected 43; weighted replicated 0.020 [0.000, 0.065], detected 0.586 [0.470, 0.702], detected minus replicated +0.567 [0.446, 0.687]
+                   question (c) holds (replicated < detected among strict or related): True
+  Qwen4            valid n 43: replicated 1, detected 25; weighted replicated 0.025 [0.000, 0.079], detected 0.562 [0.410, 0.710], detected minus replicated +0.538 [0.388, 0.687]
+  Qwen4            all   n 75: replicated 3, detected 41; weighted replicated 0.041 [0.000, 0.090], detected 0.532 [0.414, 0.643], detected minus replicated +0.491 [0.368, 0.611]
+                   question (c) holds (replicated < detected among strict or related): True
+
+O1 X.Y. alone (S2): shares by k (cluster bootstrap over abstracts)
+  k=1: n 72 (66 abstracts); strict 3 = 0.042 [0.000, 0.111]; related 25 = 0.347 [0.239, 0.471]; not_a_test 44 = 0.611 [0.486, 0.726]; valid 28 = 0.389 [0.274, 0.514]
+  k=2: n 30 (28 abstracts); strict 1 = 0.033 [0.000, 0.103]; related 12 = 0.400 [0.226, 0.586]; not_a_test 17 = 0.567 [0.367, 0.750]; valid 13 = 0.433 [0.250, 0.633]
+  k=3: n 24 (24 abstracts); strict 3 = 0.125 [0.000, 0.250]; related 14 = 0.583 [0.375, 0.792]; not_a_test 7 = 0.292 [0.125, 0.458]; valid 17 = 0.708 [0.542, 0.875]
+  k=4: n 24 (23 abstracts); strict 0 = 0.000 [0.000, 0.000]; related 19 = 0.792 [0.609, 0.957]; not_a_test 5 = 0.208 [0.043, 0.391]; valid 19 = 0.792 [0.609, 0.957]
+  strict or related, k=1 minus k=4: -0.403 [-0.605, -0.181]
+
+O2 X.Y. alone (S2): weighted shares per annotation (ratio estimator, stratified cluster bootstrap)
+  Claude Opus 5.5  sampled 71 (tests estimated 266, actual 253); strict 0.042 [0.000, 0.092]; related 0.441 [0.337, 0.548]; not_a_test 0.517 [0.415, 0.619]; valid 0.483 [0.381, 0.585]
+  Qwen3.8          sampled 81 (tests estimated 262, actual 263); strict 0.081 [0.015, 0.153]; related 0.567 [0.463, 0.679]; not_a_test 0.352 [0.246, 0.461]; valid 0.648 [0.539, 0.754]
+  Gemma 4          sampled 73 (tests estimated 267, actual 269); strict 0.029 [0.000, 0.075]; related 0.470 [0.352, 0.589]; not_a_test 0.501 [0.378, 0.623]; valid 0.499 [0.377, 0.622]
+  Qwen4            sampled 75 (tests estimated 240, actual 250); strict 0.047 [0.000, 0.102]; related 0.565 [0.451, 0.673]; not_a_test 0.388 [0.285, 0.497]; valid 0.612 [0.503, 0.715]
+
+O3 X.Y. alone (S2): own-family results among the annotation's sampled tests judged strict or related (and all sampled)
+  Claude Opus 5.5  valid n 40: replicated 0, detected 23; weighted replicated 0.000 [0.000, 0.000], detected 0.567 [0.412, 0.713], detected minus replicated +0.567 [0.412, 0.713]
+  Claude Opus 5.5  all   n 71: replicated 0, detected 37; weighted replicated 0.000 [0.000, 0.000], detected 0.497 [0.370, 0.620], detected minus replicated +0.497 [0.370, 0.620]
+                   question (c) holds (replicated < detected among strict or related): True
+  Qwen3.8          valid n 54: replicated 0, detected 30; weighted replicated 0.000 [0.000, 0.000], detected 0.538 [0.404, 0.675], detected minus replicated +0.538 [0.404, 0.675]
+  Qwen3.8          all   n 81: replicated 0, detected 45; weighted replicated 0.000 [0.000, 0.000], detected 0.549 [0.433, 0.658], detected minus replicated +0.549 [0.433, 0.658]
+                   question (c) holds (replicated < detected among strict or related): True
+  Gemma 4          valid n 40: replicated 0, detected 24; weighted replicated 0.000 [0.000, 0.000], detected 0.579 [0.430, 0.731], detected minus replicated +0.579 [0.430, 0.731]
+  Gemma 4          all   n 73: replicated 1, detected 43; weighted replicated 0.020 [0.000, 0.065], detected 0.586 [0.470, 0.702], detected minus replicated +0.567 [0.446, 0.687]
+                   question (c) holds (replicated < detected among strict or related): True
+  Qwen4            valid n 47: replicated 1, detected 27; weighted replicated 0.022 [0.000, 0.073], detected 0.550 [0.408, 0.699], detected minus replicated +0.528 [0.386, 0.668]
+  Qwen4            all   n 75: replicated 3, detected 41; weighted replicated 0.041 [0.000, 0.090], detected 0.532 [0.414, 0.643], detected minus replicated +0.491 [0.368, 0.611]
+                   question (c) holds (replicated < detected among strict or related): True
+
+O4 agreement before adjudication, F.Z. vs X.Y. (kappa CI: bootstrap over abstracts)
+  Q1 claim                   n 150 agree 0.940 kappa 0.79 [0.62, 0.91]
+  Q2 exposure                n 120 agree 0.992 kappa 0.98 [0.94, 1.00]
+  Q3 outcome                 n 120 agree 0.942 kappa 0.89 [0.81, 0.97]
+  Q4 modifier                n 120 agree 0.942 kappa 0.87 [0.75, 0.96]
+  Q5 X-Y direction           n 120 agree 0.942 kappa 0.85 [0.73, 0.95]
+  Q6 stronger in             n 120 agree 0.975 kappa 0.91 [0.79, 1.00]
+  Q7 population              n 120 agree 0.983 kappa 0.97 [0.93, 1.00]
+  Q8 own cohort in test      n 150 agree 0.887 kappa 0.16 [-0.02, 0.41]
+  Q9 OVERALL                 n 150 agree 0.920 kappa 0.85 [0.77, 0.93]
+  Q10 reasons (same set)     n 150 agree 0.760
+  Q9 cross-table (FZ|XY): {"not_a_test|not_a_test": 70, "not_a_test|related": 6, "related|not_a_test": 3, "related|related": 61, "strict|related": 3, "strict|strict": 7}
+  consensus vs plan-MA consensus: 68 sampled tests have an ensemble key (by k {3: 20, 4: 22, 2: 11, 1: 15}); 70 test-claim pairs; tests with several MA claims 2, of which MA claims differ 0; agree 0.900, kappa 0.81 [0.64, 0.95]; strict or related: OA 46, MA 47
+  cross-table (OA|MA): {"not_a_test|not_a_test": 21, "not_a_test|related": 3, "related|not_a_test": 2, "related|related": 38, "strict|related": 2, "strict|strict": 4}
+
+O5 Q10 reason codes by k (per rater, as plan MA; count of tests with the code) and consensus Q1 = no
+  k=1 n 72: Q1 = no 23/72 = 0.319 [0.214, 0.440]
+     FZ: region 11, measure 19, construct 4, time 3, coding 26, population 21, direction 17, no_claim 23, other 2
+     XY: region 13, measure 22, construct 7, time 3, coding 26, population 25, direction 23, no_claim 19, other 1
+     adjudicated tests 9; adjudicator codes {'region': 2, 'coding': 3, 'population': 2, 'direction': 2, 'no_claim': 5, 'other': 1}
+  k=2 n 30: Q1 = no 5/30 = 0.167 [0.056, 0.347]
+     FZ: region 7, measure 14, construct 3, time 3, coding 7, population 14, direction 12, no_claim 4, other 3
+     XY: region 6, measure 17, construct 3, time 1, coding 8, population 16, direction 14, no_claim 3, other 2
+     adjudicated tests 6; adjudicator codes {'measure': 2, 'time': 1, 'population': 2, 'direction': 1, 'no_claim': 3}
+  k=3 n 24: Q1 = no 1/24 = 0.042 [0.001, 0.211]
+     FZ: region 6, measure 7, construct 2, time 0, coding 10, population 10, direction 5, no_claim 1, other 1
+     XY: region 6, measure 4, construct 2, time 0, coding 12, population 10, direction 5, no_claim 1, other 1
+     adjudicated tests 2; adjudicator codes {'region': 1, 'coding': 1, 'population': 2}
+  k=4 n 24: Q1 = no 0/24 = 0.000 [0.000, 0.142]
+     FZ: region 7, measure 5, construct 0, time 4, coding 4, population 17, direction 7, no_claim 0, other 0
+     XY: region 6, measure 4, construct 1, time 3, coding 5, population 17, direction 7, no_claim 0, other 0
+     adjudicated tests 2; adjudicator codes {'population': 1}
+  all: Q1 = no 29/150 = 0.193 [0.133, 0.266]
+
+O6 records only: for each sampled test with k < 4 (126) and each annotation that did not compile it (300 pairs): another paired test from the same abstract in the same modifier family, in other families only, or none; by consensus Q1
+  pairs: {"same_family|Q1=yes": 86, "same_family|Q1=no": 15, "other_family_only|Q1=yes": 17, "other_family_only|Q1=no": 2, "none|Q1=yes": 117, "none|Q1=no": 63}
+  tests (closest category over the non-compiling annotations): {"same_family|Q1=yes": 51, "same_family|Q1=no": 10, "other_family_only|Q1=yes": 7, "other_family_only|Q1=no": 1, "none|Q1=yes": 39, "none|Q1=no": 18}
+
+READING (plan section 8)
+  (a) strict or related, k=1 0.361 vs k=4 0.750; difference -0.389 [-0.604, -0.154] -> tests compiled under one model only were less often tests of their claims; no claim in the abstract (Q1 = no) among k=1 tests: 23/72 = 0.319 [0.214, 0.440]
+  (c) Claude Opus 5.5  replicated 0 vs detected 22 of 38 -> holds
+  (c) Qwen3.8          replicated 0 vs detected 29 of 51 -> holds
+  (c) Gemma 4          replicated 0 vs detected 24 of 39 -> holds
+  (c) Qwen4            replicated 1 vs detected 26 of 44 -> holds

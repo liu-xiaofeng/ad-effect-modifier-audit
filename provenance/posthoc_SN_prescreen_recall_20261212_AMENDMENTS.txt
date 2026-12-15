@@ -1,0 +1,12 @@
+AMENDMENTS to plan SN (provenance/posthoc_SN_prescreen_recall_20261212.txt, sha 404bee9e...).
+
+SN-A1 (2026-12-13 14:20 - first written as 14:35, corrected on 2026-12-13 17:05 from the file time - after sn_analyze.py run 1 and the N6 run; before the phase-3 consensus exists, so before N3 is
+  computed). Diagnostic, recorded because it bears on how N1 is read: the 100 prescreen-positive abstracts of phase 1 were
+  drawn, as the plan required, from positives outside both human references, the plan OA audit and the pilot sample. Under
+  the ensemble annotation those 390 excluded abstracts are enriched for testable claims (121/390 = 0.310; the 126 plan-OA
+  abstracts 89/126, because plan OA sampled abstracts with compiled tests), so the eligible frame has a lower share
+  (141/2,177 = 0.065) than the whole corpus (262/2,567 = 0.102). The first N1 variant (p_pos from the 100 sampled positives)
+  therefore estimates the share of the eligible frame, not of the corpus, and understates the recall; the second variant
+  (p_pos from the ensemble over the whole corpus) is not affected by the exclusion. Change: N3 reports its recall with both
+  p_pos variants, as N1 does (the plan said only "recall recomputed with it"); the reading reports both variants and this
+  diagnostic. Nothing else changes; N1, N2, N4, N5 and N6 stand as computed.

@@ -1,0 +1,40 @@
+registry sha256 ok: 85410cc26f4e7fa9
+G5 RE-RUN OF RECORD (Amendment 3, D18 pooling)  D tables: /path/to/project/main/engine/fig3/data/D (7787 people)
+variance of OLS readings: HC3 (primary, D1); seed base 20261122; draws per world per chunk 2000
+eligible (template, chunk) pairs: 134  A 13, B 6, C 11, D 13, E 10, F 9, G 14, H 10, I 10, J 4, K 12, L 10, M 6, N 6
+max |fast - executor| (|b| and se of the standardised interaction, first 10 draws at +delta per chunk): 1.46e-13
+
+G5 (D18 pooling = sample-size weights; gate on these). Rate of 'no modification supported' (90% CI within +-delta) | recovered planted size (mean pooled b) | old inverse-variance weights on the same draws
+  A: +delta 0.0365  -delta 0.0440  | b at +delta 0.150, at -delta -0.150  | old weights 0.0435 / 0.0470 (b 0.152)
+  B: +delta 0.0390  -delta 0.0250  | b at +delta 0.149, at -delta -0.150  | old weights 0.0590 / 0.0425 (b 0.147)
+  C: +delta 0.0430  -delta 0.0565  | b at +delta 0.150, at -delta -0.149  | old weights 0.0320 / 0.0750 (b 0.156)
+  D: +delta 0.0430  -delta 0.0470  | b at +delta 0.150, at -delta -0.150  | old weights 0.0445 / 0.0515 (b 0.150)
+  E: +delta 0.0215  -delta 0.0260  | b at +delta 0.150, at -delta -0.150  | old weights 0.0325 / 0.0570 (b 0.153)
+  F: +delta 0.0425  -delta 0.0250  | b at +delta 0.405, at -delta -0.432  | old weights 0.0440 / 0.0460 (b 0.408)
+  G: +delta 0.0460  -delta 0.0320  | b at +delta 0.149, at -delta -0.150  | old weights 0.0555 / 0.0290 (b 0.149)
+  H: +delta 0.0275  -delta 0.0290  | b at +delta 0.149, at -delta -0.149  | old weights 0.0360 / 0.0360 (b 0.150)
+  I: +delta 0.0445  -delta 0.0460  | b at +delta 0.150, at -delta -0.149  | old weights 0.0480 / 0.0515 (b 0.150)
+  J: +delta 0.0165  -delta 0.0260  | b at +delta 0.149, at -delta -0.147  | old weights 0.0285 / 0.0495 (b 0.154)
+  K: +delta 0.0430  -delta 0.0630  | b at +delta 0.150, at -delta -0.149  | old weights 0.0440 / 0.0645 (b 0.153)
+  L: +delta 0.0345  -delta 0.0105  | b at +delta 0.150, at -delta -0.150  | old weights 0.0730 / 0.0385 (b 0.141)
+  M: +delta 0.0455  -delta 0.0475  | b at +delta 0.149, at -delta -0.149  | old weights 0.0585 / 0.0610 (b 0.149)
+  N: +delta 0.0380  -delta 0.0495  | b at +delta 0.150, at -delta -0.149  | old weights 0.0250 / 0.0885 (b 0.163)
+  G5 (mean over 28 cells <= 0.06 and every cell <= 0.08): mean 0.0374, max 0.0630 -> PASS
+
+Equivalence power at b = 0 ('no modification supported' when no interaction exists), D18 weights vs old inverse-variance weights; mean pooled SE
+  A: D size 0.996 (old 0.999; SE 0.033 vs 0.030)   confirmation size 0.939 (old 0.972; SE 0.042 vs 0.037)
+  B: D size 0.525 (old 0.711; SE 0.065 vs 0.055)   confirmation size 0.189 (old 0.422; SE 0.083 vs 0.069)
+  C: D size 0.993 (old 0.999; SE 0.033 vs 0.030)   confirmation size 0.943 (old 0.980; SE 0.041 vs 0.037)
+  D: D size 1.000 (old 1.000; SE 0.023 vs 0.023)   confirmation size 0.999 (old 0.999; SE 0.029 vs 0.029)
+  E: D size 0.927 (old 0.994; SE 0.046 vs 0.034)   confirmation size 0.686 (old 0.928; SE 0.059 vs 0.042)
+  F: D size 0.991 (old 1.000; SE 8.397 vs 0.082)   confirmation size 0.937 (old 0.981; SE 39.918 vs 0.103)
+  G: D size 1.000 (old 1.000; SE 0.018 vs 0.016)   confirmation size 1.000 (old 1.000; SE 0.024 vs 0.020)
+  H: D size 1.000 (old 1.000; SE 0.017 vs 0.013)   confirmation size 1.000 (old 1.000; SE 0.022 vs 0.016)
+  I: D size 0.999 (old 1.000; SE 0.030 vs 0.029)   confirmation size 0.972 (old 0.990; SE 0.039 vs 0.036)
+  J: D size 0.178 (old 0.325; SE 0.084 vs 0.073)   confirmation size 0.036 (old 0.100; SE 0.112 vs 0.091)
+  K: D size 0.974 (old 0.983; SE 0.039 vs 0.036)   confirmation size 0.833 (old 0.898; SE 0.049 vs 0.045)
+  L: D size 0.256 (old 0.776; SE 0.082 vs 0.051)   confirmation size 0.070 (old 0.470; SE 0.113 vs 0.066)
+  M: D size 0.983 (old 0.985; SE 0.038 vs 0.037)   confirmation size 0.863 (old 0.886; SE 0.049 vs 0.046)
+  N: D size 0.775 (old 0.843; SE 0.053 vs 0.048)   confirmation size 0.482 (old 0.588; SE 0.066 vs 0.059)
+
+runtime 34 s

@@ -1,0 +1,133 @@
+NR-1b record (part of provenance/posthoc_NR_record_20261207.txt; plan provenance/posthoc_NR_nature_review_20261207.txt,
+sha256 5ab345a0c0dc23ab09158c93bec4026e2f4652946033a359e4b3fbc74fe63149). Dated entries, appended in order. An entry
+before a run on C1, C2 or E gives the sha256 of every script and of the frozen map and codes; an entry after the run
+gives the output files and their sha256. Aggregates only.
+
+2026-12-07  Population map written on the development side, before any NR-1b run on C1, C2 or E:
+            results/posthoc/NR_1b_map/population_map.tsv (33 ordered rules; Python regular expressions, case-insensitive,
+            searched in annotation.population; first match wins; no match = ALL, listed as 'none (default ALL)'). One
+            code per claim; when a population names several restrictions the order of the rules decides: a non-AD
+            disease group (NONE) first, then amyloid status (APOS / ANEG; amyloid-positive and -negative groups together
+            = unrestricted amyloid), then clinical stage (CU, MCI, DEM, IMP, ND; three stages, unimpaired with impaired,
+            or unimpaired with dementia = ALL), then an age floor (AGE>=k); a stated majority ('mostly CU', '90% CU') is
+            not a restriction.
+            Applied to the paired claims (F-R2 and F-ME of the sealed main analysis) of both annotations (ensemble 281,
+            Qwen3.8 272) by scripts/posthoc/nr1b_population.py map -> results/posthoc/NR_1b_map/population_codes_check.csv
+            (annotation, claim_id, population_text, proposed_code, rule_matched, checked_code blank; claim ids repeat
+            across the two annotations, hence the annotation column). Proposed codes: ensemble ALL 102, CU 56, ND 56,
+            MCI 20, APOS 17, NONE 15, DEM 8, IMP 3, AGE>=60 2, AGE>=44 1, ANEG 1; Qwen3.8 ALL 91, CU 59, ND 58, APOS 18,
+            DEM 14, NONE 13, MCI 11, IMP 3, AGE>=60 2, AGE>=65 2, ANEG 1. One population matched no rule ('not stated' ->
+            ALL). The 553 rows rest on 276 distinct population texts.
+            sha256 population_map.tsv            ca93e7b944be866584ce0f6311e8b0c85cbacbb319512b87124c956e79d46b7e
+            sha256 population_codes_check.csv    226d6efe9fcb28d536f3014d709c56a5dddb5bf3419da450e3e958153f373dd9
+            Restriction of the rows (nr_power.restriction_mask): CU = diagnosis CN; MCI = MCI; DEM = Dementia; IMP = MCI or
+            Dementia; ND = CN or MCI (harmonised diagnosis); APOS / ANEG = the engine's amyloid status (cohort and tracer
+            cut-offs, exec_core.indicator, as the transport composition); AGE>=k = age >= k; ALL = every row; NONE = not
+            tested, counted. A row whose diagnosis, amyloid status or age is missing is not kept by a restriction on it.
+            The restriction is applied to the rows before p4_core.evaluate; chunk labels are row-wise (exec_core.chunk:
+            cohort and tracer of each row), so it restricts every chunk, the R2 and the ME readings alike; chunks below
+            the engine's size rules drop out and are counted with the engine's reason. e-BH (q 0.10) within F-R2 and F-ME
+            of the restricted set; P_i(r) re-simulated on the restricted rows (nr_power, marginal yardstick on the
+            restricted rows, chunk permutation, grid 0 ... 1.5, 1,000 draws, seed 20261207) at the restricted F-R2 depth;
+            r* by linear interpolation with the cluster bootstrap over papers (2,000, seed 20261121); by restriction code
+            and modifier family with the bootstrap groups of E2. Reading as in the plan (holds: upper limit < 1;
+            unchanged: point estimate also within the main-analysis interval, <0.25 to 0.37).
+
+2026-12-07  Development test (role D only; code versions nr_power.py 794fd612..., nr1b_population.py cf496640...; job
+            36086547). Codes for the D rehearsal from the same map: nr1b_population.py map --dev-name rehearsal_D_q38_r2
+            --dev-claims full_q38_v1.1_r2 -> results/posthoc/NR_1b_dev/codes_dev.csv (sha256 87114dd2...). run (276
+            paired claims; NONE 13; 263 tested, 0 exceptions; restricted F-R2 and F-ME 245 claims each; 18 claims not
+            testable, with the engine's reasons counted: n < 30, modifier constant or a group < 10, outcome constant;
+            eligible chunk-readings 2,350 -> 2,141 in R2 and in ME, 209 dropped; power on the restricted rows: 245
+            claims, 0 exceptions, self-check passed) and analyze (results/posthoc/NR_1b_dev/nr1b.txt): every quantity of
+            the plan produced, by restriction code and by modifier family. D values are not results of the study.
+            Smoke run with small limits before it (job 36086203): no error.
+            STATUS: NR-1b stops here, as the plan requires: the two annotators check the proposed codes of all paired
+            claims (population_codes_check.csv) from the population text alone, settle disagreements by consensus, and
+            the final codes are hashed in this record before the single run on C1, C2 and E (nr1b_population.py run
+            refuses confirmation roles unless the sha256 of the codes file, the map and the scripts are in this record).
+
+2026-12-07 (main session)  Check of the population codes, as the plan requires before the NR-1b run. The 553 claim rows
+            (281 ensemble, 272 Qwen3.8) carry 276 distinct population texts, each with one proposed code; the two
+            annotators check the 276 texts (results/posthoc/NR_1b_map/population_codes_for_annotators.csv, instructions
+            README_population_check.md), each independently, then settle disagreements by consensus. Every claim inherits
+            the consensus code of its text. The checked file's SHA-256 is entered here before the NR-1b confirmation run.
+2026-12-07 (main session)  For independence, each annotator receives a separate copy with one code column
+            (results/posthoc/NR_1b_map/population_codes_annotator1.csv and _annotator2.csv); the consensus is written
+            afterwards into population_codes_for_annotators.csv (column consensus_code).
+
+2026-12-07 (main session)  Both annotators returned their sheets (files 'population_codes_annotator1 copy.csv' and
+            'population_codes_annotator2 copy.csv'; id, text and proposed columns unchanged). Agreement on 271 of 276 texts
+            (0.982), Cohen's kappa 0.976; agreed texts cover 544 of 553 claim rows; 15 agreed codes differ from the proposed
+            ones. Five disagreements listed in population_codes_disagreements.csv for the consensus. SHA-256:
+              d3ccca495d8b9226ce30e2df97cf9459673daaa5d4d5ecd43b4d53ab0846e765  population_codes_annotator1 copy.csv
+              8eb3f8af81a48a7893e3e38f95c61afc014d8659cd8228719d18bf11ab7771a0  population_codes_annotator2 copy.csv
+              57f375f92a0660c6f893bd824674455d4ff3e501cfade67b64609a25de3c86f6  population_codes_disagreements.csv
+
+2026-12-07 (main session)  Consensus of the five disagreements, decided by the two annotators together and reported by the
+            corresponding author. T026 "Alzheimer's disease populations" -> ALL (no clinical stage stated; limiting to
+            dementia would narrow the population); T104 "older adults aged 60-96 with and without dementia" -> AGE>=60;
+            T105 "older adults aged 60-96" -> AGE>=60 (age range, coded by its lower bound); T191 "early AD (MMSE >20)" ->
+            IMP (early AD covers MCI due to AD and mild dementia); T274 "UK Biobank adults aged 44-81" -> AGE>=44.
+            Every claim inherits the consensus code of its population text. Checked codes file for the NR-1b
+            confirmation run (format of population_codes_check.csv, column checked_code filled, 553 rows):
+              6f2db4833d97a0adaaa2bc34ac1523b733b6537028e48dad3a054ada8a2af5a7  results/posthoc/NR_1b_map/population_codes_checked.csv
+            Supporting files:
+              d826d171a22d0b8540f42bfadf69e17fc148f32ff2805b8eab71e7596c414360  results/posthoc/NR_1b_map/population_codes_for_annotators.csv
+              a00e3c3c09c5ce1d4859eb56e7ed384e805d2978f2ebcc5c206d0de64c7493df  results/posthoc/NR_1b_map/population_codes_disagreements.csv
+              ca93e7b944be866584ce0f6311e8b0c85cbacbb319512b87124c956e79d46b7e  results/posthoc/NR_1b_map/population_map.tsv
+            Checked codes, ensemble 281: ALL 92, ND 55, CU 54, NONE 29, MCI 20, APOS 17, DEM 8, IMP 2, AGE>=60 2, ANEG 1,
+            AGE>=44 1; Qwen3.8 272: ALL 92, ND 58, CU 57, NONE 18, APOS 17, MCI 11, DEM 11, IMP 3, AGE>=65 2, AGE>=60 2,
+            ANEG 1. NR-1b may now run once on C1, C2 and E for both annotations.
+
+2026-12-07  BEFORE THE RUN ON C1, C2 AND E (no NR-1b output exists for them; written after the main-session entry with
+            the checked codes). Checked before writing: population_codes_checked.csv has the sha256 above, 553 rows, a valid
+            code in checked_code for every row, exactly one row per paired claim of each annotation (ensemble 281, Qwen3.8
+            272), texts and proposed codes identical to population_codes_check.csv; code counts as in the entry above.
+            Files (sha256), checked by nr_power.gate before the run:
+              794fd612c5545da107a918ae81e7ad02b8774d0ff5443d6317e4f1fc08b6c60d  main/scripts/posthoc/nr_power.py
+              cf49664029a195011423a78e576defc73cf544732a34b69f83df4d6882dffbb9  main/scripts/posthoc/nr1b_population.py
+              ca93e7b944be866584ce0f6311e8b0c85cbacbb319512b87124c956e79d46b7e  main/results/posthoc/NR_1b_map/population_map.tsv
+              6f2db4833d97a0adaaa2bc34ac1523b733b6537028e48dad3a054ada8a2af5a7  main/results/posthoc/NR_1b_map/population_codes_checked.csv
+            Imported unchanged: run_confirm.py 0068a0b0..., expected_power_A1.py 8113b808..., run_power_A1.py bb9d3db1...,
+            analyze_main_A1.py 9945f0ba..., engine/p4_core.py d9365017... (run_confirm.gate / run_power_A1.a1_gate).
+            Runs, once each, roles C1,C2,E, codes = the checked file (column checked_code):
+              nr1b_population.py run --claims ensemble_v1 --name confirm_ensemble_v1 --ann ens --tag ens
+              nr1b_population.py run --claims full_q38_v1.1_r2 --name confirm_q38_r2 --ann q38 --tag q38
+              -> NR_1b_<tag>/restricted_tests.jsonl, families_restricted.json, power_restricted.jsonl, run_log.json
+            then nr1b_population.py analyze --name <run> --tag <tag> (once each) -> NR_1b_<tag>/nr1b.txt, nr1b.json.
+            Reading as fixed in the plan: holds if the upper 95% limit of r* is below 1; unchanged if, in addition, the
+            point estimate lies within the main-analysis interval as the plan states it (<0.25 to 0.37; --main-hi 0.37 for
+            both annotations; the Qwen3.8 main interval, <0.25 to 0.361, is given beside it if it matters).
+            Slurm: partition day or scavenge (whichever starts first), 16 CPUs, automatic requeue: a run interrupted by
+            preemption has written nothing (outputs are written at its end) and restarts from the beginning with the same
+            code, data and seed; any such restart is noted here after the run.
+
+2026-12-08  AFTER THE RUN ON C1, C2 AND E. Jobs (scripts unchanged: nr_power.py 794fd612..., nr1b_population.py
+            cf496640...; codes 6f2db483..., map ca93e7b9...): 36101799 (ensemble), 36101815 (Qwen3.8), single runs, no
+            restart; analyses 36105933 (ensemble) and 36106605 (Qwen3.8), each run once. Restricted tests: 252 / 254
+            claims tested (29 / 18 coded NONE), 0 exceptions; restricted power: 234 / 239 claims, 0 exceptions,
+            self-check passed (3.2e-9).
+            Results (results/posthoc/NR_1b_<tag>/nr1b.txt): testable under restriction 234 / 239 (18 / 15 not testable:
+            engine size rules, n < 30, modifier constant or a group < 10, outcome constant); eligible chunk-readings
+            2,524 -> 2,292 / 2,620 -> 2,318 (232 / 302 dropped, R2 and ME alike). Replicated 0 / 234 against detected
+            110 / 234, paired difference -0.470 (-0.544 to -0.395) ensemble; replicated 2 / 239 against 108 / 239,
+            -0.444 (-0.513 to -0.372) Qwen3.8. r*: ensemble below the simulated range (0 replications against 0.03
+            expected with no modification; 95% CI below the grid); Qwen3.8 0.292 (<0 to 0.390). By restriction code and
+            modifier family: see nr1b.txt.
+            Reading (plan): holds in both annotations (upper limits below the grid / 0.390 < 1); unchanged in both (point
+            estimates below the grid / 0.292 within <0.25 to 0.37; also within the Qwen3.8 main interval, <0.25 to 0.361).
+            The title rule is not triggered.
+            Output files (sha256):
+              71d7f93bd5d5746cd6eed5f4fe86224bab9bb3a726a669f14fabf219471187f7  main/results/posthoc/NR_1b_ens/families_restricted.json
+              622d83e7ae0cc7c0107a0bdbc077540e6d55a0759eb22f5168fa2df8e6b7acf5  main/results/posthoc/NR_1b_ens/nr1b.json
+              338d5df49e7a0f56fb9369c00b849c137cd3ca59c94c731df5cff5dfed072187  main/results/posthoc/NR_1b_ens/nr1b.txt
+              8f4102e2dd34d3a50a26e5fe2b6878b39238a99b792959852dccb8ad75c367ef  main/results/posthoc/NR_1b_ens/power_restricted.jsonl
+              6a36e68f019982136df026ff8fa5095a858d072d2653a8376eaa3041f43fd742  main/results/posthoc/NR_1b_ens/restricted_tests.jsonl
+              60d164f6aa51c5a8d0ed65b1e7b7b032eae5764364a4bb014c0aefef3afdd4f2  main/results/posthoc/NR_1b_ens/run_log.json
+              bd8c9d7965fb1ab90e04e9ffc347a84fb4e0be452fb5a52e843e31fd54077f6b  main/results/posthoc/NR_1b_q38/families_restricted.json
+              e2d3699b79027f26c75609b7dc774878f48368614ef356815a34fad1f222c1e2  main/results/posthoc/NR_1b_q38/nr1b.json
+              e2e55ede8a0d962a845f42a05c4bf775f7c8ce98e94e94707560c1895f795f46  main/results/posthoc/NR_1b_q38/nr1b.txt
+              bd72498fafff09eef9da181cb5d2a982674d4497c50bea095cffe46cc7f119b6  main/results/posthoc/NR_1b_q38/power_restricted.jsonl
+              09d710275b9a27d53bfb68c57f0dfbea01fa2e60f3b81214653b83c09fed1023  main/results/posthoc/NR_1b_q38/restricted_tests.jsonl
+              bd18871d5b3bd65b3c9d30c298179f618cd0fc977ce89d730ff7e5f6a8bc8be9  main/results/posthoc/NR_1b_q38/run_log.json

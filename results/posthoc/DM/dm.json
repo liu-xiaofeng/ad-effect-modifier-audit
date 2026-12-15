@@ -1,0 +1,1090 @@
+{
+ "registry_sha256": "85410cc26f4e7fa93a269f19584fa26139aa94b5447be80a17d210702784572e",
+ "roles": [
+  "D",
+  "C1",
+  "C2",
+  "E"
+ ],
+ "splits": {
+  "D": {
+   "participants": 7787,
+   "women": {
+    "n": 4234,
+    "pct": 54.4
+   },
+   "men": {
+    "n": 3418,
+    "pct": 43.9
+   },
+   "sex_not_recorded": {
+    "n": 135,
+    "pct": 1.7
+   },
+   "age": {
+    "n": 7487,
+    "mean": 68.8,
+    "sd": 10.5
+   },
+   "age_not_recorded": {
+    "n": 300,
+    "pct": 3.9
+   },
+   "education_years": {
+    "n": 7118,
+    "mean": 15.3,
+    "sd": 3.2
+   },
+   "apoe_genotyped": 6778,
+   "apoe4_carriers": {
+    "n": 2462,
+    "pct": 36.3
+   },
+   "dx_cognitively unimpaired": {
+    "n": 5432,
+    "pct": 69.8
+   },
+   "dx_MCI": {
+    "n": 1490,
+    "pct": 19.1
+   },
+   "dx_dementia": {
+    "n": 474,
+    "pct": 6.1
+   },
+   "dx_not_recorded": {
+    "n": 391,
+    "pct": 5.0
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 4801,
+    "pct": 61.7
+   },
+   "race_non-Hispanic Black": {
+    "n": 1161,
+    "pct": 14.9
+   },
+   "race_Hispanic": {
+    "n": 891,
+    "pct": 11.4
+   },
+   "race_Asian": {
+    "n": 115,
+    "pct": 1.5
+   },
+   "race_other": {
+    "n": 123,
+    "pct": 1.6
+   },
+   "race_not_recorded": {
+    "n": 696,
+    "pct": 8.9
+   }
+  },
+  "C1": {
+   "participants": 2616,
+   "women": {
+    "n": 1440,
+    "pct": 55.0
+   },
+   "men": {
+    "n": 1128,
+    "pct": 43.1
+   },
+   "sex_not_recorded": {
+    "n": 48,
+    "pct": 1.8
+   },
+   "age": {
+    "n": 2515,
+    "mean": 68.8,
+    "sd": 10.8
+   },
+   "age_not_recorded": {
+    "n": 101,
+    "pct": 3.9
+   },
+   "education_years": {
+    "n": 2388,
+    "mean": 15.4,
+    "sd": 3.1
+   },
+   "apoe_genotyped": 2272,
+   "apoe4_carriers": {
+    "n": 812,
+    "pct": 35.7
+   },
+   "dx_cognitively unimpaired": {
+    "n": 1802,
+    "pct": 68.9
+   },
+   "dx_MCI": {
+    "n": 513,
+    "pct": 19.6
+   },
+   "dx_dementia": {
+    "n": 154,
+    "pct": 5.9
+   },
+   "dx_not_recorded": {
+    "n": 147,
+    "pct": 5.6
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 1621,
+    "pct": 62.0
+   },
+   "race_non-Hispanic Black": {
+    "n": 399,
+    "pct": 15.3
+   },
+   "race_Hispanic": {
+    "n": 290,
+    "pct": 11.1
+   },
+   "race_Asian": {
+    "n": 38,
+    "pct": 1.5
+   },
+   "race_other": {
+    "n": 35,
+    "pct": 1.3
+   },
+   "race_not_recorded": {
+    "n": 233,
+    "pct": 8.9
+   }
+  },
+  "C2": {
+   "participants": 2562,
+   "women": {
+    "n": 1438,
+    "pct": 56.1
+   },
+   "men": {
+    "n": 1081,
+    "pct": 42.2
+   },
+   "sex_not_recorded": {
+    "n": 43,
+    "pct": 1.7
+   },
+   "age": {
+    "n": 2460,
+    "mean": 68.7,
+    "sd": 10.7
+   },
+   "age_not_recorded": {
+    "n": 102,
+    "pct": 4.0
+   },
+   "education_years": {
+    "n": 2343,
+    "mean": 15.4,
+    "sd": 3.1
+   },
+   "apoe_genotyped": 2247,
+   "apoe4_carriers": {
+    "n": 832,
+    "pct": 37.0
+   },
+   "dx_cognitively unimpaired": {
+    "n": 1805,
+    "pct": 70.5
+   },
+   "dx_MCI": {
+    "n": 499,
+    "pct": 19.5
+   },
+   "dx_dementia": {
+    "n": 138,
+    "pct": 5.4
+   },
+   "dx_not_recorded": {
+    "n": 120,
+    "pct": 4.7
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 1576,
+    "pct": 61.5
+   },
+   "race_non-Hispanic Black": {
+    "n": 384,
+    "pct": 15.0
+   },
+   "race_Hispanic": {
+    "n": 303,
+    "pct": 11.8
+   },
+   "race_Asian": {
+    "n": 35,
+    "pct": 1.4
+   },
+   "race_other": {
+    "n": 37,
+    "pct": 1.4
+   },
+   "race_not_recorded": {
+    "n": 227,
+    "pct": 8.9
+   }
+  },
+  "E": {
+   "participants": 1411,
+   "women": {
+    "n": 780,
+    "pct": 55.3
+   },
+   "men": {
+    "n": 631,
+    "pct": 44.7
+   },
+   "sex_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "age": {
+    "n": 1411,
+    "mean": 72.1,
+    "sd": 7.8
+   },
+   "age_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "education_years": {
+    "n": 738,
+    "mean": 16.1,
+    "sd": 2.5
+   },
+   "apoe_genotyped": 1389,
+   "apoe4_carriers": {
+    "n": 534,
+    "pct": 38.4
+   },
+   "dx_cognitively unimpaired": {
+    "n": 1040,
+    "pct": 73.7
+   },
+   "dx_MCI": {
+    "n": 133,
+    "pct": 9.4
+   },
+   "dx_dementia": {
+    "n": 170,
+    "pct": 12.0
+   },
+   "dx_not_recorded": {
+    "n": 68,
+    "pct": 4.8
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 612,
+    "pct": 43.4
+   },
+   "race_non-Hispanic Black": {
+    "n": 94,
+    "pct": 6.7
+   },
+   "race_Hispanic": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_Asian": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_other": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_not_recorded": {
+    "n": 698,
+    "pct": 49.5
+   }
+  },
+  "C1+C2+E": {
+   "participants": 6589,
+   "women": {
+    "n": 3658,
+    "pct": 55.5
+   },
+   "men": {
+    "n": 2840,
+    "pct": 43.1
+   },
+   "sex_not_recorded": {
+    "n": 91,
+    "pct": 1.4
+   },
+   "age": {
+    "n": 6386,
+    "mean": 69.5,
+    "sd": 10.2
+   },
+   "age_not_recorded": {
+    "n": 203,
+    "pct": 3.1
+   },
+   "education_years": {
+    "n": 5469,
+    "mean": 15.5,
+    "sd": 3.0
+   },
+   "apoe_genotyped": 5908,
+   "apoe4_carriers": {
+    "n": 2178,
+    "pct": 36.9
+   },
+   "dx_cognitively unimpaired": {
+    "n": 4647,
+    "pct": 70.5
+   },
+   "dx_MCI": {
+    "n": 1145,
+    "pct": 17.4
+   },
+   "dx_dementia": {
+    "n": 462,
+    "pct": 7.0
+   },
+   "dx_not_recorded": {
+    "n": 335,
+    "pct": 5.1
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 3809,
+    "pct": 57.8
+   },
+   "race_non-Hispanic Black": {
+    "n": 877,
+    "pct": 13.3
+   },
+   "race_Hispanic": {
+    "n": 594,
+    "pct": 9.0
+   },
+   "race_Asian": {
+    "n": 77,
+    "pct": 1.2
+   },
+   "race_other": {
+    "n": 74,
+    "pct": 1.1
+   },
+   "race_not_recorded": {
+    "n": 1158,
+    "pct": 17.6
+   }
+  }
+ },
+ "by_cohort_confirmation": {
+  "A4/LEARN": {
+   "participants": 398,
+   "women": {
+    "n": 260,
+    "pct": 65.3
+   },
+   "men": {
+    "n": 138,
+    "pct": 34.7
+   },
+   "sex_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "age": {
+    "n": 398,
+    "mean": 72.1,
+    "sd": 5.1
+   },
+   "age_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "education_years": {
+    "n": 396,
+    "mean": 16.3,
+    "sd": 2.9
+   },
+   "apoe_genotyped": 395,
+   "apoe4_carriers": {
+    "n": 201,
+    "pct": 50.9
+   },
+   "dx_cognitively unimpaired": {
+    "n": 397,
+    "pct": 99.7
+   },
+   "dx_MCI": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "dx_dementia": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "dx_not_recorded": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 351,
+    "pct": 88.2
+   },
+   "race_non-Hispanic Black": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_Hispanic": {
+    "n": 17,
+    "pct": 4.3
+   },
+   "race_Asian": {
+    "n": 14,
+    "pct": 3.5
+   },
+   "race_other": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_not_recorded": {
+    "n": "<10",
+    "pct": null
+   }
+  },
+  "ADNI": {
+   "participants": 973,
+   "women": {
+    "n": 502,
+    "pct": 51.6
+   },
+   "men": {
+    "n": 471,
+    "pct": 48.4
+   },
+   "sex_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "age": {
+    "n": 973,
+    "mean": 72.3,
+    "sd": 7.7
+   },
+   "age_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "education_years": {
+    "n": 973,
+    "mean": 16.3,
+    "sd": 2.6
+   },
+   "apoe_genotyped": 933,
+   "apoe4_carriers": {
+    "n": 410,
+    "pct": 43.9
+   },
+   "dx_cognitively unimpaired": {
+    "n": 415,
+    "pct": 42.7
+   },
+   "dx_MCI": {
+    "n": 417,
+    "pct": 42.9
+   },
+   "dx_dementia": {
+    "n": 140,
+    "pct": 14.4
+   },
+   "dx_not_recorded": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 733,
+    "pct": 75.3
+   },
+   "race_non-Hispanic Black": {
+    "n": 119,
+    "pct": 12.2
+   },
+   "race_Hispanic": {
+    "n": 69,
+    "pct": 7.1
+   },
+   "race_Asian": {
+    "n": 34,
+    "pct": 3.5
+   },
+   "race_other": {
+    "n": 13,
+    "pct": 1.3
+   },
+   "race_not_recorded": {
+    "n": "<10",
+    "pct": null
+   }
+  },
+  "ADNI-DoD": {
+   "participants": 93,
+   "women": {
+    "n": "<10",
+    "pct": null
+   },
+   "men": {
+    "n": 91,
+    "pct": 97.8
+   },
+   "sex_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "age": {
+    "n": 93,
+    "mean": 70.3,
+    "sd": 5.4
+   },
+   "age_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "education_years": {
+    "n": 93,
+    "mean": 15.3,
+    "sd": 2.4
+   },
+   "apoe_genotyped": 89,
+   "apoe4_carriers": {
+    "n": 24,
+    "pct": 27.0
+   },
+   "dx_cognitively unimpaired": {
+    "n": 81,
+    "pct": 87.1
+   },
+   "dx_MCI": {
+    "n": 12,
+    "pct": 12.9
+   },
+   "dx_dementia": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "dx_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 78,
+    "pct": 83.9
+   },
+   "race_non-Hispanic Black": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_Hispanic": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_Asian": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_other": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "race_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   }
+  },
+  "HABS": {
+   "participants": 138,
+   "women": {
+    "n": 86,
+    "pct": 62.3
+   },
+   "men": {
+    "n": 52,
+    "pct": 37.7
+   },
+   "sex_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "age": {
+    "n": 138,
+    "mean": 72.0,
+    "sd": 7.9
+   },
+   "age_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "education_years": {
+    "n": 138,
+    "mean": 15.8,
+    "sd": 3.0
+   },
+   "apoe_genotyped": 138,
+   "apoe4_carriers": {
+    "n": 39,
+    "pct": 28.3
+   },
+   "dx_cognitively unimpaired": {
+    "n": 135,
+    "pct": 97.8
+   },
+   "dx_MCI": {
+    "n": "<10",
+    "pct": null
+   },
+   "dx_dementia": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "dx_not_recorded": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 109,
+    "pct": 79.0
+   },
+   "race_non-Hispanic Black": {
+    "n": 24,
+    "pct": 17.4
+   },
+   "race_Hispanic": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_Asian": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_other": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   }
+  },
+  "HABS-HD": {
+   "participants": 1298,
+   "women": {
+    "n": 844,
+    "pct": 65.0
+   },
+   "men": {
+    "n": 454,
+    "pct": 35.0
+   },
+   "sex_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "age": {
+    "n": 1298,
+    "mean": 61.3,
+    "sd": 12.6
+   },
+   "age_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "education_years": {
+    "n": 1298,
+    "mean": 14.2,
+    "sd": 3.7
+   },
+   "apoe_genotyped": 1251,
+   "apoe4_carriers": {
+    "n": 384,
+    "pct": 30.7
+   },
+   "dx_cognitively unimpaired": {
+    "n": 948,
+    "pct": 73.0
+   },
+   "dx_MCI": {
+    "n": 270,
+    "pct": 20.8
+   },
+   "dx_dementia": {
+    "n": 53,
+    "pct": 4.1
+   },
+   "dx_not_recorded": {
+    "n": 27,
+    "pct": 2.1
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 419,
+    "pct": 32.3
+   },
+   "race_non-Hispanic Black": {
+    "n": 460,
+    "pct": 35.4
+   },
+   "race_Hispanic": {
+    "n": 419,
+    "pct": 32.3
+   },
+   "race_Asian": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "race_other": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "race_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   }
+  },
+  "MCSA": {
+   "participants": 830,
+   "women": {
+    "n": 384,
+    "pct": 46.3
+   },
+   "men": {
+    "n": 446,
+    "pct": 53.7
+   },
+   "sex_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "age": {
+    "n": 830,
+    "mean": 69.9,
+    "sd": 11.4
+   },
+   "age_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "education_years": {
+    "n": 830,
+    "mean": 14.9,
+    "sd": 2.6
+   },
+   "apoe_genotyped": 821,
+   "apoe4_carriers": {
+    "n": 242,
+    "pct": 29.5
+   },
+   "dx_cognitively unimpaired": {
+    "n": 730,
+    "pct": 88.0
+   },
+   "dx_MCI": {
+    "n": 88,
+    "pct": 10.6
+   },
+   "dx_dementia": {
+    "n": 10,
+    "pct": 1.2
+   },
+   "dx_not_recorded": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 807,
+    "pct": 97.2
+   },
+   "race_non-Hispanic Black": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "race_Hispanic": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_Asian": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "race_other": {
+    "n": 14,
+    "pct": 1.7
+   },
+   "race_not_recorded": {
+    "n": "<10",
+    "pct": null
+   }
+  },
+  "U.S. POINTER": {
+   "participants": 355,
+   "women": {
+    "n": 208,
+    "pct": 58.6
+   },
+   "men": {
+    "n": 147,
+    "pct": 41.4
+   },
+   "sex_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "age": {
+    "n": 242,
+    "mean": 69.6,
+    "sd": 5.1
+   },
+   "age_not_recorded": {
+    "n": 113,
+    "pct": 31.8
+   },
+   "education_years": {
+    "n": 0,
+    "mean": null,
+    "sd": null
+   },
+   "apoe_genotyped": 0,
+   "apoe4_carriers": {
+    "n": 0,
+    "pct": null
+   },
+   "dx_cognitively unimpaired": {
+    "n": 294,
+    "pct": 82.8
+   },
+   "dx_MCI": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "dx_dementia": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "dx_not_recorded": {
+    "n": 61,
+    "pct": 17.2
+   },
+   "race_recorded": false
+  },
+  "SCAN": {
+   "participants": 1093,
+   "women": {
+    "n": 592,
+    "pct": 54.2
+   },
+   "men": {
+    "n": 410,
+    "pct": 37.5
+   },
+   "sex_not_recorded": {
+    "n": 91,
+    "pct": 8.3
+   },
+   "age": {
+    "n": 1003,
+    "mean": 71.9,
+    "sd": 8.2
+   },
+   "age_not_recorded": {
+    "n": 90,
+    "pct": 8.2
+   },
+   "education_years": {
+    "n": 1003,
+    "mean": 16.3,
+    "sd": 2.5
+   },
+   "apoe_genotyped": 892,
+   "apoe4_carriers": {
+    "n": 344,
+    "pct": 38.6
+   },
+   "dx_cognitively unimpaired": {
+    "n": 607,
+    "pct": 55.5
+   },
+   "dx_MCI": {
+    "n": 224,
+    "pct": 20.5
+   },
+   "dx_dementia": {
+    "n": 89,
+    "pct": 8.1
+   },
+   "dx_not_recorded": {
+    "n": 173,
+    "pct": 15.8
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 700,
+    "pct": 64.0
+   },
+   "race_non-Hispanic Black": {
+    "n": 164,
+    "pct": 15.0
+   },
+   "race_Hispanic": {
+    "n": 78,
+    "pct": 7.1
+   },
+   "race_Asian": {
+    "n": 21,
+    "pct": 1.9
+   },
+   "race_other": {
+    "n": 39,
+    "pct": 3.6
+   },
+   "race_not_recorded": {
+    "n": 91,
+    "pct": 8.3
+   }
+  },
+  "OASIS-3": {
+   "participants": 738,
+   "women": {
+    "n": 409,
+    "pct": 55.4
+   },
+   "men": {
+    "n": 329,
+    "pct": 44.6
+   },
+   "sex_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "age": {
+    "n": 738,
+    "mean": 71.0,
+    "sd": 8.6
+   },
+   "age_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "education_years": {
+    "n": 738,
+    "mean": 16.1,
+    "sd": 2.5
+   },
+   "apoe_genotyped": 734,
+   "apoe4_carriers": {
+    "n": 297,
+    "pct": 40.5
+   },
+   "dx_cognitively unimpaired": {
+    "n": 574,
+    "pct": 77.8
+   },
+   "dx_MCI": {
+    "n": 27,
+    "pct": 3.7
+   },
+   "dx_dementia": {
+    "n": 92,
+    "pct": 12.5
+   },
+   "dx_not_recorded": {
+    "n": 45,
+    "pct": 6.1
+   },
+   "race_recorded": true,
+   "race_non-Hispanic White": {
+    "n": 612,
+    "pct": 82.9
+   },
+   "race_non-Hispanic Black": {
+    "n": 94,
+    "pct": 12.7
+   },
+   "race_Hispanic": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_Asian": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_other": {
+    "n": "<10",
+    "pct": null
+   },
+   "race_not_recorded": {
+    "n": 25,
+    "pct": 3.4
+   }
+  },
+  "AIBL": {
+   "participants": 673,
+   "women": {
+    "n": 371,
+    "pct": 55.1
+   },
+   "men": {
+    "n": 302,
+    "pct": 44.9
+   },
+   "sex_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "age": {
+    "n": 673,
+    "mean": 73.3,
+    "sd": 6.6
+   },
+   "age_not_recorded": {
+    "n": 0,
+    "pct": 0.0
+   },
+   "education_years": {
+    "n": 0,
+    "mean": null,
+    "sd": null
+   },
+   "apoe_genotyped": 655,
+   "apoe4_carriers": {
+    "n": 237,
+    "pct": 36.2
+   },
+   "dx_cognitively unimpaired": {
+    "n": 466,
+    "pct": 69.2
+   },
+   "dx_MCI": {
+    "n": 106,
+    "pct": 15.8
+   },
+   "dx_dementia": {
+    "n": 78,
+    "pct": 11.6
+   },
+   "dx_not_recorded": {
+    "n": 23,
+    "pct": 3.4
+   },
+   "race_recorded": false
+  }
+ }
+}

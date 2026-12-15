@@ -1,0 +1,11 @@
+POST HOC RS-A3 (amendments file sha 5a9a18f7). Aggregates only.
+
+tests replicated under at least one annotation: 21; (compiled under, replicated under): tests
+   (1, 1): 11
+   (2, 2): 4
+   (3, 3): 2
+   (4, 4): 2
+   (5, 5): 1
+   (6, 1): 1
+compiled once 11; compiled at least twice 10, of which replicated whenever compiled 9
+tests compiled under at least two annotations: 334; same decision under every annotation that compiled them: 333; differing: 1 (PMID 28097205)

@@ -1,0 +1,62 @@
+{
+ "strict or related, all": {
+  "n": 185,
+  "strict": 13,
+  "population": 112,
+  "measure": 77,
+  "coding": 71,
+  "region": 43,
+  "direction": 19,
+  "time": 19,
+  "construct": 0,
+  "other": 9
+ },
+ "sex, bounded small": {
+  "n": 25,
+  "strict": 1,
+  "population": 18,
+  "measure": 12,
+  "coding": 9,
+  "region": 5,
+  "direction": 2,
+  "time": 3,
+  "construct": 0,
+  "other": 1
+ },
+ "sex, inconclusive": {
+  "n": 20,
+  "strict": 4,
+  "population": 13,
+  "measure": 8,
+  "coding": 1,
+  "region": 4,
+  "direction": 0,
+  "time": 3,
+  "construct": 0,
+  "other": 1
+ },
+ "clinical stage, bounded small": {
+  "n": 3,
+  "strict": 0,
+  "population": 2,
+  "measure": 0,
+  "coding": 3,
+  "region": 1,
+  "direction": 0,
+  "time": 0,
+  "construct": 0,
+  "other": 0
+ },
+ "clinical stage, inconclusive": {
+  "n": 23,
+  "strict": 1,
+  "population": 7,
+  "measure": 12,
+  "coding": 18,
+  "region": 5,
+  "direction": 2,
+  "time": 3,
+  "construct": 0,
+  "other": 1
+ }
+}

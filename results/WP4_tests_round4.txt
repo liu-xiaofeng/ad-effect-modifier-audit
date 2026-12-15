@@ -1,0 +1,6 @@
+T1 PASS: 16 pinned D tables; changed: none
+T2 PASS: ext2 layout / person_code order; failing cohorts: none
+T3 PASS: A4LEARN: tracer mismatches 0, choroid without tau SUVR 0, tau SUVR without choroid 0; ADNI: tracer mismatches 0, choroid without tau SUVR 0, tau SUVR without choroid 0; ADNI_DOD: tracer mismatches 0, choroid without tau SUVR 0, tau SUVR without choroid 0; HABS: tracer mismatches 0, choroid without tau SUVR 0, tau SUVR without choroid 0; HABS_HD: tracer mismatches 0, choroid without tau SUVR 0, tau SUVR without choroid 0; MCSA: tracer mismatches 0, choroid without tau SUVR 0, tau SUVR without choroid 0; POINTER: tracer mismatches 0, choroid without tau SUVR 0, tau SUVR without choroid 0; SCAN: tracer mismatches 0, choroid without tau SUVR 0, tau SUVR without choroid 0
+T4 PASS: merge_base_ext(base, ext, ext2) = plain merge + ext2 columns; failing: none
+T5 PASS: synthetic: overlay precedence kept; colliding ext2 names refused
+ALL PASS

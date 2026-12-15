@@ -1,0 +1,6 @@
+POST HOC MP (plan sha ea7db1c9). Aggregates only.
+
+Claims with a usable power curve 274; expected replications 83.00 (r = 1), 24.65 (r = 0.5); r* 0.289
+MP-1 tests (groups) 244; with more than one claim 24; mirrored (both directions claimed) 8, holding 21 claims and 0 of the observed replications; claims without a pooled estimate 0
+MP-2 at most one direction per test: expected 80.96 (r = 1), 22.96 (r = 0.5); sums over the grid [2.32, 22.96, 55.28, 80.96, 115.66]
+MP-3 r* on these sums, observed 6: 0.295

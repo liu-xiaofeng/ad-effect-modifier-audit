@@ -1,0 +1,13 @@
+PRE-RUN CHECK, P4 confirmation analyses (WP5, 2026-11-21 12:15)
+  freeze_p4.verify(required = build_tables_p4.FROZEN_REQUIRED + run_confirm.PIPELINE_FILES): True
+  prespecified_P4_main.txt sha256 (recorded): 76b91d50a77c35db9f41d5671aa7701eeb83baad4e56425940b50dd3aa0b476b
+  ADagent/shared/paths.py sha256: 37e050568f872786235de63e81ab7bd04bdb02bdd2e27b7bdaf582e9c3a575a7
+     expected (prespecified section 11): 37e050568f872786235de63e81ab7bd04bdb02bdd2e27b7bdaf582e9c3a575a7  -> MATCH
+  Sealing: the frozen run_confirm.py writes confirmation outputs to confirm/<label>/. Labels are therefore given as
+  <name>/SEALED, so that every output (per-claim files, families / verdicts, power, F4, stage_log, analysis) lies under
+  confirm/<name>/SEALED/. Timing and eligibility are read only from the Slurm stdout logs, which carry structural fields
+  only. No SEALED file is opened.
+ALL: 34131686 34131687 34131688 34131689 34131690 34131691 34131692 34131693 34131694 34131695 34131696 34131697 34131698 34131699 34131700
+analysis relay 34131701
+analysis q38 34131702
+analysis gemma 34131703

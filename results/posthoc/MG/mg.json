@@ -1,0 +1,316 @@
+{
+ "MG-1": {
+  "direct_ratio": 0.11251790954627502,
+  "audit_Q9": {
+   "related": 172,
+   "not_a_test": 96,
+   "strict": 13
+  },
+  "two_group_modifier_in_a": 205,
+  "sets": {
+   "a all numeric (Fig. 3c)": {
+    "smaller": 185,
+    "n": 252,
+    "share": 0.7341269841269841,
+    "ci95": [
+     0.6692008196721311,
+     0.7969495107817991
+    ],
+    "papers": 182,
+    "median_abs_R2": 0.0650119931338972,
+    "median_abs_ME": 0.14640644709028688
+   },
+   "b two groups, identical chunks": {
+    "smaller": 142,
+    "n": 202,
+    "share": 0.7029702970297029,
+    "ci95": [
+     0.6236964461482671,
+     0.7761904761904762
+    ],
+    "papers": 144,
+    "median_abs_R2": 0.07127244746660838,
+    "median_abs_ME": 0.14640644709028688
+   },
+   "c audited strict or related": {
+    "smaller": 128,
+    "n": 168,
+    "share": 0.7619047619047619,
+    "ci95": [
+     0.6842029643073201,
+     0.8352978406552495
+    ],
+    "papers": 127,
+    "median_abs_R2": 0.059077342431630764,
+    "median_abs_ME": 0.13264884797569435
+   },
+   "b and c": {
+    "smaller": 94,
+    "n": 129,
+    "share": 0.7286821705426356,
+    "ci95": [
+     0.6390866873065015,
+     0.8175829238329237
+    ],
+    "papers": 96,
+    "median_abs_R2": 0.06414999534607825,
+    "median_abs_ME": 0.1242962904383648
+   }
+  },
+  "single": {
+   "q38": {
+    "a": {
+     "smaller": 179,
+     "n": 244,
+     "share": 0.7336065573770492
+    },
+    "b": {
+     "smaller": 138,
+     "n": 197,
+     "share": 0.700507614213198
+    }
+   },
+   "relay": {
+    "a": {
+     "smaller": 181,
+     "n": 243,
+     "share": 0.7448559670781894
+    },
+    "b": {
+     "smaller": 150,
+     "n": 209,
+     "share": 0.7177033492822966
+    }
+   },
+   "gemma": {
+    "a": {
+     "smaller": 189,
+     "n": 254,
+     "share": 0.7440944881889764
+    },
+    "b": {
+     "smaller": 146,
+     "n": 209,
+     "share": 0.6985645933014354
+    }
+   },
+   "q4": {
+    "a": {
+     "smaller": 169,
+     "n": 233,
+     "share": 0.7253218884120172
+    },
+    "b": {
+     "smaller": 137,
+     "n": 195,
+     "share": 0.7025641025641025
+    }
+   },
+   "gem4": {
+    "a": {
+     "smaller": 159,
+     "n": 220,
+     "share": 0.7227272727272728
+    },
+    "b": {
+     "smaller": 119,
+     "n": 170,
+     "share": 0.7
+    }
+   },
+   "gpt6": {
+    "a": {
+     "smaller": 173,
+     "n": 232,
+     "share": 0.7456896551724138
+    },
+    "b": {
+     "smaller": 134,
+     "n": 185,
+     "share": 0.7243243243243244
+    }
+   }
+  },
+  "single_range": {
+   "a": [
+    0.7227272727272728,
+    0.7456896551724138
+   ],
+   "b": [
+    0.6985645933014354,
+    0.7243243243243244
+   ]
+  }
+ },
+ "MG-2": {
+  "ensemble": {
+   "amyloid": {
+    "replicated": 2,
+    "bounded_small": 12,
+    "inconclusive": 61,
+    "n": 75
+   },
+   "clinical_stage": {
+    "replicated": 0,
+    "bounded_small": 3,
+    "inconclusive": 47,
+    "n": 50
+   },
+   "age": {
+    "replicated": 1,
+    "bounded_small": 8,
+    "inconclusive": 6,
+    "n": 15
+   },
+   "education_reserve": {
+    "replicated": 0,
+    "bounded_small": 11,
+    "inconclusive": 7,
+    "n": 18
+   },
+   "apoe4": {
+    "replicated": 3,
+    "bounded_small": 13,
+    "inconclusive": 27,
+    "n": 43
+   },
+   "race_ethnicity": {
+    "replicated": 0,
+    "bounded_small": 0,
+    "inconclusive": 13,
+    "n": 13
+   },
+   "sex": {
+    "replicated": 0,
+    "bounded_small": 39,
+    "inconclusive": 28,
+    "n": 67
+   }
+  },
+  "sex_minus_stage_bounded": {
+   "diff": 0.522089552238806,
+   "ci95": [
+    0.3765037829176316,
+    0.6648217754763595
+   ],
+   "papers": 81,
+   "resamples_skipped": 0
+  },
+  "single": {
+   "q38": {
+    "clinical_stage": {
+     "replicated": 1,
+     "bounded_small": 2,
+     "inconclusive": 39,
+     "n": 42
+    },
+    "sex": {
+     "replicated": 0,
+     "bounded_small": 35,
+     "inconclusive": 23,
+     "n": 58
+    }
+   },
+   "relay": {
+    "sex": {
+     "replicated": 0,
+     "bounded_small": 44,
+     "inconclusive": 30,
+     "n": 74
+    },
+    "clinical_stage": {
+     "replicated": 0,
+     "bounded_small": 1,
+     "inconclusive": 29,
+     "n": 30
+    }
+   },
+   "gemma": {
+    "clinical_stage": {
+     "replicated": 1,
+     "bounded_small": 3,
+     "inconclusive": 49,
+     "n": 53
+    },
+    "sex": {
+     "replicated": 0,
+     "bounded_small": 39,
+     "inconclusive": 34,
+     "n": 73
+    }
+   },
+   "q4": {
+    "clinical_stage": {
+     "replicated": 1,
+     "bounded_small": 3,
+     "inconclusive": 41,
+     "n": 45
+    },
+    "sex": {
+     "replicated": 0,
+     "bounded_small": 44,
+     "inconclusive": 19,
+     "n": 63
+    }
+   },
+   "gem4": {
+    "sex": {
+     "replicated": 0,
+     "bounded_small": 29,
+     "inconclusive": 20,
+     "n": 49
+    },
+    "clinical_stage": {
+     "replicated": 1,
+     "bounded_small": 2,
+     "inconclusive": 35,
+     "n": 38
+    }
+   },
+   "gpt6": {
+    "clinical_stage": {
+     "replicated": 1,
+     "bounded_small": 2,
+     "inconclusive": 37,
+     "n": 40
+    },
+    "sex": {
+     "replicated": 0,
+     "bounded_small": 37,
+     "inconclusive": 23,
+     "n": 60
+    }
+   }
+  },
+  "single_range": {
+   "sex": [
+    0.5342465753424658,
+    0.6984126984126984
+   ],
+   "clinical_stage": [
+    0.03333333333333333,
+    0.06666666666666667
+   ]
+  },
+  "width": {
+   "sex": {
+    "n": 56,
+    "within": {
+     "0.10": 11,
+     "0.15": 33,
+     "0.20": 40
+    },
+    "sealed_bounded_small": 33
+   },
+   "clinical_stage": {
+    "n": 47,
+    "within": {
+     "0.10": 0,
+     "0.15": 3,
+     "0.20": 8
+    },
+    "sealed_bounded_small": 3
+   }
+  }
+ }
+}

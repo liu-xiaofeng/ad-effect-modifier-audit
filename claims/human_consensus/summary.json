@@ -1,0 +1,168 @@
+{
+ "abstracts": {
+  "claims": 41,
+  "missing": 2507,
+  "no_claim": 19
+ },
+ "abstracts_multiple_bundle_sources": 2,
+ "abstracts_naming_outside_bundle_only": 10,
+ "annotator": null,
+ "claim_lines": 123,
+ "claims_sha256": "355149e19d25a026df83e27b6906116aa683e596517d1bb564b229511aa9c060",
+ "eligible_nonsource_cohorts_median": 3,
+ "family_by_form": {
+  "age": {
+   "M-cont": 1
+  },
+  "amyloid": {
+   "M-cont": 2,
+   "M-null": 2,
+   "M-sub": 9,
+   "S-only": 4,
+   "U-form": 4,
+   "U-nodirection": 1,
+   "U-vague": 1
+  },
+  "apoe4": {
+   "M-null": 1,
+   "M-sub": 6,
+   "S-only": 3
+  },
+  "clinical_stage": {
+   "M-null": 4,
+   "M-sub": 10,
+   "S-only": 7,
+   "U-nodirection": 1,
+   "U-vague": 1
+  },
+  "education_reserve": {
+   "U-vague": 1
+  },
+  "other": {
+   "M-cont": 6,
+   "M-null": 1,
+   "M-sub": 13,
+   "S-only": 5,
+   "U-form": 14,
+   "U-nodirection": 4,
+   "U-vague": 5
+  },
+  "race_ethnicity": {
+   "M-null": 1,
+   "M-sub": 4,
+   "U-form": 1,
+   "U-vague": 2
+  },
+  "sex": {
+   "M-sub": 8,
+   "U-vague": 1
+  }
+ },
+ "grammar_file": "concept_columns_P4.json",
+ "guideline_sha256": null,
+ "invalid_reasons": {},
+ "modification_claims_7fam": 48,
+ "no_claim_reasons": {
+  "no claim": 17,
+  "non-human": 2
+ },
+ "outside_bundle_names_top": {
+  "addneuromed": 4,
+  "biofinder": 4,
+  "brc": 4,
+  "delcode": 4,
+  "dian-tu-001": 3,
+  "dominantly inherited alzheimer network observational study": 5,
+  "genic": 4,
+  "insight 46": 3,
+  "kbase": 4,
+  "mrc national survey of health and development": 3,
+  "pivus": 4,
+  "rosmap": 3,
+  "shanghai aging study": 4,
+  "snac-k": 4,
+  "uk biobank": 3
+ },
+ "run": "human_consensus",
+ "source_a_vs_b": {
+  "both_empty": 28,
+  "equal": 12,
+  "only_a_names_bundle": 1
+ },
+ "source_b_extra_from_generic_alias_only": {},
+ "source_rule": {
+  "assumed_ADNI": 18,
+  "named_bundle": 13,
+  "named_outside_bundle": 10
+ },
+ "testable": 10,
+ "testable_by_family": {
+  "age": [
+   0,
+   1
+  ],
+  "amyloid": [
+   4,
+   13
+  ],
+  "apoe4": [
+   1,
+   7
+  ],
+  "clinical_stage": [
+   4,
+   14
+  ],
+  "education_reserve": [
+   0,
+   0
+  ],
+  "race_ethnicity": [
+   0,
+   5
+  ],
+  "sex": [
+   1,
+   8
+  ]
+ },
+ "testable_by_form": {
+  "M-cont": [
+   2,
+   3
+  ],
+  "M-null": [
+   0,
+   8
+  ],
+  "M-sub": [
+   8,
+   37
+  ]
+ },
+ "testable_instrument_equivalent": 3,
+ "testable_multi_column": 3,
+ "testable_papers": 5,
+ "untestable_details_top": {
+  "modifier_unparsed": 5,
+  "no_column:cog_domain": 1,
+  "no_column:cog_domain_change": 1,
+  "no_column:csf_abeta": 3,
+  "no_column:fluid_other": 8,
+  "no_column:lifestyle_psychosocial": 1,
+  "no_column:mri_structure_other": 1,
+  "no_column:neuropsychiatric_sleep": 2,
+  "no_column:other": 7,
+  "no_column:plasma_ptau": 3,
+  "no_column:vascular_metabolic": 1,
+  "other_dementia_contrast": 3,
+  "subregion_no_column:mri_change": 1,
+  "subregion_no_column:tau_pet_change": 1
+ },
+ "untestable_reasons": {
+  "modifier_group_unparsed": 5,
+  "no_column": 28,
+  "other_dementia_contrast": 3,
+  "subregion_no_column": 2
+ }
+}

@@ -1,0 +1,9 @@
+POST HOC PC step 2 (provenance/posthoc_PC_rstar_calibration_20261122.txt). Claims full_q38_v1.1_r2; confirm_q38_r2
+step 1 (D) MET: f(H50) 1.116, f(H100) 1.077
+
+  sealed r* (prespecified): r* = 0.290  95% CI [<0.25, 0.361]  (sum O 7); claims 266 (no usable P 6)
+  r*_joint (Remedy A):      r* = 0.287  95% CI [<0.25, 0.353]  (sum O 7); claims 266 (no usable P 6)
+  Remedy B at r_hat 0.287: claims banked 266 (failed 0); SD r* shared 0.0184 vs claim keys 0.0165 -> f = 1.114; simulated median r* 0.278 / 0.278
+  r*_joint 0.287  CI_B [-inf, 0.361]  (cluster CI [-inf, 0.353])
+  sealed r* 0.290  CI_B [-inf, 0.369]
+  reading (fixed in the plan): headline = r*_joint with CI_B; sealed value shown alongside as prespecified

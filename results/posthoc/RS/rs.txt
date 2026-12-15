@@ -1,0 +1,27 @@
+POST HOC RS (plan sha 8dd95a20). Aggregates only.
+
+RS-1 ensemble: paired claims with R1 226 (MX-1: 226); R1 discovered 96 (96); ME 119 (119); R2 6 (6)
+   among R1 discovered: {'inconclusive': 61, 'replicated': 4, 'bounded_small': 31}
+   among R1 and ME discovered (92; MX-1 cross 4 + 88): {'inconclusive': 58, 'replicated': 4, 'bounded_small': 30}
+   verdict/discovery mismatches: 0
+
+RS-2 single-model annotations: n with R1 | R1 discovered | of which R2 replicated / bounded small / inconclusive | share replicated
+   q38    218 |  86 | 4 / 23 / 59 | 0.047
+   relay  227 |  98 | 1 / 33 / 64 | 0.010
+   gemma  228 | 105 | 6 / 32 / 67 | 0.057
+   q4     223 |  91 | 7 / 30 / 54 | 0.077
+   gem4   190 |  80 | 4 / 21 / 55 | 0.050
+   gpt6   207 |  86 | 2 / 27 / 57 | 0.023
+
+RS-3 power strata (claims with a usable curve: 274): claims | expected r = 1 | expected r = 0.5 | observed | verdicts
+   P_i(1) >= 0.8   70 |  67.74 |  24.12 | 6 | {'replicated': 6, 'bounded_small': 27, 'inconclusive': 37}
+   rest           204 |  15.26 |   0.53 | 0 | {'inconclusive': 145, 'bounded_small': 59}
+   all            274 |  83.00 |  24.65 | 6 | {'inconclusive': 182, 'replicated': 6, 'bounded_small': 86}
+
+RS-4 audited-strict paired claims 13; with R1 and ME discovered, by R2 verdict: {'inconclusive': 5, 'bounded_small': 1}
+   a01153_c4 (sex; apoe4 -> amyloid_pet; Q9 strict; cohorts ['A4LEARN', 'AIBL', 'HABS', 'HABS_HD', 'MCSA', 'OASIS', 'SCAN']): ME 0.273 [0.247, 0.300] n 4483 | R1 0.276 [0.241, 0.311] n 2565 | R2 0.017 [-0.037, 0.072] n 4483 | R2 verdict bounded_small; R1 discovered True; ME discovered True
+   a01859_c1 (sex; amyloid_pet -> tau_pet; Q9 strict; cohorts ['A4LEARN', 'HABS', 'HABS_HD', 'OASIS', 'POINTER', 'SCAN']): ME 0.435 [0.373, 0.497] n 1969 | R1 0.440 [0.353, 0.526] n 1127 | R2 0.059 [-0.064, 0.183] n 1969 | R2 verdict inconclusive; R1 discovered True; ME discovered True
+
+RS-5 distinct tests per annotation {'claude': 253, 'q38': 263, 'gemma': 269, 'q4': 250, 'gem4': 230, 'gpt6': 237}; union 669 (NF: 669); under all six 36 (36); by number of annotations {1: 335, 2: 115, 3: 71, 4: 52, 5: 60, 6: 36}
+   two annotations share 78 to 149 tests (0.34 to 0.63 of the smaller list); distinct tests compiled under at least two annotations: 334 of 669
+   pairs: claude-q38 113 (0.45); claude-gemma 97 (0.38); claude-q4 107 (0.43); claude-gem4 78 (0.34); claude-gpt6 89 (0.38); q38-gemma 135 (0.51); q38-q4 149 (0.60); q38-gem4 134 (0.58); q38-gpt6 141 (0.59); gemma-q4 115 (0.46); gemma-gem4 111 (0.48); gemma-gpt6 121 (0.51); q4-gem4 118 (0.51); q4-gpt6 127 (0.54); gem4-gpt6 145 (0.63)

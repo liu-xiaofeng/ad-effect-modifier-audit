@@ -1,0 +1,554 @@
+annotation,claim_id,population_text,proposed_code,rule_matched,checked_code
+ens,a00003_c1,"older healthy controls, MCI, AD",ALL,R12,ALL
+ens,a00003_c2,"older healthy controls, MCI, AD",ALL,R12,ALL
+ens,a00008_c1,clinically normal older adults and MCI,ND,R16,ND
+ens,a00008_c3,clinically normal older adults and MCI,ND,R16,ND
+ens,a00008_c4,clinically normal older adults and MCI,ND,R16,ND
+ens,a00042_c1,CN adults aged 30-95,CU,R23,CU
+ens,a00052_c3,"CU, largely middle-aged adults",CU,R23,CU
+ens,a00059_c1,AD patients,DEM,R22,DEM
+ens,a00062_c2,"non-demented older adults (African American, Hispanic, non-Hispanic White)",ND,R17,ND
+ens,a00062_c3,"non-demented older adults (African American, Hispanic, non-Hispanic White)",ND,R17,ND
+ens,a00083_c1,amyloid-positive prodromal or mild-to-moderate AD,APOS,R05,APOS
+ens,a00088_c1,MCI,MCI,R21,MCI
+ens,a00088_c2,MCI,MCI,R21,MCI
+ens,a00088_c3,MCI,MCI,R21,MCI
+ens,a00088_c4,MCI,MCI,R21,MCI
+ens,a00088_c5,MCI,MCI,R21,MCI
+ens,a00094_c1,healthy elderly controls,CU,R23,CU
+ens,a00097_c1,MCI patients and healthy controls,ND,R16,ND
+ens,a00116_c1,amnestic MCI,MCI,R21,MCI
+ens,a00116_c2,amnestic MCI,MCI,R21,MCI
+ens,a00134_c4,mixed CN / MCI / AD,ALL,R12,ALL
+ens,a00134_c5,mixed CN / MCI / AD,ALL,R12,ALL
+ens,a00137_c2,"without dementia (CN and MCI), age 70+",ND,R16,ND
+ens,a00168_c1,MCI and elderly controls,ND,R16,ND
+ens,a00181_c1,CN and MCI older adults,ND,R16,ND
+ens,a00181_c2,CN and MCI older adults,ND,R16,ND
+ens,a00183_c1,CN older adults,CU,R23,CU
+ens,a00186_c1,CN and AD dementia,ALL,R14,ALL
+ens,a00191_c4,mixed CN / MCI / AD,ALL,R12,ALL
+ens,a00198_c1,memory clinic SCC / MCI / AD (claim in non-demented subgroup),ND,R02,NONE
+ens,a00202_c1,"CN, MCI and AD dementia",ALL,R12,ALL
+ens,a00220_c1,Alzheimer's disease patients,DEM,R22,DEM
+ens,a00220_c2,Alzheimer's disease patients,DEM,R22,DEM
+ens,a00222_c2,mixed CN / aMCI / AD dementia,ALL,R12,ALL
+ens,a00229_c1,mixed AD / MCI / HC plus healthy adolescents,ALL,R12,NONE
+ens,a00229_c2,mixed AD / MCI / HC plus healthy adolescents,ALL,R12,NONE
+ens,a00230_c2,amyloid-positive amnestic MCI and amyloid-negative healthy controls,ND,R03,ND
+ens,a00234_c1,CN older adults,CU,R23,CU
+ens,a00262_c2,memory clinic (SCD / MCI / AD dementia),ALL,R12,NONE
+ens,a00262_c5,memory clinic (SCD / MCI / AD dementia),ALL,R12,NONE
+ens,a00267_c1,CN older adults,CU,R23,CU
+ens,a00267_c2,CN older adults,CU,R23,CU
+ens,a00270_c1,healthy elderly and AD dementia,ALL,R14,ALL
+ens,a00271_c1,healthy elderly,CU,R23,CU
+ens,a00273_c1,AD patients,DEM,R22,DEM
+ens,a00283_c1,Aβ-positive CN or MCI,APOS,R05,APOS
+ens,a00283_c2,Aβ-positive CN or MCI,APOS,R05,APOS
+ens,a00283_c3,Aβ-positive CN or MCI,APOS,R05,APOS
+ens,a00305_c2,NC and early MCI,ND,R16,ND
+ens,a00325_c1,older African Americans and Caucasians with normal cognition and cognitive impairment,ALL,R13,ALL
+ens,a00334_c1,normal cognition and MCI (no dementia),ND,R16,ND
+ens,a00334_c2,normal cognition and MCI (no dementia),ND,R16,ND
+ens,a00334_c3,normal cognition and MCI (no dementia),ND,R16,ND
+ens,a00334_c4,normal cognition and MCI (no dementia),ND,R16,ND
+ens,a00353_c1,cognitively normal at baseline (NACC UDS),CU,R07,CU
+ens,a00353_c2,cognitively normal at baseline (NACC UDS),CU,R07,CU
+ens,a00353_c3,cognitively normal at baseline (NACC UDS),CU,R07,CU
+ens,a00409_c2,AD and DLB patients,NONE,R01,NONE
+ens,a00413_c1,NC and early MCI,ND,R16,ND
+ens,a00418_c1,cognitively normal older adults,CU,R23,CU
+ens,a00418_c3,cognitively normal older adults,CU,R23,CU
+ens,a00433_c1,cognitively unimpaired and MCI older adults,ND,R16,ND
+ens,a00442_c1,AD dementia patients,DEM,R22,DEM
+ens,a00448_c4,"NC, MCI and AD",ALL,R12,ALL
+ens,a00448_c5,"NC, MCI and AD",ALL,R12,ALL
+ens,a00476_c1,"older adults, low education, mixed CU / CIND / dementia",ALL,R12,ALL
+ens,a00481_c1,clinically normal older adults,CU,R23,CU
+ens,a00482_c1,cognitively normal older adults (stage-specific analysis),CU,R23,CU
+ens,a00482_c2,cognitively normal older adults (stage-specific analysis),CU,R23,CU
+ens,a00501_c1,CN older adults,CU,R23,CU
+ens,a00545_c2,mixed CN / MCI / AD,ALL,R12,ALL
+ens,a00546_c1,cognitively normal mid- and late-life adults,CU,R23,CU
+ens,a00564_c1,mixed HC / MCI / AD,ALL,R12,ALL
+ens,a00578_c1,MCI,MCI,R21,MCI
+ens,a00587_c1,amnestic MCI,MCI,R21,MCI
+ens,a00587_c2,amnestic MCI,MCI,R21,MCI
+ens,a00587_c3,amnestic MCI,MCI,R21,MCI
+ens,a00587_c4,amnestic MCI,MCI,R21,MCI
+ens,a00591_c4,AD and DLB patients,NONE,R01,NONE
+ens,a00591_c5,AD and DLB patients,NONE,R01,NONE
+ens,a00598_c1,CN older adults,CU,R23,CU
+ens,a00599_c1,older adults (90% CU),ALL,R11,ALL
+ens,a00599_c2,older adults (90% CU),ALL,R11,ALL
+ens,a00610_c1,CN older adults,CU,R23,CU
+ens,a00623_c1,mixed normal controls / MCI / AD,ALL,R12,ALL
+ens,a00623_c2,mixed normal controls / MCI / AD,ALL,R12,ALL
+ens,a00623_c3,mixed normal controls / MCI / AD,ALL,R12,ALL
+ens,a00643_c2,"nondemented elderly (NCI and MCI), two cohorts",ND,R16,ND
+ens,a00646_c1,MS patients and matched controls,NONE,R01,NONE
+ens,a00646_c2,MS patients and matched controls,NONE,R01,NONE
+ens,a00655_c1,older adults with significant memory concern,CU,R23,ALL
+ens,a00655_c2,older adults with significant memory concern,CU,R23,ALL
+ens,a00672_c1,"cognitively normal adults, age 30-89",CU,R23,CU
+ens,a00674_c1,mixed CU / MCI / AD,ALL,R12,ALL
+ens,a00674_c2,mixed CU / MCI / AD,ALL,R12,ALL
+ens,a00693_c3,non-demented older adults,ND,R17,ND
+ens,a00695_c2,CN and MCI,ND,R16,ND
+ens,a00698_c1,mixed CN / MCI / AD,ALL,R12,ALL
+ens,a00706_c1,cognitively normal older adults,CU,R23,CU
+ens,a00706_c2,cognitively normal older adults,CU,R23,CU
+ens,a00716_c2,CN older adults,CU,R23,CU
+ens,a00720_c3,non-demented older adults,ND,R17,ND
+ens,a00720_c4,non-demented older adults,ND,R17,ND
+ens,a00720_c5,non-demented older adults,ND,R17,ND
+ens,a00755_c1,mixed CN / MCI,ND,R16,ND
+ens,a00755_c2,mixed CN / MCI,ND,R16,ND
+ens,a00764_c2,nondemented older adults,ND,R17,ND
+ens,a00782_c3,dementia with Lewy bodies,NONE,R01,NONE
+ens,a00784_c1,non-demented older adults,ND,R17,ND
+ens,a00786_c1,CN older adults,CU,R23,CU
+ens,a00791_c1,"memory clinic: no CI, CIND, AD, vascular dementia",NONE,R01,NONE
+ens,a00800_c1,MCI,MCI,R21,MCI
+ens,a00802_c1,cognitively unimpaired and cognitively impaired older adults,ALL,R13,ALL
+ens,a00817_c1,cognitively normal older adults,CU,R23,CU
+ens,a00832_c3,AD patients and controls,ALL,R14,ALL
+ens,a00849_c1,mixed CU / MCI / AD dementia,ALL,R12,ALL
+ens,a00884_c1,mixed CU / MCI / probable AD,ALL,R12,ALL
+ens,a00891_c2,nondemented CU / MCI older adults,ND,R16,ND
+ens,a00891_c3,MCI subsample,MCI,R21,MCI
+ens,a00891_c4,MCI subsample,MCI,R21,MCI
+ens,a00893_c2,"CN, MCI and AD dementia",ALL,R12,ALL
+ens,a00914_c1,cognitively impaired,IMP,R20,IMP
+ens,a00917_c2,CN and MCI,ND,R16,ND
+ens,a00926_c1,mixed CN / EMCI / LMCI / AD,ALL,R12,ALL
+ens,a00944_c1,mixed CN / aMCI / AD,ALL,R12,ALL
+ens,a00949_c4,MCI-to-AD dementia converters,MCI,R09,MCI
+ens,a00954_c1,"CU, MCI, AD dementia across clinical spectrum",ALL,R12,ALL
+ens,a00957_c1,mixed clinical stages (TRIAD and ADNI),ALL,R18,ALL
+ens,a00985_c1,amyloid-positive CN / MCI / dementia,APOS,R05,APOS
+ens,a00985_c2,amyloid-positive CN / MCI / dementia,APOS,R05,APOS
+ens,a00987_c1,older adults without dementia (Black and White),ND,R17,ND
+ens,a00997_c1,CN older adults,CU,R23,CU
+ens,a01002_c1,memory clinic SCD / MCI / AD dementia,ALL,R12,NONE
+ens,a01002_c2,memory clinic SCD / MCI / AD dementia,ALL,R12,NONE
+ens,a01005_c1,cognitively healthy controls,CU,R23,CU
+ens,a01014_c2,individuals without dementia,ND,R17,ND
+ens,a01040_c1,healthy adults aged 20-84,CU,R23,CU
+ens,a01091_c2,AD spectrum and CU,ALL,R15,ALL
+ens,a01117_c3,population-based adults without dementia (CU and MCI),ND,R16,ND
+ens,a01121_c1,non-demented older adults,ND,R17,ND
+ens,a01121_c2,non-demented older adults,ND,R17,ND
+ens,a01121_c4,non-demented older adults,ND,R17,ND
+ens,a01121_c5,non-demented older adults,ND,R17,ND
+ens,a01124_c1,non-demented adults with Down syndrome,NONE,R01,NONE
+ens,a01153_c3,CN and MCI,ND,R16,ND
+ens,a01153_c4,CN and MCI,ND,R16,ND
+ens,a01162_c2,racially/ethnically diverse community older adults,ALL,R31,ALL
+ens,a01192_c1,CU older adults (mostly family history of AD),CU,R23,CU
+ens,a01198_c1,CN older adults with sub-threshold Aβ,ANEG,R06,ANEG
+ens,a01200_c1,MCI,MCI,R21,MCI
+ens,a01224_c1,not stated,ALL,none (default ALL),ALL
+ens,a01250_c1,dementia-free older adults,ND,R17,ND
+ens,a01264_c1,mixed CN / cognitively impaired older adults,ALL,R13,ALL
+ens,a01264_c2,mixed CN / cognitively impaired older adults,ALL,R13,ALL
+ens,a01264_c3,mixed CN / cognitively impaired older adults,ALL,R13,ALL
+ens,a01268_c1,CU older adults,CU,R23,CU
+ens,a01277_c1,older adults (population-based AgeCoDe),ALL,R31,ALL
+ens,a01277_c3,memory clinic-based AD high-risk (DELCODE),ALL,R30,NONE
+ens,a01291_c3,CU older adults,CU,R23,CU
+ens,a01296_c1,older adults aged 60-96 with and without dementia,AGE>=60,R27,AGE>=60
+ens,a01296_c2,older adults aged 60-96 with and without dementia,AGE>=60,R27,AGE>=60
+ens,a01306_c1,clinically normal older adults,CU,R23,CU
+ens,a01314_c1,memory clinic patients,ALL,R30,NONE
+ens,a01316_c2,older adults with early MCI,MCI,R21,MCI
+ens,a01321_c4,largely nondemented middle-aged and older adults,ALL,R11,ALL
+ens,a01326_c1,amyloid-positive MCI or AD dementia,APOS,R05,APOS
+ens,a01326_c5,amyloid-positive MCI or AD dementia,APOS,R05,APOS
+ens,a01333_c1,CU middle-aged and older adults,CU,R23,CU
+ens,a01343_c2,adults with Down syndrome,NONE,R01,NONE
+ens,a01352_c1,multi-ethnic cohorts with amyloid PET imaging,ALL,R32,ALL
+ens,a01359_c1,CN controls and Aβ+ / Aβ- MCI,ND,R03,ND
+ens,a01371_c2,"DLB continuum (iRBD, MCI-LB, DLB) and CU",NONE,R01,NONE
+ens,a01400_c2,CN and MCI Hispanic/Latino and European American,ND,R16,ND
+ens,a01400_c4,CN and MCI Hispanic/Latino and European American,ND,R16,ND
+ens,a01400_c5,CN and MCI Hispanic/Latino and European American,ND,R16,ND
+ens,a01431_c1,CU amyloid-positive (preclinical AD),APOS,R05,APOS
+ens,a01431_c2,CU amyloid-positive (preclinical AD),APOS,R05,APOS
+ens,a01431_c4,CU amyloid-positive (preclinical AD),APOS,R05,APOS
+ens,a01431_c5,CU amyloid-positive (preclinical AD),APOS,R05,APOS
+ens,a01439_c2,CU amyloid-positive non-Hispanic White (preclinical AD),APOS,R05,APOS
+ens,a01455_c1,mixed cognitively unimpaired / impaired,ALL,R13,ALL
+ens,a01455_c3,mixed cognitively unimpaired / impaired,ALL,R13,ALL
+ens,a01456_c2,CN older African Americans,CU,R23,CU
+ens,a01457_c1,older adults in AD cohorts (males and females),ALL,R33,ALL
+ens,a01457_c3,older adults in AD cohorts (males and females),ALL,R33,ALL
+ens,a01457_c4,older adults in AD cohorts (males and females),ALL,R33,ALL
+ens,a01457_c5,older adults in AD cohorts (males and females),ALL,R33,ALL
+ens,a01460_c2,DIAD mutation carriers and non-carriers,NONE,R01,NONE
+ens,a01489_c1,cognitively normal and mildly cognitively impaired older adults,ND,R16,ND
+ens,a01505_c1,UK Biobank adults aged 44-81,AGE>=44,R24,AGE>=44
+ens,a01545_c1,cognitively healthy older adults,CU,R23,CU
+ens,a01545_c2,cognitively healthy older adults,CU,R23,CU
+ens,a01545_c4,cognitively healthy older adults,CU,R23,CU
+ens,a01545_c5,cognitively healthy older adults,CU,R23,CU
+ens,a01548_c1,MCI and AD dementia,IMP,R19,IMP
+ens,a01554_c1,"SCD+, MCI and dementia memory clinic patients",ALL,R12,NONE
+ens,a01554_c2,"SCD+, MCI and dementia memory clinic patients",ALL,R12,NONE
+ens,a01571_c1,"older adults, cognitively normal and impaired",ALL,R13,ALL
+ens,a01573_c1,"older adults (52 females, 52 matched males)",ALL,R33,ALL
+ens,a01592_c1,African American and non-Hispanic white older adults,ALL,R32,ALL
+ens,a01595_c4,ADNI aging population (mixed),ALL,R18,ALL
+ens,a01602_c1,mixed CN / MCI / AD,ALL,R12,ALL
+ens,a01602_c2,mixed CN / MCI / AD,ALL,R12,ALL
+ens,a01605_c1,cognitively normal older adults,CU,R23,CU
+ens,a01606_c1,mostly CU; CU / MCI / dementia,ALL,R11,ALL
+ens,a01617_c1,AD spectrum,ALL,R15,ALL
+ens,a01620_c3,mixed; APOE4 vs APOE3 homozygotes,ALL,R18,ALL
+ens,a01620_c4,mixed; APOE4 vs APOE3 homozygotes,ALL,R18,ALL
+ens,a01626_c1,"meta-analysis: AD, MCI and healthy controls",ALL,R12,ALL
+ens,a01647_c1,UK Biobank adults,ALL,R31,ALL
+ens,a01676_c1,predominantly middle-aged community-based adults,ALL,R31,ALL
+ens,a01719_c1,mixed AD / MCI / healthy controls (VBM meta-analysis),ALL,R12,ALL
+ens,a01720_c3,CU middle-aged and older adults,CU,R23,CU
+ens,a01720_c4,CU middle-aged and older adults,CU,R23,CU
+ens,a01743_c3,mixed CN / MCI / dementia,ALL,R12,ALL
+ens,a01743_c4,mixed CN / MCI / dementia,ALL,R12,ALL
+ens,a01747_c2,AD dementia,DEM,R22,DEM
+ens,a01776_c1,UK Biobank adults (mid-to-late life),ALL,R31,ALL
+ens,a01831_c1,mixed CU / MCI / AD dementia,ALL,R12,ALL
+ens,a01831_c2,mixed CU / MCI / AD dementia,ALL,R12,ALL
+ens,a01831_c3,mixed CU / MCI / AD dementia,ALL,R12,ALL
+ens,a01831_c4,mixed CU / MCI / AD dementia,ALL,R12,ALL
+ens,a01852_c1,amnestic mild cognitive impairment,MCI,R21,MCI
+ens,a01859_c1,memory clinic patients,ALL,R30,NONE
+ens,a01859_c2,memory clinic patients,ALL,R30,NONE
+ens,a01874_c2,"MCI, amyloid-positive older adults",APOS,R05,APOS
+ens,a01882_c1,CBS patients and controls,NONE,R01,NONE
+ens,a01882_c2,CBS patients and controls,NONE,R01,NONE
+ens,a01897_c1,CU older adults with parental history of AD,CU,R23,CU
+ens,a01897_c3,CU older adults with parental history of AD,CU,R23,CU
+ens,a01909_c1,"older adults with normal cognition, mild cognitive impairment, or dementia",ALL,R12,ALL
+ens,a01933_c1,cognitively normal older adults,CU,R23,CU
+ens,a01978_c1,older adults with Aβ PET (Aβ- and Aβ+),ALL,R04,ALL
+ens,a01978_c3,older adults with Aβ PET (Aβ- and Aβ+),ALL,R04,ALL
+ens,a01988_c1,mixed CU / MCI / dementia,ALL,R12,ALL
+ens,a02001_c1,older adults without dementia,ND,R17,ND
+ens,a02032_c1,"EOAD (with LOAD, EOnonAD and CN comparison groups)",NONE,R01,NONE
+ens,a02040_c1,CU older adults aged 60-85,CU,R23,CU
+ens,a02048_c2,mixed CU / MCI / AD,ALL,R12,ALL
+ens,a02055_c1,CU and cognitively impaired older adults,ALL,R13,ALL
+ens,a02083_c1,CU older adults,CU,R23,CU
+ens,a02118_c1,older adults with PiB PET and longitudinal CDR (mixed stages),ALL,R18,ALL
+ens,a02125_c1,AD patients with/without depression or anxiety,DEM,R22,DEM
+ens,a02125_c3,AD patients with/without depression or anxiety,DEM,R22,DEM
+ens,a02132_c1,mixed CU / MCI / dementia,ALL,R12,ALL
+ens,a02135_c1,cognitively healthy older adults (Taiwan),CU,R23,CU
+ens,a02136_c2,"amyloid-positive individuals, mixed clinical stage",APOS,R05,APOS
+ens,a02137_c2,older adults without dementia,ND,R17,ND
+ens,a02164_c1,AD continuum (meta-analysis plus NACC/ADNI),ALL,R15,ALL
+ens,a02170_c2,CU controls and early AD,ALL,R14,ALL
+ens,a02175_c2,non-demented older adults,ND,R17,ND
+ens,a02183_c5,aging and AD spectrum (unimpaired and patients),ALL,R15,ALL
+ens,a02184_c1,older adults (ADNI and A05),ALL,R33,ALL
+ens,a02195_c1,dementia-free older adults,ND,R17,ND
+ens,a02195_c2,dementia-free older adults,ND,R17,ND
+ens,a02205_c1,"CU community adults aged 60-69, racially and ethnically diverse",CU,R23,CU
+ens,a02210_c1,patients with intracranial atherosclerosis,NONE,R01,NONE
+ens,a02270_c1,older adults at risk of AD,ALL,R33,ALL
+ens,a02349_c1,CU adults,CU,R23,CU
+ens,a02359_c1,CU midlife adults,CU,R23,CU
+ens,a02359_c5,CU midlife adults,CU,R23,CU
+ens,a02371_c3,CU older adults,CU,R23,CU
+ens,a02375_c2,healthy adults aged 21-87,CU,R23,CU
+ens,a02385_c2,MCI,MCI,R21,MCI
+ens,a02400_c2,dementia-free older adults,ND,R17,ND
+ens,a02400_c4,dementia-free older adults,ND,R17,ND
+ens,a02437_c2,Aβ+ older adults,APOS,R05,APOS
+ens,a02437_c3,Aβ+ older adults,APOS,R05,APOS
+ens,a02470_c1,older adults with amyloid PET,ALL,R33,ALL
+ens,a02470_c2,older adults with amyloid PET,ALL,R33,ALL
+ens,a02473_c1,"ADNI participants, Aβ- and Aβ+",ALL,R04,ALL
+ens,a02491_c1,older adults (COMPASS-ND),ALL,R33,ALL
+ens,a02507_c1,ethnoracially diverse older adults (mixed clinical),ALL,R18,ALL
+ens,a02507_c2,ethnoracially diverse older adults (mixed clinical),ALL,R18,ALL
+ens,a02507_c3,ethnoracially diverse older adults (mixed clinical),ALL,R18,ALL
+ens,a02510_c1,population-based adults,ALL,R31,ALL
+ens,a02510_c2,population-based adults,ALL,R31,ALL
+ens,a02531_c1,CN and MCI,ND,R16,ND
+ens,a02560_c2,MCI or dementia (memory clinics),IMP,R19,NONE
+ens,a02562_c1,non-demented older adults at elevated risk,ND,R17,ND
+ens,a02562_c3,non-demented older adults at elevated risk,ND,R17,ND
+q38,a00003_c1,"AD, MCI, and OHC",ALL,R12,ALL
+q38,a00003_c2,"AD, MCI, and OHC",ALL,R12,ALL
+q38,a00008_c1,NC and MCI,ND,R16,ND
+q38,a00008_c3,NC and MCI,ND,R16,ND
+q38,a00008_c4,NC and MCI,ND,R16,ND
+q38,a00026_c1,MCI,MCI,R21,MCI
+q38,a00042_c1,CU adults aged 30-95,CU,R23,CU
+q38,a00042_c2,CU adults aged 30-95,CU,R23,CU
+q38,a00042_c5,CU adults aged 30-95,CU,R23,CU
+q38,a00052_c1,cognitively normal middle-aged adults,CU,R23,CU
+q38,a00059_c1,AD patients,DEM,R22,DEM
+q38,a00062_c2,non-demented older adults,ND,R17,ND
+q38,a00062_c3,non-demented older adults,ND,R17,ND
+q38,a00094_c3,healthy elderly controls,CU,R23,CU
+q38,a00097_c1,MCI converting to AD and healthy controls,ND,R08,ND
+q38,a00116_c1,amnestic MCI,MCI,R21,MCI
+q38,a00137_c2,"CU and MCI, ≥70 years",ND,R16,ND
+q38,a00149_c1,"CU, aMCI, and AD dementia",ALL,R12,ALL
+q38,a00181_c1,CN and MCI elderly,ND,R16,ND
+q38,a00183_c1,cognitively normal seniors,CU,R23,CU
+q38,a00186_c2,CN and AD dementia,ALL,R14,ALL
+q38,a00191_c1,"CN, MCI, AD",ALL,R12,ALL
+q38,a00198_c1,mixed SCC / MCI / AD,ALL,R12,ALL
+q38,a00202_c1,"CN, MCI, and AD dementia",ALL,R12,ALL
+q38,a00220_c1,patients with Alzheimer's disease,DEM,R22,DEM
+q38,a00222_c1,"CU, aMCI, and AD dementia",ALL,R12,ALL
+q38,a00229_c1,"AD, MCI, healthy controls, and healthy adolescents",ALL,R12,NONE
+q38,a00234_c1,clinically normal elderly,CU,R23,CU
+q38,a00262_c1,mixed SCD / MCI / AD dementia,ALL,R12,ALL
+q38,a00262_c5,mixed SCD / MCI / AD dementia,ALL,R12,ALL
+q38,a00267_c1,cognitively normal older adults,CU,R23,CU
+q38,a00267_c2,cognitively normal older adults,CU,R23,CU
+q38,a00270_c1,healthy elderly and AD patients,ALL,R14,ALL
+q38,a00283_c1,Aβ-positive CU or MCI,APOS,R05,APOS
+q38,a00283_c2,Aβ-positive CU or MCI,APOS,R05,APOS
+q38,a00283_c3,Aβ-positive CU or MCI,APOS,R05,APOS
+q38,a00295_c1,early AD (MMSE >20),IMP,R20,IMP
+q38,a00325_c3,older African Americans and Caucasians with normal cognition and cognitive impairment,ALL,R13,ALL
+q38,a00334_c1,CU and MCI,ND,R16,ND
+q38,a00334_c2,CU and MCI,ND,R16,ND
+q38,a00334_c3,CU and MCI,ND,R16,ND
+q38,a00353_c1,CU at baseline progressing to MCI or AD,CU,R07,CU
+q38,a00353_c2,CU at baseline progressing to MCI or AD,CU,R07,CU
+q38,a00353_c3,CU at baseline progressing to MCI or AD,CU,R07,CU
+q38,a00359_c1,cognitively healthy older adults,CU,R23,CU
+q38,a00397_c2,mixed CU / MCI / dementia older adults,ALL,R12,ALL
+q38,a00409_c2,AD and DLB patients,NONE,R01,NONE
+q38,a00413_c1,NC and eMCI,ND,R16,ND
+q38,a00433_c1,CU/MCI middle-aged and older adults,ND,R16,ND
+q38,a00442_c1,AD patients,DEM,R22,DEM
+q38,a00448_c1,mixed NC / MCI / AD,ALL,R12,ALL
+q38,a00448_c2,mixed NC / MCI / AD,ALL,R12,ALL
+q38,a00448_c4,mixed NC / MCI / AD,ALL,R12,ALL
+q38,a00476_c1,mixed CU / CIND / dementia older adults,ALL,R12,ALL
+q38,a00481_c2,clinically normal older adults,CU,R23,CU
+q38,a00482_c1,CN and AD dementia older adults,ALL,R14,ALL
+q38,a00495_c1,MCI and cognitively normal elderly,ND,R16,ND
+q38,a00501_c1,clinically normal older adults,CU,R23,CU
+q38,a00518_c1,"NC, aMCI, and mild AD",ALL,R12,ALL
+q38,a00529_c1,cognitively normal older adults,CU,R23,CU
+q38,a00545_c2,mixed ADNI cohort (CU/MCI/AD),ALL,R12,ALL
+q38,a00546_c1,cognitively normal individuals (mid-life and late-life),CU,R23,CU
+q38,a00558_c1,generally healthy participants,CU,R23,ALL
+q38,a00564_c2,"HC, MCI, AD",ALL,R12,ALL
+q38,a00578_c1,MCI,MCI,R21,MCI
+q38,a00587_c2,aMCI,MCI,R21,MCI
+q38,a00591_c2,AD and DLB patients,NONE,R01,NONE
+q38,a00591_c3,AD and DLB patients,NONE,R01,NONE
+q38,a00598_c1,cognitively normal older adults,CU,R23,CU
+q38,a00599_c1,"older adults ≥65, mostly CU",AGE>=65,R10,AGE>=65
+q38,a00599_c2,"older adults ≥65, mostly CU",AGE>=65,R10,AGE>=65
+q38,a00605_c1,non-demented participants,ND,R17,ND
+q38,a00605_c2,non-demented participants,ND,R17,ND
+q38,a00615_c1,mixed CN / MCI / dementia,ALL,R12,ALL
+q38,a00623_c1,mixed NC / MCI / AD,ALL,R12,ALL
+q38,a00623_c2,mixed NC / MCI / AD,ALL,R12,ALL
+q38,a00643_c1,nondemented elderly (NCI and MCI),ND,R16,ND
+q38,a00655_c1,older adults with significant memory concern (SMC),CU,R23,ALL
+q38,a00659_c1,"DLB, PD-MCI/PDD, cognitively normal PD, healthy controls",NONE,R01,NONE
+q38,a00672_c1,cognitively normal adults,CU,R23,CU
+q38,a00674_c1,"CU, MCI, and AD subjects",ALL,R12,ALL
+q38,a00693_c3,non-demented older adults,ND,R17,ND
+q38,a00706_c1,CN older adults,CU,R23,CU
+q38,a00706_c2,CN older adults,CU,R23,CU
+q38,a00708_c1,amyloid-positive AD (ADNI) and autopsy (NACC) participants,APOS,R05,ALL
+q38,a00716_c1,cognitively normal older adults,CU,R23,CU
+q38,a00720_c1,elderly adults without dementia,ND,R17,ND
+q38,a00720_c2,elderly adults without dementia,ND,R17,ND
+q38,a00751_c1,Aβ+ and Aβ− subjects,ALL,R04,ALL
+q38,a00755_c1,clinically normal and MCI,ND,R16,ND
+q38,a00755_c3,clinically normal and MCI,ND,R16,ND
+q38,a00764_c2,nondemented older adults,ND,R17,ND
+q38,a00771_c1,elderly individuals with AD,DEM,R22,DEM
+q38,a00779_c1,elderly without dementia,ND,R17,ND
+q38,a00784_c1,non-demented adults (55–90 y),ND,R17,ND
+q38,a00786_c1,clinically normal older adults,CU,R23,CU
+q38,a00800_c1,MCI patients (with CN and AD dementia controls),ALL,R12,ALL
+q38,a00802_c2,CU and cognitively impaired (MCI/dementia),ALL,R12,ALL
+q38,a00817_c1,cognitively normal older adults,CU,R23,CU
+q38,a00817_c2,cognitively normal older adults,CU,R23,CU
+q38,a00832_c2,AD and controls,ALL,R14,ALL
+q38,a00849_c1,mixed CU / MCI / AD dementia,ALL,R12,ALL
+q38,a00879_c1,cognitively normal elderly persons,CU,R23,CU
+q38,a00884_c1,"cognitively healthy, MCI, and probable AD",ALL,R12,ALL
+q38,a00891_c1,nondemented older adults (NC and MCI),ND,R16,ND
+q38,a00891_c3,MCI,MCI,R21,MCI
+q38,a00891_c4,MCI,MCI,R21,MCI
+q38,a00893_c2,"CN, MCI, and AD dementia",ALL,R12,ALL
+q38,a00914_c1,cognitively impaired individuals,IMP,R20,IMP
+q38,a00917_c2,CN and MCI,ND,R16,ND
+q38,a00926_c1,"CN, aMCI, and probable AD",ALL,R12,ALL
+q38,a00944_c1,"CN, MCI, and AD elderly individuals",ALL,R12,ALL
+q38,a00949_c4,MCI transitioning to AD dementia,MCI,R09,MCI
+q38,a00954_c2,"CU, MCI, and AD dementia",ALL,R12,ALL
+q38,a00957_c1,mixed older adults,ALL,R18,ALL
+q38,a00964_c2,adults with Down syndrome,NONE,R01,NONE
+q38,a00964_c4,adults with Down syndrome,NONE,R01,NONE
+q38,a00964_c5,adults with Down syndrome,NONE,R01,NONE
+q38,a00985_c1,"amyloid PET positive, normal/MCI/dementia",APOS,R05,APOS
+q38,a00985_c2,"amyloid PET positive, normal/MCI/dementia",APOS,R05,APOS
+q38,a00987_c1,older adults without dementia,ND,R17,ND
+q38,a00997_c1,cognitively normal individuals,CU,R23,CU
+q38,a00999_c1,AD participants,DEM,R22,DEM
+q38,a01002_c1,"SCD, MCI, and AD dementia patients in a memory clinic",ALL,R12,NONE
+q38,a01002_c2,"SCD, MCI, and AD dementia patients in a memory clinic",ALL,R12,NONE
+q38,a01005_c1,healthy controls,CU,R23,CU
+q38,a01014_c2,individuals without dementia,ND,R17,ND
+q38,a01040_c1,healthy subjects aged 20–84,CU,R23,CU
+q38,a01091_c1,AD spectrum and CU,ALL,R15,ALL
+q38,a01117_c3,CU and MCI,ND,R16,ND
+q38,a01121_c1,non-demented elderly adults,ND,R17,ND
+q38,a01121_c2,non-demented elderly adults,ND,R17,ND
+q38,a01124_c1,non-demented adults with Down syndrome,NONE,R01,NONE
+q38,a01153_c2,CU and MCI,ND,R16,ND
+q38,a01153_c3,CU and MCI,ND,R16,ND
+q38,a01198_c1,CN older adults with sub-threshold Aβ deposition,ANEG,R06,ANEG
+q38,a01200_c1,MCI,MCI,R21,MCI
+q38,a01224_c1,Alzheimer's disease,DEM,R22,DEM
+q38,a01250_c1,dementia-free older adults,ND,R17,ND
+q38,a01251_c3,middle-aged and older adults,ALL,R33,ALL
+q38,a01259_c1,HC and aMCI,ND,R16,ND
+q38,a01264_c1,mixed cognitively normal and cognitively impaired older adults,ALL,R13,ALL
+q38,a01264_c2,mixed cognitively normal and cognitively impaired older adults,ALL,R13,ALL
+q38,a01264_c3,mixed cognitively normal and cognitively impaired older adults,ALL,R13,ALL
+q38,a01268_c2,CU older adults,CU,R23,CU
+q38,a01277_c1,mixed population-based and AD high-risk,ALL,R18,ALL
+q38,a01277_c4,mixed population-based and AD high-risk,ALL,R18,ALL
+q38,a01296_c1,older adults aged 60–96,AGE>=60,R27,AGE>=60
+q38,a01296_c2,older adults aged 60–96,AGE>=60,R27,AGE>=60
+q38,a01314_c1,AD participants,DEM,R22,DEM
+q38,a01316_c2,older adults with early MCI,MCI,R21,MCI
+q38,a01326_c1,amyloid-positive MCI and AD dementia,APOS,R05,APOS
+q38,a01326_c2,amyloid-positive MCI and AD dementia,APOS,R05,APOS
+q38,a01333_c1,CU males and females,CU,R23,CU
+q38,a01343_c1,adults with Down syndrome,NONE,R01,NONE
+q38,a01352_c1,multi-ethnic adults with amyloid PET,ALL,R32,ALL
+q38,a01371_c2,"iRBD, MCI-LB, DLB, and CU",NONE,R01,NONE
+q38,a01374_c1,patients with cognitive complaints,ALL,R30,ALL
+q38,a01400_c1,CN and MCI,ND,R16,ND
+q38,a01400_c2,CN and MCI,ND,R16,ND
+q38,a01400_c3,CN and MCI,ND,R16,ND
+q38,a01431_c1,CU amyloid-positive adults (preclinical AD),APOS,R05,APOS
+q38,a01431_c2,CU amyloid-positive adults (preclinical AD),APOS,R05,APOS
+q38,a01431_c3,CU amyloid-positive adults (preclinical AD),APOS,R05,APOS
+q38,a01431_c4,CU amyloid-positive adults (preclinical AD),APOS,R05,APOS
+q38,a01432_c1,older adults with varying cognitive performance,ALL,R33,ALL
+q38,a01432_c3,older adults with varying cognitive performance,ALL,R33,ALL
+q38,a01434_c1,cognitively intact older adults ≥50 years,CU,R23,CU
+q38,a01434_c3,cognitively intact older adults ≥50 years,CU,R23,CU
+q38,a01455_c1,"CU and cognitively impaired, with and without amyloid-β pathology",ALL,R04,ALL
+q38,a01455_c2,"CU and cognitively impaired, with and without amyloid-β pathology",ALL,R04,ALL
+q38,a01455_c3,"CU and cognitively impaired, with and without amyloid-β pathology",ALL,R04,ALL
+q38,a01457_c1,Alzheimer's disease populations,DEM,R22,ALL
+q38,a01457_c2,Alzheimer's disease populations,DEM,R22,ALL
+q38,a01457_c3,Alzheimer's disease populations,DEM,R22,ALL
+q38,a01460_c2,DIAD mutation carriers and non-carriers,NONE,R01,NONE
+q38,a01476_c1,APOE-ε4 carriers and non-carriers,ALL,R32,ALL
+q38,a01476_c2,APOE-ε4 carriers and non-carriers,ALL,R32,ALL
+q38,a01489_c1,CU and MCI,ND,R16,ND
+q38,a01545_c1,cognitively healthy older adults,CU,R23,CU
+q38,a01545_c3,cognitively healthy older adults,CU,R23,CU
+q38,a01545_c4,cognitively healthy older adults,CU,R23,CU
+q38,a01545_c5,cognitively healthy older adults,CU,R23,CU
+q38,a01571_c1,cognitively normal and cognitively impaired older adults,ALL,R13,ALL
+q38,a01579_c2,healthy older adults,CU,R23,CU
+q38,a01592_c1,older adults (mixed African American and non-Hispanic white),ALL,R18,ALL
+q38,a01595_c4,AD,DEM,R22,DEM
+q38,a01602_c1,"CN, MCI, AD",ALL,R12,ALL
+q38,a01602_c2,"CN, MCI, AD",ALL,R12,ALL
+q38,a01605_c1,cognitively normal older adults,CU,R23,CU
+q38,a01606_c1,mixed CU / MCI / dementia,ALL,R12,ALL
+q38,a01626_c1,"AD, MCI, and healthy controls",ALL,R12,ALL
+q38,a01632_c1,CU older adults,CU,R23,CU
+q38,a01632_c2,CU older adults,CU,R23,CU
+q38,a01647_c1,UK Biobank participants,ALL,R31,ALL
+q38,a01676_c1,middle-aged community-based cohort,ALL,R31,ALL
+q38,a01719_c1,"AD, MCI, and healthy controls",ALL,R12,ALL
+q38,a01720_c1,cognitively unimpaired adults,CU,R23,CU
+q38,a01720_c2,cognitively unimpaired adults,CU,R23,CU
+q38,a01724_c1,older adults without dementia,ND,R17,ND
+q38,a01726_c2,non-demented adults,ND,R17,ND
+q38,a01726_c3,non-demented adults,ND,R17,ND
+q38,a01726_c4,non-demented adults,ND,R17,ND
+q38,a01743_c1,mixed CU / MCI / dementia,ALL,R12,ALL
+q38,a01743_c2,mixed CU / MCI / dementia,ALL,R12,ALL
+q38,a01776_c1,UK Biobank adults,ALL,R31,ALL
+q38,a01824_c2,CU and MCI,ND,R16,ND
+q38,a01831_c3,mixed CU / MCI / AD dementia,ALL,R12,ALL
+q38,a01831_c4,mixed CU / MCI / AD dementia,ALL,R12,ALL
+q38,a01852_c1,amnestic MCI,MCI,R21,MCI
+q38,a01859_c3,memory clinic participants,ALL,R30,NONE
+q38,a01859_c5,memory clinic participants,ALL,R30,NONE
+q38,a01874_c3,"MCI, Aβ-positive older adults",APOS,R05,APOS
+q38,a01897_c1,CU individuals with parental history of AD,CU,R23,CU
+q38,a01897_c3,CU individuals with parental history of AD,CU,R23,CU
+q38,a01909_c1,"CU, MCI, or dementia",ALL,R12,ALL
+q38,a01911_c1,cognitively healthy adults,CU,R23,CU
+q38,a01933_c1,cognitively normal older adults,CU,R23,CU
+q38,a01978_c1,amyloid-positive and amyloid-negative participants,ALL,R04,ALL
+q38,a01978_c2,amyloid-positive and amyloid-negative participants,ALL,R04,ALL
+q38,a01978_c3,amyloid-positive and amyloid-negative participants,ALL,R04,ALL
+q38,a02001_c1,older adults without dementia,ND,R17,ND
+q38,a02023_c2,"older adults (White, Black, Hispanic; with and without depression)",ALL,R32,ALL
+q38,a02032_c1,"EOAD, LOAD, EOnonAD, CN",NONE,R01,NONE
+q38,a02040_c1,CU older adults,CU,R23,CU
+q38,a02048_c1,mixed CU / MCI / AD,ALL,R12,ALL
+q38,a02048_c2,mixed CU / MCI / AD,ALL,R12,ALL
+q38,a02055_c1,"older adults, mixed CU and cognitively impaired (ADNI) and CU (HABS)",ALL,R13,ALL
+q38,a02083_c1,cognitively unimpaired older adults,CU,R23,CU
+q38,a02092_c1,MCI and CU older adults,ND,R16,ND
+q38,a02118_c1,mixed (including early to mild dementia),ALL,R18,ALL
+q38,a02125_c1,AD patients (with and without depression/anxiety),DEM,R22,DEM
+q38,a02125_c2,AD patients (with and without depression/anxiety),DEM,R22,DEM
+q38,a02135_c1,cognitively healthy older adults (≥60 years),CU,R23,CU
+q38,a02136_c1,amyloid-positive individuals,APOS,R05,APOS
+q38,a02136_c2,amyloid-positive individuals,APOS,R05,APOS
+q38,a02136_c4,amyloid-positive individuals,APOS,R05,APOS
+q38,a02137_c2,older adults without dementia,ND,R17,ND
+q38,a02164_c1,"AD continuum (CU, MCI, dementia)",ALL,R12,ALL
+q38,a02183_c2,aging and AD spectrum,ALL,R15,ALL
+q38,a02184_c1,Alzheimer's disease,DEM,R22,DEM
+q38,a02195_c2,dementia-free participants,ND,R17,ND
+q38,a02195_c4,dementia-free participants,ND,R17,ND
+q38,a02205_c1,CU adults aged 60–69,CU,R23,CU
+q38,a02205_c2,CU adults aged 60–69,CU,R23,CU
+q38,a02210_c1,ICAS patients,NONE,R01,NONE
+q38,a02270_c1,older adults at risk of AD,ALL,R33,ALL
+q38,a02313_c1,CU older adults at risk for AD,CU,R23,CU
+q38,a02349_c2,cognitively unimpaired individuals,CU,R23,CU
+q38,a02351_c1,mixed CU / MCI / dementia older adults,ALL,R12,ALL
+q38,a02352_c1,"CN, MCI, and AD dementia",ALL,R12,ALL
+q38,a02359_c4,cognitively normal midlife individuals,CU,R23,CU
+q38,a02371_c2,cognitively unimpaired older adults,CU,R23,CU
+q38,a02375_c2,healthy adults (age 21-87),CU,R23,CU
+q38,a02385_c2,MCI,MCI,R21,MCI
+q38,a02400_c2,dementia-free adults,ND,R17,ND
+q38,a02400_c4,dementia-free adults,ND,R17,ND
+q38,a02437_c1,Aβ+ older adults,APOS,R05,APOS
+q38,a02437_c2,Aβ+ older adults,APOS,R05,APOS
+q38,a02470_c1,"older adults (mean age 76.3), mixed amyloid PET status",ALL,R04,ALL
+q38,a02470_c2,"older adults (mean age 76.3), mixed amyloid PET status",ALL,R04,ALL
+q38,a02473_c1,mixed Aβ- and Aβ+ participants,ALL,R04,ALL
+q38,a02507_c1,mixed clinical diagnoses,ALL,R18,ALL
+q38,a02507_c2,mixed clinical diagnoses,ALL,R18,ALL
+q38,a02507_c3,mixed clinical diagnoses,ALL,R18,ALL
+q38,a02531_c1,CN and MCI,ND,R16,ND
+q38,a02531_c2,CN and MCI,ND,R16,ND
+q38,a02531_c3,CN and MCI,ND,R16,ND
+q38,a02560_c2,MCI or dementia,IMP,R19,IMP
+q38,a02562_c1,non-demented older adults,ND,R17,ND
+q38,a02562_c3,non-demented older adults,ND,R17,ND
+q38,a02562_c4,non-demented older adults,ND,R17,ND

@@ -1,0 +1,12 @@
+P4 coding of a literature-search sample (guideline v1.1): annotator statement
+
+I coded the abstracts of batch ____ (abstracts_N_batch____.txt) myself, following GUIDELINE_P4_v1.1.md.
+I worked independently of the other annotator of this batch and did not discuss individual abstracts before handing
+in my sheet. I used only the abstract text. I did not use any AI tool to read the abstracts or to decide a code.
+I did not see any model annotation of these abstracts.
+
+Time spent (hours): ______
+File handed in: coding_sheet_N_batch____________.csv
+
+Name: ____________________     Role / affiliation: ____________________
+Signature: ____________________     Date: ____________________

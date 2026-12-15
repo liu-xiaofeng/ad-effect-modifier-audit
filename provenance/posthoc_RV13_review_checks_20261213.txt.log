@@ -1,0 +1,5 @@
+2026-12-13 18:04  rv13_checks.py written (sha ce77157a5d32...); run once.
+2026-12-13 18:05  run done (results/posthoc/RV13/rv13.{txt,json}). Code checks: 83.00 / 24.65 expected; 1,641 median; 0/359 and 4/352.
+  RV13-1 median P_i 0.015 at r = 1; 70 claims with P_i >= 0.8 give 81.6% of the expectation. RV13-2 MX-2 claims 232: source
+  366.5, tests 1,680.5. RV13-3 Hispanic 196 distinct tests, 0 discoveries (largest e 1,044.7 < 1,960); NH Black 200, 0.
+  RV13-4 no paired claim reading the diagnosis column has a POINTER chunk: 6 / 149 unchanged.

@@ -1,0 +1,182 @@
+ADDENDUM WP2-A: choice of the full-corpus annotator after the Qwen gate failure
+Written 2026-11-21, BEFORE any output of a second annotator exists.
+
+1. WHAT HAPPENED
+  The prespecified gate (prespecified_WP2_agreement.txt) was abstract-level "any testable (ext) claim" Cohen κ ≥ 0.80
+  between Qwen3.8-27B (guideline v1) and the pilot's Claude annotation (v0). It FAILED: κ 0.791 [0.684, 0.880]
+  (results/WP2_agreement.txt). As prespecified, the full corpus was not run and nothing was tuned on the 300 pilot
+  abstracts. Qwen3.8-27B is not the production annotator.
+
+2. FALLBACK RULE, fixed now in this order
+  F1. Gemma 4 31B (google/gemma-4-31B-it), served locally.
+      - Serving profile copied exactly from the OM / XD profile (earlier serving script xg_worker.sbatch, key gemma4).
+      - Guideline v1.1 (lit/GUIDELINE_P4_v1.1.md). It clarifies three gaps that the v1 run's validator and log
+        exposed; see its §8.
+      - The client, the corresponding author-message format, sampling (temperature 0, max_tokens 16384), the validation and retry
+        rule, the 300 abstracts, the reference annotation, the "testable" logic and the analysis script
+        (agree_pilot.py) are all unchanged. The only exception is the v1.1 evidence rule for U-form / U-vague
+        (evidence null allowed), which the validator must accept.
+      - Gate unchanged: κ ≥ 0.80 on "any testable (ext) claim", all 300 abstracts.
+      - If it passes, Gemma 4 + v1.1 is the production annotator for all 2,567 abstracts.
+  F2. If F1 fails, stop. The next candidate is a frontier model (Claude), but it is the same model family as the
+      reference annotation, so agreement with that reference would be inflated. The decision goes back to the main
+      session with the cost. Nothing is run for F2 without that decision.
+  No other model, prompt or guideline variant is tried on these 300 abstracts.
+
+3. HOW THIS IS REPORTED
+  - Methods state that a first annotator (Qwen3.8-27B) failed the prespecified gate, and give its κ, and that the
+    production annotator was chosen by this rule.
+  - The pilot-300 gate is an internal go / no-go, and the reference it uses is itself a model annotation. The
+    paper's evidence for annotation quality is agreement with the two human annotators (human round v1.1, 60 abstracts).
+  - The annotator choice was made on the pilot 300. Forty of the human-round abstracts belong to that set, so
+    agreement is reported separately for the 20 fresh abstracts, which are the unbiased check, and for the 40 overlap
+    abstracts.
+  - Annotator sensitivity: the Fig 1 shares are also reported with the Qwen v1 annotation of the same 300 abstracts
+    (descriptive, Supplement).
+
+4. HASHES (sha256)
+  1ca1a6c5d36190b0e01810b68d09d7bde3be8aa39da3e9e4648453a671d68521  lit/GUIDELINE_P4_v1.md   (Qwen run; unchanged)
+  d0b22ee91314d86e8b77678f4d1a4df9bc3f534881b2c6374f3a093c7193d1be  lit/GUIDELINE_P4_v1.1.md (F1)
+  The hashes of the client and sbatch after the gemma4 profile is added are appended below, before the F1 job is
+  submitted.
+  F1 as run (appended by the WP2 fork 2026-11-20 21:15 EST, before the F1 job was submitted):
+  a3bd07b9e8e8851905495ae602825d09bab8180e03589c8527795c2b313cea82  scripts/annotate_local.py   (was df2887334751...: added --guideline; evidence null accepted for U-form / U-vague)
+  2f5e7b1173271786247d607926d1903da4147a99fea906ecdc23d6d0be2616fb  scripts/annot_worker.sbatch (was 9f55ad4140c2...: added model key with the gemma4 profile copied from the earlier xg_worker.sbatch, and the guideline argument; q38 profile unchanged)
+  8f9e5206838057afe182f325863d2f400ac2f412e0b00986b0f649fda148f811  scripts/agree_pilot.py      (unchanged; run name and output are already arguments)
+  model: llm_weights/gemma-4-31B-it revision 842da3794eaa0b77d5f08bae87a17459d91ff475; run name pilot300_gemma4_v1.1; output results/WP2_agreement_F1.txt
+
+5. FULL-CORPUS RUNS WITH BOTH LOCAL MODELS (appended by the WP2 fork 2026-11-20 22:51 EST, BEFORE submission; instruction of the
+   main session while F2 is with the corresponding author)
+  Runs: full_q38_v1.1 (Qwen3.8-27B, profile q38) and full_gemma4_v1.1 (Gemma 4 31B, profile gemma4). Both use guideline v1.1
+  on lit/corpus_S1P.jsonl (2,567 S1-positive abstracts). Same client, sbatch, user message, sampling and retry rule as
+  in section 4 (hashes unchanged and listed there).
+  Purpose:
+    (a) annotator-sensitivity annotations for Fig 1 (the shares under each local annotator);
+    (b) candidate production annotations if the corresponding author chooses the no-API option for F2.
+  These runs are NOT a further gate attempt. The corpus contains 200 of the pilot-300 abstracts (the S1-P cell), so those
+  are annotated again here. No agreement with the pilot reference is computed from these runs for selecting an
+  annotator. The production-annotator decision stays with the main session and the corresponding author (section 2, F2).
+  Jobs: partitions gpu_h200,gpu_rtx6000 (not gpu_devel); node constraint H200 / RTX PRO 6000; each job <= 12 h;
+  restartable (abstracts with a result file are skipped, so a timed-out job is resubmitted with the same arguments).
+    - Qwen: 1 job, all 2,567 abstracts. Measured ~21 abstracts / min on pilot300, so ~2 h.
+    - Gemma: 2 jobs over disjoint index halves (a = 1-1284 and a = 1285-2567, via --only). Measured ~3.3 abstracts / min
+      on pilot300, so ~6.5 h per half.
+  Reported back: job ids, then completion and validity counts only; no content analysis.
+  Input: 7cd873f7185c2a1125b308292405f1af21351484724253b91070bc349765c0cc  lit/corpus_S1P.jsonl
+  Client / sbatch / guideline as run: a3bd07b9e8e8... / 2f5e7b117327... / d0b22ee91314...
+  Human-round kit updated to v1.1 at the same time (main/forms/human_round_v1/: GUIDELINE_P4_v1.1.md swapped in, README and
+  statement references updated; same 60 abstracts, key and coding sheet; archive main/forms/human_round_v1.1.zip, key excluded;
+  old human_round_v1.zip deleted).
+  Job ids: Qwen full_q38_v1.1 34090123; Gemma full_gemma4_v1.1 34090124 (a 1-1284), 34090125 (a 1285-2567); submitted 2026-11-20 22:51 EST.
+
+6. F2 DECISION AND ROUTE (written 2026-11-21, BEFORE any F2 annotation of the pilot 300 or the corpus)
+  - Decisions of the corresponding author, 2026-11-21:
+    - option A, a Claude annotator (Claude Opus 5.5, the recommended option);
+    - the route: not the official API, but a commercial API gateway (relay), used with safeguards.
+  - Route probe (main session, 2026-11-21; trivial prompts and 4 corpus abstracts outside the pilot 300; format only, no
+    agreement computed):
+    - claude-opus-5-5 is listed and answers as that id.
+    - The relay prepends an UNDISCLOSED system prompt: an 11-token message was billed as about 4,300 input tokens, and
+      some calls had cached prefixes of 28–32k tokens, so the hidden context may vary between calls.
+    - Our own system prompt is overridden: the model treats it as conflicting and ignores it.
+    - No Message Batches endpoint (404).
+    - Whether thinking runs cannot be observed. Output tokens are about the size of the visible JSON, both for
+      claude-opus-5-5 and for claude-opus-5-5-thinking.
+    - The model identity behind the relay cannot be verified.
+  - Protocol:
+    a. Model id claude-opus-5-5, output_config effort "high", max_tokens 16000, default sampling.
+    b. The guideline v1.1 text plus the OUTPUT INSTRUCTION of annotate_local.py goes in the USER message, followed by
+       the abstract block. No system prompt is sent, because the relay overrides it.
+    c. Same parse / validate / one-retry rule as annotate_local.py, the same corpus files, and one file per
+       abstract. Every reply's model id and usage, including cache fields, are logged.
+  - Order:
+    (i)  The pilot 300 are annotated first. This is a DESCRIPTIVE consistency check against the pilot Claude (v0)
+         annotation: κ on any testable claim, using the same agree_pilot.py. It is NOT a gate. This is the same model
+         family, so agreement is expected to be inflated. The check only shows whether the relay's hidden prompt
+         moves Claude away from the pilot's Claude coding.
+         Sanity floor: if κ < 0.60, stop and return to the corresponding author before the full corpus.
+    (ii) Then all 2,567 corpus abstracts. This is the PRODUCTION annotation.
+  - Reporting:
+    - Methods / Supplement state that annotation used Claude Opus 5.5 through a third-party relay that adds its own
+      undisclosed system prompt; that annotation quality is established against two human annotators; and that two
+      open-weight models (Qwen3.8-27B, Gemma 4 31B, guideline v1.1, full corpus) give the annotator-sensitivity
+      analysis.
+    - The two local models' gate failures (sections 1–2) are reported.
+  F2 as run (appended by the WP2 fork 2026-11-21 00:20 EST, after the 2-abstract end-to-end check and BEFORE the pilot300 run):
+    5f76ca52f98a406e53e1a6596cd49a62fdbf911666b06d86a566891171bcc9eb  scripts/annotate_claude_relay.py (imports parse / validate / OUTPUT_NOTE / INPUTS from annotate_local.py)
+    d1f809bb97d000939af59c982c7775e0390fe4d6c237636eab534a228b00abe6  scripts/relay_cpu.sbatch (Slurm CPU, scavenge,day, --requeue)
+    a3bd07b9e8e8851905495ae602825d09bab8180e03589c8527795c2b313cea82  scripts/annotate_local.py (unchanged since section 4)
+    8f9e5206838057afe182f325863d2f400ac2f412e0b00986b0f649fda148f811  scripts/agree_pilot.py (unchanged)
+    d0b22ee91314d86e8b77678f4d1a4df9bc3f534881b2c6374f3a093c7193d1be  lit/GUIDELINE_P4_v1.1.md
+    anthropic SDK 0.125.0 (envs/annot); model claude-opus-5-5; output_config effort high; max_tokens 16000; no system prompt; 8 threads.
+    End-to-end check (run e2e_claude_relay_v1.1, corpus a = 2566, 2567, outside pilot300 and the human round): 2/2 valid first try;
+    reply model id claude-opus-5-5 (2/2); usage per call: input ~1.0k, cache creation 31.0k / 32.7k (5-min ephemeral), cache read 0, output ~240.
+    Runs: pilot300_claude_relay_v1.1 (descriptive consistency check, NOT a gate; floor kappa 0.60), then full_claude_relay_v1.1.
+    pilot300 result (appended 2026-11-21 00:26 EST): 278 valid first try / 20 after retry / 2 invalid; 0 transport errors; 322 calls, all reply model id claude-opus-5-5; tokens input 26,601, output 95,294, cache creation 1,052,112, cache read 2,676,097. Descriptive kappa (any testable, all 300) 0.521 [0.389, 0.640] < floor 0.60 -> STOP; full_claude_relay_v1.1 NOT run (results/WP2_agreement_F2relay.txt).
+
+7. USER DECISION AFTER THE SANITY FLOOR (2026-11-21, written before the full relay run)
+  - Result that went back to the corresponding author: relay "claude-opus-5-5" vs the pilot Claude annotation, κ any testable claim
+    0.521 [0.389, 0.640], below the 0.60 floor of section 6 (results/WP2_agreement_F2relay.txt).
+  - Decision of the corresponding author: continue with this Claude annotation; also run the local Qwen and Gemma
+    models, as sensitivity analyses.
+    -> PRODUCTION annotation = relay claude-opus-5-5 under the section 6 protocol, on all 2,567 corpus abstracts.
+    -> Qwen3.8-27B v1.1 and Gemma 4 31B v1.1 full-corpus runs = annotator-sensitivity analyses.
+  - Safeguard added by the main session, fixed now before any human-round data exist (the corresponding author can veto it):
+    on the human round (60 abstracts, two humans, consensus after adjudication), compute κ on "any testable claim"
+    for the relay annotator and for each local model.
+    If relay κ < 0.60, or relay κ is more than 0.10 below the best local model, the production annotation switches to
+    that local model and the relay becomes a sensitivity analysis.
+    The κ values of all three annotators are reported either way, overall and separately on the 20 fresh abstracts.
+  - Reporting wording: "a model served under the identifier claude-opus-5-5 through a third-party relay that adds its
+    own undisclosed system prompt; model identity could not be verified". Its pilot agreement with the pilot Claude
+    annotation (0.52) is reported.
+  Production run full_claude_relay_v1.1 submitted 2026-11-21 00:34 EST by the WP2 fork: Slurm job 34096060 (scripts/relay_cpu.sbatch d1f809bb..., scripts/annotate_claude_relay.py 5f76ca52..., unchanged from section 6; input lit/corpus_S1P.jsonl, 2,567 abstracts; 8 threads).
+  Completion (appended 2026-11-21 01:32 EST): full_claude_relay_v1.1 (job 34096060) 2,567/2,567: 2,383 valid first try, 172 after retry, 12 invalid; 2,751 calls, all reply model id claude-opus-5-5; 1 transport error (520, recovered). Sensitivity runs: full_gemma4_v1.1 (jobs 34090124 / 34090125) 2,567/2,567: 2,255 / 273 / 39 invalid; full_q38_v1.1 (job 34090123) 2,567/2,567: 2,475 / 91 / 1 invalid. Counts: results/WP2_fullruns_status.txt (scripts/run_report.py, status fields only).
+
+8. CONSISTENCY REPAIR (validator v2), written 2026-11-21 BEFORE any repair call
+  - Trigger: compiling the full runs flagged x_equals_m_or_y in relay 171 claim lines; Qwen and Gemma 5–6 each.
+    The main session read 12 randomly sampled relay cases (public abstract text; seed 1). It judged that about 9
+    were level differences between groups recorded as claims (guideline §2: "Do NOT record a plain difference in the
+    level of one quantity between groups") and about 3 were real modification claims with a variable miscoded.
+    This is the main session's reading, not a gold standard; the human round is the gold standard.
+  - The corresponding author (2026-11-21), given the relay's remaining credit (~$25), asked whether the relay could
+    re-check and correct its lines. Main-session reply: yes, but only for logically inconsistent lines, by one fixed rule applied to ALL THREE annotators.
+  - Rule (validator v2): a claim line is inconsistent when its X, M and Y are not three different variables, i.e.
+    exposure == outcome, or exposure / outcome refers to the same variable as the modifier. The concept-to-modifier
+    equivalence is the one compile_corpus uses for x_equals_m_or_y.
+    Every abstract with ≥ 1 inconsistent line gets ONE repair turn, appended to its stored final conversation (the
+    original user message and the annotator's final reply), with this fixed text:
+      "Some lines break the guideline: <line numbers>. In each claim, the exposure (X), the outcome (Y) and the
+       modifier (M) must be three different variables (§2, Atomic). A plain difference in the level of one quantity
+       between groups is NOT a claim unless a third variable conditions it (§2, Do NOT record). Re-read the abstract
+       and return the corrected complete set of JSON lines for this abstract: fix the variables where the sentence
+       states a real modification, and drop lines that only state a level difference. If no claim remains, return
+       the no_claim line."
+  - Acceptance:
+    - the repaired reply replaces the abstract's lines only if it passes validator v1 AND v2;
+    - otherwise the original lines are kept, so the inconsistent lines stay untestable as before;
+    - one repair turn, no further retries;
+    - abstracts without inconsistent lines are untouched.
+  - Outputs: new runs <run>_r2 (originals copied unchanged; repaired abstracts replaced, with the repair attempt
+    stored).
+  - Budget cap (relay): stop if the repair pass exceeds 15% of the full relay run's total tokens.
+  - The r2 runs, compiled strict and proxy, REPLACE the r1 claim lists in FILES TO FREEZE for all three annotators.
+    The r1 lists are kept and reported as a sensitivity analysis.
+  - Reporting: the number of repaired abstracts, and the lines dropped / fixed / unchanged, per annotator.
+  Repair pass as run (appended by the WP2 fork 2026-11-21 11:20 EST, BEFORE any repair call):
+    44a4698209a54f9caf4b391da1484fdcb3013a2b6fd0c0f208543d185e5ebbe1  scripts/repair_consistency.py
+    9cd115bc89554cb58c27c640b82fcd0c9f7f00ff1c9d8cf7a61150ca5c7836fb  scripts/repair_worker.sbatch (local; serving profiles identical to annot_worker.sbatch)
+    c03e28f562f72abbc63a3d4ef5078bd79d1bf874c6d2f721e7e83bc767a5f502  scripts/repair_relay_cpu.sbatch (relay, CPU)
+    2803e1c246e569e004ca69479113bbb476bcebd6a7891e5be3972fb4146afe41  scripts/compile_corpus.py (imported: compile_claim_line / sources_for / table_columns; strict grammar)
+    Inconsistent = compile_corpus.compile_claim_line(...)['untestable_reason'] == 'x_equals_m_or_y' (imported, not re-implemented);
+    dry run reproduces the compiled counts: relay 171 lines / 121 abstracts, Qwen 5 / 4, Gemma 9 / 8.
+    <line numbers> filled as 'line N' or 'lines N1, N2' (positions among the reply's JSON objects).
+    Relay cap: 15% of full_claude_relay_v1.1 total tokens (input + output + cache creation + cache read) = 7056061 tokens.
+    Jobs submitted 2026-11-21 11:20 EST: relay 34127601 (CPU), Qwen 34127602 (GPU), Gemma 34127603 (GPU).
+  Repair pass results (appended 2026-11-21 11:38 EST; runs/<run>_r2/_repair_summary.json):
+    relay full_claude_relay_v1.1_r2 (job 34127601): 121 abstracts attempted, 115 accepted (62 now no_claim), 6 rejected (v2 5, v1 1: no_claim combined with claim lines).
+      Flagged lines 171: dropped 147, fixed 13, kept unchanged in rejected abstracts 11. Other lines in accepted abstracts: unchanged 44, changed 9, dropped 54; added 10.
+      Tokens: 121 calls; input 72,720, output 34,392, cache creation 341,690, cache read 3,449,840 (total 3,898,642 = 8.3% of the full run; cap 15%). Reply model ids: claude-opus-5-5 x 121. Transport errors 0.
+    Qwen full_q38_v1.1_r2 (job 34127602): 4 attempted, 3 accepted (3 now no_claim), 1 rejected (v2). Flagged lines 5: dropped 4, unchanged (rejected) 1.
+    Gemma full_gemma4_v1.1_r2 (job 34127603): 8 attempted, 7 accepted (2 now no_claim), 1 rejected (v2). Flagged lines 9: dropped 8, unchanged (rejected) 1. Other lines in accepted abstracts: unchanged 10.
+    Integrity: each r2 holds 2,567 abstracts; every untouched abstract file and every non-abstract file is byte-identical to the source run; inconsistent lines remaining = those of rejected abstracts (11 / 1 / 1).

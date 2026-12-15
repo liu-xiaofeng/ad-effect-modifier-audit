@@ -1,0 +1,40 @@
+POST HOC SC - label confirm_q38_r2 - claims full_q38_v1.1_r2
+Primary discoveries: e-BH over the full family (as in the main analysis). Secondary: e-BH re-run within the subset.
+Source rules over confirmation claims: {'assumed_ADNI': 177, 'named_bundle': 152, 'named_outside_bundle': 61}
+
+=== ALL: confirmation claims 390; paired claims 272 from 194 papers
+E3 primary: O (R2) 7/272 = 0.026 [0.010, 0.052]; Q (ME) 138/272 = 0.507 [0.446, 0.568]; O - Q -0.482 [-0.552, -0.409]
+   verdicts R2: bounded_small 81/272 = 0.298 [0.244, 0.356]; inconclusive 184/272 = 0.676 [0.617, 0.732]; replicated 7/272 = 0.026 [0.010, 0.052]
+   verdicts ME: bounded_small 54/272 = 0.199 [0.153, 0.251]; inconclusive 80/272 = 0.294 [0.241, 0.352]; replicated 138/272 = 0.507 [0.446, 0.568]
+E3 secondary (e-BH within subset): O (R2) 7/272 = 0.026 [0.010, 0.052]; Q (ME) 138/272 = 0.507 [0.446, 0.568]; O - Q -0.482 [-0.552, -0.409]
+E1: r* = 0.290  95% CI [<0.25, 0.361]  (sum O 7); claims 266 (without usable P_i: 6)
+
+=== S1 (NB + NO): abstract names >= 1 cohort: confirmation claims 213; paired claims 153 from 110 papers
+E3 primary: O (R2) 4/153 = 0.026 [0.007, 0.066]; Q (ME) 78/153 = 0.510 [0.428, 0.591]; O - Q -0.484 [-0.580, -0.391]
+   verdicts R2: bounded_small 52/153 = 0.340 [0.265, 0.421]; inconclusive 97/153 = 0.634 [0.552, 0.710]; replicated 4/153 = 0.026 [0.007, 0.066]
+   verdicts ME: bounded_small 37/153 = 0.242 [0.176, 0.318]; inconclusive 38/153 = 0.248 [0.182, 0.325]; replicated 78/153 = 0.510 [0.428, 0.591]
+E3 secondary (e-BH within subset): O (R2) 4/153 = 0.026 [0.007, 0.066]; Q (ME) 78/153 = 0.510 [0.428, 0.591]; O - Q -0.484 [-0.580, -0.391]
+E1: r* = 0.285  95% CI [<0.25, 0.401]  (sum O 4); claims 153 (without usable P_i: 0)
+
+=== S2 (NB): abstract names a cohort in our data: confirmation claims 152; paired claims 112 from 79 papers
+E3 primary: O (R2) 4/112 = 0.036 [0.010, 0.089]; Q (ME) 53/112 = 0.473 [0.378, 0.570]; O - Q -0.438 [-0.547, -0.325]
+   verdicts R2: bounded_small 30/112 = 0.268 [0.189, 0.360]; inconclusive 78/112 = 0.696 [0.602, 0.780]; replicated 4/112 = 0.036 [0.010, 0.089]
+   verdicts ME: bounded_small 27/112 = 0.241 [0.165, 0.331]; inconclusive 32/112 = 0.286 [0.204, 0.379]; replicated 53/112 = 0.473 [0.378, 0.570]
+E3 secondary (e-BH within subset): O (R2) 4/112 = 0.036 [0.010, 0.089]; Q (ME) 53/112 = 0.473 [0.378, 0.570]; O - Q -0.438 [-0.547, -0.325]
+E1: r* = 0.344  95% CI [<0.25, 0.534]  (sum O 4); claims 112 (without usable P_i: 0)
+
+=== NO: abstract names only cohorts outside our data: confirmation claims 61; paired claims 41 from 31 papers
+E3 primary: O (R2) 0/41 = 0.000 [0.000, 0.086]; Q (ME) 25/41 = 0.610 [0.445, 0.758]; O - Q -0.610 [-0.775, -0.439]
+   verdicts R2: bounded_small 22/41 = 0.537 [0.374, 0.693]; inconclusive 19/41 = 0.463 [0.307, 0.626]
+   verdicts ME: bounded_small 10/41 = 0.244 [0.124, 0.403]; inconclusive 6/41 = 0.146 [0.056, 0.292]; replicated 25/41 = 0.610 [0.445, 0.758]
+E3 secondary (e-BH within subset): O (R2) 0/41 = 0.000 [0.000, 0.086]; Q (ME) 25/41 = 0.610 [0.445, 0.758]; O - Q -0.610 [-0.775, -0.439]
+E1: r* = <0.25  95% CI [<0.25, <0.25]  (sum O 0); claims 41 (without usable P_i: 0)
+
+=== U: abstract names no cohort (ADNI assumed): confirmation claims 177; paired claims 119 from 84 papers
+E3 primary: O (R2) 3/119 = 0.025 [0.005, 0.072]; Q (ME) 60/119 = 0.504 [0.411, 0.597]; O - Q -0.479 [-0.582, -0.372]
+   verdicts R2: bounded_small 29/119 = 0.244 [0.170, 0.331]; inconclusive 87/119 = 0.731 [0.642, 0.808]; replicated 3/119 = 0.025 [0.005, 0.072]
+   verdicts ME: bounded_small 17/119 = 0.143 [0.085, 0.219]; inconclusive 42/119 = 0.353 [0.268, 0.446]; replicated 60/119 = 0.504 [0.411, 0.597]
+E3 secondary (e-BH within subset): O (R2) 3/119 = 0.025 [0.005, 0.072]; Q (ME) 60/119 = 0.504 [0.411, 0.597]; O - Q -0.479 [-0.582, -0.372]
+E1: r* = 0.297  95% CI [<0.25, 0.403]  (sum O 3); claims 113 (without usable P_i: 6)
+
+READING (S1, primary discoveries): contrast robust True; r* robust True

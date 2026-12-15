@@ -1,0 +1,7 @@
+POST HOC RS-A2 (amendments file sha d5a14d0d). Aggregates only.
+
+distinct tests 669; compiled under all six 36; papers with a paired test: 333 under at least one annotation, 76 under all six
+(a) distinct tests replicated under at least one annotation: 21; by number of annotations under which they replicate: {1: 12, 2: 4, 3: 2, 4: 2, 5: 1}
+    of these, compiled under all six: 1; tests compiled under all six that replicate under every annotation: 0
+(b) e-BH depth of F-R2 by annotation: claude 2 of 265 -> 1325.0; q38 7 of 272 -> 388.6; gemma 8 of 280 -> 350.0; q4 11 of 257 -> 233.6; gem4 7 of 242 -> 345.7; gpt6 4 of 255 -> 637.5
+    shared test of PMID 28097205: e = 294.10 under all six; a discovery under q4

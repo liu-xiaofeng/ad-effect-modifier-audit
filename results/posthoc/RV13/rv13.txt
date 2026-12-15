@@ -1,0 +1,7 @@
+POST HOC RV13 (plan sha 637a3883). Aggregates only.
+
+RV13-1 t = 468.3; 274 claims; expected at r = 1 83.00 (Results 83), at r = 0.5 24.65 (25); median P_i 0.015 (r = 1), 0.001 (r = 0.5); P_i >= 0.8: 70 (r = 1), 10 (r = 0.5); share of the r = 1 expectation from those: 0.816
+RV13-2 median participants, first R2 option, paired claims: 1641.0 (Results 1,641); MX-2 claims 232: source median 366.5, our tests median 1680.5
+RV13-3 NH_Black: claims 359, discoveries 0; distinct tests 200, discoveries 0; largest e 81.9 against the first e-BH threshold 2000; max e ratio within a test 1.000
+RV13-3 Hispanic: claims 352, discoveries 4; distinct tests 196, discoveries 0; largest e 1044.7 against the first e-BH threshold 1960; max e ratio within a test 1.000
+RV13-4 claims using diagnosis with a POINTER chunk: 0; modifications 6 -> 6; main effects 149 -> 149 (lost 0, gained 0)

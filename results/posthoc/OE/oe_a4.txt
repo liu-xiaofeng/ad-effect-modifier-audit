@@ -1,0 +1,6 @@
+POST HOC OE-A4 (amendments file sha 74a994ff). Aggregates only.
+
+O1 all: 128 claims (89 papers): papers 1.44 (1.12 to 1.69); cohort tests 0.23 (0.14 to 0.33); difference 1.53 (0.98 to 1.90); lower in the test 78.9% (71.8 to 86.0)
+O1 without the six flagged claims: 122 claims (84 papers): papers 1.44 (1.12 to 1.67); cohort tests 0.23 (0.14 to 0.35); difference 1.53 (0.96 to 1.90); lower in the test 79.5% (72.1 to 86.8)
+O9b two groups in the cohort test: 109 claims (73 papers): papers 1.48 (1.16 to 1.74); cohort tests 0.22 (0.12 to 0.35); difference 1.56 (1.08 to 2.00); lower in the test 78.9% (70.9 to 86.4)
+O9b without the flagged claims it contains (a02359_c1, a00198_c1, a00433_c1, a01333_c1): 105 claims (70 papers): papers 1.48 (1.16 to 1.76); cohort tests 0.22 (0.13 to 0.35); difference 1.56 (1.08 to 1.98); lower in the test 80.0% (71.7 to 87.8)

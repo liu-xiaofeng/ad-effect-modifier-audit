@@ -1,0 +1,19 @@
+PLAN NF SUBMIT RECORD (2026-12-11)
+Plan: provenance/posthoc_NF_frontier_models_20261211.txt sha256 1d9a0ca8f2e6a599881b5ea49c2e10af0ca4ef0ceac439ed077f5a78e85aac97
+Gemini 4: job 36870632, partition day, CPU; command: sbatch -J p4nf_gem scripts/nf_gemini_cpu.sbatch full_gem4_v1.1 HIGH 16
+Submitted: 2026-12-11 12:20 EST
+Update 2026-12-11 12:27: partitions widened to day,devel,week (CPU; no setting of the plan changes).
+Update 2026-12-11 12:28: time limit 6 h (devel QOS); restartable, resubmitted if cut.
+Update 2026-12-11 12:45: gate PASS (40 valid, 4 retried, 0 cut); job 36870632 stopped after the gate; resubmitted with 32 workers (amendment NF-A1): job 36871652.
+
+2026-12-11 (after amendment NF-A2 and the author's go-ahead to submit): GPT 6 through Codex.
+  sbatch -J p4nf_gpt -p day,week --time=24:00:00 scripts/nf_codex_run.sh full_gpt6_codex_v1.1 high 8
+  -> job 36879805. Code at submission: annotate_codex_nf.py 50f32f9f..., nf_codex_run.sh 2946eb00... (as in NF-A2).
+  Moved to partitions devel,day,week with a 6-h limit (day queued on priority); started on devel. Restart the same command until 2,567 files (script is restartable).
+  Job 36879805 ended 19:19 (exit 3 = run incomplete by design): 2,566 of 2,567 files, all valid at the first reply, 0 retries; a=1805 errored (resume on compute node). Continuation on the login node (NF-A3): bash scripts/nf_codex_run.sh full_gpt6_codex_v1.1 high 2 > logs/p4nf_gpt_login_20261211.log
+NF CPU jobs 2026-12-11 19:23 (gpt6): confirm 36901676 36901677 36901678 36901679; power 36901680 36901681 36901682 36901683; analysis 36901684
+NF CPU jobs 2026-12-11 19:31 (gem4): confirm 36902030 36902031 36902032 36902033; power 36902034 36902035 36902036 36902037; analysis 36902038
+2026-12-11 ~21:00  GPT 6 CPU jobs 36901676-84 COMPLETED; Gemini 4 CPU jobs 36902030-38 COMPLETED (analysis 36902038 ran 6 s).
+  Both sealed analyses written once. t5_fullprec.py JOBS gained confirm_gem4_r2 / confirm_gpt6_r2 (same variants as the sealed
+  runs; 0 mismatches). scripts/posthoc/nf_ro6.py (new; imports ro_overlap.load unchanged) -> results/posthoc/NF/nf_ro6.txt.
+  Summary: results/posthoc/NF/nf_result.txt. Decision rule: HOLDS for both. Paper not edited yet (author first).

@@ -1,0 +1,1616 @@
+{
+ "_doc": "P4 WP4: concept x cohort availability for the main study (aggregates only).\n\nInternal cohorts: number of D people with a non-missing harmonised column, from the P4 D tables\n(main/engine/fig3/data/D/<cohort>.csv and <cohort>_p4ext.csv). A concept is available in a cohort when at least one\nof its columns has >= min_n (100) D people. That is the pilot rule, now applied to built columns instead of raw ones.\nExternal cohorts (OASIS, AIBL; HABS_MK excluded as in the pilot): no E person is read before the P4 freeze (D17).\nBase concepts keep the pilot entries (whole-cohort counts already printed by the frozen reference build). Concepts covered by\nthe WP4 E loaders are marked 'h' (header level; sources in E_NEW). Integrity counts follow the freeze.\nRace groups: cohorts with >= 2 groups of >= min_subgroup_n (45) D people.\nWrites main/grammar/availability_P4_main.json and main/results/WP4_availability.txt.",
+ "min_n": 100,
+ "min_subgroup_n": 45,
+ "cohorts": [
+  "ADNI",
+  "HABS_HD",
+  "SCAN",
+  "MCSA",
+  "A4LEARN",
+  "POINTER",
+  "HABS",
+  "ADNI_DOD",
+  "OASIS",
+  "AIBL"
+ ],
+ "concepts": {
+  "sex": {
+   "ADNI": {
+    "n": 1462,
+    "column": "sex",
+    "all": {
+     "sex": 1462
+    }
+   },
+   "HABS_HD": {
+    "n": 1952,
+    "column": "sex",
+    "all": {
+     "sex": 1952
+    }
+   },
+   "SCAN": {
+    "n": 1506,
+    "column": "sex",
+    "all": {
+     "sex": 1506
+    }
+   },
+   "MCSA": {
+    "n": 1246,
+    "column": "sex",
+    "all": {
+     "sex": 1246
+    }
+   },
+   "A4LEARN": {
+    "n": 598,
+    "column": "sex",
+    "all": {
+     "sex": 598
+    }
+   },
+   "POINTER": {
+    "n": 533,
+    "column": "sex",
+    "all": {
+     "sex": 533
+    }
+   },
+   "HABS": {
+    "n": 211,
+    "column": "sex",
+    "all": {
+     "sex": 211
+    }
+   },
+   "ADNI_DOD": {
+    "n": 144,
+    "column": "sex",
+    "all": {
+     "sex": 144
+    }
+   },
+   "OASIS": {
+    "n": 738,
+    "column": "pilot (reference build count or header)"
+   },
+   "AIBL": {
+    "n": 673,
+    "column": "pilot (reference build count or header)"
+   }
+  },
+  "age": {
+   "ADNI": {
+    "n": 1462,
+    "column": "age",
+    "all": {
+     "age": 1462
+    }
+   },
+   "HABS_HD": {
+    "n": 1952,
+    "column": "age",
+    "all": {
+     "age": 1952
+    }
+   },
+   "SCAN": {
+    "n": 1504,
+    "column": "age",
+    "all": {
+     "age": 1504
+    }
+   },
+   "MCSA": {
+    "n": 1246,
+    "column": "age",
+    "all": {
+     "age": 1246
+    }
+   },
+   "A4LEARN": {
+    "n": 596,
+    "column": "age",
+    "all": {
+     "age": 596
+    }
+   },
+   "POINTER": {
+    "n": 372,
+    "column": "age",
+    "all": {
+     "age": 372
+    }
+   },
+   "HABS": {
+    "n": 211,
+    "column": "age",
+    "all": {
+     "age": 211
+    }
+   },
+   "ADNI_DOD": {
+    "n": 144,
+    "column": "age",
+    "all": {
+     "age": 144
+    }
+   },
+   "OASIS": {
+    "n": 738,
+    "column": "pilot (reference build count or header)"
+   },
+   "AIBL": {
+    "n": 673,
+    "column": "pilot (reference build count or header)"
+   }
+  },
+  "education_reserve": {
+   "ADNI": {
+    "n": 1461,
+    "column": "education_years",
+    "all": {
+     "education_years": 1461
+    }
+   },
+   "HABS_HD": {
+    "n": 1952,
+    "column": "education_years",
+    "all": {
+     "education_years": 1952
+    }
+   },
+   "SCAN": {
+    "n": 1506,
+    "column": "education_years",
+    "all": {
+     "education_years": 1506
+    }
+   },
+   "MCSA": {
+    "n": 1246,
+    "column": "education_years",
+    "all": {
+     "education_years": 1246
+    }
+   },
+   "A4LEARN": {
+    "n": 598,
+    "column": "education_years",
+    "all": {
+     "education_years": 598
+    }
+   },
+   "HABS": {
+    "n": 211,
+    "column": "education_years",
+    "all": {
+     "education_years": 211
+    }
+   },
+   "ADNI_DOD": {
+    "n": 144,
+    "column": "education_years",
+    "all": {
+     "education_years": 144
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "education_years = OASIS3_demographics EDUC (ext overlay, D23d; base column missing in OASIS)"
+   }
+  },
+  "apoe4": {
+   "ADNI": {
+    "n": 1415,
+    "column": "apoe4_carrier",
+    "all": {
+     "apoe4_carrier": 1415
+    }
+   },
+   "HABS_HD": {
+    "n": 1863,
+    "column": "apoe4_carrier",
+    "all": {
+     "apoe4_carrier": 1863
+    }
+   },
+   "SCAN": {
+    "n": 1336,
+    "column": "apoe4_carrier",
+    "all": {
+     "apoe4_carrier": 1336
+    }
+   },
+   "MCSA": {
+    "n": 1222,
+    "column": "apoe4_carrier",
+    "all": {
+     "apoe4_carrier": 1222
+    }
+   },
+   "A4LEARN": {
+    "n": 595,
+    "column": "apoe4_carrier",
+    "all": {
+     "apoe4_carrier": 595
+    }
+   },
+   "HABS": {
+    "n": 208,
+    "column": "apoe4_carrier",
+    "all": {
+     "apoe4_carrier": 208
+    }
+   },
+   "ADNI_DOD": {
+    "n": 139,
+    "column": "apoe4_carrier",
+    "all": {
+     "apoe4_carrier": 139
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "apoe4_count / apoe4_carrier from OASIS3_demographics APOE genotype (ext overlay, D23d)"
+   },
+   "AIBL": {
+    "n": 655,
+    "column": "pilot (reference build count or header)"
+   }
+  },
+  "race_ethnicity": {
+   "ADNI": {
+    "n": 1454,
+    "column": "race_ethnicity",
+    "all": {
+     "race_ethnicity": 1454
+    }
+   },
+   "HABS_HD": {
+    "n": 1952,
+    "column": "race_ethnicity",
+    "all": {
+     "race_ethnicity": 1952
+    }
+   },
+   "SCAN": {
+    "n": 1502,
+    "column": "race_ethnicity",
+    "all": {
+     "race_ethnicity": 1502
+    }
+   },
+   "MCSA": {
+    "n": 1239,
+    "column": "race_ethnicity",
+    "all": {
+     "race_ethnicity": 1239
+    }
+   },
+   "A4LEARN": {
+    "n": 593,
+    "column": "race_ethnicity",
+    "all": {
+     "race_ethnicity": 593
+    }
+   },
+   "HABS": {
+    "n": 211,
+    "column": "race_ethnicity",
+    "all": {
+     "race_ethnicity": 211
+    }
+   },
+   "ADNI_DOD": {
+    "n": 140,
+    "column": "race_ethnicity",
+    "all": {
+     "race_ethnicity": 140
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "OASIS3_demographics ETHNIC + WHITE / AA / ASIAN / AIAN / NHPI (codes undocumented: post-freeze check)"
+   }
+  },
+  "amyloid_pet": {
+   "ADNI": {
+    "n": 1288,
+    "column": "amyloid_cortical_composite_suvr",
+    "all": {
+     "amyloid_cortical_composite_suvr": 1288
+    }
+   },
+   "HABS_HD": {
+    "n": 1882,
+    "column": "amyloid_cortical_composite_suvr",
+    "all": {
+     "amyloid_cortical_composite_suvr": 1882
+    }
+   },
+   "SCAN": {
+    "n": 1210,
+    "column": "amyloid_cortical_composite_suvr",
+    "all": {
+     "amyloid_cortical_composite_suvr": 1210
+    }
+   },
+   "MCSA": {
+    "n": 1246,
+    "column": "amyloid_cortical_composite_suvr",
+    "all": {
+     "amyloid_cortical_composite_suvr": 1246
+    }
+   },
+   "A4LEARN": {
+    "n": 593,
+    "column": "amyloid_cortical_composite_suvr",
+    "all": {
+     "amyloid_cortical_composite_suvr": 593
+    }
+   },
+   "POINTER": {
+    "n": 522,
+    "column": "amyloid_cortical_composite_suvr",
+    "all": {
+     "amyloid_cortical_composite_suvr": 522
+    }
+   },
+   "HABS": {
+    "n": 210,
+    "column": "amyloid_cortical_composite_suvr",
+    "all": {
+     "amyloid_cortical_composite_suvr": 210
+    }
+   },
+   "ADNI_DOD": {
+    "n": 142,
+    "column": "amyloid_cortical_composite_suvr",
+    "all": {
+     "amyloid_cortical_composite_suvr": 142
+    }
+   },
+   "OASIS": {
+    "n": 629,
+    "column": "pilot (reference build count or header)"
+   },
+   "AIBL": {
+    "n": 673,
+    "column": "pilot (reference build count or header)"
+   }
+  },
+  "amyloid_pet_change": {
+   "ADNI": {
+    "n": 671,
+    "column": "amyloid_composite_suvr_slope_per_year",
+    "all": {
+     "amyloid_composite_suvr_slope_per_year": 671
+    }
+   },
+   "HABS_HD": {
+    "n": 487,
+    "column": "amyloid_composite_suvr_slope_per_year",
+    "all": {
+     "amyloid_composite_suvr_slope_per_year": 487
+    }
+   },
+   "SCAN": {
+    "n": 134,
+    "column": "amyloid_composite_suvr_slope_per_year",
+    "all": {
+     "amyloid_composite_suvr_slope_per_year": 134
+    }
+   },
+   "MCSA": {
+    "n": 598,
+    "column": "amyloid_composite_suvr_slope_per_year",
+    "all": {
+     "amyloid_composite_suvr_slope_per_year": 598
+    }
+   },
+   "POINTER": {
+    "n": 387,
+    "column": "amyloid_composite_suvr_slope_per_year",
+    "all": {
+     "amyloid_composite_suvr_slope_per_year": 387
+    }
+   },
+   "HABS": {
+    "n": 169,
+    "column": "amyloid_composite_suvr_slope_per_year",
+    "all": {
+     "amyloid_composite_suvr_slope_per_year": 169
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "same-tracer PET slopes (manifest scans)"
+   },
+   "AIBL": {
+    "n": "h",
+    "column": "same-tracer PET slopes (manifest scans)"
+   }
+  },
+  "tau_pet": {
+   "ADNI": {
+    "n": 836,
+    "column": "tau_temporal_metaroi_suvr",
+    "all": {
+     "tau_temporal_metaroi_suvr": 836
+    }
+   },
+   "HABS_HD": {
+    "n": 1143,
+    "column": "tau_temporal_metaroi_suvr",
+    "all": {
+     "tau_temporal_metaroi_suvr": 1143
+    }
+   },
+   "SCAN": {
+    "n": 1021,
+    "column": "tau_temporal_metaroi_suvr",
+    "all": {
+     "tau_temporal_metaroi_suvr": 1021
+    }
+   },
+   "POINTER": {
+    "n": 517,
+    "column": "tau_temporal_metaroi_suvr",
+    "all": {
+     "tau_temporal_metaroi_suvr": 517
+    }
+   },
+   "HABS": {
+    "n": 158,
+    "column": "tau_temporal_metaroi_suvr",
+    "all": {
+     "tau_temporal_metaroi_suvr": 158
+    }
+   },
+   "OASIS": {
+    "n": 463,
+    "column": "pilot (reference build count or header)"
+   }
+  },
+  "tau_pet_change": {
+   "ADNI": {
+    "n": 327,
+    "column": "tau_metaroi_suvr_slope_per_year",
+    "all": {
+     "tau_metaroi_suvr_slope_per_year": 327
+    }
+   },
+   "HABS_HD": {
+    "n": 285,
+    "column": "tau_metaroi_suvr_slope_per_year",
+    "all": {
+     "tau_metaroi_suvr_slope_per_year": 285
+    }
+   },
+   "SCAN": {
+    "n": 120,
+    "column": "tau_metaroi_suvr_slope_per_year",
+    "all": {
+     "tau_metaroi_suvr_slope_per_year": 120
+    }
+   },
+   "POINTER": {
+    "n": 383,
+    "column": "tau_metaroi_suvr_slope_per_year",
+    "all": {
+     "tau_metaroi_suvr_slope_per_year": 383
+    }
+   },
+   "HABS": {
+    "n": 122,
+    "column": "tau_metaroi_suvr_slope_per_year",
+    "all": {
+     "tau_metaroi_suvr_slope_per_year": 122
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "same-tracer PET slopes"
+   }
+  },
+  "fdg_pet": {
+   "ADNI": {
+    "n": 928,
+    "column": "fdg_metaroi_suvr",
+    "all": {
+     "fdg_metaroi_suvr": 928,
+     "fdg_metaroi_suvr_slope_per_year": 411
+    }
+   },
+   "SCAN": {
+    "n": 224,
+    "column": "fdg_metaroi_suvr",
+    "all": {
+     "fdg_metaroi_suvr": 224,
+     "fdg_metaroi_suvr_slope_per_year": 71
+    }
+   },
+   "HABS": {
+    "n": 190,
+    "column": "fdg_metaroi_suvr",
+    "all": {
+     "fdg_metaroi_suvr": 190,
+     "fdg_metaroi_suvr_slope_per_year": 63
+    }
+   },
+   "OASIS": {
+    "n": 106,
+    "column": "pilot (reference build count or header)"
+   }
+  },
+  "mri_hippocampus": {
+   "ADNI": {
+    "n": 1440,
+    "column": "hippocampus_icv_ratio",
+    "all": {
+     "hippocampus_icv_ratio": 1440
+    }
+   },
+   "HABS_HD": {
+    "n": 1929,
+    "column": "hippocampus_icv_ratio",
+    "all": {
+     "hippocampus_icv_ratio": 1929
+    }
+   },
+   "SCAN": {
+    "n": 1497,
+    "column": "hippocampus_icv_ratio",
+    "all": {
+     "hippocampus_icv_ratio": 1497
+    }
+   },
+   "MCSA": {
+    "n": 1246,
+    "column": "hippocampus_icv_ratio",
+    "all": {
+     "hippocampus_icv_ratio": 1246
+    }
+   },
+   "A4LEARN": {
+    "n": 597,
+    "column": "hippocampus_icv_ratio",
+    "all": {
+     "hippocampus_icv_ratio": 597
+    }
+   },
+   "POINTER": {
+    "n": 526,
+    "column": "hippocampus_icv_ratio",
+    "all": {
+     "hippocampus_icv_ratio": 526
+    }
+   },
+   "HABS": {
+    "n": 200,
+    "column": "hippocampus_icv_ratio",
+    "all": {
+     "hippocampus_icv_ratio": 200
+    }
+   },
+   "ADNI_DOD": {
+    "n": 144,
+    "column": "hippocampus_icv_ratio",
+    "all": {
+     "hippocampus_icv_ratio": 144
+    }
+   },
+   "OASIS": {
+    "n": 690,
+    "column": "pilot (reference build count or header)"
+   },
+   "AIBL": {
+    "n": 647,
+    "column": "pilot (reference build count or header)"
+   }
+  },
+  "mri_structure_other": {
+   "ADNI": {
+    "n": 1440,
+    "column": "lateral_ventricle_icv_ratio",
+    "all": {
+     "ad_signature_icv_ratio": 1440,
+     "cortical_gm_icv_ratio": 1440,
+     "lateral_ventricle_icv_ratio": 1440
+    }
+   },
+   "HABS_HD": {
+    "n": 1929,
+    "column": "lateral_ventricle_icv_ratio",
+    "all": {
+     "ad_signature_icv_ratio": 1929,
+     "cortical_gm_icv_ratio": 1929,
+     "lateral_ventricle_icv_ratio": 1929,
+     "thickness_ad_signature_mm": 1827
+    }
+   },
+   "SCAN": {
+    "n": 1497,
+    "column": "lateral_ventricle_icv_ratio",
+    "all": {
+     "ad_signature_icv_ratio": 1497,
+     "cortical_gm_icv_ratio": 1497,
+     "lateral_ventricle_icv_ratio": 1497,
+     "thickness_ad_signature_mm": 1411
+    }
+   },
+   "MCSA": {
+    "n": 1246,
+    "column": "lateral_ventricle_icv_ratio",
+    "all": {
+     "ad_signature_icv_ratio": 1246,
+     "cortical_gm_icv_ratio": 1246,
+     "lateral_ventricle_icv_ratio": 1246
+    }
+   },
+   "A4LEARN": {
+    "n": 597,
+    "column": "lateral_ventricle_icv_ratio",
+    "all": {
+     "ad_signature_icv_ratio": 597,
+     "cortical_gm_icv_ratio": 597,
+     "lateral_ventricle_icv_ratio": 597
+    }
+   },
+   "POINTER": {
+    "n": 526,
+    "column": "lateral_ventricle_icv_ratio",
+    "all": {
+     "ad_signature_icv_ratio": 526,
+     "cortical_gm_icv_ratio": 526,
+     "lateral_ventricle_icv_ratio": 526,
+     "thickness_ad_signature_mm": 521
+    }
+   },
+   "HABS": {
+    "n": 200,
+    "column": "lateral_ventricle_icv_ratio",
+    "all": {
+     "ad_signature_icv_ratio": 200,
+     "cortical_gm_icv_ratio": 200,
+     "lateral_ventricle_icv_ratio": 200
+    }
+   },
+   "ADNI_DOD": {
+    "n": 144,
+    "column": "lateral_ventricle_icv_ratio",
+    "all": {
+     "ad_signature_icv_ratio": 144,
+     "cortical_gm_icv_ratio": 144,
+     "lateral_ventricle_icv_ratio": 144
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "label-map volumes (anchor-scan label maps, as internal cohorts)"
+   },
+   "AIBL": {
+    "n": "h",
+    "column": "label-map volumes"
+   }
+  },
+  "mri_change": {
+   "ADNI": {
+    "n": 738,
+    "column": "hippocampus_icv_ratio_slope_per_year",
+    "all": {
+     "hippocampus_icv_ratio_slope_per_year": 738
+    }
+   },
+   "HABS_HD": {
+    "n": 398,
+    "column": "hippocampus_icv_ratio_slope_per_year",
+    "all": {
+     "hippocampus_icv_ratio_slope_per_year": 398
+    }
+   },
+   "SCAN": {
+    "n": 132,
+    "column": "hippocampus_icv_ratio_slope_per_year",
+    "all": {
+     "hippocampus_icv_ratio_slope_per_year": 132
+    }
+   },
+   "MCSA": {
+    "n": 596,
+    "column": "hippocampus_icv_ratio_slope_per_year",
+    "all": {
+     "hippocampus_icv_ratio_slope_per_year": 596
+    }
+   },
+   "POINTER": {
+    "n": 360,
+    "column": "hippocampus_icv_ratio_slope_per_year",
+    "all": {
+     "hippocampus_icv_ratio_slope_per_year": 360
+    }
+   },
+   "HABS": {
+    "n": 134,
+    "column": "hippocampus_icv_ratio_slope_per_year",
+    "all": {
+     "hippocampus_icv_ratio_slope_per_year": 134
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "hippocampus ratio slope from repeated label maps"
+   },
+   "AIBL": {
+    "n": "h",
+    "column": "hippocampus ratio slope"
+   }
+  },
+  "mri_wmh": {
+   "ADNI": {
+    "n": 1104,
+    "column": "wmh_volume_cm3",
+    "all": {
+     "wmh_tcv_pct": 1104,
+     "wmh_volume_cm3": 1104
+    }
+   },
+   "SCAN": {
+    "n": 1282,
+    "column": "wmh_volume_cm3",
+    "all": {
+     "wmh_tcv_pct": 1282,
+     "wmh_volume_cm3": 1282
+    }
+   },
+   "POINTER": {
+    "n": 521,
+    "column": "wmh_volume_cm3",
+    "all": {
+     "wmh_tcv_pct": 521,
+     "wmh_volume_cm3": 521
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "wmh_volume_cm3 from truenet_oasis3 probability maps (p >= 0.5); no wmh_tcv_pct"
+   }
+  },
+  "cog_global": {
+   "ADNI": {
+    "n": 1458,
+    "column": "mmse",
+    "all": {
+     "cdr_sb": 1457,
+     "mmse": 1458,
+     "adas_cog13": 1446
+    }
+   },
+   "HABS_HD": {
+    "n": 1924,
+    "column": "cdr_sb",
+    "all": {
+     "cdr_sb": 1924,
+     "mmse": 1896
+    }
+   },
+   "SCAN": {
+    "n": 1465,
+    "column": "cdr_sb",
+    "all": {
+     "cdr_sb": 1465,
+     "mmse": 6
+    }
+   },
+   "MCSA": {
+    "n": 1236,
+    "column": "cdr_sb",
+    "all": {
+     "cdr_sb": 1236
+    }
+   },
+   "A4LEARN": {
+    "n": 597,
+    "column": "mmse",
+    "all": {
+     "cdr_sb": 597,
+     "mmse": 597
+    }
+   },
+   "HABS": {
+    "n": 208,
+    "column": "mmse",
+    "all": {
+     "cdr_sb": 208,
+     "mmse": 208
+    }
+   },
+   "ADNI_DOD": {
+    "n": 144,
+    "column": "mmse",
+    "all": {
+     "cdr_sb": 137,
+     "mmse": 144,
+     "adas_cog13": 144
+    }
+   },
+   "OASIS": {
+    "n": 714,
+    "column": "pilot (reference build count or header)"
+   },
+   "AIBL": {
+    "n": 653,
+    "column": "pilot (reference build count or header)"
+   }
+  },
+  "cog_global_change": {
+   "ADNI": {
+    "n": 1131,
+    "column": "cdr_sb_slope_per_year",
+    "all": {
+     "cdr_sb_slope_per_year": 1131,
+     "mmse_slope_per_year": 1112,
+     "adas_cog13_slope_per_year": 990
+    }
+   },
+   "HABS_HD": {
+    "n": 894,
+    "column": "cdr_sb_slope_per_year",
+    "all": {
+     "cdr_sb_slope_per_year": 894,
+     "mmse_slope_per_year": 874
+    }
+   },
+   "SCAN": {
+    "n": 960,
+    "column": "cdr_sb_slope_per_year",
+    "all": {
+     "cdr_sb_slope_per_year": 960,
+     "mmse_slope_per_year": 6
+    }
+   },
+   "MCSA": {
+    "n": 1042,
+    "column": "cdr_sb_slope_per_year",
+    "all": {
+     "cdr_sb_slope_per_year": 1042
+    }
+   },
+   "HABS": {
+    "n": 200,
+    "column": "mmse_slope_per_year",
+    "all": {
+     "cdr_sb_slope_per_year": 200,
+     "mmse_slope_per_year": 200
+    }
+   },
+   "ADNI_DOD": {
+    "n": 113,
+    "column": "mmse_slope_per_year",
+    "all": {
+     "cdr_sb_slope_per_year": 107,
+     "mmse_slope_per_year": 113,
+     "adas_cog13_slope_per_year": 92
+    }
+   },
+   "OASIS": {
+    "n": 623,
+    "column": "pilot (reference build count or header)"
+   },
+   "AIBL": {
+    "n": 296,
+    "column": "pilot (reference build count or header)"
+   }
+  },
+  "cog_domain": {
+   "ADNI": {
+    "n": 1139,
+    "column": "memory_score",
+    "all": {
+     "memory_score": 1139,
+     "executive_score": 1138
+    }
+   },
+   "HABS_HD": {
+    "n": 1924,
+    "column": "memory_score",
+    "all": {
+     "memory_score": 1924,
+     "executive_score": 1892
+    }
+   },
+   "SCAN": {
+    "n": 1419,
+    "column": "memory_score",
+    "all": {
+     "memory_score": 1419,
+     "executive_score": 1310
+    }
+   },
+   "MCSA": {
+    "n": 1230,
+    "column": "memory_score",
+    "all": {
+     "memory_score": 1230,
+     "executive_score": 1203
+    }
+   },
+   "A4LEARN": {
+    "n": 597,
+    "column": "memory_score",
+    "all": {
+     "memory_score": 597
+    }
+   },
+   "ADNI_DOD": {
+    "n": 144,
+    "column": "memory_score",
+    "all": {
+     "memory_score": 144,
+     "executive_score": 142
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "memory_score = UDSc1 MEMUNITS; executive_score = -(trailb, else tmb)"
+   },
+   "AIBL": {
+    "n": "h",
+    "column": "memory_score = neurobat LDELTOTAL (no executive test)"
+   }
+  },
+  "cog_domain_change": {
+   "ADNI": {
+    "n": 873,
+    "column": "memory_score_slope_per_year",
+    "all": {
+     "memory_score_slope_per_year": 873,
+     "executive_score_slope_per_year": 868
+    }
+   },
+   "HABS_HD": {
+    "n": 906,
+    "column": "memory_score_slope_per_year",
+    "all": {
+     "memory_score_slope_per_year": 906,
+     "executive_score_slope_per_year": 889
+    }
+   },
+   "SCAN": {
+    "n": 890,
+    "column": "memory_score_slope_per_year",
+    "all": {
+     "memory_score_slope_per_year": 890,
+     "executive_score_slope_per_year": 839
+    }
+   },
+   "MCSA": {
+    "n": 1020,
+    "column": "memory_score_slope_per_year",
+    "all": {
+     "memory_score_slope_per_year": 1020,
+     "executive_score_slope_per_year": 995
+    }
+   },
+   "ADNI_DOD": {
+    "n": 114,
+    "column": "memory_score_slope_per_year",
+    "all": {
+     "memory_score_slope_per_year": 114,
+     "executive_score_slope_per_year": 91
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "slopes of the same (repeated UDS visits)"
+   },
+   "AIBL": {
+    "n": "h",
+    "column": "memory slope (repeated neurobat)"
+   }
+  },
+  "diagnosis": {
+   "ADNI": {
+    "n": 1460,
+    "column": "diagnosis",
+    "all": {
+     "diagnosis": 1460
+    }
+   },
+   "HABS_HD": {
+    "n": 1915,
+    "column": "diagnosis",
+    "all": {
+     "diagnosis": 1915
+    }
+   },
+   "SCAN": {
+    "n": 1396,
+    "column": "diagnosis",
+    "all": {
+     "diagnosis": 1396
+    }
+   },
+   "MCSA": {
+    "n": 1243,
+    "column": "diagnosis",
+    "all": {
+     "diagnosis": 1243
+    }
+   },
+   "A4LEARN": {
+    "n": 597,
+    "column": "diagnosis",
+    "all": {
+     "diagnosis": 597
+    }
+   },
+   "POINTER": {
+    "n": 433,
+    "column": "diagnosis",
+    "all": {
+     "diagnosis": 433
+    }
+   },
+   "HABS": {
+    "n": 208,
+    "column": "diagnosis",
+    "all": {
+     "diagnosis": 208
+    }
+   },
+   "ADNI_DOD": {
+    "n": 144,
+    "column": "diagnosis",
+    "all": {
+     "diagnosis": 144
+    }
+   },
+   "OASIS": {
+    "n": 693,
+    "column": "pilot (reference build count or header)"
+   },
+   "AIBL": {
+    "n": 650,
+    "column": "pilot (reference build count or header)"
+   }
+  },
+  "progression": {
+   "ADNI": {
+    "n": 1194,
+    "column": "progressed_to_worse_diagnosis",
+    "all": {
+     "progressed_to_worse_diagnosis": 1194
+    }
+   },
+   "HABS_HD": {
+    "n": 893,
+    "column": "progressed_to_worse_diagnosis",
+    "all": {
+     "progressed_to_worse_diagnosis": 893
+    }
+   },
+   "SCAN": {
+    "n": 1015,
+    "column": "progressed_to_worse_diagnosis",
+    "all": {
+     "progressed_to_worse_diagnosis": 1015
+    }
+   },
+   "MCSA": {
+    "n": 1036,
+    "column": "progressed_to_worse_diagnosis",
+    "all": {
+     "progressed_to_worse_diagnosis": 1036
+    }
+   },
+   "HABS": {
+    "n": 204,
+    "column": "progressed_to_worse_diagnosis",
+    "all": {
+     "progressed_to_worse_diagnosis": 204
+    }
+   },
+   "ADNI_DOD": {
+    "n": 120,
+    "column": "progressed_to_worse_diagnosis",
+    "all": {
+     "progressed_to_worse_diagnosis": 120
+    }
+   },
+   "OASIS": {
+    "n": 600,
+    "column": "pilot (reference build count or header)"
+   },
+   "AIBL": {
+    "n": 351,
+    "column": "pilot (reference build count or header)"
+   }
+  },
+  "vascular_metabolic": {
+   "ADNI": {
+    "n": 1453,
+    "column": "hypertension",
+    "all": {
+     "hypertension": 1453,
+     "diabetes": 1453,
+     "bmi": 1451
+    }
+   },
+   "HABS_HD": {
+    "n": 1948,
+    "column": "diabetes",
+    "all": {
+     "hypertension": 1947,
+     "diabetes": 1948
+    }
+   },
+   "SCAN": {
+    "n": 1499,
+    "column": "hypertension",
+    "all": {
+     "hypertension": 1499,
+     "diabetes": 1499,
+     "bmi": 1291
+    }
+   },
+   "MCSA": {
+    "n": 1245,
+    "column": "hypertension",
+    "all": {
+     "hypertension": 1245,
+     "diabetes": 1232,
+     "bmi": 1235
+    }
+   },
+   "A4LEARN": {
+    "n": 597,
+    "column": "bmi",
+    "all": {
+     "bmi": 597
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "UDSa5 HYPERTEN / DIABETES; bmi from UDSb1 WEIGHT / HEIGHT"
+   }
+  },
+  "lifestyle_psychosocial": {
+   "ADNI": {
+    "n": 769,
+    "column": "smoking_ever",
+    "all": {
+     "smoking_ever": 769
+    }
+   },
+   "HABS_HD": {
+    "n": 1927,
+    "column": "physical_activity",
+    "all": {
+     "smoking_ever": 1791,
+     "physical_activity": 1927
+    }
+   },
+   "SCAN": {
+    "n": 1489,
+    "column": "smoking_ever",
+    "all": {
+     "smoking_ever": 1489
+    }
+   },
+   "MCSA": {
+    "n": 1246,
+    "column": "smoking_ever",
+    "all": {
+     "smoking_ever": 1246,
+     "physical_activity": 579
+    }
+   },
+   "A4LEARN": {
+    "n": 597,
+    "column": "physical_activity",
+    "all": {
+     "physical_activity": 597
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "smoking_ever = UDSa5 TOBAC100 (no physical activity)"
+   },
+   "AIBL": {
+    "n": "h",
+    "column": "smoking_ever = medhist MH16SMOK"
+   }
+  },
+  "neuropsychiatric_sleep": {
+   "ADNI": {
+    "n": 1456,
+    "column": "depression_score",
+    "all": {
+     "depression_score": 1456,
+     "npiq_total": 795
+    }
+   },
+   "HABS_HD": {
+    "n": 1900,
+    "column": "depression_score",
+    "all": {
+     "depression_score": 1900
+    }
+   },
+   "SCAN": {
+    "n": 1441,
+    "column": "depression_score",
+    "all": {
+     "depression_score": 1441,
+     "npiq_total": 1376
+    }
+   },
+   "MCSA": {
+    "n": 1243,
+    "column": "depression_score",
+    "all": {
+     "depression_score": 1243
+    }
+   },
+   "A4LEARN": {
+    "n": 597,
+    "column": "sleep_hours",
+    "all": {
+     "depression_score": 597,
+     "sleep_hours": 597
+    }
+   },
+   "ADNI_DOD": {
+    "n": 144,
+    "column": "depression_score",
+    "all": {
+     "depression_score": 144
+    }
+   },
+   "OASIS": {
+    "n": "h",
+    "column": "depression_score = UDSb6 GDS; npiq_total = UDSb5 NPI-Q"
+   }
+  }
+ },
+ "modifier_to_concept": {
+  "sex": "sex",
+  "apoe4": "apoe4",
+  "race_ethnicity": "race_ethnicity",
+  "age": "age",
+  "education_reserve": "education_reserve",
+  "amyloid": "amyloid_pet",
+  "clinical_stage": "diagnosis"
+ },
+ "race_groups_D": {
+  "eligible": {
+   "ADNI": {
+    "NH_White": 1095,
+    "NH_Black": 166,
+    "Hispanic": 105,
+    "Asian": 63
+   },
+   "HABS_HD": {
+    "NH_Black": 678,
+    "Hispanic": 662,
+    "NH_White": 612
+   },
+   "SCAN": {
+    "NH_White": 1061,
+    "NH_Black": 267,
+    "Hispanic": 84,
+    "Other": 62
+   }
+  },
+  "_below_rule": {
+   "MCSA": {
+    "NH_White": 1215,
+    "Other": 19,
+    "Hispanic": "<10"
+   },
+   "A4LEARN": {
+    "NH_White": 535,
+    "Hispanic": 21,
+    "Asian": 17,
+    "Other": 10,
+    "NH_Black": 10
+   },
+   "HABS": {
+    "NH_White": 169,
+    "NH_Black": 30,
+    "Asian": "<10",
+    "Other": "<10",
+    "Hispanic": "<10"
+   },
+   "ADNI_DOD": {
+    "NH_White": 114,
+    "Hispanic": 11,
+    "NH_Black": 10,
+    "Other": "<10",
+    "Asian": "<10"
+   }
+  }
+ },
+ "not_built": [
+  "plasma_ptau",
+  "plasma_abeta",
+  "plasma_nfl_gfap",
+  "csf_abeta",
+  "csf_tau",
+  "fluid_other",
+  "imaging_other",
+  "treatment",
+  "genetic_other",
+  "neuropathology",
+  "other"
+ ],
+ "cohort_notes": {
+  "ADNI": {
+   "notes": [
+    "race_ethnicity: ADNIMERGE2 PTDEMOG PTETHCAT 'Hispanic or Latino' -> Hispanic; otherwise, if PTETHCAT is 'Not Hispanic or Latino', PTRACCAT White / Black or African American / Asian -> NH_White / NH_Black / Asian, any other category (incl. more than one race) -> Other; Unknown -> missing; earliest record with a valid value",
+    "memory_score = UWNPSYCHSUM ADNI_MEM; executive_score = ADNI_EF (UW psychometric composites; RID -> PTID via PTDEMOG; date EXAMDATE)",
+    "bmi: VITALS weight (pounds / kilograms) / (person median height)^2; height units inches / centimeters (unit missing: > 100 -> cm, 48-90 -> inches); BMI kept in 12-70",
+    "depression_score = GDSCALE GDTOTAL (GDS-15, 0-15); npiq_total = NPIQ NPISCORE (0-36)",
+    "wmh_volume_cm3 = UCD_WMH TOTAL_WMH (UC Davis FLAIR pipeline), wmh_tcv_pct = 100 x TOTAL_WMH / CEREBRUM_TCV; STATUS 'BAD FLAIR' excluded",
+    "hypertension / diabetes: TEXT-MINED from medical-history free text (RECMHIST MHDESC, INITHEALTH IHDESC) with fixed regexes (p4ext_labels.HTN_RX / DM_RX, exclusions HTN_NOT / DM_NOT); 0 = medical-history records exist but none matches. Decision D15: kept, tagged instrument_equivalent = false; vascular claims get a sensitivity analysis without ADNI",
+    "smoking_ever = MEDHIST MH16SMOK (Yes / No)"
+   ],
+   "instruments": {
+    "memory_score": "ADNI_MEM composite",
+    "executive_score": "ADNI_EF composite",
+    "depression_score": "GDS-15",
+    "npiq_total": "NPI-Q severity sum",
+    "wmh_volume_cm3": "UCD FLAIR WMH",
+    "hypertension": "text-mined history",
+    "diabetes": "text-mined history",
+    "smoking_ever": "MEDHIST"
+   },
+   "D_people": 1462
+  },
+  "HABS_HD": {
+   "notes": [
+    "time axis and linkage as the snapshot HABS-HD adapter (MED_ID; visit date = 15th of VISIT_MONTH / VISIT_YEAR; negative sentinels missing)",
+    "race_ethnicity = interviewdemographics ETHNICITY (HABS-HD recruitment group: Black -> NH_Black, Hispanic -> Hispanic, White -> NH_White)",
+    "memory_score = totals LM2_AB_TOTAL (WMS Logical Memory II, stories A + B delayed recall); executive_score = -trails TRAILS_B_TIME (s)",
+    "depression_score = gds GDS_TOTAL (GDS-30, 0-30: a DIFFERENT scale from the GDS-15 of ADNI / SCAN / A4 / ADNI-DOD); physical_activity = rapa RAPA_1_TOTAL (RAPA aerobic score)",
+    "hypertension / diabetes = dx CDX_HYPERTENSION / CDX_DIABETES (final consensus diagnoses, 0 / 1); smoking_ever = audit SMOKE_EVER (0 / 1)",
+    "thickness_ad_signature_mm = RP 8 BraskieLab CorticalThickness_MetaROI (FreeSurfer AD-signature meta-ROI thickness), all 'Inclusion' sheets; MRI date = 15th of MRI_month / MRI_year. No WMH volume is released for HABS-HD"
+   ],
+   "instruments": {
+    "memory_score": "Logical Memory II A+B",
+    "executive_score": "-Trail Making B (s)",
+    "depression_score": "GDS-30",
+    "physical_activity": "RAPA-1",
+    "thickness_ad_signature_mm": "BraskieLab meta-ROI thickness",
+    "hypertension": "consensus dx",
+    "diabetes": "consensus dx",
+    "smoking_ever": "AUDIT smoking"
+   },
+   "D_people": 1952
+  },
+  "SCAN": {
+   "notes": [
+    "UDS (investigator_ftldlbd_nacc75.csv), VISITDATE, linked by NACCID as the snapshot SCAN adapter",
+    "race_ethnicity: NACCHISP 1 -> Hispanic; NACCHISP 0 and NACCNIHR 1 / 2 / 5 -> NH_White / NH_Black / Asian, 3 / 4 / 6 -> Other; NACCHISP 9 or NACCNIHR 99 -> missing",
+    "memory_score = CRAFTDRE (Craft Story 21 delayed recall, paraphrase units 0-25; UDS v3+); executive_score = -TRAILB (seconds, 0-300; codes 995-998 missing)",
+    "bmi = NACCBMI (12-70); depression_score = NACCGDS (GDS-15; 88 / -4 missing); npiq_total = sum of NPI-Q severities (DELSEV..APPSEV) over the 12 symptoms present (all 12 symptom items must be 0 / 1)",
+    "hypertension: UDS v1-3 HYPERTEN 1 recent/active or 2 remote/inactive -> 1, 0 -> 0; UDS v4 HYPERT 1 -> 1, 0 -> 0 (8 / 9 / -4 missing)",
+    "diabetes: DIABETES 1 / 2 -> 1, 0 -> 0; UDS v4 DIABET 1 / 2 / 3 -> 1, 0 -> 0; smoking_ever = TOBAC100 (smoked > 100 cigarettes in life)",
+    "wmh_volume_cm3 / wmh_tcv_pct / thickness_ad_signature_mm: SCAN UCDMRISBM (UC Davis FreeSurfer + FLAIR pipeline), scandt; WMH needs flair_qc good / fair; thickness = mean of lh / rh entorhinal, inferior temporal, middle temporal, fusiform average thickness, needs 3dt1_qc good / fair"
+   ],
+   "instruments": {
+    "memory_score": "Craft Story delayed recall",
+    "executive_score": "-Trail Making B (s)",
+    "depression_score": "GDS-15",
+    "npiq_total": "NPI-Q severity sum",
+    "wmh_volume_cm3": "UCD FLAIR WMH",
+    "thickness_ad_signature_mm": "UCD FreeSurfer signature thickness",
+    "hypertension": "UDS health history",
+    "diabetes": "UDS health history",
+    "smoking_ever": "UDS TOBAC100"
+   },
+   "D_people": 1641
+  },
+  "MCSA": {
+   "notes": [
+    "MCSA_Data_12Jul2026.csv, VisitDate (shifted axis as the snapshot MCSA adapter)",
+    "race_ethnicity: ETHNICTY 1 -> Hispanic; ETHNICTY 2 and race_bin 1 -> NH_White; race_bin 2 (non-European descent, Black and Asian NOT separable in this release) or 3 (more than one) -> Other; race_bin 4 -> missing",
+    "memory_score = pzmemory (population z-scored memory domain); executive_score = pzattention (attention / executive domain: TMT-B, DSST)",
+    "bmi = BMI; depression_score = BDITOT (Beck Depression Inventory-II, 0-63: a DIFFERENT instrument from the GDS used elsewhere); physical_activity = EXWkEq12score (past-year exercise score 0-21)",
+    "hypertension = HypertensionTxGS 1 / 2 -> 1, 0 -> 0 (medical record review); diabetes = DiabetesGS 1 -> 1, 0 -> 0, 2 possible -> missing; smoking_ever = SmokeStat 1 former / 2 current -> 1, 0 never -> 0"
+   ],
+   "instruments": {
+    "memory_score": "MCSA memory domain z",
+    "executive_score": "MCSA attention/executive domain z",
+    "depression_score": "BDI-II",
+    "physical_activity": "MCSA exercise score",
+    "hypertension": "record review",
+    "diabetes": "record review",
+    "smoking_ever": "SmokeStat"
+   },
+   "D_people": 1246
+  },
+  "A4LEARN": {
+   "notes": [
+    "screening visit 1 only (VISCODE 1, DONE 1), dated at the SCV1 date of the snapshot A4LEARN adapter (year-only scan axis + REGISTRY EXAMDAY)",
+    "race_ethnicity: PTETHNIC 1 -> Hispanic; PTETHNIC 2 and PTRACE 5 / 4 / 2 -> NH_White / NH_Black / Asian, 1 / 3 / multiple ('a:b') -> Other; 6 unknown -> missing",
+    "memory_score = COGLOGIC LDELTOTAL (Logical Memory delayed recall, 0-25); executive_score NOT mapped (decision D14, 2026-11-21: A4's only candidate, COGDIGIT Digit Symbol, measures processing speed, not executive function)",
+    "bmi = STDWT (kg) / (STDHT (cm) / 100)^2; depression_score = PSYCHWELL GDTOTAL (GDS-15); physical_activity = HABITS AEROBIC (hours aerobic exercise per week); sleep_hours = HABITS SLEEP (hours per night)",
+    "no slopes (screening only); hypertension / diabetes not available (INITHEALTH codes only body-system categories); smoking: HABITS SMOKE is current packs per day, not lifetime use -> not used"
+   ],
+   "instruments": {
+    "memory_score": "Logical Memory delayed",
+    "depression_score": "GDS-15",
+    "physical_activity": "aerobic h/week",
+    "sleep_hours": "self-report"
+   },
+   "D_people": 598
+  },
+  "POINTER": {
+   "notes": [
+    "imaging only: UCDMRISBM (UC Davis), pointerid = manifest subject_id, scandt; wmh needs flairqc good / fair; signature thickness as SCAN, needs 3dt1qc good / fair. No race / cognition / vascular tables in this release"
+   ],
+   "instruments": {
+    "wmh_volume_cm3": "UCD FLAIR WMH",
+    "thickness_ad_signature_mm": "UCD FreeSurfer signature thickness"
+   },
+   "D_people": 533
+  },
+  "HABS": {
+   "notes": [
+    "race_ethnicity only: HABS_PDR3_demographics Ethnicity H -> Hispanic; NH and Race W / B / AS -> NH_White / NH_Black / Asian, other -> Other",
+    "no memory composite, GDS, vascular or WMH variables in the PDR3 tables available here (ClinicalMeasures: diagnosis, CDR, MMSE only)"
+   ],
+   "instruments": {},
+   "D_people": 211
+  },
+  "ADNI_DOD": {
+   "notes": [
+    "IDA tables, SCRNO, date = REGISTRY EXAMDATE of (SCRNO, VISCODE) as the snapshot ADNI-DOD adapter",
+    "race_ethnicity: PTETHCAT 1 -> Hispanic; PTETHCAT 2 and PTRACCAT 5 / 4 / 2 -> NH_White / NH_Black / Asian, 1 / 3 / 6 -> Other; 7 -> missing",
+    "memory_score = NEUROBAT LDELTOTAL (Logical Memory delayed, 0-25); executive_score = -TRABSCOR (Trail Making B, s); depression_score = GDSCALE GDTOTAL (GDS-15)",
+    "the full NPI (not NPI-Q) is collected: npiq_total left missing (different instrument); no BMI / hypertension / diabetes / smoking items"
+   ],
+   "instruments": {
+    "memory_score": "Logical Memory delayed",
+    "executive_score": "-Trail Making B (s)",
+    "depression_score": "GDS-15"
+   },
+   "D_people": 144
+  }
+ },
+ "source_alias": {
+  "ADNI": [
+   "adni",
+   "alzheimer's disease neuroimaging initiative",
+   "alzheimer disease neuroimaging initiative"
+  ],
+  "ADNI_DOD": [
+   "adni-dod",
+   "adni dod",
+   "department of defense adni",
+   "dod-adni",
+   "dod adni"
+  ],
+  "A4LEARN": [
+   "a4",
+   "learn",
+   "anti-amyloid treatment in asymptomatic"
+  ],
+  "HABS": [
+   "harvard aging brain",
+   "habs"
+  ],
+  "HABS_HD": [
+   "habs-hd",
+   "habs hd",
+   "health and aging brain study",
+   "health & aging brain study"
+  ],
+  "MCSA": [
+   "mcsa",
+   "mayo clinic study of aging"
+  ],
+  "SCAN": [
+   "nacc",
+   "national alzheimer's coordinating center",
+   "national alzheimer coordinating center",
+   "scan",
+   "adrc",
+   "alzheimer's disease research center"
+  ],
+  "OASIS": [
+   "oasis",
+   "knight adrc",
+   "knight alzheimer",
+   "washington university"
+  ],
+  "AIBL": [
+   "aibl",
+   "australian imaging"
+  ],
+  "POINTER": [
+   "pointer"
+  ]
+ },
+ "column_instrument_equivalent": {
+  "race_ethnicity": true,
+  "education_years": true,
+  "apoe4_count": true,
+  "apoe4_carrier": true,
+  "memory_score": false,
+  "memory_score_slope_per_year": false,
+  "executive_score": false,
+  "executive_score_slope_per_year": false,
+  "hypertension": false,
+  "diabetes": false,
+  "smoking_ever": false,
+  "bmi": false,
+  "depression_score": false,
+  "npiq_total": false,
+  "physical_activity": false,
+  "sleep_hours": false,
+  "wmh_volume_cm3": false,
+  "wmh_tcv_pct": false,
+  "thickness_ad_signature_mm": false,
+  "cortical_gm_volume_mm3": true,
+  "cortical_gm_icv_ratio": true,
+  "ad_signature_volume_mm3": true,
+  "ad_signature_icv_ratio": true,
+  "entorhinal_volume_mm3": true,
+  "amygdala_volume_mm3": true,
+  "lateral_ventricle_volume_mm3": true,
+  "lateral_ventricle_icv_ratio": true,
+  "hippocampus_icv_ratio_slope_per_year": true,
+  "amyloid_composite_suvr_slope_per_year": true,
+  "tau_metaroi_suvr_slope_per_year": true,
+  "fdg_metaroi_suvr_slope_per_year": true
+ },
+ "excluded_columns": {
+  "A4LEARN.executive_score": "D14 (Digit Symbol = processing speed; the pinned D table, built before D14, still has the column; the grammar must not map it)"
+ },
+ "e_cohort_notes": {
+  "OASIS": {
+   "notes": [
+    "E cohort; written from headers and the OASIS-3 clinical / psychometrics dictionary only (D17); never run before the P4 freeze",
+    "time axis and linkage as the snapshot OASIS adapter: OASISID; UDS visit date = per-person base (manifest date - PET session day) + days_to_visit",
+    "race_ethnicity: OASIS3_demographics ETHNIC (NACC A1: 0 not Hispanic, 1 Hispanic, 9 unknown) and one-hot WHITE / AA / ASIAN / AIAN / NHPI (text 'race' as fallback); codes NOT documented in the dictionary -> verified by post-freeze integrity counts",
+    "memory_score = UDSc1 MEMUNITS (Logical Memory IIA delayed, 0-25; dictionary 'High score = good'); craftdre (Craft Story, UDS3) and lmdelay (WMS-III LM II, 0-50) NOT used, so that one instrument is used within the cohort",
+    "executive_score = -(Trail Making B seconds): UDS 'trailb', else the Knight battery 'tmb' (same test); 0-300 s",
+    "depression_score = UDSb6 GDS (GDS-15, 0-15), missing when NOGDS = 1; npiq_total = NPI-Q severity sum (UDSb5; rule as SCAN)",
+    "bmi = 703 x WEIGHT (lbs) / (person median HEIGHT (inches))^2 (UDSb1; 888 / 88.8 = not assessed)",
+    "hypertension / diabetes = UDSa5 HYPERTEN / DIABETES 1 recent/active or 2 remote/inactive -> 1, 0 -> 0, 9 -> missing; smoking_ever = TOBAC100 (1 / 0, 9 missing)",
+    "education_years = OASIS3_demographics EDUC (0-30 years; 99 unknown -> missing); apoe4_count = number of e4 alleles in OASIS3_demographics APOE (genotype digits, e.g. 34 -> 1), apoe4_carrier = count >= 1 (D23d). The dictionary documents neither column: the code mapping is verified by the post-freeze integrity counts. These fill the base columns, which the snapshot OASIS adapter leaves missing, via p4ext.merge_base_ext (base value wins where present)",
+    "wmh_volume_cm3 = TRUENet probability map (truenet_oasis3), voxels with p >= 0.5 (native-space voxel volume), one map per MR session (lowest anat index); wmh_tcv_pct NOT computed (no cranial volume in the same space and session linkage)"
+   ],
+   "instruments": {
+    "education_years": "demographics EDUC",
+    "apoe4_count": "demographics APOE genotype",
+    "memory_score": "Logical Memory IIA delayed",
+    "executive_score": "-Trail Making B (s)",
+    "depression_score": "GDS-15",
+    "npiq_total": "NPI-Q severity sum",
+    "wmh_volume_cm3": "TRUENet WMH (p >= 0.5)",
+    "hypertension": "UDS health history",
+    "diabetes": "UDS health history",
+    "smoking_ever": "UDS TOBAC100"
+   }
+  },
+  "AIBL": {
+   "notes": [
+    "E cohort; written from headers (Data_extract_3.3.0) and ADNI-style coding conventions only (no AIBL dictionary in the release folder; D17); never run before the P4 freeze",
+    "linkage RID; dates: neurobat EXAMDATE, else the (RID, VISCODE) date of mmse / cdr (as the snapshot AIBL adapter)",
+    "memory_score = neurobat LDELTOTAL (Logical Memory delayed, 0-25); smoking_ever = medhist MH16SMOK (ADNI coding 1 yes / 0 no; dated by the visit date of the same VISCODE)",
+    "not available in this release: race / ethnicity, executive tests, depression scales, NPI-Q, hypertension / diabetes as coded items (medhist has only body-system categories MH4CARD / MH9ENDO), BMI, WMH"
+   ],
+   "instruments": {
+    "memory_score": "Logical Memory delayed",
+    "smoking_ever": "medhist MH16SMOK"
+   }
+  }
+ }
+}

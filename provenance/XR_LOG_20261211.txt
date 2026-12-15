@@ -1,0 +1,12 @@
+Plan XR (sha 88f86848...) log.
+2026-12-11 18:57  returned: forms/rating_sheet_external_check_v1_<rater>.xlsx (sha256 f12fc881f800...) and
+  forms/statement_external_check_v1_<rater>.txt (sha256 624e566d587c...): statement signed by the external rater (not an author,
+  no results / model annotations / earlier ratings seen, worked alone, abstract + guide only, no AI tool); 5.5 h;
+  agrees to be named in the Acknowledgments.
+2026-12-11 21:44  step 4: scripts/audit/check_mapping_sheet.py unchanged -> 80 rows, 0 problems (its "expected 281" text
+  is the plan MA constant). No correction requested.
+  step 5: scripts/audit/xr_analyze.py (new; kappa/boot of agree_mapping.py imported unchanged) run once ->
+  results/posthoc/XR/xr.{txt,json}. Code check: 0 kit cells changed by the rater.
+  X1 Q9 kappa 0.88 (0.78-0.98), agreement 0.938; X2 strict-or-related vs not kappa 0.95 (0.87-1.00), 0.975;
+  X3 frame A 0.84 / 0.93, frame B 0.88 / 0.94; X4 42/80 vs 42/80, difference 0.000 (-0.04 to 0.04);
+  X5 Q1 (frame B) kappa 0.72 (0.42-0.94), agreement 0.900.

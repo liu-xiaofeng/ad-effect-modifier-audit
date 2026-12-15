@@ -1,0 +1,12 @@
+NOTES ON ADDENDUM A1 (main session, 2026-11-21; written while the A1 power re-runs were running, before any unsealing)
+This is a separate file, because addendum_A1_post_freeze.txt (sha256 7f96488f…, including its "A1 implementation"
+section) is referenced by the A1 run record and must not change.
+
+N1 Accepted, A1.1 per-draw routing. In chunks that are not routed, a planted draw whose log reading drops rows
+   (planted Y* ≤ 0) and so reaches leverage ≥ 0.99 on the remaining rows is evaluated with the executor for that
+   draw and counted. The trigger depends only on the PLANTED outcome, never on the observed one. This follows the
+   intent of A1.1: P_i is computed with the executor's semantics.
+N2 Accepted, A1.2 label. A claim with no contributing chunk in the reweighted F4b / F4c estimate is labelled
+   "no reweighted estimate (balancing failed or too few people after covariate missingness)". The sealed f4.json
+   does not record why a chunk contributed nothing, and re-running F4 is outside A1. The count of such claims is
+   reported. The unweighted F4b heterogeneity test is unaffected.

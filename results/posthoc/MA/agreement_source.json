@@ -1,0 +1,107 @@
+{
+ "papers": 195,
+ "determined_by_both": 188,
+ "undetermined": {
+  "SL": 5,
+  "YB": 7,
+  "both": 5
+ },
+ "paper_set_agreement": 0.9946808510638298,
+ "kappa_used": 0.9956004455718952,
+ "kappa_used_ci": [
+  0.9855778082359916,
+  1.0
+ ],
+ "any_used": {
+  "SL": 98,
+  "YB": 98
+ },
+ "per_cohort": {
+  "ADNI": {
+   "SL": 81,
+   "YB": 81,
+   "both": 81,
+   "differ": 0
+  },
+  "ADNI_DOD": {
+   "SL": 2,
+   "YB": 2,
+   "both": 2,
+   "differ": 0
+  },
+  "A4LEARN": {
+   "SL": 8,
+   "YB": 8,
+   "both": 8,
+   "differ": 0
+  },
+  "AIBL": {
+   "SL": 5,
+   "YB": 5,
+   "both": 5,
+   "differ": 0
+  },
+  "HABS": {
+   "SL": 11,
+   "YB": 11,
+   "both": 11,
+   "differ": 0
+  },
+  "HABS_HD": {
+   "SL": 0,
+   "YB": 0,
+   "both": 0,
+   "differ": 0
+  },
+  "MCSA": {
+   "SL": 9,
+   "YB": 9,
+   "both": 9,
+   "differ": 0
+  },
+  "OASIS": {
+   "SL": 4,
+   "YB": 4,
+   "both": 4,
+   "differ": 0
+  },
+  "POINTER": {
+   "SL": 1,
+   "YB": 1,
+   "both": 1,
+   "differ": 0
+  },
+  "SCAN": {
+   "SL": 1,
+   "YB": 0,
+   "both": 0,
+   "differ": 1
+  }
+ },
+ "status": {
+  "SL": {
+   "complete": 170,
+   "partial": 20,
+   "unclear": 5
+  },
+  "YB": {
+   "complete": 139,
+   "partial": 49,
+   "unclear": 7
+  }
+ },
+ "possible_overlap_any": {
+  "SL": 29,
+  "YB": 27
+ },
+ "consensus": {
+  "n_papers": 3,
+  "set_differs": 1,
+  "determined_by_one": 2,
+  "papers": [
+   "S010",
+   "S036",
+   "S112"
+  ]
+ }
+}

@@ -1,0 +1,107 @@
+Plan NR: analyses answering the Nature-style review of 2026-12-07. Written 2026-12-07 as a draft, approved by the
+author on 2026-12-07 and hashed before any NR code existed and before any NR run on any data.
+The text below the status lines is the approved draft, unchanged. Any later change is a dated amendment in
+provenance/posthoc_NR_record_20261207.txt, written before the run it affects.
+Status: approved and hashed (provenance/posthoc_NR_nature_review_20261207.sha256). Code is written and tested on the
+development split D first, as for every earlier plan; the SHA-256 of each script is written into the NR record before
+its single run on C1, C2 and E.
+
+Background. The primary analysis (sealed 2026-11-21) is unchanged and stays the headline. These analyses were planned
+after unsealing and after a review that saw the primary results; they are labelled as such wherever they appear.
+Every part below is reported in the Supplement whatever it shows (rules common to all plans), and the main-text
+sentence named under each part is written whatever it shows.
+
+---------------------------------------------------------------------------------------------------------------------
+NR-1  Claim-to-test fidelity, with the population of the claim respected (review S1: R1-M5, R2-M1, R3-M4)
+---------------------------------------------------------------------------------------------------------------------
+Question. Does the contrast between replicated modifications and detected main effects, and r*, hold when each claim is
+tested only in the kind of participants in whom it was made?
+
+NR-1a (no new test; existing claim-level results).
+  - Set: the paired claims whose audit consensus (plan MA) is "strict" or "related" AND whose population item is
+    "respected" or "no limit" AND whose exposure, outcome and modifier items are "same"; confirmed source cohorts
+    removed, as in plan MA.
+  - Statistics: replicated / detected counts and the paired difference (cluster bootstrap over papers, 2,000
+    resamples, seed 20261121), e-BH re-run within each family of the subset; r* from the existing P_i(r) of the
+    claims in the subset (claims that lost a cohort are left out of r*, as in plan MA).
+  - Also reported: the per-item audit table (agreement and consensus for the ten items, by modifier family).
+
+NR-1b (new tests on the confirmation data).
+  - Population map. The free-text population of each paired claim is mapped to one restriction code by a fixed table
+    written and frozen on D before any confirmation run: CU (cognitively unimpaired), MCI, DEM (dementia), IMP (MCI or
+    dementia), ND (CU or MCI), APOS / ANEG (amyloid positive / negative, cohort and tracer thresholds as in the
+    transport composition), AGE>=k (age floor stated in the population), ALL (mixed or unrestricted samples), and
+    NONE (a population that the cohorts cannot represent, e.g. a non-AD disease group; such claims are counted and not
+    tested). The table is a list of text patterns with one code each; a claim matching no pattern is coded ALL and
+    listed. The two annotators check the codes of all paired claims from the population text alone before the run;
+    disagreements are settled by consensus; the final codes are hashed with the plan.
+  - Tests. Each claim is recompiled with its restriction applied to every chunk, to the R2 and the ME readings alike
+    (same participants), with the frozen engine otherwise unchanged; chunks that fall below the engine's size rules
+    are dropped and counted. e-BH is re-run within F-R2 and F-ME of the restricted set. P_i(r) is re-simulated on the
+    restricted rows (grid 0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.5, 0.75, 1, 1.5; 1,000 draws per
+    claim and r; seed 20261207), and r* is solved with its cluster-bootstrap CI.
+  - Reported: claims testable under restriction (and why not), replicated / detected, paired difference, r* with CI,
+    by restriction code and modifier family; the same for the Qwen3.8 annotation.
+Reading (fixed now).
+  - "Holds" if the upper 95% limit of r* is below 1 in NR-1b; "unchanged" if, in addition, the point estimate lies
+    within the main-analysis interval (<0.25 to 0.37).
+  - If the upper limit reaches 1, the title's "far smaller" is replaced by a statement limited to tests in broader
+    populations, and the Discussion says so.
+Main-text sentence (whatever it shows): one sentence after the audit sentence of the Results, giving NR-1a and NR-1b.
+
+---------------------------------------------------------------------------------------------------------------------
+NR-2  Main effect conditioned on the modifier as the yardstick (review R2-M2)
+---------------------------------------------------------------------------------------------------------------------
+Question. The yardstick |ME_i| is the marginal slope of Y on z(X). Does r* change when the yardstick is the slope
+within modifier groups?
+  - Yardstick ME_cond: the coefficient of z(X) in Y ~ z(X) + M (with the claim's frame and options), pooled over the
+    same chunks with inverse-variance weights, first option, untransformed scale, as for ME.
+  - P_i(r) re-simulated with the planted interaction r * |ME_cond,i| (grid and draws as in NR-1b); r* with CI.
+  - Also reported: the ratio |ME_cond| / |ME| by modifier family; r* and the direct estimate by modifier family
+    (amyloid status, APOE e4, clinical stage, age, sex, education or reserve, race or ethnicity).
+  - D only: modifier misclassification. On D, amyloid status is flipped with probability 0.1 and 0.2 within 0.05 SUVR
+    of the threshold, and the M1 scenarios H50 and H100 are re-run; the bias of r* is reported.
+Reading. Report r*_cond with CI beside the primary r*. The Results' conversion to a ratio of slopes is restated with
+r*_cond if its point estimate differs from 0.29 by more than 0.05. "Far smaller" holds if the upper limit is below 1.
+Main-text sentence: one sentence in the r* section.
+
+---------------------------------------------------------------------------------------------------------------------
+NR-3  What r* averages when modifications differ between claims (review S2: R1-M1, R3-M2)
+---------------------------------------------------------------------------------------------------------------------
+Data: the existing claim-level pooled estimates and standard errors of R2 and ME (numeric outcomes, n = 252) and the
+existing P_i(r) (274 claims). No new test.
+  - Model: beta_R2,i ~ N(r_i * beta_ME,i, se_R2,i^2), beta_ME,i ~ N(beta_ME,i, se_ME,i^2) (errors in variables).
+    Distribution of r_i: (a) a point mass at 0 plus a normal component; (b) a nonparametric (NPMLE) grid on [-1, 2].
+    Maximum likelihood; CIs by cluster bootstrap over papers, widened by the design factor of plan PC.
+  - Reported: mean r_i, share of claims with |r_i| < 0.1, share with r_i >= 0.5 and >= 1, under (a) and (b).
+  - Posterior-predictive check of the common-size model at r*: expected vs observed e-BH replications, direction
+    share, the conventional counts in each direction (51 and 15), and the direct ratio.
+Reading. If the mean r_i of (b) has an upper limit below 0.5, the Discussion keeps "on average several-fold smaller";
+otherwise it describes r* as the common size that reproduces the replications and gives the share of claims that
+could be as large as their main effects. Main-text sentence: one sentence after the direct estimate.
+
+---------------------------------------------------------------------------------------------------------------------
+NR-4  Error model and interpolation of the power simulation (review R1-M2)
+---------------------------------------------------------------------------------------------------------------------
+  - P_i(r) re-simulated with residuals permuted within modifier group by exposure tertile of each chunk (keeps
+    unequal variance) on the grid of NR-1b; r* under HC3 and under model-based errors.
+  - On the existing and the new grid: r* with monotone cubic interpolation beside the linear one.
+  - r* with each cohort left out in turn (power re-simulated without that cohort).
+  - D only: planted 0.3 added to the M1 scenarios.
+Reading. "Excluded 0.5" stays in the Results only if every upper limit of this part is below 0.5; otherwise the
+sentence gives the largest upper limit. Main-text change only under that rule; the rest goes to Supplementary Note 3.
+
+---------------------------------------------------------------------------------------------------------------------
+NR-5  Transport gap by cohort and by outcome type (review S3 and audit A6)
+---------------------------------------------------------------------------------------------------------------------
+  - The equal-n gap, its change under exposure matching and the permutation P values (200 permutations per group and
+    annotation, as plan PN), by cohort (HABS-HD, ADNI, SCAN), pooled without HABS-HD, and by outcome type (PET and
+    MRI outcomes against cognitive and clinical outcomes).
+Reading. Report whatever it shows in Supplementary Table 3; the Results name the cohort that dominates each group.
+
+---------------------------------------------------------------------------------------------------------------------
+Order, cost, scripts
+  - Order: NR-1a and NR-3 (no new tests; hours), NR-1b and NR-2 (new tests and power banks; about a day of cluster
+    time each), NR-4 and NR-5.
+  - Scripts (to be written): scripts/posthoc/nr1_fidelity.py, nr2_condme.py, nr3_hetero.py, nr4_powermodel.py,
+    nr5_transport_bycohort.py; outputs results/posthoc/NR_{ens,q38}/.

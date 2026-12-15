@@ -1,0 +1,141 @@
+{
+ "A1-1": {
+  "all": {
+   "with_R1": 226,
+   "R1_discovered": 96,
+   "replicated": 4,
+   "bounded_small": 31,
+   "inconclusive": 61
+  },
+  "strict or related": {
+   "with_R1": 143,
+   "R1_discovered": 66,
+   "replicated": 3,
+   "bounded_small": 21,
+   "inconclusive": 42
+  },
+  "strict": {
+   "with_R1": 10,
+   "R1_discovered": 6,
+   "replicated": 0,
+   "bounded_small": 1,
+   "inconclusive": 5
+  },
+  "not a test of the claim": {
+   "with_R1": 83,
+   "R1_discovered": 30,
+   "replicated": 1,
+   "bounded_small": 10,
+   "inconclusive": 19
+  }
+ },
+ "A1-2": {
+  "by_family": {
+   "age": {
+    "n": 13,
+    "replicated": 1,
+    "bounded_small": 7,
+    "inconclusive": 5
+   },
+   "amyloid": {
+    "n": 45,
+    "replicated": 0,
+    "bounded_small": 8,
+    "inconclusive": 37
+   },
+   "apoe4": {
+    "n": 33,
+    "replicated": 2,
+    "bounded_small": 11,
+    "inconclusive": 20
+   },
+   "clinical_stage": {
+    "n": 26,
+    "replicated": 0,
+    "bounded_small": 3,
+    "inconclusive": 23
+   },
+   "education_reserve": {
+    "n": 13,
+    "replicated": 0,
+    "bounded_small": 8,
+    "inconclusive": 5
+   },
+   "race_ethnicity": {
+    "n": 10,
+    "replicated": 0,
+    "bounded_small": 0,
+    "inconclusive": 10
+   },
+   "sex": {
+    "n": 45,
+    "replicated": 0,
+    "bounded_small": 25,
+    "inconclusive": 20
+   }
+  },
+  "audit_categories": {
+   "sex": {
+    "strict": 5,
+    "related": 40,
+    "not_a_test": 22
+   },
+   "clinical_stage": {
+    "strict": 1,
+    "related": 25,
+    "not_a_test": 24
+   }
+  },
+  "sex_minus_stage_bounded": {
+   "diff": 0.44017094017094016,
+   "ci95": [
+    0.22800262237762234,
+    0.6404697155867152
+   ],
+   "papers": 51,
+   "resamples_skipped": 0
+  }
+ },
+ "A1-3": {
+  "all paired claims": {
+   "n": 281,
+   "replicated": 6,
+   "bounded_small": 86,
+   "inconclusive": 189,
+   "width": 96,
+   "location": 93
+  },
+  "sex": {
+   "n": 67,
+   "replicated": 0,
+   "bounded_small": 39,
+   "inconclusive": 28,
+   "width": 14,
+   "location": 14
+  },
+  "clinical stage": {
+   "n": 50,
+   "replicated": 0,
+   "bounded_small": 3,
+   "inconclusive": 47,
+   "width": 26,
+   "location": 21
+  },
+  "sex, strict or related": {
+   "n": 45,
+   "replicated": 0,
+   "bounded_small": 25,
+   "inconclusive": 20,
+   "width": 11,
+   "location": 9
+  },
+  "clinical stage, strict or related": {
+   "n": 26,
+   "replicated": 0,
+   "bounded_small": 3,
+   "inconclusive": 23,
+   "width": 11,
+   "location": 12
+  }
+ }
+}

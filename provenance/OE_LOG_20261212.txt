@@ -1,0 +1,83 @@
+Plan OE (sha 8ac68eff...) log.
+2026-12-12 00:15  plan hashed (the author asked for the full set at once, with enough people available).
+00:20  kit forms/original_estimates_v1/ + .zip (scripts/audit/build_original_estimates_kit.py; guide scripts/audit/oe_guide.md;
+  seed 20261212; 195 papers P001-P195, 281 claims; 6 batches, (papers, claims) = (33,51) (33,49) (33,40) (32,52) (32,47)
+  (32,42); 149 papers with a PMC link; all descriptive cells filled; leak check on headers, codes sheets, README, guide and
+  statement passed). A first build stopped at the leak check (the word "verdict" in the statement); the partial output was
+  deleted, the statement reworded ("any test, estimate or outcome of any claim") and the kit built again. Key in
+  forms/original_estimates_v1_internal/. Kit goes to the extractors through the author (two per batch, a third adjudicates).
+2026-12-12 23:41-23:48  returned: forms/original_estimates_v1_YH/ (6 workbooks, all batches; statement signed Y.H., 19 h,
+  1 paper without full text; folder Full_text_46/ = 185 downloaded article files with a manifest, internal only, never released)
+  and forms/original_estimates_v1_SL/ (6 workbooks, all batches; statement 20 h, 1 paper without full text, BUT SIGNED
+  "X.Y.", who also signed 20 h for all seven plan-SN batches the same day -> asked the author who extracted this set).
+23:55  step 3 completeness (scripts/audit/check_oe_sheet.py): all 281 claims present in all 12 workbooks, 0 descriptive cells
+  changed. Checker revised before any comparison (scientific notation, leading "+" and "%" as printed accepted; E13/E15 optional
+  for a paper without full text): remaining entries to correct YH 24, SL 33 (47 x E1 subgroup with E6/E7 empty, 4 x E1
+  interaction with E5 empty, 6 x numbers with E1 mentioned_only/not_found) -> forms/original_estimates_v1_returns/problems_*.txt.
+  Independence check (counts only, before adjudication): 1 of 281 claims identical in every entry; numeric cells identical 1,342 of
+  2,020; free-text cells identical 62 of 1,555 (notes 1 of 279); E1 agrees 254/281 -> no sign of copying.
+  P013 (no journal full text): both extractions E1 not_found, no numbers (as the guide requires). The author reports the first
+  author's dissertation (section 5.1, same DOI, same 39 participants); to be recorded separately (amendment to be written before
+  any analysis).
+2026-12-12 23:52  the second extraction set's statement re-signed by S.L. (the author confirmed that S.L. extracted the second set and that the statement had
+  been signed with a wrong name).
+2026-12-12 23:57  amendment OE-A1 written (P013 dissertation recorded separately; checker revision recorded); one-row sheet
+  forms/original_estimates_v1_P013/ (copy of the issued P013a row + a pages column; Chinese README).
+2026-12-13 00:22-00:41  corrected workbooks returned (YH and S.L., all 6 batches each) and the P013 dissertation sheets
+  (YH: forms/original_estimates_v1_P013_YH/..._N47.xlsx, a second identical copy without suffix; S.L.: forms/original_estimates_v1_P013/
+  ..._R27.xlsx; both folders hold the same dissertation PDF, internal only). Completeness check: 0 problems in all 12 workbooks;
+  both P013 sheets valid (descriptive cells unchanged, codes valid, location and pages filled; E1 differs between the two ->
+  adjudication). The first-return versions were overwritten by the extractors' corrected files (same names); from now on every
+  return is archived: forms/original_estimates_v1_received/20261213_0044/ with RECEIPTS.sha256.
+2026-12-13 00:46  step 4 adjudication pack forms/original_estimates_v1_adjudication.zip (scripts/audit/build_oe_adjudication.py; agreement
+  rule of the plan: E1, E4 and every number both report, at the coarser printed precision; A/B assigned at random per claim, seed
+  20261214, key in forms/original_estimates_v1_internal/oe_adjudication_key.json). 282 claims (281 + P013a-dissertation): 189 agree
+  (pre-filled), 93 to adjudication (74 papers); E1 agrees 258/282, E4 242/282; most frequent differing items E4 (40), E1 (24),
+  P values (11 each for E5-E7). The adjudicator must not be YH or S.L.; the pack includes the P013 dissertation PDF (internal).
+
+2026-12-13 11:14  Adjudication returned (forms/original_estimates_v1_adjudication/, files dated 11:12). Archived with hashes in
+  forms/original_estimates_v1_received/20261213_1114_adjudication/ (RECEIPTS.sha256): adjudication_sheet_OE.xlsx (683315f8...),
+  adjudication_sheet_OE_N47.xlsx (514361e2...; same cell content, 0 cells differ), statement_adjudication_OE.txt (fbb7ed5b...).
+  The issued zip is intact (f5983779..., as in build_log_oe_adjudication.json). Statement signed by X.L.,
+  2026-12-13: 93 claims adjudicated, 0 unresolved, 3.5 hours. The file name suffix N47 is the one of the YH extraction sheets;
+  the statement names X.L. as the adjudicator.
+  Check (scripts/audit/check_oe_adjudication.py, written after the return, before any analysis; no study result read):
+  sheets, headers and row sequence as issued; A/B rows, 'agreed (no action)' and 'codes' unchanged; 93/93 FINAL rows pass the
+  item rules of check_oe_sheet.py, all carry a reason (93 distinct), 0 unresolved. Differing fields resolved to A 86, B 83,
+  third value 3 (E4 left empty for two mentioned_only claims, one analytic N). Three cells empty in FINAL where A and B agreed
+  (one claim recoded to mentioned_only, so its numbers are dropped, as the rules require).
+  Open (for the author): plan step 4 asks for an adjudicator "also blind to the results"; X.L. is an author who knows the
+  study's results (and adjudicated the plan OA test audit), while the statement says no result of the study was seen.
+
+2026-12-13 ~11:43  Correction of the 11:14 entry: the adjudicator is the external rater (not an author; rater of plan
+  XR, no result seen), not X.L.; the statement first carried the author's name by mistake and was re-signed by the external rater at
+  11:40 (archived as statement_adjudication_OE_resigned_1140.txt, sha 51ab3e88..., in the 20261213_1114_adjudication folder).
+  The adjudication sheet is unchanged. The open point about blinding is therefore closed: the adjudicator meets plan step 4.
+  Amendment OE-A2 written (adjudicator; sensitivity O8 requested by the author; operational details of oe_analyze.py),
+  amendments sha updated.
+2026-12-13 11:45  scripts/posthoc/oe_analyze.py written (sha 987d78de8a24...) with the OE-A2 rules and tested on fictional sheets
+  (--selftest: fictional issued / returned workbooks, key and replication; hand-computed rho, O1-O8 values, parsing and the P rule
+  reproduced; one expected count in the test itself corrected from 4 to 5 formal tests). Next: one run on the real sheets.
+2026-12-13 11:46  Real run done (results/posthoc/OE/oe.{txt,json}, oe_claims.csv; logs/oe_analyze.log). Code check: the replication
+  loader reproduces the stored PH-B1 counts (R2 163/274, ME 234/274). O1: 128 claims (89 papers); median I/|M| 1.44 (1.12-1.69)
+  in the papers, 0.23 (0.14-0.33) in the replication; median paired difference 1.53 (0.98-1.90); replication smaller for 78.9%.
+  Reading of step 8: larger. O4/O6/O8 all with the paired difference above 0; O3 k 0.12 (-0.02-0.52), n 30; O7 = O1 (the
+  dissertation record adjudicated mentioned_only).
+  Integration (recorded in the authors' internal notes): Results paragraph, Discussion clause, Methods sentence, Supp Note 4
+  "Plan OE", Supp Table 15 (make_supp.py tab_oe), Supp Table 4 rows, contributions and acknowledgments.
+2026-12-13 16:36  Amendment OE-A3 (sha 8b0ee6ef...) written; oe_analyze.py updated (sha 2186217fc84e...): O3 correction, O9a-e, O10; fictional
+  selftest extended (a claim with a standardized interaction and no main effect; O9/O10 counts) and passed. First-run outputs
+  kept as results/posthoc/OE/oe_run1.{txt,json} and oe_claims_run1.csv. Next: one run on the real sheets.
+2026-12-13 16:37  OE-A3 run (logs/oe_analyze_A3.log; results/posthoc/OE/oe.{txt,json}, oe_claims.csv). Code checks: PH-B1 counts
+  reproduced; the source-cohort exclusion finds the 19 claims of plan RC-1. O1, O4-O8 identical to run 1 (O2 changes only in
+  the count of standardized interactions). O3 corrected: k n 50, median 0.047 (-0.024 to 0.262), k < 1 for 84.0%.
+  O9a unsigned 1.440 vs 0.529, difference 0.732 (0.540-1.193), smaller for 72.7%; O9b binary modifiers (109) 1.476 vs 0.223;
+  O9c direct estimates (48) 1.527 vs 0.226; O9e without source-cohort claims (125) 1.471 vs 0.223; O9d complete extraction
+  Y.H. (110) 1.469 vs 0.216, S.L. (126) 1.469 vs 0.231. O10: abstract formal 111 (108 also formal in the full text, 3 not);
+  abstract other 170 (74 formal in the full text); full-text formal 182: 2 modifications replicated, 99 main effects; other 99:
+  4 and 50; strict or related with full-text formal 128: 2 and 72.
+
+2026-12-13 17:05  Times corrected: entries whose time had been typed by hand were checked against the file modification times
+  (logs, results, amendments, Slurm submit time) and corrected in place; the original typed times are given in the amendment
+  texts where an amendment was affected.
+  OE log: ~11:43 (was 11:50), 11:46 (was 12:05), 16:37 (was 17:35); OE-A2 and OE-A3 times in the amendments.

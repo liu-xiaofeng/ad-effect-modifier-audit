@@ -1,0 +1,19 @@
+PLAN NM SUBMIT RECORD (2026-12-09)
+Plan: provenance/posthoc_NM_newer_model_20261209.txt sha256 497c3b9b91d87cfc3d15179adbc9542a841efabff68cf87ba45f76d221452e73
+Jobs (same name; the singleton dependency held the second job while the first was pending, so it was removed at 11:55
+  and a watcher cancels the other job as soon as one starts, before vLLM is ready and any abstract is sent):
+  36395538  gpu_rtx6000,gpu_h100, 2 GPUs, tensor parallel 2
+  36395539  gpu_h200, 1 GPU
+Command: sbatch -J p4ann_q4 --dependency=singleton -p <partition> --gpus=<n> --time=06:00:00 scripts/annot_worker_q4.sbatch full_q4_v1.1 high
+Submitted: 2026-12-09 11:53 EST
+
+Update 2026-12-09 11:55: on the author's suggestion the two pending jobs were cancelled (scheduler estimates Dec 13 / Dec 18) and the
+watcher stopped. Resubmitted to scavenge_gpu (preemptible; --requeue; the client is restartable and writes each
+abstract atomically): job 36395672, 1 GPU, H200 or B200 (B200 192 GB also holds the BF16 weights on one card), estimate
+tonight. Same script and arguments; no file of the plan changed.
+Update 2026-12-09 12:15: on the author's note that the BF16 model runs on one 96 GB card, the job's constraint was widened to
+H200, B200 or RTX PRO 6000 (one GPU; tensor parallel 1). Same script and arguments.
+Update 2026-12-09 12:31: gpu_devel freed by the author; submitted job 36404641 there (1 GPU, H200, RTX PRO 6000 or B200).
+  12:33: time limit of 36404641 lowered to 3 h (author).
+  12:34: devel job 36404641 running; scavenge job 36395672 cancelled.
+CPU jobs 2026-12-09 14:46: confirm 36424135 36424136 36424137 36424138; power 36424139 36424140 36424141 36424142; analysis 36424143

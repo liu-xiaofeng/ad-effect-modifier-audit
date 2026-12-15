@@ -1,0 +1,21 @@
+POST HOC PLAN RV13: four checks raised by an independent pre-submission review (paper/latex/
+Review_Independent_Nature_Communications_2026-12-13.md). Written 2026-12-13 18:04 before the code below existed. Claim-level sealed
+results and power curves only; no new test on the confirmation data. Each check runs once; descriptive; every number is
+recorded in the authors' internal notes.
+
+RV13-1 Power at the confirmation threshold. From confirm_ensemble_v1 (SEALED_A1/power.jsonl, usable curves), P_i(r) at the
+  primary e-BH depth t of F-R2 (analyze_main_A1.interp_P, unchanged), r = 0.5 and 1: median P_i, the number of claims with
+  P_i >= 0.8, and the share of the expected count contributed by those claims. Code check: sum P_i(1) reproduces 83.0 and
+  sum P_i(0.5) 24.65 (Results).
+RV13-2 Sample sizes of Discussion paragraph 2: the median source n of the MX-2 claims (as scripts/posthoc/mx_mechanism.py
+  selects them) and the median number of participants in the first R2 option of the same claims (the measure behind the
+  Results' 1,641 over all paired claims; code check: that median reproduced over the paired claims).
+RV13-3 Transport direct tests counted once per distinct test. F4b e-values (SEALED/f4.json); claims grouped by the ME
+  options (x, y, scale) and the excluded source cohorts among HABS-HD, ADNI and SCAN; e-BH (q = 0.10) over distinct tests
+  per group, with a check that e-values within a group are identical. Code check: e-BH over claims reproduces 0/359 and
+  4/352.
+RV13-4 U.S. POINTER diagnosis. The imaging release has no diagnosis; every participant was coded CN at baseline, whereas
+  the trial reported adjudicated MCI in under 5% at baseline. For the paired claims whose readings use the diagnosis column
+  and have a non-failed POINTER chunk, POINTER is removed (analyze_main_A1.option_e and ma_audit.cleaned_flags, unchanged,
+  as plan RC-1); discoveries of modifications and main effects recounted. Counts only (no power re-simulation).
+Output: results/posthoc/RV13/.

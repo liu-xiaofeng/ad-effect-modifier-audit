@@ -1,0 +1,93 @@
+{
+ "claude": {
+  "paired": 265,
+  "tests": 253
+ },
+ "q38": {
+  "paired": 272,
+  "tests": 263
+ },
+ "gemma": {
+  "paired": 280,
+  "tests": 269
+ },
+ "q4": {
+  "paired": 257,
+  "tests": 250
+ },
+ "first three (Claude Opus 5.5, Qwen3.8, Gemma 4)": {
+  "union": 515,
+  "intersection": 75,
+  "by_count": {
+   "3": 75,
+   "2": 120,
+   "1": 320
+  },
+  "evalues_differ": 0,
+  "within": {
+   "claude": {
+    "ebh_within_R2": 0,
+    "ebh_within_ME": 45,
+    "own_family_R2": 0,
+    "own_family_ME": 45
+   },
+   "q38": {
+    "ebh_within_R2": 0,
+    "ebh_within_ME": 45,
+    "own_family_R2": 0,
+    "own_family_ME": 45
+   },
+   "gemma": {
+    "ebh_within_R2": 0,
+    "ebh_within_ME": 45,
+    "own_family_R2": 0,
+    "own_family_ME": 45
+   }
+  }
+ },
+ "all four (with Qwen4)": {
+  "union": 574,
+  "intersection": 55,
+  "by_count": {
+   "4": 55,
+   "3": 90,
+   "1": 313,
+   "2": 116
+  },
+  "evalues_differ": 1,
+  "within": {
+   "claude": {
+    "ebh_within_R2": 0,
+    "ebh_within_ME": 35,
+    "own_family_R2": 0,
+    "own_family_ME": 35
+   },
+   "q38": {
+    "ebh_within_R2": 0,
+    "ebh_within_ME": 35,
+    "own_family_R2": 0,
+    "own_family_ME": 35
+   },
+   "gemma": {
+    "ebh_within_R2": 0,
+    "ebh_within_ME": 35,
+    "own_family_R2": 0,
+    "own_family_ME": 35
+   },
+   "q4": {
+    "ebh_within_R2": 0,
+    "ebh_within_ME": 35,
+    "own_family_R2": 1,
+    "own_family_ME": 35
+   }
+  }
+ },
+ "pairwise": {
+  "claude-q38": 113,
+  "claude-gemma": 97,
+  "claude-q4": 107,
+  "q38-gemma": 135,
+  "q38-q4": 149,
+  "gemma-q4": 115
+ }
+}

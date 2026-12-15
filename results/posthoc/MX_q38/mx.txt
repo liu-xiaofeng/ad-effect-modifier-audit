@@ -1,0 +1,23 @@
+POST HOC (provenance/posthoc_MX_mechanism_20261202.txt), MX-1 and MX-2. Label confirm_q38_r2; claims full_q38_v1.1_r2.
+
+MX-1 effect within the named group (R1)
+  check: e-BH helper vs sealed F-R2 discoveries, mismatches 0 of 272
+  F-R2 claims with an R1 e-value 218; e-BH depth 25.3; R1 discoveries 86
+  paired claims with R1: 218 (of 272)
+    R2 (modification)      6/218 = 0.028 [0.010, 0.059]
+    R1 (named group)       86/218 = 0.394 [0.329, 0.463]   (e >= 10: 92)
+    ME (main effect)       112/218 = 0.514 [0.445, 0.582]
+    R1 - R2 +0.367 [+0.291, +0.450];  ME - R1 +0.119 [+0.071, +0.170]
+    pooled R1 estimate in the claimed direction: 171 of 212
+  reading (rule fixed in the plan): R >= Q/2 MET; CI of R - O above 0 MET -> effect present in the named group
+
+MX-2 selection on significance in the source studies (normal model; s = 2/sqrt(n) two groups, 1/sqrt(n) continuous)
+  continuous paired claims 244; with source n >= 20: 222; two-group modifier 184
+  source n: median 380 (IQR 189 to 911)
+  true size rstar : median power 0.056; predicted published size / main effect rho = 1.37 (claims with ME > 0: 193)
+  true size zero  : median power 0.025; predicted published size / main effect rho = 1.32 (claims with ME > 0: 193)
+  true size one   : median power 0.250; predicted published size / main effect rho = 1.69 (claims with ME > 0: 193)
+  tertile 1: source n 22-249, 74 claims, direct ratio -0.007 [-0.329, +0.267]
+  tertile 2: source n 260-638, 74 claims, direct ratio -0.030 [-0.249, +0.175]
+  tertile 3: source n 661-37463, 74 claims, direct ratio +0.329 [+0.109, +0.625]
+  reading (rule fixed in the plan): rho >= 0.75 MET; median power <= 0.5 MET -> selection can account for the overstatement; secondary (lowest tertile lowest) NOT MET

@@ -1,0 +1,9 @@
+P4 D tables vs reference D tables (reference build, read-only); aggregates only
+ADNI: rows reference 1462 / P4 1462; columns 51 / 51; table sha256 IDENTICAL; key sha256 IDENTICAL
+SCAN: rows reference 1641 / P4 1641; columns 51 / 51; table sha256 IDENTICAL; key sha256 IDENTICAL
+HABS_HD: rows reference 1952 / P4 1952; columns 51 / 51; table sha256 IDENTICAL; key sha256 IDENTICAL
+MCSA: rows reference 1246 / P4 1246; columns 51 / 51; table sha256 IDENTICAL; key sha256 IDENTICAL
+POINTER: rows reference 533 / P4 533; columns 51 / 51; table sha256 IDENTICAL; key sha256 IDENTICAL
+A4LEARN: rows reference 598 / P4 598; columns 51 / 51; table sha256 IDENTICAL; key sha256 IDENTICAL
+HABS: rows reference 211 / P4 211; columns 51 / 51; table sha256 IDENTICAL; key sha256 IDENTICAL
+ADNI_DOD: rows reference 144 / P4 144; columns 51 / 51; table sha256 IDENTICAL; key sha256 IDENTICAL

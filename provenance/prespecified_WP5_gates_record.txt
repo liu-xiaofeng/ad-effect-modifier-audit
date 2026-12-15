@@ -1,0 +1,620 @@
+PRE-SPECIFICATION: P4 WP5 gates, RUN OF RECORD (Fig 2 "Instrument"), on the P4 D tables (WP4 build), D role only
+Written 2026-11-21, BEFORE this run. Not submitted: the coordinator starts it once WP4 has finished the P4 D tables.
+Inputs:
+  - the design decisions in main/provenance/decisions_design_20261121.txt (D1 to D8);
+  - the development runs on the reference D tables (Slurm 34084473, model-based, the earlier gate set; Slurm 34084858, HC3,
+    post hoc). Both are reported in the Supplement as development runs.
+No published claim is tested. No C1, C2 or E data are used.
+
+1. DATA
+  main/engine/fig3/data/D/<cohort>.csv merged one-to-one on person_code with <cohort>_p4ext.csv, for the 8 internal
+  cohorts: A4LEARN, ADNI, ADNI_DOD, HABS, HABS_HD, MCSA, POINTER, SCAN.
+  The script refuses to run if any base or extension table is missing (env P4_D_SOURCE=04, the default).
+  The registry sha256 is checked at start.
+  Confirmation-sized samples: round(n x (C1 + C2) / D) per cohort, from registry role counts only.
+
+2. ESTIMATOR (D1)
+  HC3 variance for every OLS reading: R2 raw and log, ME raw and log, R1-in / R1-out, and the EQ standardised
+  interaction. Reference distribution is normal, as in statsmodels robust covariances.
+  Logistic readings use the model-based MLE variance.
+  Sensitivity run (reported, not a gate of record): the same script with --modelbased.
+  Per-draw fits are numpy solutions of the fixed design (p4_core.fast_ols). The first 10 draws of W0 and of W1 sd 0.3
+  in every chunk are re-run through p4_core.execute; the maximum |dp| is reported and must be < 1e-8. If it is not,
+  the run is invalid and is repaired before it is read.
+
+3. TEMPLATES (compiled by p4_core.compile_claim; one outcome column per template)
+  A  amyloid -> tau meta-ROI               M sex (women stronger)
+  B  tau -> MMSE                           M amyloid status (A+ stronger)
+  C  amyloid -> CDR-SB slope               M APOE e4 (carriers stronger)
+  D  amyloid -> hippocampus / ICV          M sex (women stronger)
+  E  tau -> CDR-SB                         M APOE e4 (carriers stronger)
+  F  amyloid -> progression (binary)       M sex (women stronger)
+  G  amyloid -> tau meta-ROI               M age, continuous (older stronger)
+  H  tau -> CDR-SB                         M education, continuous (lower stronger)
+  I  amyloid -> hippocampus / ICV          M clinical stage {MCI, Dementia} vs CN
+  J  amyloid -> tau meta-ROI               M clinical stage Dementia vs MCI (restricted sample)
+  K  sex (worse in women) -> tau meta-ROI  M amyloid status (A+ stronger)        (group-valued X)
+  WP4 columns. These are named placeholders: each is used if it compiles on the 04 tables and has >= 1 eligible chunk.
+  Otherwise it is reported as SKIPPED or "no eligible chunk", with its reason.
+  main/grammar/availability_P4_main.json did not exist when this file was written.
+  L  amyloid -> tau meta-ROI               M race / ethnicity: NH_Black vs NH_White (NH_Black stronger)   [levels]
+  M  tau -> memory composite (memory_score, higher = better)   M sex (women stronger)
+  N  amyloid -> WMH (wmh_tcv_pct)          M APOE e4 (carriers stronger)
+  All templates are in the harmful direction.
+  The concept-map entries for L, M and N (race level names; cog_domain, cog_domain_change, mri_wmh) were added by WP5
+  on 2026-11-21 and are covered by the hashes below.
+
+4. WORLDS (unchanged from prespecified_WP5_gates.txt, except EQ draws)
+  W0    fitted main effects + residuals permuted over the chunk (binary Y: Bernoulli).
+  W0h   residuals permuted within modifier groups (continuous M: within tertiles; not for binary Y).
+  W1    planted interaction: sd sizes {0.1, 0.2, 0.3} x sd(residual) (binary: logit {0.2, 0.4, 0.6}); relative sizes
+        {0.25, 0.5, 1.0} x |fitted main-effect coefficient|. Each at D size and at confirmation size.
+  W2    log-scale main effects, k in {1, 3}, for templates whose Y is positive by definition.
+  EQ    standardised interaction exactly +-0.15 (binary: +-log 1.5).
+  Draws:
+    W0, W0h, W2   1,000 per chunk
+    W1            400 per setting (binary 200)
+    EQ            2,000 per sign (D8)
+  Seed 20261121.
+
+5. GATES (run of record)
+  G1  R2 size. For every template in W0 and W0h:
+      - chunk-pooled R2 rejection rate in [0.05, 0.15] at alpha 0.10;
+      - claim-level e >= 10 rate <= 0.10, both raw and with the scale reading.
+  G2  Scale. W2, k = 1: the chunk-pooled rate at which R2 rejects on both scales is <= 0.15.
+  G5  Equivalence (D8). Pooled TOST at +-0.15 SD (binary log 1.5), alpha 0.05, cells = template x sign.
+      - mean over cells of the rate of "no modification supported" at the bound <= 0.06;
+      - every cell <= 0.08.
+  Descriptive:
+  G3  The R1 pattern under no interaction (Fig 2 mechanism number).
+  G4  Power: chunk-mean R2, claim-level R2 with the scale reading at e >= 10 and e >= 100, and the paired ME.
+      This is the template-level power table. Its sd sizes are in sd(residual) units. The claim-specific Fig 3
+      benchmark is D7 (scripts/expected_power.py, standardised z(Y) scale) and is run on the confirmation data after
+      the freeze.
+  Equivalence power at b = 0.
+
+  READING RULE. A failed gate is reported as failed, and nothing in p4_core is changed inside this run. A fix is a
+  logged, dated change followed by a complete re-run, and both runs are reported. Confirmation builds wait until
+  G1, G2 and G5 pass.
+
+6. COMMAND
+  P4_D_SOURCE=04 sbatch --export=ALL,P4_D_SOURCE=04 --time=01:00:00 scripts/run_cpu.sbatch scripts/p4_gates.py 16
+  then the sensitivity run: the same command with --modelbased appended.
+  Outputs: results/WP5_gates.txt, WP5_gates_chunks.csv and WP5_gates_claim.csv; sensitivity outputs carry the suffix
+  _MODELBASED. The development outputs were moved to results/dev_reftables/ on 2026-11-21, so nothing is overwritten.
+
+7. HASHES (sha256, recorded 2026-11-21, before the run)
+  At submission every hash is re-checked. A difference (for example, WP4 extending a grammar file) is recorded as a
+  dated amendment before the job is submitted.
+  badd205ec400bceb44e5a008eea991cd2d8108e0c6c481efbe6c114b5aa15c0e  main/engine/p4_core.py
+  6887d6009546c14c8109cfeb349b6b0aa339aa641e2b171932a901aad8963f7c  main/scripts/p4_gates.py
+  ea1c5c9105091ec1de394eb738ee034df16ac084a5b6283c36c2549aaa3f73f0  main/scripts/expected_power.py
+  375d27c8db2244c862a849ed3601b08a6edebf022d1782d0571db38d07175006  main/scripts/test_p4_core.py        (ALL PASS, 68 checks)
+  a36a63de20cd99e90b5e6d2e0791c67ed0151a36aeeb02105008d485acd83f2c  main/scripts/test_expected_power.py (ALL PASS, 18 checks)
+  accce692d275d7aa35cab82e28e0603f691c85368313971afa35bb5e00a5c758  main/grammar/concept_columns_P4.json
+  2ee431812aef5b351d01aaf3ae22bd28f8b722e4d0500420e3adef74e1eebe0f  main/grammar/polarity_P4.json
+  aed6ac2b3a2599595e94ab011d3f2cecc35d42b6b1a989b2acdb9e917bdfe647  main/grammar/P4_records.md
+  6ea157fbdaad7df7e64d946bbf3f1221fa0e16b8a79836d7e80fcdd48785ddd7  main/engine/SNAPSHOT.txt  (the 26 snapshot files still match)
+  e75ec0b844218e0d1fbfca1ab5fefab39064a809e760ea5d44c9c9f96b45cf65  main/scripts/run_cpu.sbatch
+  16ce92f69a0e9786fbd5c99b7a1845eceb8b943da993856fe99fad08b182151a  main/provenance/decisions_design_20261121.txt
+
+AMENDMENT 1 (2026-11-21, written BEFORE the run of record was submitted)
+  Trigger: the coordinator reported that WP4 had finished the P4 D tables. The 8 non-E cohorts reproduce the reference tables
+  byte-for-byte, and <cohort>_p4ext.csv exists for all 8. WP4 also added grammar entries, listed in
+  results/WP4_grammar_additions.txt (sha256 f01d27a5...2213).
+
+  a. WP4 ADDITIONS (D12: add only; reviewed by WP5; none removed or overwritten; checked programmatically)
+     - concept map, columns / rules added for:
+         amyloid_pet_change   (amyloid composite slope)
+         tau_pet_change       (tau meta-ROI slope)
+         mri_structure_other  (AD-signature and cortical GM ratios; text rules for thickness, ventricles, amygdala,
+                               entorhinal, grey matter, signature)
+         mri_change           (hippocampus / ICV slope)
+         vascular_metabolic   (text rules -> hypertension, diabetes, bmi)
+         lifestyle_psychosocial (text rules -> smoking_ever, physical_activity)
+         neuropsychiatric_sleep (text rules -> depression_score, npiq_total, sleep_hours)
+     - 19 polarity entries. No polarity for bmi, sleep_hours or race_ethnicity.
+     - Review note, kept as WP4 wrote it: text rules accumulate, so "entorhinal thickness" maps to two options,
+       released signature thickness and entorhinal label-map volume. The claim e-value is the minimum over both
+       (conservative).
+
+  b. WP5 CHANGES (this amendment)
+     - FDG change rule: "chang | declin | longitudinal | slope | over time | annual | trajector" in the FDG text maps
+       to fdg_metaroi_suvr_slope_per_year. "Rate" is excluded on purpose (cerebral metabolic rate).
+     - D14:
+         * A4LEARN chunks are ineligible for any reading that uses executive_score or executive_score_slope_per_year
+           (grammar cohort_column_exclusions; enforced in p4_core.chunk).
+         * "processing speed / digit symbol / DSST" is no longer mapped to executive_score in cog_domain or
+           cog_domain_change.
+     - D13: every concept has an instrument_equivalent tag, with column-level overrides. My reading for concepts
+       D13 does not list:
+         * MMSE / CDR-SB / ADAS-Cog and slopes, education years, BMI, progression: true;
+         * smoking history, sleep hours: false.
+       New function: p4_core.claim_instrument_equivalent(rec).
+     - D16: an outcome without polarity (bmi, sleep_hours) compiles only when outcome_text states the raw direction
+       in words ("higher BMI", "shorter sleep"). Otherwise the claim is untestable as no_polarity:<column>.
+       race_ethnicity as an outcome stays untestable (outcome_not_measure).
+     - D2 consistency: the suffix _icv_ratio and the column thickness_ad_signature_mm are positive by definition,
+       so they get the log-scale reading. WMH and slopes are not.
+     - Unit tests: test_p4_core.py ALL PASS (80 checks; 12 new for this amendment); test_expected_power.py
+       ALL PASS (18).
+
+  c. TEMPLATES L / M / N
+     All three compile on the 04 tables. A smoke run (one chunk per template) found >= 1 eligible chunk for each of
+     the 14 templates A-N.
+       L  levels race / ethnicity: NH_Black vs NH_White
+       M  memory_score
+       N  wmh_tcv_pct
+     None is skipped. Their full chunk counts are printed by the run.
+
+  d. RESOURCES
+     Smoke peak memory was 0.23 GB per process. The prespecified run_cpu.sbatch (16 CPUs, 48 GB) is used unchanged,
+     with --time=01:00:00 as in section 6.
+
+  e. NEW / CONFIRMED SHA256 (files that changed since section 7 are marked *)
+     * 2206a0ad8122ea7d2effb856829711cb74c0f92ec74ad9fd728ee6ce6b510d50  main/engine/p4_core.py
+       6887d6009546c14c8109cfeb349b6b0aa339aa641e2b171932a901aad8963f7c  main/scripts/p4_gates.py          (unchanged)
+       ea1c5c9105091ec1de394eb738ee034df16ac084a5b6283c36c2549aaa3f73f0  main/scripts/expected_power.py    (unchanged)
+     * d7eeb78d30e8450f4cf87baa9a96556f782b86f445a045390294e6e7a34e39a5  main/scripts/test_p4_core.py
+       a36a63de20cd99e90b5e6d2e0791c67ed0151a36aeeb02105008d485acd83f2c  main/scripts/test_expected_power.py (unchanged)
+     * e2ff28450fede124e6f724eb415fad632b1e023ffae085897e2ecdbc71a70d4a  main/grammar/concept_columns_P4.json
+     * 8d62b7e633631a7b0eabb323063fdd0f0542464cfd604da1965538f1f6dbde34  main/grammar/polarity_P4.json     (WP4 additions)
+     * d865ce955543c13a9f3a7c6f385e76d366ea5fd71b97fcc29e90d86b6e38ebde  main/grammar/P4_records.md
+       6ea157fbdaad7df7e64d946bbf3f1221fa0e16b8a79836d7e80fcdd48785ddd7  main/engine/SNAPSHOT.txt (26 snapshot files re-checked: unchanged)
+       e75ec0b844218e0d1fbfca1ab5fefab39064a809e760ea5d44c9c9f96b45cf65  main/scripts/run_cpu.sbatch       (unchanged)
+     * 72f0cfaeca4dac7e41bec52cbeb9f07fd5ea8a25358a5784b712bcb6bc37a1e2  main/provenance/decisions_design_20261121.txt (D9-D17 added)
+       68c6fa5394a5759534e7fdf55ece9df8cad02e59551e13aab68c32522d13c559  main/grammar/availability_P4_main.json (WP4, reference only)
+     Data of record (04 D tables):
+       fea0a006565adff8b3cba7ad19400cc6b63d90b6272e549e754c9d5b99547537  main/engine/fig3/data/D/A4LEARN.csv
+       bc3cf8738514a9a03629cb598132cfa1e9f7a8af547471a1ad104022303a1d60  main/engine/fig3/data/D/A4LEARN_p4ext.csv
+       3ea0f0897fee419e87510347c176f7ad98d2b09be511b9c468e12c05d5196ca0  main/engine/fig3/data/D/ADNI.csv
+       2e882a44c0b765de3d7156a5908ea910b02d4ab6508e38e30d25542fb6c2ac24  main/engine/fig3/data/D/ADNI_p4ext.csv
+       767bcd79d7cdbf3386594a9f0f5da3a1fd9d78d4af4014dfdc1eeb94b348b3cc  main/engine/fig3/data/D/ADNI_DOD.csv
+       1f3dc7282164a037ccf468188be1af54dbd92b53abf94be75d226d1593d9de67  main/engine/fig3/data/D/ADNI_DOD_p4ext.csv
+       65599b1de59b16ddff31ce4e553739c5a362ef1ad1ce22f849e9bbaa2ba467b8  main/engine/fig3/data/D/HABS.csv
+       76f42ed40fb3a8488b5242f738630d48695d3aecaa87a0821bab4ae34c2f39a3  main/engine/fig3/data/D/HABS_p4ext.csv
+       642dcb02600dcc77d62af6813754ab26dfe5446d3a648845a90656abd1a2e136  main/engine/fig3/data/D/HABS_HD.csv
+       ab8ff818dc6314edf03ff5b46580a01ff9996c2cb13db9c69091df7b529debcb  main/engine/fig3/data/D/HABS_HD_p4ext.csv
+       9127a66a9e6b07bf8f62e8fb7699abba97640a07b5e42e49362410d5704a95fe  main/engine/fig3/data/D/MCSA.csv
+       61744d39668ad5b1fe4399f28886899ee726b4e9edeb1419c849a403100a6e16  main/engine/fig3/data/D/MCSA_p4ext.csv
+       6c5d5c431244c11c64e8fadde6b79ace33b0241078a1c295086adadba9b1c763  main/engine/fig3/data/D/POINTER.csv
+       2431877d9efceaf9bb54bc16a53f9ad3b85e058408c7e6e329b142a3e841ec81  main/engine/fig3/data/D/POINTER_p4ext.csv
+       2f2234bc1610983d44d30e43103d135336a7c5386eefb495ec98f3636794fecc  main/engine/fig3/data/D/SCAN.csv
+       0f7fedd4cf78713ea1818e60b74682f6f11aaffa334dc5e42b86f6c78542cf45  main/engine/fig3/data/D/SCAN_p4ext.csv
+
+AMENDMENT 2 (2026-11-21, before the re-run; the first run of record is INVALID under section 2)
+  First run (Slurm 34086666, HC3) completed. Its report showed max |p_fast - p_executor| = 1.0, so by section 2 the run
+  is invalid. Its outputs were moved, unchanged, to results/invalid_34086666/.
+  Its numbers were seen before the repair: G1 PASS; G2 PASS; G5 FAIL, with one cell above 0.08 (L at +delta,
+  0.086). They are reported, labelled invalid.
+  The pending sensitivity job 34086667 was cancelled (scancel by job id) before it started.
+
+  Cause: only template L, chunk SCAN|amy:PIB|tau:MK6240 (n 96, 14 in the NH_Black group).
+    - In some draws the simulated tau SUVR Y* contained values <= 0 (24 of 200 draws in a check).
+    - The fast path then set the log reading's p to 1.
+    - p4_core.execute instead drops the non-positive rows and re-standardises X on the remaining rows.
+  This is a harness discrepancy. p4_core is unchanged.
+
+  Repair (p4_gates.py only):
+    - the fast path now does exactly what the executor does for the log reading when Y* has values <= 0;
+    - the chunk e-value of that reading uses its own n;
+    - the number of such draws is reported per template.
+  Re-checked on the failing chunk: max |dp| 1.7e-15 over 200 draws.
+
+  Added, labelled POST-HOC DIAGNOSTIC (not a gate; the G5 rule is unchanged): G5 is also computed with sample-size
+  pooling weights. Reason: in the invalid run, the planted interaction at +delta was recovered as 0.139 for L (and
+  0.161 for N). With inverse-HC3-variance weights, small unbalanced chunks can bias the pooled estimate, because
+  the weights correlate with the estimates.
+
+  Both runs are submitted again unchanged otherwise: HC3 primary, then the model-based sensitivity run. The re-run is
+  the run of record.
+  41723290320f144bbb67e60dc205dccde42ddb715320ff62a77c5849c2771763  main/scripts/p4_gates.py (repaired)
+  All other hashes as in Amendment 1, re-checked: p4_core 2206a0ad..., concept_columns e2ff2845..., polarity 8d62b7e6...
+
+AMENDMENT 3 (2026-11-21, written BEFORE the G5 re-run; decision D18 in decisions_design_20261121.txt)
+  a. POOLING CHANGE (D5 / D6 only).
+     p4_core.pool() now uses sample-size weights w_i = n_i. The per-chunk HC3 variances v_i = se_i^2 are propagated as
+     var = sum(w_i^2 v_i) / (sum w_i)^2. The 90% CI is b +- z(0.05) se, as before.
+     This replaces inverse-variance weights, which in run 34087024 correlated with the estimates in small unbalanced
+     chunks. The planted 0.150 was recovered as 0.139 for L and 0.161 for N, and G5 failed in one cell
+     (L +delta, 0.086).
+     It applies to the "no modification supported" (D5) and "bounded small" (D6) verdicts only.
+     Not changed:
+       - R2 / R1 / ME / R2pm e-values and e-BH; no pooling enters them.
+       - D7's own-ME reference size: expected_power.own_me now calls pool(weights="iv") explicitly, so it computes
+         exactly what it did before.
+     Unit test: fixtures/evalues_before_D18.json was frozen BEFORE the change, on synthetic data only: 12
+     claim x dataset evaluations (M-sub, M-cont, levels, M-null) and e-BH flags. After the change, every family
+     e-value, every option e-value and every e-BH flag is identical.
+     test_p4_core.py ALL PASS (86 checks); test_expected_power.py ALL PASS (18).
+  b. NEW SEEDS.
+     The draws of run 34087024 were used to choose this fix, so the re-run uses a NEW fixed base seed: 20261122.
+     The stream for each template x chunk is default_rng([20261122, crc32("G5|<template>|<chunk>")]).
+  c. GATE UNCHANGED.
+     Cells = template x sign (14 templates -> 28 cells). 2,000 draws per sign per cell at D size.
+     The rate of "no modification supported" (pooled 90% CI within +-0.15 SD, binary +-log 1.5), pooled by
+     p4_core.pool exactly, must have a mean over cells <= 0.06 and every cell <= 0.08.
+  d. ALSO REPORTED (descriptive; the gate uses the D18 weights only):
+     - equivalence power at b = 0, per template, at D size and at confirmation size (each draw subsamples every chunk
+       to round(n x (C1 + C2) / D)), 2,000 draws each;
+     - the recovered planted size (mean pooled b at +delta and -delta) per template;
+     - the same quantities with the old inverse-variance weights, on the same new draws.
+     Executor check: |b| and se of the standardised interaction, first 10 draws at +delta in every chunk, against
+     p4_core.execute; must be < 1e-8.
+  e. G1-G4 of run 34087024 stand (D1 HC3; Amendment 2 repair). They are not re-run: D18 changes no quantity they use.
+  f. COMMAND (mode --g5only, worlds EQ_+, EQ_-, EQ_0_D, EQ_0_conf):
+       P4_D_SOURCE=04 sbatch --export=ALL,P4_D_SOURCE=04 --time=01:00:00 scripts/run_cpu.sbatch scripts/p4_gates.py 16 --g5only
+     plus the model-based sensitivity run (--modelbased appended).
+     Outputs: results/WP5_G5_rerun[_MODELBASED].txt and .csv.
+     If G5 fails again, it is reported and no further fix is attempted (coordinator instruction).
+  g. SHA256 (* = changed since Amendment 2)
+     * 3def3692b5d334aab71e9c1b2fa01f693cd19deea25342109fcc5a79d05059e3  main/engine/p4_core.py
+     * 7b2bc403f4a7ab52279490f6a52f309d32dada4d4ebf54813b5dfcb2273b69db  main/scripts/p4_gates.py
+     * ac732d37c5914183f949e576fcd4f7d3faf6bacddd708a790c51a0241d78ae7e  main/scripts/expected_power.py
+     * aa6f61c3019280d4f2a0a0f13ce10249e5887b61f4b6f2b4886718d46db7fa44  main/scripts/test_p4_core.py
+       a36a63de20cd99e90b5e6d2e0791c67ed0151a36aeeb02105008d485acd83f2c  main/scripts/test_expected_power.py
+     * 618031b842d6b8dd755d0ff226f74060f0fe50ae412b44a2af25cd66267a1f50  main/scripts/fixtures/evalues_before_D18.json
+       e2ff28450fede124e6f724eb415fad632b1e023ffae085897e2ecdbc71a70d4a  main/grammar/concept_columns_P4.json
+       8d62b7e633631a7b0eabb323063fdd0f0542464cfd604da1965538f1f6dbde34  main/grammar/polarity_P4.json
+       e75ec0b844218e0d1fbfca1ab5fefab39064a809e760ea5d44c9c9f96b45cf65  main/scripts/run_cpu.sbatch
+     * 15ff33ae41be297b7f576fd9e82b229664099d363dbe783f34d6710d3a8a644c  main/provenance/decisions_design_20261121.txt (D18 added)
+     The 26 snapshot files still match SNAPSHOT.txt. The 16 D tables still match the Amendment 1 hashes (re-checked).
+
+AMENDMENT 4 (2026-11-21, written BEFORE the binary-template G5 re-run; decision D19)
+  a. RULE (D5 / D6 pooling only, p4_core.pool with sample-size weights)
+     A logistic chunk fit is left out of the pooling when either:
+       - it did not converge (statsmodels mle_retvals['converged'] False, or the fit raised), or
+       - its log-OR SE is > 2 (LOGIT_SE_MAX), or the SE is not finite.
+     Excluded chunks are counted and returned with the verdict:
+       <family>_excluded_chunks (distinct chunks) and <family>_excluded_fits (chunk x option).
+     D10 consequence: an option whose chunks are all excluded cannot be "bounded". The claim is then not bounded,
+     unless no option has an estimate at all, in which case _bounded() returns None.
+     Not applied to pool(weights="iv"), so the D7 reference size is unchanged. OLS rows are never excluded.
+     R2 / R1 / ME / R2pm e-values and e-BH are unchanged: the pre-D18 fixture check still passes.
+     p4_core.execute now also returns logit / converged flags; p, stat, b and se are unchanged.
+  b. CORRECTION, D9 compliance (no gate uses it). verdicts() had given discovery precedence for M-null claims.
+     Per D9 it now gives equivalence precedence: "no modification supported", with the flag
+     M-null_trivial_difference_detected when R2pm is also discovered. R2 / ME precedence is unchanged: discovery
+     wins, with the flag *_also_bounded.
+  c. G5 RE-RUN, binary-outcome templates only.
+     Template F is the only binary template (amyloid -> progression, M sex).
+     NEW base seed 20261123; stream default_rng([20261123, crc32("G5|F|<chunk>")]).
+     Worlds: EQ_+ and EQ_- at D size, and EQ_0 at D size and at confirmation size; 2,000 draws each.
+     Gate unchanged, over F's 2 cells: mean <= 0.06 and every cell <= 0.08.
+     Reported: equivalence power at b = 0 at both sizes, recovered planted size, and D19 exclusions per world (mean
+     per draw, share of draws with >= 1, max).
+     Command:
+       P4_D_SOURCE=04 sbatch --export=ALL,P4_D_SOURCE=04 --time=01:00:00 scripts/run_cpu.sbatch scripts/p4_gates.py 16 \
+           --g5only --binary-only --seed-base=20261123
+     Output: results/WP5_G5_rerun_D19_seed20261123.txt and .csv.
+     No model-based sensitivity run: F's readings are logistic, which always use model-based variance (D1), so it
+     would be identical.
+     If the gate fails, it is reported and no further fix is attempted.
+  d. Everything else in Amendments 1-3 stands. The G5 result of record for the 13 numeric templates remains run
+     34087761. Templates with an OLS outcome are unaffected by D19.
+  e. SHA256 (* = changed since Amendment 3)
+     * f89a99fef63f2dba2f945ec84b5f0c73a4e655f6f6cdc6a3c3755d6cefac2cf1  main/engine/p4_core.py
+     * 5c300fab99667be4bd5840edf28ee31554f7c55964a06acc86eaa94ec275ed72  main/scripts/p4_gates.py
+     * 6866625bb1ed7f89f8dae7fe549adb413f536376853aa1aba4eb34380decb700  main/scripts/test_p4_core.py (ALL PASS, 94)
+       ac732d37c5914183f949e576fcd4f7d3faf6bacddd708a790c51a0241d78ae7e  main/scripts/expected_power.py (ALL PASS, 18)
+       618031b842d6b8dd755d0ff226f74060f0fe50ae412b44a2af25cd66267a1f50  main/scripts/fixtures/evalues_before_D18.json
+     * b292c097b9dd25cda139075ec70724173dc880caf4ea3b3d03b48eebabae2f32  main/provenance/decisions_design_20261121.txt (D19-D21)
+     Grammar files, run_cpu.sbatch, the 26 snapshot files and the 16 D tables: unchanged (re-checked).
+
+NOTE 5 (2026-11-21, after Amendment 4; no gate is affected)
+  expected_power.py was extended for D21 (Fig 3 primary endpoint).
+  Additions:
+    - the r grid 0.25 / 0.5 / 0.75 / 1.0 / 1.5 x own ME;
+    - solve_rstar() with the bounds "<0.25" and ">1.5";
+    - bootstrap_rstar(), a cluster bootstrap over papers with optional E2 groups;
+    - plant_dataset() and smoke_rstar() for the D-only check.
+  Two harness fixes:
+    - the log reading now drops Y* <= 0 rows exactly as the executor does, the same repair as Amendment 2 in the
+      gates;
+    - planted sizes above the largest achievable standardised effect are capped at 0.99 of it, and the number of
+      capped chunks is counted.
+  expected_power.py is not used by any gate.
+  Its state at the P4 freeze will be hashed in prespecified_P4_main.txt.
+  Current hashes:
+    9a9a1c4a841f630cfc19848622961eb408554d91710fb7d06687052bb6974d21  main/scripts/expected_power.py
+    e60eb1110988e95b4de5624c625f27f04b50c042330b79bb3f1b4d0158b735b0  main/scripts/test_expected_power.py (ALL PASS, 31)
+
+AMENDMENT 5 (2026-11-21, written BEFORE p4_core and the grammar are changed; decision D24)
+  Scope: the claim-compilation layer only (parsers and grammar text rules). No gate quantity changes.
+  The gate templates must compile to identical records. Check: hash of the compiled records of the 14 templates and
+  their M-null variants, before vs after (scripts/dev/template_compile_hash.py). Before:
+  results/WP5_template_compile_hash_before_D24.json, combined
+  63d6a62c1f6b39dc09b7219d5e9fc65d3530ebcb981a31eb986b58004601f982.
+  a. p4_core parser fixes (D24d):
+     - Clinical stage: the generic "impaired / patients / symptomatic" rule applies only when no specific stage
+       (CN / MCI / Dementia) is named in the same text. "MCI patients" = MCI only. Bug found by the corpus compiler on
+       full_q38_v1.1: 9 claims.
+     - New untestable reasons:
+         other_dementia_contrast  clinical_stage modifier naming DLB / FTD / vascular dementia / PD / non-AD groups;
+         stronger_in_missing      M-sub / M-cont / S-only with an empty stronger_in;
+         apoe_non_e4_contrast     stronger_in names an epsilon-2 group, or an epsilon-3 group without epsilon-4.
+     - Age: mid-life / midlife / middle-aged map to younger; late-life / elderly / oldest / advanced age map to older.
+       These are read on the continuous age reading, as before for age groups without a cut-off. A stated numeric
+       cut-off is used as stated ("75+", "75 and older", "older than 70", "under 65").
+     - Amyloid "high / low burden" (also "load", "levels", "deposition", "greater / more / less") as SUBGROUPS
+       becomes a within-chunk median split of the cortical composite SUVR (new modifier kind median_split; the chunk
+       is cohort x tracer, so the split is tracer-specific). A numeric amyloid cut-off stated in the claim cannot be
+       applied, because the bundle has SUVR, not Centiloid: untestable as amyloid_cutoff_not_applicable.
+       Positivity wording keeps the established per-tracer cut-offs.
+  b. Grammar text rules (D24e, construct-identical only, no proxies), derived from the guideline concept definitions
+     and the column definitions in p4ext_labels.py:
+     - cog_domain: "(episodic | verbal | visual | delayed | logical) memory", "recall", "episodic", "memory" except
+       working / semantic memory -> memory_score. "executive", "trail making", "TMT" -> executive_score.
+       "attention" is REMOVED: not construct-identical to executive function in every cohort. The same applies to
+       cog_domain_change and the slopes.
+       PACC, "cognitive composite" and "global composite" BLOCK the mapping (untestable), as do working memory,
+       language, visuospatial and processing speed.
+     - cog_global / cog_global_change: MoCA, PACC, "composite", RBANS block the default MMSE / CDR-SB / ADAS options
+       (no column for that instrument). "Cognition" unspecified keeps the snapshot default options.
+     - Proxy rules from WP4 or earlier versions REMOVED, because the construct is not identical:
+         glucose / insulin / HbA1c -> diabetes;
+         blood pressure (continuous) -> hypertension;
+         obesity / adiposity -> bmi (BMI kept for "BMI" or "body mass index");
+         fitness / aerobic / sedentary -> physical_activity ("physical activity", "exercise" kept);
+         mood -> depression_score;
+         generic "sleep" -> sleep_hours (kept only for sleep duration / hours / length).
+       mri_structure_other:
+         thickness maps only to the AD-signature thickness, and only when the signature / meta-ROI is named;
+         entorhinal maps to entorhinal volume only when thickness is not named;
+         "whole-brain / brain volume" is removed (not cortical grey matter);
+         the DEFAULT columns are removed, so an unnamed structure is untestable rather than defaulting to AD-signature
+         and cortical-GM volume.
+     - Every rule target keeps the instrument_equivalent tag of its column (D13).
+  c. Not in p4_core: source rule (b) in compile_corpus.py matches the aliases "scan", "learn", "a4", "pointer" case-
+     sensitively (SCAN / LEARN / A4 / POINTER) (D24a). D24b, c and f are unchanged behaviour.
+  The stepwise change in testable N on full_q38_v1.1 is reported for each step: (c) source rule, then (a) parser,
+  then (b) grammar. New sha256 values follow in Amendment 5 results.
+
+AMENDMENT 5 RESULTS (2026-11-21)
+  Gate templates: the compiled-record hash is IDENTICAL before and after.
+    combined 63d6a62c1f6b39dc09b7219d5e9fc65d3530ebcb981a31eb986b58004601f982;
+    files results/WP5_template_compile_hash_{before,after}_D24.json are identical (sha256 7495e1f0...5628).
+  The first attempt at the generic-stage fix changed I|mnull ("unimpaired vs impaired" became CN vs rest). It was
+  narrowed before anything was run: only "patients" is applied only-if-no-stage-is-named; "impaired / symptomatic"
+  keep their group meaning. After that the templates were identical.
+  Unit tests: test_p4_core.py ALL PASS (113); test_compile_corpus.py ALL PASS; test_expected_power.py ALL PASS (31).
+  full_q38_v1.1, testable 7-family modification claims, step by step:
+    pre-D24 534 -> (c) source rule 534 (eligible cohorts: +SCAN in 17 claims, -ADNI in 7) -> (a) parser 536
+    (+4 amyloid, +2 age, -4 other_dementia_contrast) -> (b) grammar 425 (-111: mri_structure_other 73, sleep 21,
+    vascular 9, cog_domain 3, lifestyle 3, cog_global 2; +0).
+  SHA256:
+    9a54bf2f9c937df897ea239395d69a55a6bb873e4caf49396b6d7146f4e7ea3f  main/engine/p4_core.py
+    45c5f38d039f8f7559e57e27c6bc13f42226713c0aff741a1031bc95ea61731e  main/grammar/concept_columns_P4.json
+    ea3c7c2378988c04faf8ebb0274cad3dd108fd6cda3719d5556357360e289a45  main/scripts/compile_corpus.py
+    8f69265c295d2d24fcab6cd139e9c2a7478da77298de5a39a1ac156dd2288ae8  main/scripts/test_p4_core.py
+    fca666b8e8542d4227703a1015fab7604adaecff4d286413ed3de77b175caf07  main/scripts/test_compile_corpus.py
+    dd0cc1b7e4319e1361d302d0a5559f9bbd4ef2ff35cb8bbc6fcd1f89ae02ad58  main/scripts/dev/template_compile_hash.py
+    b4342380012b706c19f8b5c33c0c659d81ddd3ed872769082144c6563bae5b3d  main/claims/full_q38_v1.1/claims.jsonl
+  p4_gates.py, expected_power.py, polarity_P4.json, run_cpu.sbatch, the snapshot and the D tables are unchanged.
+
+AMENDMENT 6 (2026-11-21, written BEFORE p4_core and the grammar are changed; decision D25)
+  Scope: claim compilation only. Gate templates must compile identically (same hash check as Amendment 5); all unit
+  tests must pass.
+  a. D25b, change concepts naming a sub-region. New untestable reason "subregion_no_column" (a text rule with the
+     third element "veto_subregion"). No whole-region or composite slope fallback:
+     - amyloid_pet_change: a named region (precuneus, cingulate, frontal, parietal, temporal, occipital, striatal,
+       insula, "regional") -> subregion_no_column, unless global / composite / Centiloid / neocortical is named;
+       otherwise the composite slope.
+     - tau_pet_change: a named sub-region (entorhinal, hippocampal, parahippocampal, amygdala, fusiform, inferior /
+       middle / lateral / medial temporal, precuneus, cingulate, frontal, parietal, occipital, Braak, "regional")
+       -> subregion_no_column, unless meta-ROI / meta-temporal / composite / global is named; otherwise the
+       temporal meta-ROI slope.
+     - fdg_pet with change wording and a named region (other than meta-ROI / composite / AD signature)
+       -> subregion_no_column; otherwise the meta-ROI slope (Amendment 1 rule).
+     - mri_change: hippocampus named -> hippocampus / ICV slope; any other named region -> subregion_no_column; no
+       region named -> untestable (no_column). The hippocampal slope is not the construct "atrophy rate" (D25a).
+       This is the strict reading of D25a/b for mri_change and is FLAGGED for the main session.
+  b. D25c, sensitivity compile "proxy rules":
+     - grammar/concept_columns_P4_proxy.json = the pre-D24e concept mappings (the WP4 default columns and broader
+       text rules, copied from the grammar state saved immediately before the D24e edit), combined with the CURRENT
+       level / ROI / direction / exclusion / instrument tables. The D24d parser fixes are bug fixes, not mappings, so
+       they apply to both lists.
+     - p4_core.load_grammar(path) switches the concept map; compile_corpus.py --proxy writes main/claims/<run>_proxy/.
+     - The primary grammar file and the primary claim lists are unaffected.
+
+AMENDMENT 6 RESULTS (2026-11-21)
+  Gate templates: the compiled-record hash is IDENTICAL (combined
+  63d6a62c1f6b39dc09b7219d5e9fc65d3530ebcb981a31eb986b58004601f982).
+  Tests: test_p4_core ALL PASS (117, including 13 D25b cases and the D25c checks); test_compile_corpus ALL PASS;
+         test_expected_power ALL PASS (31); test_run_confirm ALL PASS (20, new).
+  full_q38_v1.1: strict list 425 -> 390 testable (D25b: subregion_no_column 23; mri_change without a named
+  hippocampus -> no_column). Proxy list (claims/full_q38_v1.1_proxy): 536 testable.
+  SHA256:
+    0e3498f7b53f43a5d4ad74f738b5076781fd32fc02fc60b94c76beee787f02c0  main/engine/p4_core.py
+    d9fc77934777d4baf3416e913efba13032b8b79d1d8e9fa3bde4e8ebd545ad42  main/grammar/concept_columns_P4.json
+    e15d4420b2e10ac0bfebe3792cc0f149f6fbe7dec015be6896e97d2a0cf06c8f  main/grammar/concept_columns_P4_proxy.json
+    4ab699c3821150759598597b806d4e528557187dac8a122dc662c6d2d2a5a3c0  main/scripts/compile_corpus.py
+    d8bde1b347c0ec1e29de6a6734b232cc6f5a8aa5da9ccf59b39602b0a1abc527  main/scripts/expected_power.py (p_primary added)
+    c4301d6339d65b7b04431e160b96bc543509e4e7aed919df56f04842ad2370c5  main/claims/full_q38_v1.1/claims.jsonl
+    f91ef3c879a946e6d85f1ca472c491c9d2509c2c8c4882e50966a59852a96873  main/claims/full_q38_v1.1_proxy/claims.jsonl
+
+NOTE 6 (2026-11-21): D rehearsal, first pass; harness fixes (prespecified_P4_main_DRAFT section 9)
+  The first rehearsal pass (Slurm 34097827-34097830) was inspected only for errors and integrity. Its sealed
+  results were not read; the error strings and the executor-check fields were read to locate the faults.
+  Faults found:
+    1. Adjusted variant: all 285 power jobs failed. The expected_power fast path refused adjustment covariates.
+    2. Proxy list: max |p_fast - p_executor| = 1.0 for 8 claims, caused by two things:
+       a. median-split modifiers: the fast path took the median over complete-case rows, the executor over chunk rows;
+       b. a log reading whose planted Y* drops rows was computed although evaluate() would make that chunk
+          ineligible.
+    3. Proxy list: 8 power exceptions (TypeError). The verification wrote planted numeric values into the string
+       'diagnosis' column (ordered outcome).
+  Fixes, in scripts/expected_power.py (ChunkData, _verify) and scripts/run_confirm.py (F4a fast slope):
+    - M is taken from pc.table;
+    - adjustment columns are added to every fast design, as p4_core.design does;
+    - the log reading with dropped rows follows evaluate()'s eligibility (n >= 30, >= 10 per group); otherwise
+      the chunk leaves that reading's product;
+    - an ordered outcome is verified on a numeric copy column.
+  No rule of the analysis changed. No D result was used.
+  Tests: test_expected_power ALL PASS (35; 4 new for these cases), test_p4_core, test_compile_corpus,
+  test_run_confirm ALL PASS; gate template hash unchanged.
+    3a0ec04bd9fb611320d52f538d923ad82bebc0027eade9c0f361eb2f474c8f0c  main/scripts/expected_power.py
+    c5ac300ef2ac85a7c0d584264ae2258c48c9e2a94617a9d4bab0b3d5a57b1e6c  main/scripts/run_confirm.py
+  The whole rehearsal is re-run from scratch, and the first-pass outputs are deleted unread.
+
+AMENDMENT 7 (2026-11-21, written BEFORE the change; found by the D rehearsal second pass, Note 6)
+  Problem: in 2 of 285 claims the fast path disagreed with p4_core.execute (|dp| up to 0.90). One claim had a
+  diagnosis-level X crossed with a median-split M; the other a levels M with a 5% group and high-leverage rows.
+  In both the design is (near-)rank-deficient:
+    - statsmodels fits through the pseudo-inverse; the fast path used a plain inverse;
+    - a rank-deficient interaction is not identifiable, yet the executor returned a p-value for it.
+  The same instability produced a negative HC3 variance ("math domain error", 1 power job, adjusted variant).
+  Change:
+    a. p4_core.execute: a design whose rank is below its number of columns -> NotEstimable ("rank-deficient
+       design"). evaluate() drops the chunk and counts it as a failed fit, as for any non-estimable chunk.
+    b. p4_core.fast_ols mirrors statsmodels exactly: pseudo-inverse parameters, leverage from X pinv(X), HC3 /
+       model-based covariance from pinv(X). A non-positive variance gives p = 1 (no rejection).
+    c. expected_power and run_confirm fast paths use the same rank rule: a rank-deficient chunk design leaves the
+       reading's product.
+  No D result was read. The gate templates must compile identically; their designs are full rank, so the gate
+  runs of record are unaffected (fast_ols agrees to < 1e-12 on full-rank designs, checked by test).
+  The rehearsal is re-run.
+
+NOTE 7 (2026-11-21): Amendment 7 results, F4c, rehearsal re-run
+  Amendment 7 implemented; tests:
+    - test_p4_core ALL PASS (122; 5 new: high-leverage pinv equality, rank detection, NotEstimable in fast_ols and
+      execute);
+    - test_expected_power ALL PASS (35); test_compile_corpus ALL PASS; test_run_confirm ALL PASS (21).
+  Gate template hash unchanged. Gate fast paths vs the executor after the change: G1-G4 smoke 5.3e-15; G5 smoke 1.5e-14.
+  So the record runs (full-rank designs) are unaffected.
+  F4c was flagged but not computed in the pipeline. It is implemented now, because WP4's HABS_HD ext2 has
+  tau_choroid_plexus_suvr: F4b's race-as-M R2pm for tau-outcome paired MEs in HABS_HD PI-2620 chunks, without and
+  with adjustment for choroid-plexus SUVR; e-BH within each.
+  full_claude_relay_v1.1 completed (job 34096060). It is compiled: strict 334 testable, proxy 459, 12 invalid
+  abstracts. It becomes the rehearsal's primary claim list, as production (draft 1.3).
+  Gemma had 2,563 / 2,567 abstracts at this point and was not compiled.
+  Rehearsal outputs of the second pass are deleted unread; the rehearsal is re-run.
+    6c88a78ddc679dc0612b24c88fade5711520c16650f5afbeb9b6aab9ad5f12a2  main/engine/p4_core.py
+    26685a47705137236f1b4d63996685de86edaa0395b77d4508ef74e3635b3d4a  main/scripts/expected_power.py
+    e013df809721f865426ee734ae6e7f5d332b47cc31ddb5f0bb260abaef73aa2d  main/scripts/run_confirm.py
+    900a5f8b26c827ea94ad86460a5d81fa82541146179c9c67202fff93cc59ddbe  main/scripts/analyze_main.py
+    801a3975c9943e9e9bb2d48b235f73ec0853e1211707e1e4d0e05f153e68e549  main/scripts/p4_gates.py
+    92b2471a9ae832b7a0f4dcae4b2b9292cf446f12e4c4fe769049bd78f25768f4  main/scripts/test_p4_core.py
+    bb233ba58350e66e07a3dbcb056b25c73b1812ce5dd91219153ba108f9dc8704  main/scripts/test_run_confirm.py
+    45de6753cd2294e2e6cac0a826ebb2f4c46c8750bad589d00656d56c5918ba7b  main/scripts/test_expected_power.py
+    7a77dd3690690915ccd3665ec5bc206f80c4ba79f71a0004815329a5d4670f5d  main/claims/full_claude_relay_v1.1/claims.jsonl
+    7131fa195d495a2bd0fdacbdd22a38bb69a250bf5d269896bd6fd75cc4b52511  main/claims/full_claude_relay_v1.1_proxy/claims.jsonl
+
+AMENDMENT 8 (2026-11-21, written BEFORE the change; found by the D rehearsal third pass)
+  Problem. A claim whose modifier is defined by its own outcome cannot be tested:
+    - examples: amyloid positivity, or a median split of the amyloid composite, as M, with the amyloid composite
+      SUVR as Y; or a continuous M identical to Y;
+    - conditioning on a function of Y makes the interaction reading invalid (selection on the outcome);
+    - in the planted worlds, the executor recomputes M from the planted Y while the fast path keeps M fixed. This
+      gave the remaining |dp| of 0.53-0.80 in the relay / Gemma power checks.
+  The compiler's x_equals_m_or_y rule compared X with M and Y, but not M with Y.
+  Change (p4_core.compile_claim): untestable "modifier_from_outcome" when:
+    (i) the modifier column equals the outcome column, or
+    (ii) the modifier is amyloid_positive or a median split of the amyloid composite while the outcome is the amyloid
+         composite (amyloid_cortical_composite_suvr), from which the modifier is computed.
+  A regional amyloid outcome with an amyloid-positivity modifier stays testable. It is not a deterministic function
+  of Y; this is flagged for the main session.
+  Gate templates do not use such a combination; their hash must be unchanged. The claim lists of all three annotators
+  (strict and proxy) are recompiled and the rehearsal is re-run.
+  Numerical tolerance (no change): the executor check also showed one logistic claim at about 1e-6 (MLE convergence
+  tolerance) and one ill-conditioned levels chunk at 3e-4. These are reported, not changed.
+
+NOTE 8 (2026-11-21): Amendment 8 results, F4c per tracer, completed D rehearsal (draft section 9)
+  Amendment 8: test_p4_core ALL PASS (125; 3 new); gate template hash unchanged (63d6a62c...f982).
+  Testable after Amendment 8:
+    relay: strict 334 -> 332, proxy 459 -> 457
+    Qwen:  strict 390 -> 390, proxy 536 -> 535
+    Gemma: strict 399 -> 398, proxy 591 -> 590
+  F4c (coordinator note: WP4 ext2 complete for all 8 D cohorts):
+    - F4b's race-as-M R2pm and reweighting for tau outcomes, without and with tau_choroid_plexus_suvr as an
+      adjustment covariate (partial slopes in the reweighting);
+    - PI-2620 chunks are primary; MK-6240 and flortaucipir chunks are descriptive.
+  Bootstrap percentiles: order statistics (lower / higher), because resamples beyond the r grid (+-inf) made
+  interpolated quantiles NaN (numpy warning in the third pass).
+  Final rehearsal (Slurm 34101265-34101270 runs, 34102033 analysis), D only, relay = primary claim list:
+    - every run: 0 exceptions, 0 tracebacks, record mismatch 0;
+    - executor checks: relay runs <= 2.2e-9, Gemma 1.0e-8 (logistic MLE tolerance), Qwen 2.8e-4 (one ill-conditioned
+      levels chunk);
+    - results are in confirm/rehearsal_D_relay/SEALED/analysis.txt (not opened).
+    1c92200a0143d93a0e512f80e0a6c4f2fbb8bd27686c65441e63f662ad0cc667  main/engine/p4_core.py
+    2803e1c246e569e004ca69479113bbb476bcebd6a7891e5be3972fb4146afe41  main/scripts/compile_corpus.py
+    9ef0efaf83dd238b3782a154ef3e75daebabb8f219899441e8b9a0ed56ed8dc5  main/scripts/run_confirm.py
+    f9918485ef7b0918244165452081dfbcee2c5dce0a08372aafba3f5e88ccaa9c  main/scripts/analyze_main.py
+    38c3417b1a3f7a0ed58f449d43cbd41e3dd56541f58202ea298b009996402bc3  main/scripts/expected_power.py
+    801a3975c9943e9e9bb2d48b235f73ec0853e1211707e1e4d0e05f153e68e549  main/scripts/p4_gates.py
+    381b04601585372d4436305005bf27d544db5d40a870c96026a0e8847350e87e  main/scripts/test_p4_core.py
+    4c750e2ea5973c51601d534d193fecbf733b422aefe0e97336defc3f60392cc6  main/scripts/test_run_confirm.py
+    0d7d1d96e6ccb32d406fded29fc8b2ea20dfc34ab0a4e2cac204383db291bfcc  main/scripts/test_expected_power.py
+    fca666b8e8542d4227703a1015fab7604adaecff4d286413ed3de77b175caf07  main/scripts/test_compile_corpus.py
+    d9fc77934777d4baf3416e913efba13032b8b79d1d8e9fa3bde4e8ebd545ad42  main/grammar/concept_columns_P4.json
+    e15d4420b2e10ac0bfebe3792cc0f149f6fbe7dec015be6896e97d2a0cf06c8f  main/grammar/concept_columns_P4_proxy.json
+    b2f31adba4dcc17b024009d4a35d03186f0172036bd0f620c12534507ae5855b  main/claims/full_claude_relay_v1.1/claims.jsonl
+    fff7dabf0c292162594cebecd734387f6268968ff80f02cf660ab1c39d281a31  main/claims/full_claude_relay_v1.1_proxy/claims.jsonl
+    36cf8035c2a1ac13d79b567971fd7b4a3650115ac576c8491bd79475b64b54e9  main/claims/full_q38_v1.1/claims.jsonl
+    99d795fbef2b80a407ff04a1bb2b9ddad94e4aae9df900e5934bee82799c360b  main/claims/full_q38_v1.1_proxy/claims.jsonl
+    e89725a70e93f5895791d3ee2e885cc2a66f0eb7ddb6cdccdbe3fba716917722  main/claims/full_gemma4_v1.1/claims.jsonl
+    c7eaad3a25b025412b0b868699f68b2a8cdeb1cfdc7eba67c46ac80d7826c172  main/claims/full_gemma4_v1.1_proxy/claims.jsonl
+    f8e536c9a9e68f2803f1dda3925a097adbf184f32c42e8d4609aba71954378e2  main/confirm/rehearsal_D_relay/SEALED/analysis.txt
+
+AMENDMENT 9 (2026-11-21, written BEFORE the change; decision D26)
+  a. p4_core (D26.9, the Amendment 8 extension): an amyloid-STATUS modifier (amyloid_positive, or the median split of
+     the amyloid composite) with ANY cross-sectional amyloid-PET outcome (amyloid_cortical_composite_suvr or
+     amyloid_suvr_<region>) is untestable ("modifier_from_outcome"). An amyloid slope outcome
+     (amyloid_composite_suvr_slope_per_year) stays testable.
+     Tau status with a cross-sectional tau-PET outcome is untestable by D26 too. The grammar has no tau-status
+     modifier family: tau status is "other", already untestable as modifier_family:other. A guard is added for a
+     future tau_positive base.
+     A continuous amyloid modifier with a regional amyloid outcome is not a "status" and stays testable, as written.
+     This is flagged.
+     Gate templates use no such combination, so their hash must stay unchanged.
+  b. run_confirm / analyze_main (D26.1, 4-7):
+     - F4a and F4b use the race-contrast rows: X, Y and race observed (the paired-ME spec without the claim's
+       modifier frame).
+     - F4a power equalisation: in every chunk the LARGER of the two strata (G or NH_White) is subsampled to the
+       smaller one's n, 200 subsamples, seed 20261121. Both strata give a per-subsample e-value.
+     - e-BH: one family per G for G, and one per G for the reference, run within each subsample; discovery rates are
+       averaged over the subsamples; gap per claim = rate_G - rate_ref; cluster bootstrap over papers.
+     - F4 tests only the paired main effects (no stratum tests of replicated modifications).
+     - F4b includes binary-outcome main effects (logistic race-contrast R2pm). Their reweighting is not done and
+       they are labelled "not reweighted". Continuous outcomes are reweighted as before; F4c (tau, continuous)
+       unchanged.
+  c. All three annotators are recompiled (strict and proxy), and the D rehearsal is re-run on the relay list as in
+     Note 8. The previous rehearsal outputs are deleted unread.
+
+NOTE 9 (2026-11-21): Amendment 9 results and the D rehearsal re-run
+  Tests: test_p4_core ALL PASS (128; 3 new for D26.9); test_run_confirm ALL PASS (24; D26.1, 5, 6 checks);
+  test_compile_corpus and test_expected_power ALL PASS. Gate template hash unchanged (63d6a62c...f982).
+  Recompile: no claim in any of the six lists has an amyloid-status modifier with a regional cross-sectional
+  amyloid outcome, so testable N is unchanged:
+    relay 332 / 457, Qwen 390 / 535, Gemma 398 / 590 (strict / proxy).
+  Rehearsal (Slurm 34102520-34102525, analysis 34102526), relay primary, as in Note 8:
+    - 0 exceptions / tracebacks; record mismatch 0; executor checks as in Note 8;
+    - F4a chunks: reference stratum subsampled 1661, G subsampled 412, equal 16;
+    - F4b binary-outcome main effects, not reweighted: 32;
+    - sealed analysis produced, not opened.
+    d93650176cf0021613374c268fbe6791e97c6ce4ece3d718ef85641648b9e965  main/engine/p4_core.py
+    0068a0b018bc857c16e448c106f3d18d226deaa9bfc03e2342caa3d01a7fc040  main/scripts/run_confirm.py
+    10c25a963ec155f9f4c45c9e5bf4e6828984a675c6807b2914180e29e208aa5e  main/scripts/analyze_main.py
+    6f19d989fd32869d9134a072f0ad1fb627726941a59dc51914b148b5f369f697  main/scripts/test_p4_core.py
+    7c1f003898205f6a27c31eaed4c258e2d849507991ca634bfac6c1ccf2ec7374  main/scripts/test_run_confirm.py
+    b2f31adba4dcc17b024009d4a35d03186f0172036bd0f620c12534507ae5855b  main/claims/full_claude_relay_v1.1/claims.jsonl
+    9c31ce157781da1ee2a3b0a53adbe71d70b7d0ead788f961dc871b76033ca655  main/confirm/rehearsal_D_relay/SEALED/analysis.txt
+
+NOTE 10 (2026-11-21): r2 claim lists (consistency repair, addendum_WP2_annotator section 8) and the D rehearsal
+  Compiled with the unchanged pipeline (no code change).
+    relay: strict 332 -> 334, proxy 457 -> 458, x_equals_m_or_y 164 -> 11
+    Qwen:  strict 390 -> 390, proxy 535 -> 535, x_equals_m_or_y 5 -> 1
+    Gemma: strict 398 -> 398, proxy 590 -> 590, x_equals_m_or_y 6 -> 1
+  Per section 8 the r2 lists are PRIMARY for all three annotators; r1 is a sensitivity analysis.
+  Rehearsal on full_claude_relay_v1.1_r2 (Slurm 34129176-34129181, analysis 34129182), with the variants of Note 8
+  plus relay_r1:
+    - 0 exceptions / tracebacks; record mismatch 0;
+    - executor checks: relay <= 2.2e-9, Gemma 1.0e-8, Qwen 2.8e-4;
+    - sealed analysis produced, not opened.
+    0125b3a3de9e2b2782d676154e01435d291297b2811a52ba6da86fa01a8533eb  main/claims/full_claude_relay_v1.1_r2/claims.jsonl
+    29503aff8a3e9e9ed8daa4ad1baa8a8d0cc7784ce3b79b0edef86683c8b26354  main/claims/full_claude_relay_v1.1_r2_proxy/claims.jsonl
+    23392abb581b852298ec4927795ca665887653a1496e7477e4f54d6bb16005a8  main/claims/full_q38_v1.1_r2/claims.jsonl
+    a8af0ecc2f4ff7445e6e831d31ad78a2fc5f2d20ea07b4a7a6d68584709ebf6f  main/claims/full_q38_v1.1_r2_proxy/claims.jsonl
+    6eba6ae962c8b35448c92d573d04d3ded54d33db42a9e7bd51aae04443b00e3c  main/claims/full_gemma4_v1.1_r2/claims.jsonl
+    590c36fa40f1816fa7eecdc48ef1711693b2a4d993b837052186093cfdb42ba2  main/claims/full_gemma4_v1.1_r2_proxy/claims.jsonl
+    99cea09736e5c7114966c76c990c5f139a671fcb6c89c38a203e8f9e0e0c287c  main/confirm/rehearsal_D_relay_r2/SEALED/analysis.txt

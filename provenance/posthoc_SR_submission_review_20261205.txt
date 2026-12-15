@@ -1,0 +1,33 @@
+Plan SR: analyses requested after the pre-submission review (written 2026-12-05, before any of SR-2 and SR-3 was run;
+approval: corresponding author, 2026-12-05). Claim-level sealed results and the frozen pipeline only;
+no change to any frozen file; aggregates only.
+
+Seen before this plan: all main results; for SR-1, the counts computed from the figure source data while checking the
+review (modification 51 / 274 and main effect 202 / 274 with a 90% CI entirely in the claimed direction; 15 and 23
+entirely opposite); for SR-4, the fresh-abstract kappas, which the prespecified safeguard script already computed
+(results/safeguard_selection.txt, results/ensemble_descriptive.txt). Not seen: anything of SR-2 or SR-3.
+
+SR-1  Conventional per-claim rates. For each claim of F-R2 with both pooled estimates (first option, oriented by the
+      claimed direction; figdata_claims.build), modification and paired main effect counted as conventionally
+      significant if the 90% CI lies entirely above 0 (one-sided P < 0.05, no multiplicity control); also entirely
+      below 0. Paired difference, cluster bootstrap over papers (2,000, seed 20261121). Both annotations.
+SR-2  Confirmation split C1 alone. run_confirm.py --roles C1 (stages exec, ebh; frozen code), then run_power_A1.py
+      --roles C1 (frozen A1 code), for the ensemble (ensemble_v1 -> confirm_ensemble_v1_C1) and the prespecified
+      annotation (full_q38_v1.1_r2 -> confirm_q38_r2_C1). Paired contrast and r* as in the main analysis.
+      Reading: "holds in C1" if the 95% CI of O - Q is below 0 and the upper 95% limit of r* is below 1.
+SR-3  Finer r grid. sr_lowgrid.py re-runs the frozen power stage for the F-R2 claims of confirm_ensemble_v1 and
+      confirm_q38_r2 on r in {0, 0.05, 0.10, 0.15, 0.20, 0.25} (1,000 draws, same seed and labels; self-check: P at
+      0.25 must equal the stored A1 value exactly). r* and its cluster-bootstrap 95% CI are re-solved on the grid
+      {0, 0.05, ..., 0.25, 0.5, 0.75, 1, 1.5}, and the expected number of replications at r = 0 is reported. The
+      prespecified primary r* (grid 0.25 to 1.5) is unchanged; SR-3 resolves its lower limit.
+SR-4  Kappa on the 20 fresh human-round abstracts: report the values of the prespecified safeguard output (no new
+      computation).
+Reporting (fixed now): every SR result is reported in the Supplementary Information whatever it shows (Supplementary
+Table 7 rows for SR-1 and SR-2; Supplementary Note 3 for SR-3; Supplementary Note 5 for SR-4), and this plan is listed
+in Supplementary Table 4. Main-text sentences: SR-1 one clause in the direction paragraph; SR-2 one clause in the
+robustness sentence; SR-3 one clause after the primary r*.
+Code (sha256 at writing; development smoke run of sr_lowgrid.py on D, 3 claims, passed):
+  f64c6b94e01f570da48b0b89a49a1bc96060ea0f03f613747a6d75cd0687fc2a  main/scripts/posthoc/sr_lowgrid.py
+  994e57a4d6aa032de9d78f66fd93b741177208bf8d1d68526b6c3ac4b7f3b6df  main/scripts/posthoc/sr_analyze.py
+  0068a0b018bc857c16e448c106f3d18d226deaa9bfc03e2342caa3d01a7fc040  main/scripts/run_confirm.py (frozen)
+  bb9d3db15be44458611bd81e48da74a1748bc863acabae74a1018c4b3543bee3  main/scripts/run_power_A1.py (A1)

@@ -1,0 +1,24 @@
+HUMAN ROUND v1.1: preliminary checks (main session, 2026-11-21). DESCRIPTIVE; this is NOT the safeguard computation.
+The safeguard (addendum_WP2_annotator.txt section 7) uses "any testable claim" κ against the ADJUDICATED CONSENSUS.
+
+Ingest: scripts/human_ingest.py (format conversion only). Sheets: forms/reviewer0/coding_sheet_reviewer0.csv and
+forms/reviewer1/coding_sheet_R1.csv. Runs: runs/human_R0, runs/human_R1. 60/60 abstracts each; all codes valid under
+guideline v1.1.
+Claim lines: R0 123, R1 119. Modification lines (M-sub / M-cont / M-null): R0 63, R1 71. Seven-family: 42, 52.
+Testable (strict, r1 grammar): R0 8, R1 11.
+x_equals_m_or_y lines: R0 0, R1 0. For comparison, the relay full run had 171 (r1) and 11 (r2); Qwen 5 and 1; Gemma 9
+and 1.
+
+Abstracts with ≥ 1 modification claim (of 60): R0 29, R1 32, relay r2 31, relay r1 32, Qwen r2 29, Gemma r2 34.
+κ, any modification claim (n = 60):
+  R0 vs R1         0.90
+  relay r2         R0 0.47 | R1 0.50
+  relay r1         R0 0.50 | R1 0.53
+  Qwen r2          R0 0.73 | R1 0.70
+  Gemma r2         R0 0.63 | R1 0.73
+
+Independence check:
+  - identical claim strings between reviewers: 13 of 123 / 119 (the guideline asks for near-verbatim text);
+  - notes filled: R0 55, R1 30.
+Signed statements (statement_template.txt): NOT present in either reviewer folder. They must be obtained before these
+data are called a human annotation in the paper.

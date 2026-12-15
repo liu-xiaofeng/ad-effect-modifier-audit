@@ -1,0 +1,104 @@
+POST HOC PLAN NF: two frontier models of other developers as fifth and sixth annotators (Gemini 4 and GPT 6).
+STATUS: APPROVED (2026-12-11). Asked which further model runs or human annotations would strengthen the paper, the
+answer listed a fifth annotation by a frontier model of another developer as optional; the author approved it:
+Gemini 4 Carbon through the author's official API key, and GPT 6 run by the author with Codex from one folder
+holding the task and guideline (gemini-4-carbon, the only model of that name on the key). Written and hashed before any
+output of either model on a corpus abstract existed. The code below was written and tested on one fictional abstract
+(scripts/fixtures/nf_fictional_abstract.jsonl) and on existing runs only (nf_repair.py reproduced the 8 abstracts and
+10 lines that the Qwen4 repair pass flagged) before this file was hashed.
+
+Why. Of the four single-model annotations, only one comes from a closed frontier model (Claude Opus 5.5); the other
+three are open models. Frontier models of two other developers answer whether the conclusion depends on the developer
+of the model that reads the abstracts.
+
+Seen before this plan. All results of the prespecified analysis, of addenda A1-A3 and of plans PH to OA, including r*
+under each of the four single-model annotations (0.26 to 0.38) and the paired contrasts. Nothing produced by
+gemini-4-carbon or by the GPT model below on any abstract of this study.
+
+Status of the new annotations (fixed here)
+  - A fifth (Gemini 4) and a sixth (GPT 6) single-model annotation, reported beside the four others, as Qwen4 was
+    (plan NM). They do NOT enter the ensemble or the safeguard. The main-text annotation stays the ensemble; the
+    prespecified annotation stays Qwen3.8.
+  - Plans RO, RV and OA keep their frames (the four single-model annotations); the tests shared by all six annotations
+    are counted descriptively with the plan RO key (union, intersection, tests by number of annotations).
+  - Everything listed under "Statistics" is reported, whatever it shows.
+
+Models and routes
+  Gemini 4   gemini-4-carbon, Google Vertex AI generateContent, global endpoint of the author's project, API key of
+             that project (read from the key file, never stored or printed). thinkingConfig.thinkingLevel HIGH;
+             maxOutputTokens 32768 (thinking counts against it); no sampling parameters (model defaults). The
+             modelVersion of every reply is logged.
+  GPT 6      gpt-6.2-sol, official OpenAI Responses API (https://api.openai.com/v1/responses; the client refuses any
+             other URL, because relays add hidden instructions), the author's API key; reasoning.effort "high";
+             max_output_tokens 32768; store false; no sampling parameters. The author runs it with Codex as the
+             executor of the same client script, from a self-contained task folder (external/codex_gpt6/, with
+             checksums); Codex does not annotate and no agent prompt reaches the model. If gpt-6.2-sol is not available
+             to the key, the arm stops and the author decides (amendment).
+  Level      "high" for both, as for Claude Opus 5.5 and Qwen4 (the level below the maximum where the model has one).
+  Output     32768 tokens rather than 16384 (local models) or 16000 (Claude): for these models the limit covers the
+             thinking tokens; the gate below checks that no reply is cut.
+
+Annotation (client and inputs as for the other models)
+  Client     scripts/annotate_api_nf.py (new): one abstract per request; system = guideline + annotate_local.OUTPUT_NOTE,
+             user = the numbered abstract block (as annotate_local.py); parse / validate / OUTPUT_NOTE imported from
+             scripts/annotate_local.py, unchanged; errors sent back once with the same text and the retry accepted as
+             final; one result file per abstract; transport backoff (5 tries), hard stop after 20 consecutive failed
+             calls; 16 workers. A reply cut at the limit is recorded with finish "length".
+  Inputs     guideline lit/GUIDELINE_P4_v1.1.md (sha256 d0b22ee9...), corpus lit/corpus_S1P.jsonl (sha256 7cd873f7...),
+             2,567 abstracts. Runs runs/full_gem4_v1.1 and runs/full_gpt6_v1.1.
+  Repair     scripts/nf_repair.py (new) imports the flag definition, the REPAIR text, the numbering and the accounting
+             of scripts/repair_consistency.py, unchanged, and applies the same acceptance rule; the one repair turn is
+             sent with the run's own backend and settings -> runs/<run>_r2. For GPT 6 the repair requests are exported
+             here (--export), sent by Codex with scripts/send_requests_nf.py and imported here (--import).
+  Jobs       scripts/nf_gemini_cpu.sbatch (smoke, gate, full run and repair in one CPU job).
+
+Smoke gate (format only; before the full run; scripts/posthoc/nm_smoke_gate.py, unchanged)
+  The first 40 corpus abstracts. Pass if at least 38 are valid after the retry and no final reply was cut at the
+  output limit. If it fails, the level is lowered once (Gemini MEDIUM, GPT "medium") under a new run name and the
+  smoke repeated; if it fails again, the arm stops and is reported to the author. A passing smoke run is kept as the
+  start of the full run.
+
+Compilation, agreement and confirmation (frozen code, as for Qwen4 under plan NM)
+  1. scripts/compile_corpus.py, strict grammar and --proxy -> claims/full_<m>_v1.1_r2 and ..._r2_proxy.
+  2. Agreement with the human reference: scripts/posthoc/nm_kappa.py, unchanged (it reproduces the stored Qwen3.8
+     values first): Cohen's kappa for any testable claim and any modification claim, all 60 and the 20 fresh abstracts,
+     and the claim-level agreement on matched lines. If plan HR2 (second human reference round) is completed, the
+     same statistics on its abstracts, as that plan specifies.
+  3. scripts/run_confirm.py --roles C1,C2,E: labels confirm_gem4_r2 / confirm_gpt6_r2 (variants primary, modelbased,
+     adjusted) and the proxy labels; the freeze gate must verify. Then scripts/run_power_A1.py for each label and
+     scripts/analyze_main_A1.py --sealed with the variant set used for Qwen4.
+  4. The paired-contrast row of Supplementary Table 5 ("All paired claims") with the plan RB code, unchanged.
+  5. The plan RO key over the six single-model annotations (descriptive counts only).
+
+Statistics (as for the other single-model annotations)
+  Corpus: valid abstracts, abstracts with any effect-modifier claim, claims, testable claims, paired claims.
+  Agreement: the kappa values above with 95% CIs.
+  Confirmation: paired claims and papers; modifications replicated and main effects detected; their difference with a
+  cluster-bootstrap CI; r* with its 95% CI, primary and under every sensitivity analysis of Supplementary Table 7.
+  Run: wall time, replies retried, abstracts invalid after the retry, abstracts changed by the repair, token totals.
+
+Decision rule (fixed here; as plan NM)
+  "Holds" for an annotation: the 95% CI of the paired difference lies below 0 AND the upper 95% limit of r*
+  (primary) is below 1.
+  If it holds for both: the statements that the contrast and r* do not depend on the model are extended to six
+    annotations; the ranges in the abstract, Introduction, Results and Discussion are updated to include them,
+    whatever they become.
+  If it does not hold for one: the Results report that annotation in a sentence of its own with its numbers, and the
+    statements on the model are qualified; the author decides the wording.
+  In both cases: Fig. 1e and Fig. 3f gain rows; Supplementary Table 5 gains rows and Supplementary Table 7 blocks; the
+  Methods gain one sentence (annotation); Supplementary Note 3 gives the run statistics; this plan is listed in
+  Supplementary Table 4. The design sentences ("three language models read") are not changed: the added models are
+  checks, not part of the design.
+
+Timing. If an arm is not complete when the author is ready to submit, the paper goes without it and this plan is kept
+for the revision; one arm may enter without the other, reported as such.
+
+Code hashes (sha256, written and tested before this file was hashed; any later change is a dated amendment):
+  f10cb04c92f851ca4c01f4ae3ba6675b63723eba41d9d6ff78c1c9a70b325cf3  main/scripts/annotate_api_nf.py
+  67f24a8004ea69577813f71357cb9bf5946acf9a04ba357d7f4405a79a4e728d  main/scripts/nf_repair.py
+  b4c046b0fce5951d795fa79b3fb8a82f7f3443303fe2ff1b16c3c25e8d576e47  main/scripts/send_requests_nf.py
+  836dba89f43dcc449be1c3ed40a98f0dcdca6e04037201ca89d74480da29165e  main/scripts/check_openai_model.py
+  9ec58930cf81987b95546c3d3b90bba538bfd179607d6894bcb54f138ccaaf46  main/scripts/nf_gemini_cpu.sbatch
+  5b60e5789b5e4feb2eb30397432047e93dad12b519479c9ffc254cdbf228b888  main/scripts/fixtures/nf_fictional_abstract.jsonl
+  unchanged: a3bd07b9... annotate_local.py, 44a46982... repair_consistency.py, fc14a005... nm_smoke_gate.py,
+  21e3e77b... nm_kappa.py

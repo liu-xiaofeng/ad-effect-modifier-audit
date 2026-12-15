@@ -1,0 +1,185 @@
+registry sha256 ok: 85410cc26f4e7fa9
+D tables: /path/to/project/main/engine/fig3/data/D (7787 people)
+variance of OLS readings: nonrobust (SENSITIVITY run); logistic: model-based
+eligible (template, chunk) pairs: 134  A 13, B 6, C 11, D 13, E 10, F 9, G 14, H 10, I 10, J 4, K 12, L 10, M 6, N 6
+  templates with no eligible chunk: none
+max |p_fast - p_executor| over verified draws: 4.31e-13
+draws whose simulated Y* had values <= 0 (log reading on the positive rows, as the executor): A 5, G 5, L 700
+
+G1  R2 size, no interaction (chunk-pooled rejection at alpha 0.10; claim-level = product over chunks, e >= 10)
+  A W0   chunks 13 n(med)   112  R2 0.093 [0.077-0.110]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  A W0h  chunks 13 n(med)   112  R2 0.092 [0.070-0.130]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  B W0   chunks  6 n(med)   204  R2 0.099 [0.084-0.128]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  B W0h  chunks  6 n(med)   204  R2 0.086 [0.061-0.117]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  C W0   chunks 11 n(med)   214  R2 0.102 [0.090-0.121]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  C W0h  chunks 11 n(med)   214  R2 0.119 [0.086-0.171]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  D W0   chunks 13 n(med)   369  R2 0.105 [0.089-0.128]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  D W0h  chunks 13 n(med)   369  R2 0.098 [0.078-0.116]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  E W0   chunks 10 n(med)   126  R2 0.091 [0.048-0.118]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  E W0h  chunks 10 n(med)   126  R2 0.090 [0.030-0.182]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  F W0   chunks  9 n(med)   260  R2 0.104 [0.091-0.112]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  G W0   chunks 14 n(med)   104  R2 0.097 [0.083-0.114]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  G W0h  chunks 14 n(med)   104  R2 0.066 [0.026-0.113]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  H W0   chunks 10 n(med)   130  R2 0.092 [0.064-0.125]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  H W0h  chunks 10 n(med)   130  R2 0.096 [0.044-0.203]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  I W0   chunks 10 n(med)   327  R2 0.098 [0.087-0.113]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  I W0h  chunks 10 n(med)   327  R2 0.091 [0.047-0.121]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  J W0   chunks  4 n(med)   142  R2 0.092 [0.088-0.097]  claim e>=10 0.007 (with scale reading 0.000)  -> pass
+  J W0h  chunks  4 n(med)   142  R2 0.168 [0.094-0.242]  claim e>=10 0.053 (with scale reading 0.006)  -> FAIL
+  K W0   chunks 12 n(med)   134  R2 0.099 [0.061-0.122]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  K W0h  chunks 12 n(med)   134  R2 0.144 [0.022-0.216]  claim e>=10 0.002 (with scale reading 0.000)  -> pass
+  L W0   chunks 10 n(med)   122  R2 0.093 [0.072-0.109]  claim e>=10 0.003 (with scale reading 0.001)  -> pass
+  L W0h  chunks 10 n(med)   122  R2 0.079 [0.001-0.152]  claim e>=10 0.002 (with scale reading 0.000)  -> pass
+  M W0   chunks  6 n(med)   381  R2 0.102 [0.092-0.114]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  M W0h  chunks  6 n(med)   381  R2 0.105 [0.096-0.111]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  N W0   chunks  6 n(med)   276  R2 0.093 [0.079-0.101]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  N W0h  chunks  6 n(med)   276  R2 0.092 [0.021-0.121]  claim e>=10 0.000 (with scale reading 0.000)  -> pass
+  G1 overall: FAIL
+
+G2  scale artefact (log-scale main effects tested on the raw scale): chunk-pooled rates
+  A W2_k1: raw R2 0.128; log R2 0.096; both scales 0.092  | claim e>=10 raw 0.000, with scale reading 0.000
+  A W2_k3: raw R2 0.337; log R2 0.096; both scales 0.091  | claim e>=10 raw 0.281, with scale reading 0.000
+  D W2_k1: raw R2 0.116; log R2 0.100; both scales 0.098  | claim e>=10 raw 0.000, with scale reading 0.000
+  D W2_k3: raw R2 0.438; log R2 0.103; both scales 0.102  | claim e>=10 raw 0.310, with scale reading 0.000
+  G W2_k1: raw R2 0.138; log R2 0.098; both scales 0.093  | claim e>=10 raw 0.005, with scale reading 0.000
+  G W2_k3: raw R2 0.445; log R2 0.096; both scales 0.084  | claim e>=10 raw 0.956, with scale reading 0.000
+  I W2_k1: raw R2 0.079; log R2 0.098; both scales 0.077  | claim e>=10 raw 0.000, with scale reading 0.000
+  I W2_k3: raw R2 0.016; log R2 0.095; both scales 0.016  | claim e>=10 raw 0.000, with scale reading 0.000
+  J W2_k1: raw R2 0.211; log R2 0.104; both scales 0.104  | claim e>=10 raw 0.056, with scale reading 0.004
+  J W2_k3: raw R2 0.884; log R2 0.095; both scales 0.095  | claim e>=10 raw 1.000, with scale reading 0.005
+  K W2_k1: raw R2 0.116; log R2 0.098; both scales 0.092  | claim e>=10 raw 0.000, with scale reading 0.000
+  K W2_k3: raw R2 0.239; log R2 0.098; both scales 0.084  | claim e>=10 raw 0.040, with scale reading 0.000
+  L W2_k1: raw R2 0.098; log R2 0.102; both scales 0.085  | claim e>=10 raw 0.004, with scale reading 0.000
+  L W2_k3: raw R2 0.090; log R2 0.100; both scales 0.045  | claim e>=10 raw 0.001, with scale reading 0.001
+  G2 (k = 1, both scales <= 0.15): PASS
+
+G3  R1 pattern under no interaction (descriptive): 'significant in the named group, not in the other'
+  A W0  : contrast 0.070 [0.000-0.410]; either group 0.089; R1-in 0.974, R1-out 0.922
+  A W0h : contrast 0.038 [0.000-0.333]; either group 0.072; R1-in 0.960, R1-out 0.957
+  B W0  : contrast 0.209 [0.000-0.432]; either group 0.300; R1-in 0.730, R1-out 0.612
+  B W0h : contrast 0.160 [0.000-0.388]; either group 0.260; R1-in 0.698, R1-out 0.638
+  C W0  : contrast 0.057 [0.000-0.295]; either group 0.119; R1-in 0.801, R1-out 0.806
+  C W0h : contrast 0.027 [0.000-0.158]; either group 0.143; R1-in 0.745, R1-out 0.834
+  D W0  : contrast 0.092 [0.000-0.279]; either group 0.184; R1-in 0.827, R1-out 0.826
+  D W0h : contrast 0.103 [0.000-0.274]; either group 0.188; R1-in 0.828, R1-out 0.811
+  E W0  : contrast 0.121 [0.000-0.610]; either group 0.252; R1-in 0.728, R1-out 0.738
+  E W0h : contrast 0.096 [0.000-0.463]; either group 0.263; R1-in 0.712, R1-out 0.783
+  F W0  : contrast 0.105 [0.000-0.240]; either group 0.198; R1-in 0.803, R1-out 0.791
+  I W0  : contrast 0.246 [0.000-0.585]; either group 0.349; R1-in 0.774, R1-out 0.632
+  I W0h : contrast 0.185 [0.000-0.498]; either group 0.327; R1-in 0.716, R1-out 0.673
+  J W0  : contrast 0.055 [0.000-0.220]; either group 0.149; R1-in 0.852, R1-out 0.891
+  J W0h : contrast 0.036 [0.000-0.146]; either group 0.242; R1-in 0.745, R1-out 0.915
+  K W0  : contrast 0.090 [0.028-0.211]; either group 0.259; R1-in 0.232, R1-out 0.310
+  K W0h : contrast 0.068 [0.000-0.173]; either group 0.322; R1-in 0.171, R1-out 0.358
+  L W0  : contrast 0.048 [0.000-0.339]; either group 0.306; R1-in 0.733, R1-out 0.943
+  L W0h : contrast 0.093 [0.000-0.622]; either group 0.269; R1-in 0.824, R1-out 0.907
+  M W0  : contrast 0.091 [0.000-0.372]; either group 0.146; R1-in 0.894, R1-out 0.858
+  M W0h : contrast 0.095 [0.000-0.381]; either group 0.147; R1-in 0.895, R1-out 0.854
+  N W0  : contrast 0.182 [0.008-0.327]; either group 0.312; R1-in 0.471, R1-out 0.420
+  N W0h : contrast 0.180 [0.010-0.347]; either group 0.317; R1-in 0.462, R1-out 0.420
+
+G4  power (descriptive): chunk-mean R2 | claim-level R2 with scale reading e>=10 / e>=100 | paired ME claim-level e>=10
+  A W1sd 0.1: D: 0.28 | 0.01 / 0.00 | ME 1.00   conf: 0.25 | 0.03 / 0.01 | ME 1.00
+  A W1sd 0.2: D: 0.48 | 0.62 / 0.44 | ME 1.00   conf: 0.45 | 0.48 / 0.30 | ME 1.00
+  A W1sd 0.3: D: 0.65 | 1.00 / 1.00 | ME 1.00   conf: 0.62 | 0.99 / 0.96 | ME 1.00
+  A W1rel 0.25: D: 0.36 | 0.10 / 0.05 | ME 1.00   conf: 0.33 | 0.09 / 0.04 | ME 1.00
+  A W1rel 0.5: D: 0.62 | 1.00 / 0.99 | ME 1.00   conf: 0.58 | 0.94 / 0.86 | ME 1.00
+  A W1rel 1.0: D: 0.88 | 1.00 / 1.00 | ME 1.00   conf: 0.86 | 1.00 / 1.00 | ME 1.00
+  B W1sd 0.1: D: 0.25 | 0.03 / 0.01 | ME 1.00   conf: 0.22 | 0.04 / 0.01 | ME 1.00
+  B W1sd 0.2: D: 0.45 | 0.39 / 0.20 | ME 1.00   conf: 0.39 | 0.29 / 0.12 | ME 1.00
+  B W1sd 0.3: D: 0.62 | 0.94 / 0.83 | ME 1.00   conf: 0.53 | 0.77 / 0.58 | ME 1.00
+  B W1rel 0.25: D: 0.21 | 0.01 / 0.01 | ME 1.00   conf: 0.19 | 0.02 / 0.01 | ME 1.00
+  B W1rel 0.5: D: 0.37 | 0.18 / 0.07 | ME 1.00   conf: 0.30 | 0.15 / 0.07 | ME 1.00
+  B W1rel 1.0: D: 0.57 | 0.97 / 0.90 | ME 1.00   conf: 0.51 | 0.85 / 0.66 | ME 1.00
+  C W1sd 0.1: D: 0.32 | 0.06 / 0.02 | ME 1.00   conf: 0.30 | 0.07 / 0.03 | ME 1.00
+  C W1sd 0.2: D: 0.56 | 0.89 / 0.83 | ME 1.00   conf: 0.55 | 0.75 / 0.61 | ME 1.00
+  C W1sd 0.3: D: 0.71 | 1.00 / 1.00 | ME 1.00   conf: 0.73 | 0.99 / 0.99 | ME 1.00
+  C W1rel 0.25: D: 0.25 | 0.01 / 0.00 | ME 1.00   conf: 0.25 | 0.02 / 0.01 | ME 1.00
+  C W1rel 0.5: D: 0.44 | 0.42 / 0.29 | ME 1.00   conf: 0.44 | 0.36 / 0.21 | ME 1.00
+  C W1rel 1.0: D: 0.72 | 1.00 / 1.00 | ME 1.00   conf: 0.75 | 1.00 / 1.00 | ME 1.00
+  D W1sd 0.1: D: 0.39 | 0.07 / 0.03 | ME 1.00   conf: 0.32 | 0.06 / 0.03 | ME 1.00
+  D W1sd 0.2: D: 0.66 | 0.99 / 0.98 | ME 1.00   conf: 0.56 | 0.93 / 0.88 | ME 1.00
+  D W1sd 0.3: D: 0.79 | 1.00 / 1.00 | ME 1.00   conf: 0.74 | 1.00 / 1.00 | ME 1.00
+  D W1rel 0.25: D: 0.27 | 0.01 / 0.00 | ME 1.00   conf: 0.24 | 0.01 / 0.00 | ME 1.00
+  D W1rel 0.5: D: 0.49 | 0.41 / 0.26 | ME 1.00   conf: 0.40 | 0.22 / 0.12 | ME 1.00
+  D W1rel 1.0: D: 0.72 | 1.00 / 1.00 | ME 1.00   conf: 0.65 | 1.00 / 1.00 | ME 1.00
+  E W1sd 0.1: D: 0.26 | 0.06 / 0.03 | ME 1.00   conf: 0.23 | 0.04 / 0.01 | ME 1.00
+  E W1sd 0.2: D: 0.48 | 0.77 / 0.63 | ME 1.00   conf: 0.44 | 0.59 / 0.42 | ME 1.00
+  E W1sd 0.3: D: 0.64 | 1.00 / 0.99 | ME 1.00   conf: 0.57 | 0.97 / 0.94 | ME 1.00
+  E W1rel 0.25: D: 0.29 | 0.09 / 0.04 | ME 1.00   conf: 0.27 | 0.11 / 0.05 | ME 1.00
+  E W1rel 0.5: D: 0.45 | 0.93 / 0.85 | ME 1.00   conf: 0.43 | 0.78 / 0.69 | ME 1.00
+  E W1rel 1.0: D: 0.63 | 1.00 / 1.00 | ME 1.00   conf: 0.60 | 1.00 / 1.00 | ME 1.00
+  F W1sd 0.2: D: 0.30 | 0.03 / 0.01 | ME 1.00   conf: 0.25 | 0.03 / 0.01 | ME 1.00
+  F W1sd 0.4: D: 0.56 | 0.72 / 0.55 | ME 1.00   conf: 0.46 | 0.47 / 0.23 | ME 1.00
+  F W1sd 0.6: D: 0.71 | 1.00 / 0.99 | ME 1.00   conf: 0.63 | 0.96 / 0.88 | ME 1.00
+  F W1rel 0.25: D: 0.22 | 0.00 / 0.00 | ME 1.00   conf: 0.19 | 0.01 / 0.00 | ME 1.00
+  F W1rel 0.5: D: 0.39 | 0.12 / 0.05 | ME 1.00   conf: 0.31 | 0.07 / 0.04 | ME 1.00
+  F W1rel 1.0: D: 0.66 | 0.95 / 0.93 | ME 1.00   conf: 0.59 | 0.83 / 0.65 | ME 1.00
+  G W1sd 0.1: D: 0.45 | 0.47 / 0.30 | ME 1.00   conf: 0.40 | 0.31 / 0.17 | ME 1.00
+  G W1sd 0.2: D: 0.76 | 1.00 / 1.00 | ME 1.00   conf: 0.71 | 1.00 / 1.00 | ME 1.00
+  G W1sd 0.3: D: 0.90 | 1.00 / 1.00 | ME 1.00   conf: 0.87 | 1.00 / 1.00 | ME 1.00
+  G W1rel 0.25: D: 0.59 | 0.97 / 0.91 | ME 1.00   conf: 0.53 | 0.79 / 0.64 | ME 1.00
+  G W1rel 0.5: D: 0.85 | 1.00 / 1.00 | ME 1.00   conf: 0.82 | 1.00 / 1.00 | ME 1.00
+  G W1rel 1.0: D: 0.95 | 1.00 / 1.00 | ME 1.00   conf: 0.97 | 1.00 / 1.00 | ME 1.00
+  H W1sd 0.1: D: 0.54 | 0.95 / 0.89 | ME 1.00   conf: 0.50 | 0.83 / 0.68 | ME 1.00
+  H W1sd 0.2: D: 0.79 | 1.00 / 1.00 | ME 1.00   conf: 0.73 | 1.00 / 1.00 | ME 1.00
+  H W1sd 0.3: D: 0.90 | 1.00 / 1.00 | ME 1.00   conf: 0.87 | 1.00 / 1.00 | ME 1.00
+  H W1rel 0.25: D: 0.51 | 0.99 / 0.99 | ME 1.00   conf: 0.50 | 0.98 / 0.94 | ME 1.00
+  H W1rel 0.5: D: 0.67 | 1.00 / 1.00 | ME 1.00   conf: 0.65 | 1.00 / 1.00 | ME 1.00
+  H W1rel 1.0: D: 0.85 | 1.00 / 1.00 | ME 1.00   conf: 0.82 | 1.00 / 1.00 | ME 1.00
+  I W1sd 0.1: D: 0.35 | 0.09 / 0.05 | ME 1.00   conf: 0.29 | 0.06 / 0.03 | ME 1.00
+  I W1sd 0.2: D: 0.58 | 0.96 / 0.92 | ME 1.00   conf: 0.50 | 0.84 / 0.75 | ME 1.00
+  I W1sd 0.3: D: 0.72 | 1.00 / 1.00 | ME 1.00   conf: 0.63 | 1.00 / 1.00 | ME 1.00
+  I W1rel 0.25: D: 0.20 | 0.00 / 0.00 | ME 1.00   conf: 0.19 | 0.00 / 0.00 | ME 1.00
+  I W1rel 0.5: D: 0.34 | 0.06 / 0.03 | ME 1.00   conf: 0.29 | 0.06 / 0.01 | ME 1.00
+  I W1rel 1.0: D: 0.56 | 0.95 / 0.92 | ME 1.00   conf: 0.49 | 0.81 / 0.67 | ME 1.00
+  J W1sd 0.1: D: 0.20 | 0.00 / 0.00 | ME 1.00   conf: 0.17 | 0.00 / 0.00 | ME 1.00
+  J W1sd 0.2: D: 0.39 | 0.02 / 0.01 | ME 1.00   conf: 0.32 | 0.02 / 0.00 | ME 1.00
+  J W1sd 0.3: D: 0.60 | 0.13 / 0.03 | ME 1.00   conf: 0.48 | 0.06 / 0.01 | ME 1.00
+  J W1rel 0.25: D: 0.29 | 0.00 / 0.00 | ME 1.00   conf: 0.26 | 0.00 / 0.00 | ME 1.00
+  J W1rel 0.5: D: 0.53 | 0.07 / 0.01 | ME 1.00   conf: 0.42 | 0.05 / 0.01 | ME 1.00
+  J W1rel 1.0: D: 0.80 | 0.88 / 0.66 | ME 1.00   conf: 0.75 | 0.67 / 0.38 | ME 1.00
+  K W1sd 0.1: D: 0.27 | 0.02 / 0.00 | ME 0.83   conf: 0.25 | 0.03 / 0.01 | ME 0.66
+  K W1sd 0.2: D: 0.50 | 0.71 / 0.55 | ME 0.99   conf: 0.45 | 0.49 / 0.32 | ME 0.94
+  K W1sd 0.3: D: 0.67 | 1.00 / 1.00 | ME 1.00   conf: 0.62 | 0.98 / 0.95 | ME 1.00
+  K W1rel 0.25: D: 0.12 | 0.00 / 0.00 | ME 0.35   conf: 0.11 | 0.00 / 0.00 | ME 0.24
+  K W1rel 0.5: D: 0.15 | 0.00 / 0.00 | ME 0.49   conf: 0.14 | 0.00 / 0.00 | ME 0.38
+  K W1rel 1.0: D: 0.22 | 0.00 / 0.00 | ME 0.74   conf: 0.21 | 0.00 / 0.00 | ME 0.56
+  L W1sd 0.1: D: 0.18 | 0.03 / 0.01 | ME 1.00   conf: 0.18 | 0.04 / 0.02 | ME 1.00
+  L W1sd 0.2: D: 0.30 | 0.21 / 0.12 | ME 1.00   conf: 0.29 | 0.17 / 0.07 | ME 1.00
+  L W1sd 0.3: D: 0.41 | 0.69 / 0.50 | ME 1.00   conf: 0.38 | 0.55 / 0.32 | ME 1.00
+  L W1rel 0.25: D: 0.22 | 0.05 / 0.02 | ME 1.00   conf: 0.20 | 0.05 / 0.01 | ME 1.00
+  L W1rel 0.5: D: 0.39 | 0.62 / 0.43 | ME 1.00   conf: 0.38 | 0.49 / 0.26 | ME 1.00
+  L W1rel 1.0: D: 0.66 | 1.00 / 1.00 | ME 1.00   conf: 0.66 | 1.00 / 1.00 | ME 1.00
+  M W1sd 0.1: D: 0.36 | 0.12 / 0.04 | ME 1.00   conf: 0.31 | 0.09 / 0.03 | ME 1.00
+  M W1sd 0.2: D: 0.67 | 0.90 / 0.81 | ME 1.00   conf: 0.56 | 0.67 / 0.50 | ME 1.00
+  M W1sd 0.3: D: 0.81 | 1.00 / 1.00 | ME 1.00   conf: 0.74 | 0.99 / 0.97 | ME 1.00
+  M W1rel 0.25: D: 0.37 | 0.12 / 0.05 | ME 1.00   conf: 0.29 | 0.08 / 0.03 | ME 1.00
+  M W1rel 0.5: D: 0.61 | 0.91 / 0.80 | ME 1.00   conf: 0.55 | 0.76 / 0.59 | ME 1.00
+  M W1rel 1.0: D: 0.78 | 1.00 / 1.00 | ME 1.00   conf: 0.73 | 1.00 / 1.00 | ME 1.00
+  N W1sd 0.1: D: 0.30 | 0.05 / 0.01 | ME 1.00   conf: 0.29 | 0.06 / 0.02 | ME 1.00
+  N W1sd 0.2: D: 0.55 | 0.66 / 0.46 | ME 1.00   conf: 0.52 | 0.49 / 0.30 | ME 1.00
+  N W1sd 0.3: D: 0.73 | 0.99 / 0.96 | ME 1.00   conf: 0.73 | 0.92 / 0.82 | ME 1.00
+  N W1rel 0.25: D: 0.14 | 0.00 / 0.00 | ME 0.99   conf: 0.14 | 0.00 / 0.00 | ME 0.94
+  N W1rel 0.5: D: 0.21 | 0.01 / 0.00 | ME 1.00   conf: 0.20 | 0.01 / 0.00 | ME 0.98
+  N W1rel 1.0: D: 0.35 | 0.22 / 0.10 | ME 1.00   conf: 0.34 | 0.16 / 0.07 | ME 1.00
+
+G5  equivalence (pooled TOST, margin 0.15 SD / log-OR 0.405): share 'no modification supported'
+  A: at +delta 0.0560 (mean b 0.150), at -delta 0.0400  [draws 2000]; at 0 (power) 0.997 (pooled SE 0.032)
+  B: at +delta 0.0480 (mean b 0.150), at -delta 0.0495  [draws 2000]; at 0 (power) 0.706 (pooled SE 0.056)
+  C: at +delta 0.0500 (mean b 0.150), at -delta 0.0430  [draws 2000]; at 0 (power) 0.993 (pooled SE 0.033)
+  D: at +delta 0.0460 (mean b 0.151), at -delta 0.0500  [draws 2000]; at 0 (power) 1.000 (pooled SE 0.023)
+  E: at +delta 0.0455 (mean b 0.150), at -delta 0.0510  [draws 2000]; at 0 (power) 0.980 (pooled SE 0.037)
+  F: at +delta 0.0425 (mean b 0.409), at -delta 0.0495  [draws 2000]; at 0 (power) 0.998 (pooled SE 0.082)
+  G: at +delta 0.0475 (mean b 0.150), at -delta 0.0560  [draws 2000]; at 0 (power) 1.000 (pooled SE 0.017)
+  H: at +delta 0.0580 (mean b 0.150), at -delta 0.0545  [draws 2000]; at 0 (power) 1.000 (pooled SE 0.015)
+  I: at +delta 0.0475 (mean b 0.149), at -delta 0.0440  [draws 2000]; at 0 (power) 1.000 (pooled SE 0.029)
+  J: at +delta 0.0310 (mean b 0.149), at -delta 0.0405  [draws 2000]; at 0 (power) 0.211 (pooled SE 0.078)
+  K: at +delta 0.0570 (mean b 0.150), at -delta 0.0525  [draws 2000]; at 0 (power) 0.981 (pooled SE 0.038)
+  L: at +delta 0.0475 (mean b 0.150), at -delta 0.0600  [draws 2000]; at 0 (power) 0.654 (pooled SE 0.057)
+  M: at +delta 0.0510 (mean b 0.150), at -delta 0.0595  [draws 2000]; at 0 (power) 0.984 (pooled SE 0.036)
+  N: at +delta 0.0545 (mean b 0.148), at -delta 0.0330  [draws 2000]; at 0 (power) 0.788 (pooled SE 0.052)
+  post-hoc diagnostic (amendment 2, not a gate): sample-size-weighted pooling, rate at +delta / -delta (mean b at +delta): A 0.0525 / 0.0390 (0.150); B 0.0475 / 0.0505 (0.150); C 0.0460 / 0.0420 (0.149); D 0.0475 / 0.0560 (0.150); E 0.0450 / 0.0540 (0.149); F 0.0345 / 0.0285 (0.455); G 0.0395 / 0.0565 (0.149); H 0.0520 / 0.0565 (0.149); I 0.0565 / 0.0425 (0.148); J 0.0315 / 0.0260 (0.148); K 0.0565 / 0.0570 (0.149); L 0.0430 / 0.0540 (0.149); M 0.0540 / 0.0570 (0.150); N 0.0545 / 0.0350 (0.148)
+  G5 (D8: mean over 28 cells <= 0.06 and every cell <= 0.08): mean 0.0488, max 0.0600 -> PASS
+
+runtime 313 s

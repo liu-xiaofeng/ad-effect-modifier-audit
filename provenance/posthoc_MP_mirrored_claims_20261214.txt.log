@@ -1,0 +1,4 @@
+Plan MP run log. Plan sha256 ea7db1c9da1efca3 (file time 2026-12-14 09:21; the definition of a claim's direction was made independent of the indicator coding before any code existed, first hash d9470b23fb477bc0 superseded). Code scripts/posthoc/mp_mirrored.py sha256 275f29bbef5b99ff (recorded before the run).
+Run once, 2026-12-14 09:21; outputs results/posthoc/MP/mp.txt, mp.json. Code checks passed (274 claims, 83.00 and 24.65, r* 0.29; no test
+with replications in both directions). Result: 8 mirrored tests holding 21 claims and none of the 6 replications; with at most
+one direction per test, 80.96 and 22.96 expected and r* 0.295.

@@ -1,0 +1,19 @@
+{
+ "_doc": [
+  "Rule (written before running; phase A, 2026-11-17):",
+  "  - AV45 1.11 and FBB 1.08 are kept exactly (frozen Fig 2 subgroup definition the typed records were made against);",
+  "    their D mixture cut-offs are reported as a check only.",
+  "  - Every other amyloid tracer (PIB, FMM, NAV4694): 2-component Gaussian mixture (sklearn, n_init 10, seed 0) on the",
+  "    baseline cortical composite SUVR of all D people with that tracer, pooled over cohorts; the cut-off is the SUVR",
+  "    between the two component means where the posterior of the higher component is 0.5. HABS PIB uses a different",
+  "    reference region (cerebellar grey, label ids 8 / 47, as recorded in the manifest) and gets its own key \"HABS:PIB\".",
+  "  - A tracer (key) with fewer than 100 D people gets no cut-off: amyloid_positive is then undefined in its chunks."
+ ],
+ "cutoffs": {
+  "AV45": 1.11,
+  "FBB": 1.08,
+  "HABS:PIB": 1.24,
+  "NAV4694": 1.17,
+  "PIB": 1.128
+ }
+}

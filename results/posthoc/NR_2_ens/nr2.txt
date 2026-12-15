@@ -1,0 +1,26 @@
+NR-2 (POST HOC; plan NR, provenance/posthoc_NR_nature_review_20261207.txt). Yardstick = main effect conditioned on the modifier (coefficient of z(X) in z(Y) ~ z(X) + M); NR grid 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.75, 1, 1.5; 1,000 draws; seed 20261207; cluster bootstrap over papers (2,000, seed 20261121)
+
+--- annotation ens (run confirm_ensemble_v1; F-R2 m 281, discoveries 6, e-BH depth t = 468.3) ---
+  r*_cond (yardstick ME_cond, NR grid, linear) = 0.325 (95% CI 0.239 to 0.430; sum O 6); claims 274 (without usable P 7)
+  primary r* (yardstick ME, prespecified grid)  = 0.289 (95% CI <0.25 to 0.370; sum O 6); claims 274
+  r* (yardstick ME, NR grid, same draws seed)    = 0.308 (95% CI 0.228 to 0.407; sum O 6); claims 274  [reference]
+  |ME_cond| / |ME| (yardsticks) by modifier family: median per-claim ratio [IQR]; ratio of sums
+    amyloid status         n  74: 0.826 [0.514, 0.945]; ratio of sums 0.780; share < 1 0.82
+    APOE e4                n  39: 0.985 [0.956, 0.999]; ratio of sums 0.984; share < 1 0.74
+    clinical stage         n  50: 0.822 [0.575, 0.944]; ratio of sums 0.784; share < 1 0.82
+    age                    n  15: 0.919 [0.891, 1.044]; ratio of sums 0.948; share < 1 0.60
+    sex                    n  66: 0.995 [0.972, 1.006]; ratio of sums 0.988; share < 1 0.65
+    education or reserve   n  18: 1.011 [0.992, 1.032]; ratio of sums 1.005; share < 1 0.33
+    race or ethnicity      n  12: 1.005 [0.991, 1.018]; ratio of sums 1.005; share < 1 0.42
+    all                    n 274: 0.965 [0.826, 1.006]; ratio of sums 0.898; share < 1 0.71
+  by modifier family: replications; r* (yardstick ME | ME_cond; NR grid); direct estimate (numeric or ordered outcomes; ME | ME_cond)
+    amyloid status         claims  74, replicated 2: r* 0.491 (95% CI <0 to 0.642; sum O 2) | 0.718 (95% CI <0 to 0.849; sum O 2); direct -0.063 [-0.481, +0.282] (n 69) | -0.083 [-0.632, +0.390] (n 69)
+    APOE e4                claims  39, replicated 3: r* 0.454 (95% CI <0 to 0.623; sum O 3) | 0.462 (95% CI <0 to 0.626; sum O 3); direct +0.215 [-0.001, +0.452] (n 39) | +0.218 [-0.001, +0.455] (n 39)
+    clinical stage         claims  50, replicated 0: r* <0 (95% CI <0 to <0; sum O 0) | <0 (95% CI <0 to <0; sum O 0); direct +0.184 [-0.204, +0.618] (n 47) | +0.226 [-0.236, +0.784] (n 47)
+    age                    claims  15, replicated 1: r* 0.278 (95% CI 0.000 to 0.553; sum O 1) | 0.320 (95% CI 0.000 to 0.537; sum O 1); direct +0.240 [+0.075, +0.491] (n 14) | +0.248 [+0.079, +0.478] (n 14)
+    sex                    claims  66, replicated 0: r* <0 (95% CI <0 to 0.000; sum O 0) | <0 (95% CI <0 to 0.000; sum O 0); direct +0.047 [-0.114, +0.203] (n 55) | +0.047 [-0.114, +0.201] (n 55)
+    education or reserve   claims  18, replicated 0: r* <0 (95% CI <0 to 0.000; sum O 0) | <0 (95% CI <0 to 0.000; sum O 0); direct +0.070 [-0.068, +0.192] (n 17) | +0.069 [-0.064, +0.193] (n 17)
+    race or ethnicity      claims  12, replicated 0: r* <0 (95% CI <0 to 0.000; sum O 0) | <0 (95% CI <0 to 0.000; sum O 0); direct +0.537 [+0.348, +2.039] (n 11) | +0.528 [+0.347, +2.054] (n 11)
+    all                    claims 274, replicated 6: r* 0.308 (95% CI 0.228 to 0.407; sum O 6) | 0.325 (95% CI 0.239 to 0.430; sum O 6); direct +0.113 [-0.016, +0.242] (n 252) | +0.124 [-0.018, +0.268] (n 252)
+  reading (fixed in the plan): r*_cond 0.325 differs from 0.29 by 0.035 -> conversion to a ratio of slopes not restated; upper limit 0.430 -> 'far smaller' HOLDS
+  ratio of slopes (equal groups, same exposure distribution): point 1.39, upper limit 1.55 times as strong in the named group

@@ -1,0 +1,6 @@
+POST HOC LOG, WP2 agreement (written 2026-11-20 21:11 EST)
+The prespecified analysis (scripts/agree_pilot.py, hash as frozen) ran first; result: kappa 0.791 [0.684, 0.880], GATE FAIL.
+Afterwards, to inform the main session's decision only, scripts/agree_pilot_posthoc.py was written and run (counts of discordance reasons).
+It does not change the gate. Nothing was tuned; the full-corpus run was NOT launched.
+  7c52ab10e7d555d38b412372cd2580621d2d8f0e0eda846d06b69636d9161585  scripts/agree_pilot_posthoc.py
+  e1779d34809ad3676e27258744bde0769c64737427e60e801c64f11f8d2a717a  results/WP2_agreement.txt

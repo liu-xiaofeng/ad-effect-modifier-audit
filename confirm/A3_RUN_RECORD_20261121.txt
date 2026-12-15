@@ -1,0 +1,65 @@
+A3 RUN RECORD, P4 (WP5, 2026-11-21). Addendum A3 (provenance/addendum_A3_ensemble.txt, A3.4) and A3_build_record.txt.
+Sealed confirmation runs of the ensemble claim lists. No result value appears in this file, and no sealed file was opened
+(families_verdicts.json is read inside the power jobs only to compute; counts below come from the Slurm stdout logs).
+Pre-run checks:
+  - freeze_p4.verify(required = build_tables_p4.FROZEN_REQUIRED + run_confirm.PIPELINE_FILES): True.
+  - ADagent/shared/paths.py sha256 37e050568f872786235de63e81ab7bd04bdb02bdd2e27b7bdaf582e9c3a575a7: MATCH.
+  - run_confirm.py 0068a0b018bc857c16e448c106f3d18d226deaa9bfc03e2342caa3d01a7fc040 (frozen).
+  - A1 code = addendum A1 values: expected_power_A1.py 8113b808..., run_power_A1.py bb9d3db1..., analyze_main_A1.py 9945f0ba...
+    (run_power_A1 gate passed in every power job).
+  - Claim lists = A3_build_record.txt values:
+      claims/ensemble_v1/claims.jsonl 7c66172d2e3f12165eba08c1499cf2b9e054c366259b7ed576543ca0c271e329 (testable 427);
+      claims/ensemble_v1_proxy/claims.jsonl 2ec2ac5ee1e966aff5cbbda22f12cb8cf36485fe3be4fc3293d97b13710eac4e (testable 592).
+  - No confirm_ensemble* folder existed before.
+Pipeline (scripts/dev/submit_A3.sh, sha256 1738a1c66db5cb3e1d1d6a0ecbe4183548917da66769fd343ed9f11f76ab35ba):
+  1. Frozen run_confirm.py, label <name>/SEALED. Stages: exec + e-BH (+ F4 for the strict primary). The frozen fast-path
+     power stage was NOT run.
+  2. run_power_A1.py (afterok) -> <name>/SEALED_A1.
+  3. analyze_main_A1.py (afterok on all power jobs). Variants: model-based, adjusted, proxy; annotator_relay /
+     annotator_q38 / annotator_gemma (the r2 primaries, read only).
+  Roles C1 + C2 + E, 1,000 draws, Slurm 32 CPUs / 16 GB / 1 h (analysis 4 CPUs).
+All 9 jobs COMPLETED, exit 0, 0 tracebacks.
+  - Compile: record mismatch 0, recompile failures 0.
+  - Exceptions: 0 in execute, 0 in power, 0 in F4a / F4b / F4c.
+  - Self-check <= 1e-6 in every power job.
+  - Analysis: 0 warnings; all 25 status entries computed.
+run (variant, claim list)                       run_confirm  power_A1  testable  eligible R2/ME/EQ  family sizes F-R2/F-ME/F-null  failed chunk fits
+confirm_ensemble_v1 (primary, ensemble_v1)      34144822     34144823  427       281/399/136        281/281/136                    61
+confirm_ensemble_v1_proxy (primary, _proxy)     34144824     34144825  592       386/544/188        386/386/188                    85
+confirm_ensemble_v1_modelbased (modelbased)     34144826     34144827  427       281/399/136        281/281/136                    61
+confirm_ensemble_v1_adjusted (adjusted)         34144828     34144829  427       280/398/136        280/280/136                    61
+Analysis: analyze_main_A1.py --label confirm_ensemble_v1 -> job 34144830.
+Power stage (A1)                    power jobs (F-R2 + vascular no-ADNI)  routed chunks (primary / no-ADNI / of chunks)  jobs w/ routed  routed log draws  self-check max
+confirm_ensemble_v1                 291 (281 + 10)                        22 / 0 / 2061                                 13              0                 4.55e-09
+confirm_ensemble_v1_proxy           398 (386 + 12)                        26 / 0 / 2881                                 16              0                 4.55e-09
+confirm_ensemble_v1_modelbased      291 (281 + 10)                        22 / 0 / 2061                                 13              0                 4.55e-09
+confirm_ensemble_v1_adjusted        290 (280 + 10)                        23 / 0 / 1852                                 17              0                 1.74e-08
+F4 (strict primary only, structural): claims with a paired ME 409.
+  - F4a eligible: NH_Black 350, Hispanic 341.
+  - F4b eligible: NH_Black 359, Hispanic 352. Binary-outcome entries not reweighted: 64. Entropy-balancing failures: 49 chunks.
+  - F4c eligible: PI2620 49 / 49; MK6240 31 / 0; AV1451 38 / 12 (NH_Black / Hispanic). Entropy-balancing failures: 30 chunks.
+Earlier sealed files: all 94 hashes in CONFIRMATION_RUN_RECORD_20261121.txt and A1_RUN_RECORD_20261121.txt re-verified
+after these runs, unchanged.
+Sealed files (sha256):
+  2df10e4ec5a52c73d375694f1a3954cab0707051d33eb5e978884645c6afb90f  main/confirm/confirm_ensemble_v1/SEALED/claims_results.jsonl
+  1b04c901c38b39eebb7861b17217b9a84919bf5ecddb8ba003b7cde76dbece26  main/confirm/confirm_ensemble_v1/SEALED/f4.json
+  1ddcf6974b18358c38c729183a9b15b92e48153e471592abc4c7fb2d52736628  main/confirm/confirm_ensemble_v1/SEALED/families_verdicts.json
+  aab7f50d6174a464a889d437c194a9a13e77ed4146d61f876f792e06d88d75bd  main/confirm/confirm_ensemble_v1/SEALED/stage_log.json
+  907dc00eb78fbb2a52b7ee4c948203036ef7ff90a4435441046748e47eda61fc  main/confirm/confirm_ensemble_v1/SEALED_A1/analysis.txt
+  c5c69980a10799d08bc1f001888163201ce853cc85d84924f4a257923b42f968  main/confirm/confirm_ensemble_v1/SEALED_A1/power.jsonl
+  8e1cae04417f8211b7e37b680919c0a71f697d017da4388786ab963ebe1f7b42  main/confirm/confirm_ensemble_v1/SEALED_A1/stage_log.json
+  4fd66cb488af79b6f6876f11be9531d9249b4e0b827fa167533f3f9e7753dc68  main/confirm/confirm_ensemble_v1_adjusted/SEALED/claims_results.jsonl
+  b24967fee3055ec4fdcdd567d4e6b959d9243de60958cafd24c64811feaa7a34  main/confirm/confirm_ensemble_v1_adjusted/SEALED/families_verdicts.json
+  7ab7f9126983a01d935bca3831c77dafb7220c0f3ba62c0b86c807fd849705e5  main/confirm/confirm_ensemble_v1_adjusted/SEALED/stage_log.json
+  bedc40e4d7fa8af89296d256c943516fff3845de23a42affe8bc0449a04e5025  main/confirm/confirm_ensemble_v1_adjusted/SEALED_A1/power.jsonl
+  7ca2aab369d85a412da0f171517d106a77918a040c2f7bdd24f83dc7480e9a96  main/confirm/confirm_ensemble_v1_adjusted/SEALED_A1/stage_log.json
+  66890171e112bb0a99871dfc1f39e31b540b3ab328b29770a3afa9519588dd2a  main/confirm/confirm_ensemble_v1_modelbased/SEALED/claims_results.jsonl
+  8046f264593704a926c40f8bd08eaf292a955fe1092ca2e6e5f73bc85793925d  main/confirm/confirm_ensemble_v1_modelbased/SEALED/families_verdicts.json
+  edcdec5455817abf19ab1074ebe751e8a16e6fffe0dd723d58190fc710edd310  main/confirm/confirm_ensemble_v1_modelbased/SEALED/stage_log.json
+  3cd6e092a69669230c3812159b946803170d49e2742935b11377e193772f17f8  main/confirm/confirm_ensemble_v1_modelbased/SEALED_A1/power.jsonl
+  dbf36bcfd066c2869088729f17800b7470476daac8099d7b449129d2312a856c  main/confirm/confirm_ensemble_v1_modelbased/SEALED_A1/stage_log.json
+  9342c3191950065795aadbfbfa80ee2677778818e47de9076f99b413ef4d4e91  main/confirm/confirm_ensemble_v1_proxy/SEALED/claims_results.jsonl
+  b74dd2cb29869f09eabf9aaf539188223df27337f73d57581e93348525b65c21  main/confirm/confirm_ensemble_v1_proxy/SEALED/families_verdicts.json
+  d5617e69bde21df2d2cc56af721b5ea264f5a692f4b651c3b107b38bed01f864  main/confirm/confirm_ensemble_v1_proxy/SEALED/stage_log.json
+  a885e55298101153a7c375bb869b12c83ca8a7bb55cccd1673041d3efa188646  main/confirm/confirm_ensemble_v1_proxy/SEALED_A1/power.jsonl
+  ce448f386cae2b5fb7b1e30a3df70cb764ee633024284b5d66d3c058676c12d8  main/confirm/confirm_ensemble_v1_proxy/SEALED_A1/stage_log.json

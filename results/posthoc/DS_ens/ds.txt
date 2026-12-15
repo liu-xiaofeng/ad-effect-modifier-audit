@@ -1,0 +1,8 @@
+POST HOC DS - label confirm_ensemble_v1 - claims ensemble_v1; F-R2 claims 281; system-default direction 15
+
+all        modification 163/274 = 0.595  cluster-bootstrap 95% CI [0.537, 0.653]
+all        main effect  234/274 = 0.854  cluster-bootstrap 95% CI [0.804, 0.900]
+no_default modification 155/259 = 0.598  cluster-bootstrap 95% CI [0.539, 0.658]
+no_default main effect  219/259 = 0.846  cluster-bootstrap 95% CI [0.794, 0.895]
+
+reading (plan DS): lower 95% limit without default directions 0.539 -> above 0.5: the direction result does not depend on default directions

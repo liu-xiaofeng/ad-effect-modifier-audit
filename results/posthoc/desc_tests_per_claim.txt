@@ -1,0 +1,4 @@
+paired claims: 281
+cohorts per claim: median 4, range 1-9, one cohort only: 22
+participants per claim (first measure with an estimate): median 1641, IQR 698-2814, range 34-5729; claims whose first measure had no estimate: 7
+claims whose R2 and ME chunks differ: 4 (a00168_c1, a00181_c2, a00222_c2, a00230_c2)

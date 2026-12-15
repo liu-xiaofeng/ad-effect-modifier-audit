@@ -1,0 +1,14 @@
+{
+  "_doc": "Named subgroups defined by the system (data-steward definitions). The agent sees name + definition; the compiler computes the indicator. Pairs are complements of each other.",
+  "subgroups": {
+    "amyloid_positive": "amyloid_cortical_composite_suvr >= 1.11 for florbetapir (AV45) scans or >= 1.08 for florbetaben (FBB) scans",
+    "amyloid_negative": "amyloid_cortical_composite_suvr below those cut-offs",
+    "apoe4_carrier":    "apoe4_count >= 1",
+    "apoe4_noncarrier": "apoe4_count == 0",
+    "female":           "sex == Female",
+    "male":             "sex == Male",
+    "age_at_least":     "age >= value (give \"value\" in years)",
+    "age_below":        "age < value (give \"value\" in years)"
+  },
+  "level_groups": "Any level of a categorical column can also be used as a group: {\"column\": \"diagnosis\", \"level\": \"CN\"} (levels CN, MCI, Dementia); sex (Female, Male); amyloid_tracer (AV45, FBB)."
+}

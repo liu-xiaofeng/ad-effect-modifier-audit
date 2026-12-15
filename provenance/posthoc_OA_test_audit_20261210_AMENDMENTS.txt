@@ -1,0 +1,15 @@
+Amendments to plan OA (provenance/posthoc_OA_test_audit_20261210.txt, sha256 3508e571...; the plan file is unchanged).
+
+OA-A1 (2026-12-10, before the kit was built and before any rating). The first build stopped because three cohort
+columns compiled by the single-model annotations were never used by an ensemble test, so kit v1.1 has no
+plain-language name for them: ad_signature_icv_ratio, tau_suvr_lateraloccipital, tau_suvr_parahippocampal. Names are
+added for these three only (existing names and every rendering function unchanged), and Appendix A of the guide gains
+one row defining the AD-signature grey-matter volume (entorhinal, inferior temporal, middle temporal and fusiform
+cortex, bilateral; ratio to intracranial volume, as computed in engine/fig3/scripts/harmonise/p4ext.py). The two tau
+regions are covered by the existing row "tau or FDG PET SUVR, named region". The sample is unaffected (drawn before
+rendering, same seed).
+
+OA-A2 (2026-12-11, after both sheets were back and checked, before any analysis or result was read). Section 6 says
+the adjudicator gives Q9 and Q10 for every test on which the raters differ in Q9 or in Q1. The adjudication form also
+asks Q1 explicitly, so that the consensus Q1 (analysis O5) is the adjudicator's answer rather than inferred from the
+Q10 code no_claim. Raters are shown to the adjudicator as A and B (map in forms/test_audit_v2_internal/adjudication_key.json).

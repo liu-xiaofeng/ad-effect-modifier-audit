@@ -1,0 +1,30 @@
+POST HOC PLAN RB: the paired contrast (E3) and r* under alternative units, thresholds and claim sets.
+STATUS: APPROVED (2026-12-02). An external pre-submission review (paper/Review.md) raised that several claims compile
+into the same test, that some records are two versions of one study, that the two families use different e-BH
+thresholds (F-R2 468.3, F-ME 18.9), that only some abstracts state the main effect, and that the source-cohort table is
+not in the Supplement. Approval: corresponding author, 2026-12-02 (distinct tests, de-duplication, one threshold,
+source-stratified table).
+Written and hashed before the RB code existed. Seen before: the main results, the SC results (source rule), and from
+the review: e >= 10 for both readings 17 vs 155, e >= 100 12 vs 141; main effect stated present / not stated / null
+91 / 184 / 6 with replications 3 / 53, 3 / 93, 0 / 3. Not seen: anything about distinct tests or version families.
+
+Units and sets (ensemble_v1 main text; full_q38_v1.1_r2 prespecified; claim-level sealed results only)
+  ALL       the paired claims of E3 (code check: must reproduce 6 / 149 and 6 / 138 of 272).
+  THR10     both readings discovered by the same claim-level threshold e >= 10 (no e-BH).
+  THR100    the same with e >= 100.
+  TEST      one claim per distinct test. Test key: the compiled R2 and ME readings of the claim (record.readings, all
+            options) and its excluded source cohorts. Representative: the smallest claim_id. Check: claims with one
+            key have identical R2 and ME e-values.
+  STUDY     one PubMed record per study version family: records whose titles are identical after lower-casing and
+            removing non-alphanumeric characters form a family; keep the record not typed Preprint, then the highest
+            PMID. Claims of the other records are dropped.
+  STATED    claims whose abstract states the main effect (annotation main_effect = present).
+  NAMED     claims whose abstract names at least one cohort (SC set S1), as in plan SC.
+For each: paired claims, papers, O (R2 replicated), Q (ME replicated), O - Q with a cluster bootstrap over papers
+(2,000 resamples, seed 20261121); discoveries as in the main analysis (full-family e-BH) except THR10 / THR100.
+r* (E1 with subset) for TEST, STUDY, STATED and NAMED.
+Also, Fig. 4c: distinct F4b tests and the distinct tests among its discoveries, by group.
+
+Reading (ensemble): "the paired contrast holds" if, in every row, the 95% CI of O - Q excludes 0 and O - Q <= -0.255
+(half the main contrast, as in plan SC). If it holds: one Supplementary Table (replacing the stand-alone SC table) and
+one sentence in the Results. If any row fails: not in the paper until the author decides; reported to the author.

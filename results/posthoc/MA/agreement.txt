@@ -1,0 +1,16 @@
+Plan MA step 4, agreement before consensus: 281 tests, 195 abstracts
+item                          n  agree  kappa  95% CI (bootstrap over abstracts)
+Q1 claim                    281  0.975   0.62  0.24 to 0.89
+Q2 exposure                 268  0.981   0.96  0.90 to 1.00
+Q3 outcome                  268  0.922   0.85  0.79 to 0.91
+Q4 modifier                 268  0.922   0.80  0.70 to 0.89
+Q5 X-Y direction            268  0.963   0.85  0.73 to 0.93
+Q6 stronger in              268  0.959   0.62  0.35 to 0.82
+Q7 population               268  0.899   0.82  0.74 to 0.90
+Q8 own cohort in test       281  0.986   0.92  0.79 to 0.98
+Q9 OVERALL                  281  0.893   0.79  0.71 to 0.86
+Q9 strict vs other          281  0.968   0.69  0.46 to 0.86
+Q9 not_a_test vs other      281  0.925   0.83  0.75 to 0.90
+Q9 marginals: SL {"related": 171, "not_a_test": 92, "strict": 18}; YB {"related": 185, "not_a_test": 83, "strict": 13}
+Q9 cross-table (SL|YB): {"not_a_test|not_a_test": 77, "not_a_test|related": 15, "related|not_a_test": 6, "related|related": 163, "related|strict": 2, "strict|related": 7, "strict|strict": 11}
+To consensus: 32 tests in 31 abstracts (Q9 differs 30, Q8 differs 4)

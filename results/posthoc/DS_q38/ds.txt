@@ -1,0 +1,8 @@
+POST HOC DS - label confirm_q38_r2 - claims full_q38_v1.1_r2; F-R2 claims 272; system-default direction 4
+
+all        modification 156/266 = 0.586  cluster-bootstrap 95% CI [0.529, 0.645]
+all        main effect  225/266 = 0.846  cluster-bootstrap 95% CI [0.798, 0.891]
+no_default modification 153/262 = 0.584  cluster-bootstrap 95% CI [0.524, 0.646]
+no_default main effect  221/262 = 0.844  cluster-bootstrap 95% CI [0.792, 0.892]
+
+reading (plan DS): lower 95% limit without default directions 0.524 -> above 0.5: the direction result does not depend on default directions

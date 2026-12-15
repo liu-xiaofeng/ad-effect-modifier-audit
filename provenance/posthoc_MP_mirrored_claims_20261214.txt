@@ -1,0 +1,23 @@
+POST HOC PLAN MP: claims that name opposite groups for one and the same test. Written 2026-12-14 09:20 before the code
+below existed, after a fresh reader of the revised draft pointed out that two such claims cannot both be of the reference
+size in their claimed directions, while the expected number of replications at r = 1 (83.0 over 274 claims) adds the
+probabilities of both. No number of this plan has been seen. Sealed claim-level results and stored power curves of the
+ensemble annotation only; no new test on participant data; no e-BH is re-run. Runs once; descriptive; reported whatever
+it shows (Supplementary Note; the authors' internal notes); no earlier result changes.
+
+Set: the claims of the F-R2 family of confirm_ensemble_v1 with a usable power curve (code check: 274; expected
+  replications 83.00 at r = 1 and 24.65 at r = 0.5; r* 0.29 with expected_power_A1.solve_rstar unchanged, P_i(r) at the
+  primary e-BH depth with analyze_main_A1.interp_P unchanged).
+Same test: two claims have the same test if the first option of their R2 reading has the same exposure, outcome and
+  scale, was pooled over the same chunks with the same n in each, and has the same pooled standardized estimate (equal
+  in absolute value to 1e-9). Within a group of claims with the same test, a claim's direction is the sign of h1 times
+  the pooled estimate (h1, the claimed sign of its R2 specification), so that it does not depend on how the modifier
+  indicator is coded. (This definition replaced "the sign h1" before any code existed; first hash d9470b23 superseded.)
+MP-1 Counts: groups with more than one claim; groups in which both directions are claimed ("mirrored"), and the claims in
+  them; the observed replications in mirrored groups (code check: no group has replications in both directions).
+MP-2 Expected replications when at most one direction of a test can hold: for each group and each r of the grid, the
+  larger of the two directions' summed P_i(r); summed over groups. Reported at r = 1 and r = 0.5, beside 83.00 and 24.65.
+MP-3 r* solved on these sums against the observed number of replications (all 6 if the code check of MP-1 holds),
+  with the solver's rule applied to the column sums (linear interpolation on the prespecified grid; a value below 0.25
+  is reported as a bound). No interval.
+Output: results/posthoc/MP/. Code: scripts/posthoc/mp_mirrored.py (hash recorded in the run log before the run).

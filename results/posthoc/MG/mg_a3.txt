@@ -1,0 +1,25 @@
+POST HOC MG-A3 (amendments file sha 58e21743). Aggregates only.
+
+claims testable under the population rules of plan NR-1b: 234 (0 discoveries); rule ALL with unchanged chunks: 92, of which the verdict equals the sealed one for 92 (92 when a sealed replication, judged in another family, is set aside)
+
+all paired claims: family | paired | testable under the rules | replicated / bounded small / inconclusive | share bounded
+   age                 15 |  13 | 0 / 7 / 6 | 0.538
+   amyloid             75 |  60 | 0 / 9 / 51 | 0.150
+   apoe4               43 |  34 | 0 / 9 / 25 | 0.265
+   clinical_stage      50 |  39 | 0 / 1 / 38 | 0.026
+   education_reserve   18 |  17 | 0 / 10 / 7 | 0.588
+   race_ethnicity      13 |  12 | 0 / 0 / 12 | 0.000
+   sex                 67 |  59 | 0 / 20 / 39 | 0.339
+
+tests judged strict or related: family | paired | testable under the rules | replicated / bounded small / inconclusive | share bounded
+   age                 13 |  13 | 0 / 7 / 6 | 0.538
+   amyloid             45 |  38 | 0 / 7 / 31 | 0.184
+   apoe4               33 |  25 | 0 / 7 / 18 | 0.280
+   clinical_stage      26 |  18 | 0 / 1 / 17 | 0.056
+   education_reserve   13 |  13 | 0 / 8 / 5 | 0.615
+   race_ethnicity      10 |  10 | 0 / 0 / 10 | 0.000
+   sex                 45 |  41 | 0 / 14 / 27 | 0.341
+
+the same claims before and after the rules (tests judged strict or related, testable under the rules): family | n | sealed bounded small | bounded small under the rules | of these with rule ALL
+   sex                 41 | 25 | 14 | 6  (bounded before and not after: 11 claims from 6 papers; sealed bounded small but not testable under the rules: 0)
+   clinical_stage      18 | 1 | 1 | 1  (bounded before and not after: 0 claims from 0 papers; sealed bounded small but not testable under the rules: 2)

@@ -1,0 +1,34 @@
+{
+ "R2_after": 6,
+ "ME_after": 145,
+ "R1_e_BH_depth": 24.04255319148936,
+ "R1_claims_left_without_chunk": 1,
+ "R1_discovered_before": 96,
+ "R1_discovered_before_that_used_a_source_cohort": {
+  "all": 11,
+  "strict_or_related": 7
+ },
+ "sets": {
+  "all": {
+   "with_R1_and_chunk": 225,
+   "R1_discovered": 94,
+   "replicated": 4,
+   "bounded_small": 31,
+   "inconclusive": 59
+  },
+  "strict or related": {
+   "with_R1_and_chunk": 143,
+   "R1_discovered": 65,
+   "replicated": 3,
+   "bounded_small": 21,
+   "inconclusive": 41
+  },
+  "strict": {
+   "with_R1_and_chunk": 10,
+   "R1_discovered": 6,
+   "replicated": 0,
+   "bounded_small": 1,
+   "inconclusive": 5
+  }
+ }
+}

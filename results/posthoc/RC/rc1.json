@@ -1,0 +1,125 @@
+{
+ "plan": "RC-1",
+ "mode": "confirmation",
+ "affected": 19,
+ "affected_with_power": 19,
+ "power_ok": 19,
+ "power_usable": 19,
+ "verify_max_dp": 1.6653345369377348e-16,
+ "t_orig": 468.33333333333326,
+ "t_clean": 468.33333333333326,
+ "cleaned": {
+  "R2": {
+   "m": 281,
+   "R": 6,
+   "t": 468.33333333333326,
+   "readings_without_chunk": 0
+  },
+  "ME": {
+   "m": 281,
+   "R": 145,
+   "t": 19.379310344827587,
+   "readings_without_chunk": 0
+  }
+ },
+ "sets": {
+  "(i) all paired claims": {
+   "contrast": {
+    "n": 281,
+    "papers": 195,
+    "O": 6,
+    "Q": 145,
+    "diff": -0.49466192170818507,
+    "ci": [
+     -0.5604395604395604,
+     -0.42857142857142855
+    ]
+   },
+   "rstar_resimulated": {
+    "claims": 274,
+    "without_P": 7,
+    "rstar": 0.29594951923941454,
+    "bound": null,
+    "O": 6.0,
+    "ci": [
+     -Infinity,
+     0.3791573946151553
+    ],
+    "text": "r* = 0.296  95% CI [<0.25, 0.379]  (sum O 6)"
+   },
+   "rstar_without_affected": {
+    "claims": 255,
+    "without_P": 7,
+    "rstar": 0.29086096406526274,
+    "bound": null,
+    "O": 5.0,
+    "ci": [
+     -Infinity,
+     0.3727207722738574
+    ],
+    "text": "r* = 0.291  95% CI [<0.25, 0.373]  (sum O 5)"
+   },
+   "rstar_plan_MA": {
+    "claims": 255,
+    "without_P": 7,
+    "rstar": 0.29086096406526274,
+    "bound": null,
+    "O": 5.0,
+    "ci": [
+     -Infinity,
+     0.3727207722738574
+    ],
+    "text": "r* = 0.291  95% CI [<0.25, 0.373]  (sum O 5)"
+   }
+  },
+  "(ii) strict or related": {
+   "contrast": {
+    "n": 185,
+    "papers": 137,
+    "O": 3,
+    "Q": 102,
+    "diff": -0.5351351351351351,
+    "ci": [
+     -0.6182795698924731,
+     -0.4585635359116022
+    ]
+   },
+   "rstar_resimulated": {
+    "claims": 179,
+    "without_P": 6,
+    "rstar": 0.27437841651121214,
+    "bound": null,
+    "O": 3.0,
+    "ci": [
+     -Infinity,
+     0.3411193220096003
+    ],
+    "text": "r* = 0.274  95% CI [<0.25, 0.341]  (sum O 3)"
+   },
+   "rstar_without_affected": {
+    "claims": 165,
+    "without_P": 6,
+    "rstar": 0.2622989119605836,
+    "bound": null,
+    "O": 2.0,
+    "ci": [
+     -Infinity,
+     0.3247736381288358
+    ],
+    "text": "r* = 0.262  95% CI [<0.25, 0.325]  (sum O 2)"
+   },
+   "rstar_plan_MA": {
+    "claims": 165,
+    "without_P": 6,
+    "rstar": 0.2622989119605836,
+    "bound": null,
+    "O": 2.0,
+    "ci": [
+     -Infinity,
+     0.3247736381288358
+    ],
+    "text": "r* = 0.262  95% CI [<0.25, 0.325]  (sum O 2)"
+   }
+  }
+ }
+}

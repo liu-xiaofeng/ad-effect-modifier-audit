@@ -1,0 +1,17 @@
+D21 r* smoke on D only (04 D tables; no confirmation data): planted r = 0.5, 60 planted copies per template, P_i(r) from 1000 fast-path draws, claim-level threshold e >= 10
+  A: own ME +0.497  P(r) 0.39 1.00 1.00 1.00 1.00  | observed 60/60  | expected at r_true 60.0  | verify 2.3e-15
+  B: own ME -0.297  P(r) 0.02 0.25 0.76 0.98 1.00  | observed 14/60  | expected at r_true 15.1  | verify 1.0e-13
+  C: own ME +0.295  P(r) 0.04 0.76 1.00 1.00 1.00  | observed 46/60  | expected at r_true 45.8  | verify 2.8e-15
+  D: own ME -0.231  P(r) 0.00 0.22 0.94 1.00 1.00  | observed 16/60  | expected at r_true 13.4  | verify 1.1e-14
+  E: own ME +0.387  P(r) 0.13 0.95 1.00 1.00 1.00  | observed 57/60  | expected at r_true 56.8  | verify 1.1e-14
+  F: own ME +0.504  P(r) 0.00 0.10 0.59 0.95 1.00  | observed 8/60  | expected at r_true 6.1  | verify 3.3e-16
+  G: own ME +0.486  P(r) 1.00 1.00 1.00 1.00 1.00  | observed 60/60  | expected at r_true 60.0  | verify 3.3e-15
+  H: own ME +0.405  P(r) 0.99 1.00 1.00 1.00 1.00  | observed 60/60  | expected at r_true 60.0  | verify 6.0e-16
+  I: own ME -0.266  P(r) 0.01 0.54 0.99 1.00 1.00  | observed 39/60  | expected at r_true 32.6  | verify 1.0e-14
+  J: own ME +0.516  P(r) 0.02 0.34 0.89 1.00 1.00  | observed 23/60  | expected at r_true 20.3  | verify 4.7e-16
+  K: own ME +0.063  P(r) 0.00 0.00 0.00 0.00 0.06  | observed 0/60  | expected at r_true 0.0  | verify 1.6e-14
+  L: own ME +0.509  P(r) 0.06 0.80 1.00 1.00 1.00  | observed 51/60  | expected at r_true 47.9  | verify 1.7e-14
+  M: own ME -0.351  P(r) 0.11 0.87 1.00 1.00 1.00  | observed 53/60  | expected at r_true 52.1  | verify 1.7e-15
+  N: own ME +0.084  P(r) 0.00 0.01 0.04 0.08 0.29  | observed 1/60  | expected at r_true 0.8  | verify 5.4e-15
+r* = 0.5210554897314399  (sum O 488; S(r) on grid 166.3 470.9 673.5 721.3 740.8; non-monotone False)
+cluster bootstrap over templates (B 2000): 95% CI 0.508 - 0.539; share below grid 0.000, above grid 0.000

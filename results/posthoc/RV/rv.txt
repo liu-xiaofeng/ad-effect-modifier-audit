@@ -1,0 +1,10 @@
+POST HOC RV - abstracts valid under all four annotations
+
+valid abstracts: claude 2555; q38 2566; gemma 2528; q4 2486; all four 2437
+
+claude  paired claims 265 -> in V 252; modifications replicated 1 (0.4%); main effects detected 131 (52.0%); distinct tests 241
+q38     paired claims 272 -> in V 252; modifications replicated 7 (2.8%); main effects detected 125 (49.6%); distinct tests 244
+gemma   paired claims 280 -> in V 261; modifications replicated 8 (3.1%); main effects detected 147 (56.3%); distinct tests 250
+q4      paired claims 257 -> in V 256; modifications replicated 10 (3.9%); main effects detected 134 (52.3%); distinct tests 249
+
+tests: union 539; intersection 55; by number of annotations {1: 290, 2: 108, 3: 86, 4: 55}

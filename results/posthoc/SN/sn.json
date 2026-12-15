@@ -1,0 +1,299 @@
+{
+ "N1 any testable claim": {
+  "p_pos": {
+   "k": 4,
+   "n": 100,
+   "share": 0.04,
+   "cp": [
+    0.011004493986188198,
+    0.09925715671265992
+   ]
+  },
+  "p_neg": {
+   "k": 8,
+   "n": 600,
+   "share": 0.013333333333333334,
+   "cp": [
+    0.005773490994735939,
+    0.026102233624288766
+   ]
+  },
+  "recall_human": [
+   0.4573311954391591,
+   0.1231588542916087,
+   0.7165720666232436
+  ],
+  "p_pos_ensemble": 0.1020646669263732,
+  "recall_ensemble_pos": [
+   0.6825760733639016,
+   0.551323597491688,
+   0.8515063862978972
+  ],
+  "implied_negative_abstracts": 121.84,
+  "implied_positive_abstracts": 102.68
+ },
+ "N2 any modification claim": {
+  "p_pos": {
+   "k": 56,
+   "n": 100,
+   "share": 0.56,
+   "cp": [
+    0.4571874970633177,
+    0.6591639762765417
+   ]
+  },
+  "p_neg": {
+   "k": 137,
+   "n": 600,
+   "share": 0.22833333333333333,
+   "cp": [
+    0.1953192013656154,
+    0.26404693955446945
+   ]
+  },
+  "recall_human": [
+   0.40791934234385063,
+   0.35368649625783977,
+   0.46341541534546365
+  ],
+  "p_pos_ensemble": 0.4686404363069731,
+  "recall_ensemble_pos": [
+   0.36570796258409305,
+   0.3361386802575107,
+   0.4009812875399148
+  ],
+  "implied_negative_abstracts": 2086.51,
+  "implied_positive_abstracts": 1437.5200000000002
+ },
+ "N4": {
+  "testable": {
+   "kappa": [
+    0.7016706443914095,
+    0.39243924392439145,
+    0.9082568807339428
+   ],
+   "human_yes": 8,
+   "model_yes": 9,
+   "both": 6,
+   "human_only": 2,
+   "model_only": 3,
+   "neither": 589
+  },
+  "modification": {
+   "kappa": [
+    0.4998466963053809,
+    0.41662436570712624,
+    0.5831931292600869
+   ],
+   "human_yes": 137,
+   "model_yes": 68,
+   "both": 59,
+   "human_only": 78,
+   "model_only": 9,
+   "neither": 454
+  },
+  "qwen_testable_abstracts_all_negatives": 99
+ },
+ "N3": {
+  "model_testable_abstracts": 99,
+  "confirmed": {
+   "k": 51,
+   "n": 90,
+   "share": 0.5666666666666667,
+   "cp": [
+    0.45800574922202725,
+    0.6708157151785421
+   ]
+  },
+  "others": 9039,
+  "share_others": {
+   "k": 2,
+   "n": 591,
+   "share": 0.00338409475465313,
+   "cp": [
+    0.0004100926415691975,
+    0.012170598055168963
+   ]
+  },
+  "estimate": [
+   86.68883248730964,
+   50.599999999999994,
+   135.89958121827397
+  ],
+  "recall": [
+   0.5422222794074679,
+   0.18965189414125624,
+   0.7487273861218474
+  ],
+  "recall_ensemble_pos": [
+   0.7513862664630516,
+   0.658457714072553,
+   0.838131797824696
+  ],
+  "fillers_with_human_testable": {
+   "k": 0,
+   "n": 50,
+   "share": 0.0,
+   "cp": [
+    0.0,
+    0.07112173646419764
+   ]
+  }
+ },
+ "N5": {
+  "human_negatives": {
+   "n": 88,
+   "abstracts": 59,
+   "family": {
+    "clinical_stage": 51,
+    "amyloid": 15,
+    "apoe4": 9,
+    "age": 8,
+    "sex": 2,
+    "race_ethnicity": 2,
+    "education_reserve": 1
+   },
+   "form": {
+    "M-sub": 56,
+    "M-null": 29,
+    "M-cont": 3
+   },
+   "evidence": {
+    "subgroup_contrast": 40,
+    "null_similar": 27,
+    "comparative_unspecified": 12,
+    "interaction_methods_only": 6,
+    "null_test": 2,
+    "interaction_reported": 1
+   },
+   "modality": {
+    "PET": 47,
+    "MRI": 26,
+    "PET and MRI": 10,
+    "none": 5
+   },
+   "year": {
+    "2015": 5,
+    "2016": 12,
+    "2017": 10,
+    "2018": 3,
+    "2019": 7,
+    "2020": 5,
+    "2021": 6,
+    "2022": 1,
+    "2023": 19,
+    "2024": 11,
+    "2025": 5,
+    "2026": 4
+   }
+  },
+  "qwen_negatives": {
+   "n": 124,
+   "abstracts": 99,
+   "family": {
+    "clinical_stage": 64,
+    "amyloid": 29,
+    "age": 12,
+    "apoe4": 9,
+    "sex": 5,
+    "race_ethnicity": 3,
+    "education_reserve": 2
+   },
+   "form": {
+    "M-sub": 74,
+    "M-null": 44,
+    "M-cont": 6
+   },
+   "evidence": {
+    "subgroup_contrast": 52,
+    "null_similar": 42,
+    "comparative_unspecified": 19,
+    "interaction_methods_only": 5,
+    "interaction_reported": 4,
+    "null_test": 2
+   },
+   "modality": {
+    "PET": 61,
+    "MRI": 45,
+    "none": 10,
+    "PET and MRI": 8
+   },
+   "year": {
+    "2015": 4,
+    "2016": 13,
+    "2017": 7,
+    "2018": 11,
+    "2019": 12,
+    "2020": 9,
+    "2021": 7,
+    "2022": 9,
+    "2023": 17,
+    "2024": 16,
+    "2025": 11,
+    "2026": 8
+   }
+  },
+  "corpus_ensemble": {
+   "n": 427,
+   "abstracts": 262,
+   "family": {
+    "amyloid": 112,
+    "sex": 94,
+    "clinical_stage": 78,
+    "apoe4": 66,
+    "age": 29,
+    "education_reserve": 27,
+    "race_ethnicity": 21
+   },
+   "form": {
+    "M-sub": 245,
+    "M-null": 137,
+    "M-cont": 45
+   },
+   "evidence": {
+    "interaction_reported": 115,
+    "subgroup_contrast": 100,
+    "null_similar": 69,
+    "null_test": 68,
+    "interaction_methods_only": 56,
+    "comparative_unspecified": 19
+   },
+   "modality": {
+    "PET": 204,
+    "MRI": 134,
+    "none": 62,
+    "PET and MRI": 27
+   },
+   "year": {
+    "2015": 25,
+    "2016": 20,
+    "2017": 24,
+    "2018": 28,
+    "2019": 38,
+    "2020": 47,
+    "2021": 37,
+    "2022": 24,
+    "2023": 36,
+    "2024": 45,
+    "2025": 50,
+    "2026": 53
+   }
+  },
+  "why_missed_human": {
+   "terms never in one sentence": 20,
+   "no modifier term": 15,
+   "no modification wording": 24
+  },
+  "why_missed_qwen": {
+   "terms never in one sentence": 35,
+   "no modifier term": 24,
+   "no modification wording": 40
+  }
+ },
+ "N6": [
+  "E1 PRIMARY: r* = 0.519  95% CI [0.285, 0.759]  (sum O 6); claims 74 (without usable P_i: 3); t = 110.0 (m 77, R 7)",
+  "E3 paired rates over 77 claims: O (R2) 7/77 = 0.091 [0.037, 0.178]; Q (ME) 42/77 = 0.545 [0.428, 0.659]; O - Q -0.455 [-0.590, -0.321]",
+  "E3 verdicts R2 (n 80): bounded_small 11/80 = 0.138 [0.071, 0.233]; inconclusive 59/80 = 0.738 [0.627, 0.830]; replicated 7/80 = 0.087 [0.036, 0.172]; untestable 3/80 = 0.037 [0.008, 0.106]",
+  "E3 verdicts ME (n 118): bounded_small 18/118 = 0.153 [0.093, 0.230]; inconclusive 53/118 = 0.449 [0.357, 0.543]; replicated 42/118 = 0.356 [0.270, 0.449]; untestable 5/118 = 0.042 [0.014, 0.096]"
+ ]
+}

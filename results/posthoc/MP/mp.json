@@ -1,0 +1,30 @@
+{
+ "claims": 274,
+ "threshold": 468.33333333333326,
+ "baseline": {
+  "expected_r1": 83.00499999723695,
+  "expected_r05": 24.651999997835205,
+  "rstar": 0.28946180242838676
+ },
+ "groups": 244,
+ "groups_with_more_than_one_claim": 24,
+ "mirrored_groups": 8,
+ "claims_in_mirrored_groups": 21,
+ "replications_in_mirrored_groups": 0,
+ "claims_without_pooled_estimate": 0,
+ "one_direction": {
+  "expected_r1": 80.95599999723692,
+  "expected_r05": 22.95899999792224,
+  "observed": 6.0,
+  "rstar": 0.29452602501619457,
+  "bound": null,
+  "S": [
+   2.324999999553987,
+   22.95899999792223,
+   55.28499999663861,
+   80.95599999723693,
+   115.65599999646452
+  ],
+  "non_monotone": false
+ }
+}

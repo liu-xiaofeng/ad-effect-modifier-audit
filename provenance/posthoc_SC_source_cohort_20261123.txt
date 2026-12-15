@@ -1,0 +1,65 @@
+POST HOC PLAN SC: source-cohort sensitivity of the E3 contrast and of r* (confirmation results, claim level).
+STATUS: APPROVED (2026-11-23) by the corresponding author, on the proposal "restrict to the claims whose abstract
+named at least one cohort and recompute the two replication rates". This plan was written and hashed before any
+SC code existed or any SC number was seen.
+
+Why
+  - Source cohorts are identified from the abstract only (prespecified_P4_main section 1, rules (a) and (b), D24a-c):
+    the annotated cohort field plus alias matching on the abstract text.
+      - Named cohorts in our data are excluded from the claim's tests.
+      - When the abstract names no cohort, the source is taken to be ADNI (ADNI excluded).
+      - When it names only cohorts outside our data, all ten cohorts are eligible.
+  - A study that used a cohort in our data without naming it in the abstract can be tested partly on its own cohort
+    (other participants of that cohort, C1 / C2 / E rows). Such overlap biases toward replication. It would be
+    conservative for the R2 rate (2%) but could inflate the paired main-effect rate (53%), and so the contrast.
+
+Strata (claims/<run>/claims.jsonl field source_rule, fixed when the claim lists were frozen, before confirmation)
+  - NB  named_bundle          the abstract names at least one cohort in our data (those are excluded).
+  - NO  named_outside_bundle  the abstract names only cohorts outside our data (all ten eligible).
+  - U   assumed_ADNI          the abstract names no cohort (ADNI excluded).
+  - S1 = NB + NO: the abstract names at least one cohort. PRIMARY sensitivity set (as approved).
+  - S2 = NB only: the sources are explicit cohorts in our data. Secondary.
+  - U is reported as the complement, descriptively.
+
+Statistics (functions of scripts/analyze_main_A1.py, imported unchanged; inputs read only)
+  - E3 on the paired claims of the subset (claims in both F-R2 and F-ME, the 281 of the main analysis):
+      - O, the R2 replication rate, and Q, the paired ME replication rate (Clopper-Pearson 95%).
+      - O - Q, with a 95% CI by cluster bootstrap over papers (2,000 resamples, seed 20261121).
+      - R2 and ME verdict shares (replicated / bounded small / inconclusive).
+  - E1 r* over the F-R2 claims of the subset: analyze_main_A1.e1(D, subset=S), with the cluster bootstrap over papers.
+  - Discoveries:
+      - Primary: as in the main analysis (e-BH over the full family; the subset only selects claims).
+      - Secondary: e-BH re-run within the subset, separately for F-R2 and F-ME (O, Q and O - Q only). r* uses the
+        primary discoveries and depth.
+  - Annotations: ensemble_v1 (main text) and full_q38_v1.1_r2 (preregistered), same code.
+  - Outputs: results/posthoc/SC_ens/sc.txt and results/posthoc/SC_q38/sc.txt. Aggregates only; no participant rows
+    are read (claim-level sealed results only).
+
+Reading (fixed before running; ensemble, S1, primary discoveries)
+  - The contrast is robust if the 95% CI of O - Q excludes 0 and the point estimate is at least half the main one in
+    size (O - Q <= -0.255; main -0.51).
+  - r* is robust if its 95% CI excludes 1.
+  - Both robust: one sentence in the Results sensitivity paragraph and a line in the Supplementary Information. If not:
+    report to the corresponding author before any paper change.
+  - Rates differ between strata for reasons other than overlap. ADNI, the largest cohort, is excluded for U and
+    eligible for NO, so power differs. The stratum comparison is therefore descriptive and is not used to decide.
+
+Independent of the result
+  - The Methods sentence "If an abstract names no cohort in our data, all cohorts are eligible" does not state the
+    prespecified rule: an abstract that names no cohort has ADNI as its source. Correct it to the rule above.
+
+RESULT (2026-11-23 ~09:55 EST; one srun on scavenge, both annotations; plan sha256 before code: 1f37b02f9d53c4c7 (.sha256 file))
+  Code: scripts/posthoc/sc_source_cohort.py, sha256 626ab996b24316e4b4733bcb2d735dcd39bf913681e9168a152fe13706dbfd15. It only re-tabulates the sealed claim-level results (no new
+  test, no participant rows), so there was no development-split step; the code check is that ALL reproduces the main
+  analysis. It did for both annotations (ensemble 6/281, 149/281, O - Q -0.509 [-0.577, -0.442], r* 0.289 [<0.25, 0.370];
+  q38 7/272, 138/272, r* 0.290 [<0.25, 0.361]).
+  ensemble S1 (160 paired claims, 109 papers): O 3/160 = 0.019; Q 85/160 = 0.531; O - Q -0.512 [-0.607, -0.424];
+    r* 0.281 [<0.25, 0.411] (158 claims). Within-subset e-BH: identical.
+  ensemble S2 (106): O 0.019; Q 0.528; O - Q -0.509 [-0.619, -0.394]; r* 0.313 [<0.25, 0.506].
+  ensemble NO (54): O 0.019; Q 0.537; r* <0.25 [<0.25, 0.516].  U (121): O 0.025; Q 0.529; r* 0.299 [<0.25, 0.421].
+  q38 S1 (153): O 0.026; Q 0.510; O - Q -0.484 [-0.580, -0.391]; r* 0.285 [<0.25, 0.401].
+  q38 S2 (112): O 0.036; Q 0.473; O - Q -0.438 [-0.547, -0.325]; r* 0.344 [<0.25, 0.534].
+  Readings (fixed above; ensemble S1): contrast robust YES; r* robust YES. Same under q38.
+  The paired main-effect rate was 0.53 in every ensemble stratum, so there is no sign that unnamed source cohorts
+  inflated it. Outputs: results/posthoc/SC_ens/, results/posthoc/SC_q38/.
+

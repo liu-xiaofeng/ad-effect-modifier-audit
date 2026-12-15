@@ -1,0 +1,57 @@
+Plan MA: mapping-fidelity audit and full-text source check of the 281 paired claims (written 2026-12-02, before any
+rating exists; approval: corresponding author, 2026-12-02). Uses only existing claim-level results; no new test on
+C1 / C2 / E. Supersedes forms/mapping_audit_v1_internal/ANALYSIS_PLAN_DRAFT_mapping_audit_v1.txt.
+
+1. Units. The 281 paired claims of the primary annotation (ensemble_v1; claims in both the F-R2 and the F-ME family).
+   Audit ids from forms/mapping_audit_v1_internal/mapping_audit_v1_key.json (seed 20261202). Kit v1.1 (test cohorts =
+   cohorts whose chunks were fitted in at least one R2 option); sha256 of every kit file in
+   forms/mapping_audit_v1_internal/build_log.txt. Source-check kit: forms/source_check_v1/ (195 papers, ids S001...,
+   seed 20261203), sha256 in forms/source_check_v1_internal/build_log.txt.
+
+2. Raters. The two human annotators of the human coding round, independently, blind to every result, with guide
+   v1.1 (mapping) and guide v1 (source check) unchanged; signed statements. The source check starts only after the
+   annotator has handed in the mapping sheet (the mapping audit is abstract-only). No model annotation is called human;
+   the regex pre-screen of open full texts is a lead for the raters, not a rating.
+
+3. Completeness. scripts/audit/check_mapping_sheet.py on each mapping sheet; the source sheet is checked for one entry
+   per paper and valid cohort codes. Missing or invalid entries go back to the annotator before any agreement is
+   computed; corrections are logged.
+
+4. Agreement (before consensus). Mapping: per item percent agreement and Cohen's kappa; Q9 three-level kappa
+   (primary), kappa for strict vs other and for not_a_test vs other. Source check: per paper and cohort, agreement on
+   "used".
+
+5. Consensus. Every test on which the two differ in Q9 or Q8, and every paper and cohort on which they differ in the
+   source check, is discussed by the two together, still blind to results; outcome and reason logged. Unresolved:
+   the less faithful category is recorded (not_a_test < related < strict; source "used" over "not used"). The same
+   rule applies to every test and paper.
+
+6. Source cohorts. A cohort is a confirmed source of a claim if the consensus source check records it as used by the
+   paper, or if mapping Q8 = yes for that cohort. "Unclear" (full text unavailable or ambiguous) is not a confirmation;
+   it enters sensitivity analysis S2 only.
+
+7. Analyses (consensus ratings; functions of scripts/analyze_main_A1.py and engine/fig3/scripts/stats/evalues.py
+   unchanged).
+   A1. Shares of strict, related and not_a_test among the 281 (cluster bootstrap over papers, 2,000 resamples, seed
+       20261121). Q5 = not_stated (system-default X-Y direction) is reported separately within strict and related.
+   A2. Source cleaning. For every claim whose tests used a confirmed source cohort, that cohort's chunks are removed
+       from every R2 and ME option; option e-values are recomputed from the stored chunk p-values and n with the
+       frozen mixture-LR, claim e = minimum over options, and e-BH (q = 0.10, the frozen family rule) is re-run within
+       F-R2 and within F-ME over all 281 claims. Claims left with no chunk count as not discovered.
+   A3. Paired contrast (modifications replicated vs main effects detected; difference with cluster-bootstrap 95% CI)
+       on three sets: (i) all 281 (as published, and source-cleaned); (ii) strict + related, source-cleaned (the
+       decision set); (iii) strict only, source-cleaned.
+   A4. r* (95% CI, prespecified estimator) on the same three sets. Power is not re-simulated: in sets (ii) and (iii)
+       the claims whose tests used a confirmed source cohort are excluded from r* instead of being cleaned. If no
+       modification replicates in a set, r* is reported as below the grid (< 0.25) with the expected count at r = 1.
+   A5. The replicated modifications: number in each consensus category and with a confirmed source (counts only).
+   Sensitivity S1: Qwen3.8 annotation on the claims it shares with the ensemble. S2: "unclear" treated as confirmed.
+   S3: version families merged (as plan RB).
+
+8. Reading rule (fixed before any rating is seen). The paired contrast stands if, in set (ii), the modification rate is
+   below the main-effect rate with the 95% CI of the difference below 0, and the upper 95% limit of r* is below 1.
+   The title and Abstract are kept if it stands; otherwise they are revisited with the author. Sets (i) and (iii)
+   are reported alongside in every case.
+
+9. Reporting. Decided by the author after the result, as for plans CX, MX and RB; the authors' internal notes records
+   the result in every case.

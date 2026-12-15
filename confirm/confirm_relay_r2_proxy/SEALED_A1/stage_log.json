@@ -1,0 +1,66 @@
+{
+ "addendum": "A1",
+ "name": "confirm_relay_r2_proxy",
+ "roles": [
+  "C1",
+  "C2",
+  "E"
+ ],
+ "mode": "confirmation",
+ "claims": "full_claude_relay_v1.1_r2_proxy",
+ "variant": "primary",
+ "draws": 1000,
+ "workers": 32,
+ "a1_files_sha256": {
+  "main/scripts/expected_power_A1.py": "8113b808b0276c5619a28c1dbec8e804edab121c49ce1e84cf0184ca22bb8eb9",
+  "main/scripts/run_power_A1.py": "bb9d3db15be44458611bd81e48da74a1748bc863acabae74a1018c4b3543bee3",
+  "main/scripts/analyze_main_A1.py": "9945f0bab63310053aff2ca58ceee5e1b4236fd1986fd260975a4c73c6cd4a80"
+ },
+ "lev_route": 0.99,
+ "started": "2026-11-21 12:59:50",
+ "compile": {
+  "testable": 458,
+  "recompile_failed": 0,
+  "record_mismatch_vs_stored": 0,
+  "grammar": "concept_columns_P4_proxy.json",
+  "claims_sha256": "29503aff8a3e9e9ed8daa4ad1baa8a8d0cc7784ce3b79b0edef86683c8b26354"
+ },
+ "power": {
+  "jobs": 380,
+  "claims": 369,
+  "vascular_noADNI": 11,
+  "exceptions": 0,
+  "not_usable": 7,
+  "verify_max_dp": 2.7866167706669387e-09,
+  "self_check_pass": true,
+  "capped_chunk_sizes": 0,
+  "routed_chunks": {
+   "primary_jobs": 18,
+   "noADNI_jobs": 0,
+   "chunks_primary_jobs": 3092,
+   "jobs_with_routed_chunk": 14
+  },
+  "routed_log_draws": 0,
+  "thresholds": 13,
+  "draws": 1000,
+  "sec_per_job_median": 9.79041600227356
+ },
+ "finished": "2026-11-21 13:04:04",
+ "stages": {
+  "0_load": {
+   "wall_s": 0.3,
+   "maxrss_self_mb": 228.3,
+   "maxrss_children_mb": 0.0
+  },
+  "1_compile": {
+   "wall_s": 0.1,
+   "maxrss_self_mb": 229.3,
+   "maxrss_children_mb": 0.0
+  },
+  "4_power_A1": {
+   "wall_s": 254.0,
+   "maxrss_self_mb": 229.8,
+   "maxrss_children_mb": 217.4
+  }
+ }
+}

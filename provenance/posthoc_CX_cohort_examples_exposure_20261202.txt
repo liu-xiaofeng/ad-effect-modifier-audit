@@ -1,0 +1,72 @@
+POST HOC PLAN CX: three displays of the confirmation results (cohort-resolved estimates, most-tested claim types,
+real exposure distributions for the transport comparison).
+STATUS: APPROVED (2026-12-02). I proposed three additions that need approval because they display or analyse
+confirmation data: (1) a claim x cohort map of the estimates, (2) worked examples with a selection rule fixed before
+the results are read, (3) real exposure distributions by group in place of the illustrative Fig. 4a. Approval: corresponding author,
+2026-12-02.
+This plan was written and hashed before any CX code existed and before any cohort-level estimate, any estimate by
+claim type, or any exposure distribution by group was read. What I had seen: the claim-level pooled estimates
+(Fig. 3c), the pooled results of Fig. 3 and Fig. 4, and (from the claim lists and the membership of the tested family
+only) how many tested claims each claim type has.
+
+No new test, threshold or selection enters the main analysis. Nothing frozen or sealed is modified.
+
+CX-1  Cohort-resolved estimates (claim-level sealed results only; no participant rows are read)
+  Input   confirm/<label>/SEALED/claims_results.jsonl: the standardized estimate, standard error and n of each chunk
+          (cohort by tracer family) of the first R2 option and of its paired ME option, as used for Fig. 3c
+          (paper/figures/figdata_claims.py row logic). Claims with a continuous or ordered outcome (252, ensemble).
+  Cohort estimate   chunks of one cohort are pooled with sample-size weights (the rule of p4_core.pool, weights 'n');
+          failed chunks are left out. Estimates are oriented in the claimed direction (h1 for R2, s for ME).
+  Per cohort   number of claims with both estimates; share of oriented estimates > 0 for R2 and for ME; the direct
+          ratio sum(R2) / sum(ME) over those claims (the estimator of PH-B2, restricted to the cohort).
+  Leave one cohort out   each claim is re-pooled over its chunks without the cohort (weights 'n'); the direct ratio
+          is recomputed over the claims that keep both estimates.
+  Intervals   cluster bootstrap over papers, 2,000 resamples, seed 20261121 (ph_fig3_highlights.ratio_boot,
+          analyze_main_A1.cluster_boot_mean).
+  Check   with no cohort left out, the re-pooled estimates must reproduce the stored pooled estimates and the direct
+          ratio of PH-B2 (0.1125, ensemble).
+  Annotations   ensemble_v1 (main text) and full_q38_v1.1_r2 (prespecified), same code.
+  Display   claims x cohorts tile map of the oriented R2 and ME cohort estimates (claims ordered by their pooled ME),
+          with the per-cohort summary beside it.
+  Reading (fixed now; ensemble)   "consistent across cohorts" if
+          (a) every leave-one-cohort-out direct ratio has a 95% CI upper limit below 1 and a point estimate inside
+              the 95% CI of the full estimate (-0.02 to 0.24), and
+          (b) in every cohort with at least 30 claims, the share of ME estimates in the claimed direction exceeds
+              the share of R2 estimates in the claimed direction.
+          If consistent: a Supplementary Figure and one sentence in the Results. If not: not in the paper; the
+          outcome is recorded in the authors' internal notes and reported to the corresponding author.
+
+CX-2  Most-tested claim types (claim-level sealed results only)
+  Type    (exposure code, outcome code, modifier family) of the annotation.
+  Rule    among the 281 paired claims of the main analysis (ensemble), every type with at least 3 tested claims from
+          at least 2 papers. All such types are shown, ordered by the number of tested claims, then by the number of
+          papers in the corpus that make a claim of the type, then alphabetically. The counts come from the claim
+          list; no result enters the rule. Claims with a binary outcome are listed but not drawn on the standardized
+          scale.
+  Shown   for every claim of the type: the pooled oriented standardized estimates of the modification and of the
+          paired main effect with their 90% CIs and verdicts (existing values of figdata_claims.json); the group named
+          as stronger; the unweighted mean of each reading per type.
+  Reading   descriptive only; no test per type. It enters the paper only if it makes the main result concrete for a
+          reader (labels in plain words, at least 8 types). Otherwise not in the paper.
+
+CX-3  Real exposure distributions for the transport comparison (confirmation participant rows are read; aggregates out)
+  Case rule (no result enters)
+          Exposure: among the ME options of the claims of the F4a analysis (ensemble), the exposure column used by
+          the most claims among columns with more than 5 distinct values.
+          Cohort: HABS-HD (the cohort with both NH Black and Hispanic strata by design). Chunk: the HABS-HD chunk with
+          the most rows for the first claim (by claim_id) that uses the exposure.
+  Computation   reuses run_confirm.py (tables, gate) and ph_f4_diag.py (_matched_plan, _draw) unchanged.
+          For G in {NH Black, Hispanic} against NH White, the distribution of the exposure in
+          (i) the whole strata, (ii) one random draw of both strata to equal n, (iii) one draw matched to G's exposure
+          distribution (the matched subsampler of PH-A3), seed 20261121.
+  Output  aggregates only: 20 equal-width bins between the pooled 1st and 99th percentiles with the share of each
+          stratum per bin (a bin with fewer than 11 participants in the whole stratum is merged with its neighbour),
+          a kernel density on a 100-point grid over the same range, n, mean, s.d. and the standardized mean
+          difference in each step. No participant row leaves the node.
+  Reading   it replaces the illustrative Fig. 4a only if the real distributions show the steps legibly: the strata
+          differ visibly before matching (|standardized mean difference| >= 0.2 for at least one group) and coincide
+          after it (|standardized mean difference| < 0.1). Otherwise Fig. 4a stays illustrative and the outcome is
+          recorded in the README.
+
+Reporting   Whatever the outcome, the results of CX-1 to CX-3 are recorded in the authors' internal notes; the plan and its hash are in
+          provenance/.

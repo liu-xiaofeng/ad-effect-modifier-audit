@@ -1,0 +1,137 @@
+{
+ "label": "confirm_ensemble_v1/SEALED",
+ "roles": [
+  "C1",
+  "C2",
+  "E"
+ ],
+ "mode": "confirmation",
+ "claims": "ensemble_v1",
+ "variant": "primary",
+ "draws": 1000,
+ "workers": 32,
+ "started": "2026-11-21 14:48:45",
+ "tables": {
+  "rows_per_role_cohort": {
+   "C1:A4LEARN": 199,
+   "C1:ADNI": 493,
+   "C1:ADNI_DOD": 49,
+   "C1:HABS": 71,
+   "C1:HABS_HD": 651,
+   "C1:MCSA": 416,
+   "C1:POINTER": 179,
+   "C1:SCAN": 558,
+   "C2:A4LEARN": 199,
+   "C2:ADNI": 480,
+   "C2:ADNI_DOD": 44,
+   "C2:HABS": 67,
+   "C2:HABS_HD": 647,
+   "C2:MCSA": 414,
+   "C2:POINTER": 176,
+   "C2:SCAN": 535,
+   "E:OASIS": 738,
+   "E:AIBL": 673
+  },
+  "columns": 89,
+  "ext2_choroid_rows_HABS_HD": 761
+ },
+ "stages": {
+  "0_load": {
+   "wall_s": 0.3,
+   "maxrss_self_mb": 231.6,
+   "maxrss_children_mb": 0.0
+  },
+  "1_compile": {
+   "wall_s": 0.1,
+   "maxrss_self_mb": 232.3,
+   "maxrss_children_mb": 0.0
+  },
+  "2_execute": {
+   "wall_s": 6.7,
+   "maxrss_self_mb": 237.9,
+   "maxrss_children_mb": 203.1
+  },
+  "3_ebh_verdicts": {
+   "wall_s": 0.0,
+   "maxrss_self_mb": 239.1,
+   "maxrss_children_mb": 203.1
+  },
+  "5_f4": {
+   "wall_s": 11.7,
+   "maxrss_self_mb": 251.4,
+   "maxrss_children_mb": 205.4
+  }
+ },
+ "compile": {
+  "testable": 427,
+  "recompile_failed": 0,
+  "record_mismatch_vs_stored": 0,
+  "grammar": "concept_columns_P4.json",
+  "claims_sha256": "7c66172d2e3f12165eba08c1499cf2b9e054c366259b7ed576543ca0c271e329"
+ },
+ "execute": {
+  "claims": 427,
+  "exceptions": 0,
+  "exception_kinds": {},
+  "failed_chunk_fits": 61,
+  "claims_with_eligible_R2": 281,
+  "claims_with_eligible_ME": 399,
+  "claims_with_eligible_EQ": 136,
+  "chunks_per_claim_R2_median": 5.0,
+  "cohorts_tested": {
+   "SCAN": "348",
+   "OASIS": "344",
+   "HABS_HD": "294",
+   "MCSA": "191",
+   "HABS": "172",
+   "A4LEARN": "148",
+   "ADNI_DOD": "141",
+   "AIBL": "134",
+   "ADNI": "126",
+   "POINTER": "48"
+  },
+  "sec_per_claim_median": 0.33260560035705566
+ },
+ "ebh": {
+  "family_sizes": {
+   "F-R2": 281,
+   "F-ME": 281,
+   "F-null": 136
+  },
+  "verdict_records": 427
+ },
+ "f4": {
+  "claims": 409,
+  "f4a_exceptions": 0,
+  "f4b_exceptions": 0,
+  "f4a_eligible": {
+   "NH_Black": 350,
+   "Hispanic": 341
+  },
+  "f4b_eligible": {
+   "NH_Black": 359,
+   "Hispanic": 352
+  },
+  "f4a_chunks_subsampled": {
+   "ref": 1894,
+   "G": 474,
+   "equal": 22
+  },
+  "f4b_binary_not_reweighted": 64,
+  "eb_failures": 49,
+  "f4c": {
+   "eligible": {
+    "PI2620:NH_Black": 49,
+    "PI2620:Hispanic": 49,
+    "MK6240:NH_Black": 31,
+    "MK6240:Hispanic": 0,
+    "AV1451:NH_Black": 38,
+    "AV1451:Hispanic": 12
+   },
+   "exceptions": 0,
+   "eb_failures": 30,
+   "choroid_rows_HABS_HD": 761
+  }
+ },
+ "finished": "2026-11-21 14:49:04"
+}

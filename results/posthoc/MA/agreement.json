@@ -1,0 +1,242 @@
+{
+ "n_tests": 281,
+ "n_abstracts": 195,
+ "items": {
+  "Q1 claim": {
+   "n": 281,
+   "agree": 0.9750889679715302,
+   "kappa": 0.6196093598917037,
+   "kappa_ci": [
+    0.24018400821572092,
+    0.8872066616199835
+   ],
+   "SL": {
+    "yes": 269,
+    "no": 12
+   },
+   "YB": {
+    "yes": 274,
+    "no": 7
+   }
+  },
+  "Q2 exposure": {
+   "n": 268,
+   "agree": 0.9813432835820896,
+   "kappa": 0.9611774249623363,
+   "kappa_ci": [
+    0.9031173971589114,
+    1.0
+   ],
+   "SL": {
+    "close": 90,
+    "same": 172,
+    "different": 6
+   },
+   "YB": {
+    "close": 93,
+    "same": 168,
+    "different": 7
+   }
+  },
+  "Q3 outcome": {
+   "n": 268,
+   "agree": 0.9216417910447762,
+   "kappa": 0.8500319761244938,
+   "kappa_ci": [
+    0.7866307574552706,
+    0.9107918239371662
+   ],
+   "SL": {
+    "same": 126,
+    "close": 135,
+    "different": 7
+   },
+   "YB": {
+    "same": 124,
+    "close": 138,
+    "different": 6
+   }
+  },
+  "Q4 modifier": {
+   "n": 268,
+   "agree": 0.9216417910447762,
+   "kappa": 0.8008915304606242,
+   "kappa_ci": [
+    0.6966748091395655,
+    0.8898485590488866
+   ],
+   "SL": {
+    "same": 206,
+    "close": 56,
+    "different": 6
+   },
+   "YB": {
+    "same": 192,
+    "close": 71,
+    "different": 5
+   }
+  },
+  "Q5 X-Y direction": {
+   "n": 268,
+   "agree": 0.9626865671641791,
+   "kappa": 0.848587570621469,
+   "kappa_ci": [
+    0.7336089649814441,
+    0.9313893390691551
+   ],
+   "SL": {
+    "not_stated": 24,
+    "agrees": 233,
+    "reversed": 11
+   },
+   "YB": {
+    "not_stated": 26,
+    "agrees": 229,
+    "reversed": 13
+   }
+  },
+  "Q6 stronger in": {
+   "n": 268,
+   "agree": 0.9589552238805971,
+   "kappa": 0.6172422747338359,
+   "kappa_ci": [
+    0.34547325316417377,
+    0.8238066224272992
+   ],
+   "SL": {
+    "agrees": 253,
+    "reversed": 8,
+    "not_stated": 7
+   },
+   "YB": {
+    "agrees": 253,
+    "reversed": 8,
+    "not_stated": 7
+   }
+  },
+  "Q7 population": {
+   "n": 268,
+   "agree": 0.8992537313432836,
+   "kappa": 0.8222287735849056,
+   "kappa_ci": [
+    0.736840694565271,
+    0.8974725493410628
+   ],
+   "SL": {
+    "broader": 152,
+    "different": 9,
+    "respected": 18,
+    "no_limit": 89
+   },
+   "YB": {
+    "broader": 143,
+    "different": 12,
+    "respected": 11,
+    "no_limit": 102
+   }
+  },
+  "Q8 own cohort in test": {
+   "n": 281,
+   "agree": 0.9857651245551602,
+   "kappa": 0.915284895990353,
+   "kappa_ci": [
+    0.7888983233844138,
+    0.9830568965859109
+   ],
+   "SL": {
+    "no": 253,
+    "cannot_tell": 28
+   },
+   "YB": {
+    "no": 257,
+    "cannot_tell": 24
+   }
+  },
+  "Q9 OVERALL": {
+   "n": 281,
+   "agree": 0.8932384341637011,
+   "kappa": 0.7863442822384429,
+   "kappa_ci": [
+    0.707819529167349,
+    0.8561867816722393
+   ],
+   "SL": {
+    "related": 171,
+    "not_a_test": 92,
+    "strict": 18
+   },
+   "YB": {
+    "related": 185,
+    "not_a_test": 83,
+    "strict": 13
+   }
+  },
+  "Q9 strict vs other": {
+   "n": 281,
+   "agree": 0.9679715302491103,
+   "kappa": 0.6931942254033724,
+   "kappa_ci": [
+    0.4567547524566355,
+    0.8621975446823233
+   ]
+  },
+  "Q9 not_a_test vs other": {
+   "n": 281,
+   "agree": 0.9252669039145908,
+   "kappa": 0.825944606671976,
+   "kappa_ci": [
+    0.7483887445573866,
+    0.8950028853885977
+   ]
+  }
+ },
+ "Q9_cross_SL_by_YB": {
+  "not_a_test|not_a_test": 77,
+  "not_a_test|related": 15,
+  "related|not_a_test": 6,
+  "related|related": 163,
+  "related|strict": 2,
+  "strict|related": 7,
+  "strict|strict": 11
+ },
+ "consensus": {
+  "n_tests": 32,
+  "Q9_differs": 30,
+  "Q8_differs": 4,
+  "n_abstracts": 31,
+  "tests": [
+   "F005a",
+   "F006a",
+   "F010a",
+   "F015a",
+   "F019a",
+   "F019b",
+   "F035b",
+   "F037a",
+   "F043a",
+   "F049a",
+   "F053a",
+   "F054a",
+   "F056a",
+   "F058a",
+   "F077b",
+   "F087a",
+   "F090a",
+   "F094a",
+   "F100a",
+   "F106a",
+   "F111a",
+   "F121b",
+   "F123a",
+   "F143b",
+   "F147b",
+   "F154a",
+   "F164b",
+   "F166b",
+   "F167a",
+   "F174a",
+   "F189b",
+   "F194a"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+Addendum A3.4, descriptive items (no decision depends on these numbers).
+
+(a) ensemble_v1 vs adjudicated consensus (human_consensus); abstracts 60 (fresh 20); left out 0
+  any testable claim       all   kappa 0.743 [0.347, 1.000]  n 60; consensus yes 5, ensemble yes 8
+  any testable claim       fresh kappa 1.000 [1.000, 1.000]  n 20; consensus yes 1, ensemble yes 1
+  any modification claim   all   kappa 0.532 [0.315, 0.733]  n 60; consensus yes 31, ensemble yes 33
+  any modification claim   fresh kappa 0.659 [0.271, 1.000]  n 20; consensus yes 6, ensemble yes 7
+  claim level, matched lines 51: modifier 46/51 [0.79, 0.97]; form 41/51 [0.67, 0.90]; evidence 30/51 [0.44, 0.72]
+  source of the ensemble annotation on these abstracts: {'agree_relay': 41, 'subagent': 19}
+
+(b) relay r2 vs Claude Code subagent (= ensemble_v1 on these abstracts); disagreeing abstracts 869
+  any testable claim       kappa 0.460 [0.390, 0.532]  n 869; relay yes 203, subagent yes 231
+  any modification claim   kappa -0.039 [-0.109, 0.028]  n 869; relay yes 557, subagent yes 552

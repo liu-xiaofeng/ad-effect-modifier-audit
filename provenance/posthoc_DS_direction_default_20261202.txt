@@ -1,0 +1,16 @@
+Plan DS: direction share without system-default directions (written 2026-12-02 before computing; approval:
+corresponding author, 2026-12-02). Existing claim-level results only; no new test on C1 / C2 / E.
+
+Question. 15 of the 281 paired claims (ensemble) took their X-Y direction from the frozen DEFAULT_DIRECTION table
+(record direction_source = "system_default"). Does the share of modifications in the claimed direction (PH-B1) depend
+on them?
+
+Method. Exactly PH-B1 (scripts/posthoc/ph_fig3_highlights.py): sign of h1 x b_R2 for the first R2 option, claims with
+a missing or zero estimate excluded; same for the paired main effect on the same columns; cluster bootstrap over papers
+with scripts/analyze_main_A1.cluster_boot_mean (2,000 resamples, seed 20261121). Computed (a) on all F-R2 claims (must
+reproduce PH-B1: 163/274) and (b) without the system-default claims. Ensemble annotation primary; Qwen3.8 annotation
+(confirm_q38_r2, full_q38_v1.1_r2) as a check.
+
+Reading. If the lower 95% limit in (b) is above 0.5, the direction result does not depend on default directions and
+(b) may be stated in one clause beside the PH-B1 share. Otherwise the result goes to the authors' internal notes only.
+Script: scripts/posthoc/ds_direction.py; output results/posthoc/DS_{ens,q38}/ds.txt.

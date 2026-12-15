@@ -1,0 +1,21 @@
+POST HOC (provenance/posthoc_PH_plan_20261121.txt), PH-B. Label confirm_q38_r2; claims full_q38_v1.1_r2.
+F-R2 claims 272; analysed 272; skipped {}; e-BH depth t = 388.6
+
+B1 sign concordance with the claimed direction (pooled standardised estimate of the first option; ME = same columns):
+  R2 (modification)        156/266 = 0.586 [0.525, 0.646]; cluster-bootstrap CI [0.529, 0.645]; excluded (missing / zero) 6
+  ME (paired main effect)  225/266 = 0.846 [0.797, 0.887]; cluster-bootstrap CI [0.798, 0.891]; excluded (missing / zero) 6
+  paired difference R2 - ME over 266 claims: -0.259 [-0.329, -0.188]
+  reading (rule fixed in the plan): R2 modifications present on average in the claimed direction
+
+B2 direct relative size r_direct = sum(h1 b_R2) / sum(s b_ME) (claims with both estimates):
+  numeric / ordered outcome: claims 244; r_direct 0.114 [-0.033, 0.268] (undefined resamples 0); mean aligned R2 +0.0153, mean aligned ME +0.1338
+  binary outcome (log-OR): claims 22; r_direct -0.841 [-8.179, 7.965] (undefined resamples 0); mean aligned R2 -0.0377, mean aligned ME +0.0449
+
+B3 by modifier family (descriptive; expected discoveries at the e-BH depth, usable-P claims):
+  age                claims  17; O 1; expected at r 0.5 / 1:   6.5 /  12.1 (usable 17); R2 concordant 13/17; bounded_small 9/17
+  amyloid            claims  82; O 3; expected at r 0.5 / 1:   3.9 /  15.5 (usable 82); R2 concordant 45/82; bounded_small 12/82
+  apoe4              claims  41; O 2; expected at r 0.5 / 1:   3.8 /  14.2 (usable 39); R2 concordant 24/39; bounded_small 13/41
+  clinical_stage     claims  42; O 1; expected at r 0.5 / 1:   1.9 /  11.0 (usable 42); R2 concordant 24/42; bounded_small 2/42
+  education_reserve  claims  15; O 0; expected at r 0.5 / 1:   5.9 /  10.5 (usable 15); R2 concordant 7/15; bounded_small 9/15
+  race_ethnicity     claims  17; O 0; expected at r 0.5 / 1:   0.2 /   4.7 (usable 14); R2 concordant 11/14; bounded_small 1/17
+  sex                claims  58; O 0; expected at r 0.5 / 1:   5.7 /  19.2 (usable 57); R2 concordant 32/57; bounded_small 35/58

@@ -1,0 +1,209 @@
+{
+ "abstracts": {
+  "claims": 1585,
+  "invalid": 81,
+  "no_claim": 901
+ },
+ "abstracts_multiple_bundle_sources": 52,
+ "abstracts_naming_outside_bundle_only": 380,
+ "annotator": "local-qwen4-35b-a3b",
+ "claim_lines": 3437,
+ "claims_sha256": "0de06b937510f0ce8cb0698ec081c3fca547cd2c9395761b74ac03acb7105b2e",
+ "eligible_nonsource_cohorts_median": 5,
+ "family_by_form": {
+  "age": {
+   "M-cont": 49,
+   "M-null": 31,
+   "M-sub": 76,
+   "S-only": 13,
+   "U-form": 53,
+   "U-nodirection": 27,
+   "U-vague": 6
+  },
+  "amyloid": {
+   "M-cont": 32,
+   "M-null": 85,
+   "M-sub": 260,
+   "S-only": 153,
+   "U-form": 55,
+   "U-nodirection": 74,
+   "U-vague": 6
+  },
+  "apoe4": {
+   "M-cont": 2,
+   "M-null": 79,
+   "M-sub": 272,
+   "S-only": 49,
+   "U-form": 58,
+   "U-nodirection": 61,
+   "U-vague": 7
+  },
+  "clinical_stage": {
+   "M-cont": 2,
+   "M-null": 62,
+   "M-sub": 227,
+   "S-only": 183,
+   "U-form": 53,
+   "U-nodirection": 25,
+   "U-vague": 5
+  },
+  "education_reserve": {
+   "M-cont": 13,
+   "M-null": 11,
+   "M-sub": 19,
+   "S-only": 2,
+   "U-form": 3,
+   "U-nodirection": 10,
+   "U-vague": 2
+  },
+  "other": {
+   "M-cont": 97,
+   "M-null": 108,
+   "M-sub": 293,
+   "S-only": 67,
+   "U-form": 83,
+   "U-nodirection": 94,
+   "U-vague": 13
+  },
+  "race_ethnicity": {
+   "M-cont": 2,
+   "M-null": 31,
+   "M-sub": 55,
+   "S-only": 22,
+   "U-form": 24,
+   "U-nodirection": 6,
+   "U-vague": 6
+  },
+  "sex": {
+   "M-null": 61,
+   "M-sub": 298,
+   "S-only": 51,
+   "U-form": 34,
+   "U-nodirection": 20,
+   "U-vague": 7
+  }
+ },
+ "grammar_file": "concept_columns_P4.json",
+ "guideline_sha256": "d0b22ee91314d86e8b77678f4d1a4df9bc3f534881b2c6374f3a093c7193d1be",
+ "invalid_reasons": {
+  "evidence": 5,
+  "modifier": 1,
+  "the reply was cut off (too long); give only the JSON lines": 75
+ },
+ "modification_claims_7fam": 1667,
+ "no_claim_reasons": {
+  "no claim": 834,
+  "non-human": 67
+ },
+ "outside_bundle_names_top": {
+  "alfa": 32,
+  "alfa+": 16,
+  "amsterdam dementia cohort": 15,
+  "biofinder": 17,
+  "biofinder-2": 20,
+  "blsa": 17,
+  "delcode": 22,
+  "dian": 24,
+  "framingham heart study": 16,
+  "kbase": 25,
+  "prevent-ad": 23,
+  "rotterdam study": 17,
+  "uk biobank": 90,
+  "whicap": 15,
+  "wrap": 52
+ },
+ "run": "full_q4_v1.1_r2",
+ "source_a_vs_b": {
+  "a_subset_b": 4,
+  "b_subset_a": 5,
+  "both_empty": 1096,
+  "differ": 1,
+  "equal": 456,
+  "only_a_names_bundle": 14,
+  "only_b_names_bundle": 9
+ },
+ "source_b_extra_from_generic_alias_only": {
+  "SCAN via alzheimer's disease research center": 3
+ },
+ "source_rule": {
+  "assumed_ADNI": 716,
+  "named_bundle": 489,
+  "named_outside_bundle": 380
+ },
+ "testable": 352,
+ "testable_by_family": {
+  "age": [
+   19,
+   156
+  ],
+  "amyloid": [
+   95,
+   377
+  ],
+  "apoe4": [
+   63,
+   353
+  ],
+  "clinical_stage": [
+   60,
+   291
+  ],
+  "education_reserve": [
+   17,
+   43
+  ],
+  "race_ethnicity": [
+   14,
+   88
+  ],
+  "sex": [
+   84,
+   359
+  ]
+ },
+ "testable_by_form": {
+  "M-cont": [
+   27,
+   100
+  ],
+  "M-null": [
+   89,
+   360
+  ],
+  "M-sub": [
+   236,
+   1207
+  ]
+ },
+ "testable_instrument_equivalent": 209,
+ "testable_multi_column": 149,
+ "testable_papers": 235,
+ "untestable_details_top": {
+  "modifier_unparsed": 109,
+  "no_column:csf_abeta": 27,
+  "no_column:csf_tau": 37,
+  "no_column:fluid_other": 125,
+  "no_column:genetic_other": 93,
+  "no_column:imaging_other": 152,
+  "no_column:lifestyle_psychosocial": 77,
+  "no_column:mri_structure_other": 92,
+  "no_column:neuropsychiatric_sleep": 37,
+  "no_column:other": 211,
+  "no_column:plasma_nfl_gfap": 35,
+  "no_column:plasma_ptau": 51,
+  "no_column:treatment": 53,
+  "no_column:vascular_metabolic": 63,
+  "other_dementia_contrast": 28
+ },
+ "untestable_reasons": {
+  "amyloid_cutoff_not_applicable": 8,
+  "apoe_non_e4_contrast": 6,
+  "direction_unclear": 4,
+  "direction_unparsed": 6,
+  "modifier_group_unparsed": 109,
+  "no_column": 1120,
+  "other_dementia_contrast": 28,
+  "subregion_no_column": 33,
+  "x_equals_m_or_y": 1
+ }
+}

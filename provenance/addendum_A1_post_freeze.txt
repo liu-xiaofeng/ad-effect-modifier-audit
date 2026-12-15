@@ -1,0 +1,92 @@
+ADDENDUM A1 (post-freeze, PRE-UNSEALING), written 2026-11-21 by the main session.
+Frozen prespecification: prespecified_P4_main.txt (sha256 76b91d50…).
+No result of the confirmation runs has been opened. All of them sit in confirm/<name>/SEALED/, with hashes in
+confirm/CONFIRMATION_RUN_RECORD_20261121.txt (sha256 3b8d8072…).
+
+A1.1 Expected discovery probabilities P_i(r) (Fig 3 E1): numerical implementation defect.
+  - Finding (WP5 run record): in every HC3 confirmation run, the expected_power self-check between the fast simulation
+    path and the executor showed a maximum gap of 0.09–0.63 on planted draws. Model-based runs: about 3e-9. D rehearsal:
+    2e-9.
+  - Likely cause: rows with leverage near 1 in some confirmation chunks, where HC3 (which divides by (1 − h)^2) is
+    numerically unstable and the fast path does not reproduce statsmodels.
+  - Section 5 of the frozen file defines P_i as the probability that the claim's R2 is discovered UNDER THE SAME
+    READINGS AS THE EXECUTOR. The fast path is an implementation shortcut, so the defect lies in the
+    implementation, not in the design.
+  - Correction:
+    - In every chunk whose design matrix (intercept, X, M, X×M, adjustment terms) has maximum leverage ≥ 0.99, every
+      planted draw is evaluated with the executor itself instead of the fast path. Leverage depends on the design
+      only, not on Y, so selecting these chunks reveals nothing about outcomes.
+    - After the re-run, the self-check gap must be ≤ 1e-6 on every checked draw, in every run. Otherwise stop and
+      report.
+    - Only the power stage and analyze_main are re-run. Execute, e-BH, verdicts and F4 come from the executor and
+      are unaffected; their sealed outputs stay as they are.
+    - The original sealed power and analysis outputs are kept unchanged, with their hashes, and labelled
+      "superseded: numerical defect in the fast path". They are not unsealed or reported as results.
+  - Observed tests in chunks with leverage near 1 stay as prespecified (HC3, executor). The number of such chunks is
+    reported as a limitation. The model-based sensitivity run gives the comparison.
+A1.2 F4b / F4c entropy-balancing failures (46 / 60 / 50 chunks in the relay / Qwen / Gemma primary runs; 0 on D).
+  The frozen file does not say what happens when reweighting fails. Rule: a chunk whose entropy balancing does not
+  converge is left out of that claim's reweighted estimate and counted. If every chunk of a claim fails, the claim is
+  reported as "not reweighted", the same label as binary outcomes. The F4b unweighted heterogeneity test is
+  unaffected.
+A1.3 Unsealing order is unchanged:
+  integrity → safeguard selection on the adjudicated human consensus → F-R2 / F-ME / F-null → Fig 3 → Fig 4.
+
+A1 implementation (WP5, 2026-11-21; written BEFORE any A1 re-run of a confirmation run; no SEALED file opened)
+  Addendum text above this section, sha256 before this append: 8a766d2bab3a53b09d9117c53f38b79cf80a117caf524ab3246145df827feada
+  Code: new file versions; the frozen files stay byte-identical (freeze_p4.verify True; paths.py sha256 37e05056... matches).
+    OLD (frozen, unchanged, superseded for the power stage / main analysis only):
+      38c3417b1a3f7a0ed58f449d43cbd41e3dd56541f58202ea298b009996402bc3  main/scripts/expected_power.py  OLD
+      0068a0b018bc857c16e448c106f3d18d226deaa9bfc03e2342caa3d01a7fc040  main/scripts/run_confirm.py  OLD (imported unchanged by run_power_A1.py)
+      10c25a963ec155f9f4c45c9e5bf4e6828984a675c6807b2914180e29e208aa5e  main/scripts/analyze_main.py  OLD
+    NEW:
+      8113b808b0276c5619a28c1dbec8e804edab121c49ce1e84cf0184ca22bb8eb9  main/scripts/expected_power_A1.py  NEW
+      bb9d3db15be44458611bd81e48da74a1748bc863acabae74a1018c4b3543bee3  main/scripts/run_power_A1.py  NEW
+      9945f0bab63310053aff2ca58ceee5e1b4236fd1986fd260975a4c73c6cd4a80  main/scripts/analyze_main_A1.py  NEW
+      753c9c714a8ed7f2ea0a6fd2bf8e6d28d96105b4848d4ec3397ce3f31e80a883  main/scripts/test_expected_power_A1.py  NEW (tests)
+      744bb88822da93c3919f7c2ca1f4a12336b3dfc8f545e61b14f191e905855d84  main/scripts/dev/submit_A1.sh  NEW (submission)
+    run_power_A1.py refuses to run unless the three NEW code files hash to the values above.
+  A1.1 as implemented (expected_power_A1.py):
+    - Design per chunk = the executor's columns on the chunk's analysis-table rows: R2 [1, z(X), M, z(X) x M, adjustment
+      terms]; ME [1, z(X), adjustment terms]. Leverage = diag(X pinv(X) pinv(X)' X') (= statsmodels' hat diagonal).
+      Y never enters (unit test: replacing Y by noise leaves every leverage and every routing decision unchanged).
+    - max leverage >= 0.99 -> the chunk is routed: on EVERY planted draw, raw and log readings, Y* is written into a copy
+      of the chunk's rows (ordered outcome: the numeric copy column, as in the frozen self-check), and evaluate()'s rule
+      is applied: pc.sample eligibility, then pc.execute; ineligible or failed fit -> the chunk leaves that reading's
+      product for that draw. Planted estimate: OLS b / sd(Y*), logistic log-OR (as the fast path).
+    - Extension, flagged: in a NON-routed chunk, a log reading whose planted Y* <= 0 drops rows has its own design on
+      the remaining rows; if that subset design reaches leverage >= 0.99, that draw's log reading is also evaluated by the
+      executor (counted as routed_log_draws). This depends on the planted Y*, never on the observed Y.
+    - Routing consumes no random numbers: non-routed chunks see exactly the frozen file's draws (unit test: with no routed
+      chunk the A1 output equals the frozen output exactly).
+    - Self-check unchanged (2 draws per chunk at r = 1, every chunk of every F-R2 claim). run_power_A1.py exits with code
+      3 (STOP) if its maximum exceeds 1e-6 or any power job raises; the analyses depend on afterok.
+    - Counts logged per run (structural): routed chunks (option x chunk pairs) in the primary jobs and in the vascular
+      no-ADNI jobs, chunks in the primary jobs, jobs with >= 1 routed chunk, routed log draws.
+  A1.3 as implemented: run_power_A1.py re-runs stage 4 only through the frozen run_confirm functions (gate, tables,
+    compile and variant, threshold grid, vascular no-ADNI jobs, seed, draws 1,000, n_verify 2). It reads the F-R2
+    discovered ids and the e-BH depth from confirm/<name>/SEALED/families_verdicts.json only to compute (never printed).
+    It writes confirm/<name>/SEALED_A1/{power.jsonl, stage_log.json}, refuses to write into SEALED and never overwrites.
+    analyze_main_A1.py takes P_i from SEALED_A1 and everything else from SEALED, and writes SEALED_A1/analysis.txt once.
+    Original SEALED power.jsonl / analysis.txt: kept with their hashes, superseded (numerical defect in the fast path).
+  A1.2 as implemented (analyze_main_A1.py, from the sealed f4.json; F4 is not re-run):
+    - The frozen _reweight already leaves a chunk whose balancing fails out of the reweighted estimate (and out of the
+      paired unweighted contrast used only for the persistence sign check) and counts it (eb_fail).
+    - A discovery whose reweighted estimate has 0 contributing chunks is labelled "not reweighted (A1.2)". It is
+      reported next to the binary "not reweighted" count and leaves the persistence denominator. The same rule applies
+      to the F4c adjusted reweighting. The sealed report prints the total failed-balancing chunk counts (F4b, F4c).
+    - Unweighted e-values and e-BH are unchanged.
+    - Limitation: f4.json does not record why a chunk contributed nothing (balancing failure, < 30 per stratum after
+      covariate missingness, or a non-estimable slope). A claim whose chunks all dropped for those other reasons gets
+      the same label.
+  Tests (synthetic data only):
+    - test_expected_power_A1.py: 29/29.
+      - Extreme-exposure chunk (leverage 0.99986): routed; |A1 - executor| <= 1e-19.
+      - Single APOE4 carrier among women in a chunk (leverage 1 - 8e-15): the frozen fast path differs from the executor
+        by 2.8e-4 on the same draws; after routing <= 1e-19; self-check 1e-16.
+      - Also covered: binary outcome, ME family, dropped-row log routing, analyze_main_A1 inputs / outputs, A1.2 labels.
+    - test_p4_core, test_expected_power, test_compile_corpus: ALL PASS.
+    - test_run_confirm: ALL PASS, except its first, pre-freeze check ("gate refuses C roles without the freeze"); the gate
+      now passes because the freeze verifies.
+  D smoke run (role D, rehearsal_D_relay_r2 -> confirm/rehearsal_D_relay_r2/SEALED_A1; jobs 34134293 / 34134294):
+    0 exceptions, 0 routed chunks of 1,908, self-check 2.2e-9, 5.8 min; analysis computed.

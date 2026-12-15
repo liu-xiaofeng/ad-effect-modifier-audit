@@ -1,0 +1,21 @@
+tau_choroid_plexus_suvr on D (baseline tau scan; labels 31 / 63; voxel-weighted mean, as common.py)
+
+by cohort x tracer:
+  A4LEARN   AV1451  choroid n    96  median 1.244  IQR 1.096-1.376   | temporal meta-ROI n    96  median 1.177  IQR 1.143-1.257
+  ADNI      AV1451  choroid n   706  median 1.314  IQR 1.114-1.599   | temporal meta-ROI n   706  median 1.204  IQR 1.149-1.293
+  ADNI      MK6240  choroid n    88  median 0.828  IQR 0.748-0.934   | temporal meta-ROI n    88  median 1.055  IQR 0.993-1.177
+  ADNI      PI2620  choroid n    42  median 1.196  IQR 1.097-1.369   | temporal meta-ROI n    42  median 1.145  IQR 1.094-1.214
+  ADNI_DOD  AV1451  choroid n    66  median 1.177  IQR 1.062-1.499   | temporal meta-ROI n    66  median 1.153  IQR 1.098-1.195
+  HABS      AV1451  choroid n   158  median 1.297  IQR 1.158-1.501   | temporal meta-ROI n   158  median 1.174  IQR 1.131-1.237
+  HABS_HD   PI2620  choroid n  1143  median 1.245  IQR 1.090-1.440   | temporal meta-ROI n  1143  median 1.071  IQR 1.016-1.131
+  POINTER   MK6240  choroid n   517  median 0.811  IQR 0.733-0.937   | temporal meta-ROI n   517  median 1.040  IQR 0.980-1.116
+  SCAN      AV1451  choroid n   663  median 1.353  IQR 1.154-1.607   | temporal meta-ROI n   663  median 1.223  IQR 1.160-1.339
+  SCAN      MK6240  choroid n   248  median 0.824  IQR 0.721-0.932   | temporal meta-ROI n   248  median 1.068  IQR 0.995-1.165
+  SCAN      PI2620  choroid n   110  median 1.260  IQR 1.069-1.455   | temporal meta-ROI n   110  median 1.109  IQR 1.050-1.190
+
+by tracer (all cohorts):
+  AV1451  choroid n  1689  median 1.315  IQR 1.129-1.573   | temporal meta-ROI n  1689  median 1.204  IQR 1.148-1.292
+  MK6240  choroid n   853  median 0.816  IQR 0.731-0.933   | temporal meta-ROI n   853  median 1.049  IQR 0.985-1.138
+  PI2620  choroid n  1295  median 1.244  IQR 1.089-1.439   | temporal meta-ROI n  1295  median 1.078  IQR 1.019-1.140
+
+people with a baseline tau SUVR: 3837; with choroid-plexus SUVR: 3837

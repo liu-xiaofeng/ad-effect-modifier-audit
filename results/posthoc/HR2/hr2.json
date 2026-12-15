@@ -1,0 +1,717 @@
+{
+ "n": 60,
+ "excluded": [],
+ "strata": {
+  "T": 30,
+  "R": 30
+ },
+ "frame": {
+  "eligible": 2237,
+  "T": 268,
+  "R": 1969
+ },
+ "H1": {
+  "Ensemble (main text)": {
+   "testable": {
+    "weighted": [
+     0.7261598726894344,
+     0.49985569047028644,
+     0.8969041018167353
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.6666666666666664,
+     0.4067292171105733,
+     0.8793726541554958
+    ],
+    "ref_yes": 12,
+    "ann_yes": 15,
+    "by_stratum": {
+     "T": [
+      12,
+      15
+     ],
+     "R": [
+      0,
+      0
+     ]
+    }
+   },
+   "modification": {
+    "weighted": [
+     0.6992923874505116,
+     0.46135229816500695,
+     0.9253329353540608
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.7926267281105991,
+     0.6144088058689651,
+     0.9322033898305085
+    ],
+    "ref_yes": 34,
+    "ann_yes": 38,
+    "by_stratum": {
+     "T": [
+      23,
+      24
+     ],
+     "R": [
+      11,
+      14
+     ]
+    }
+   },
+   "invalid_among_60": 0
+  },
+  "Qwen3.8 (prespecified)": {
+   "testable": {
+    "weighted": [
+     0.6463285839862891,
+     0.399228921539181,
+     0.8222214290452182
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.56140350877193,
+     0.3181818181818184,
+     0.784662356321838
+    ],
+    "ref_yes": 12,
+    "ann_yes": 18,
+    "by_stratum": {
+     "T": [
+      12,
+      18
+     ],
+     "R": [
+      0,
+      0
+     ]
+    }
+   },
+   "modification": {
+    "weighted": [
+     0.6463303168992613,
+     0.3784693078562437,
+     0.8586986412970815
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.5813953488372094,
+     0.3665604026845638,
+     0.782608695652174
+    ],
+    "ref_yes": 34,
+    "ann_yes": 40,
+    "by_stratum": {
+     "T": [
+      23,
+      28
+     ],
+     "R": [
+      11,
+      12
+     ]
+    }
+   },
+   "invalid_among_60": 0
+  },
+  "Claude Opus 5.5": {
+   "testable": {
+    "weighted": [
+     0.5369209865670008,
+     0.2551031589784649,
+     0.7439529689290133
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.4444444444444443,
+     0.14132706374085677,
+     0.6965753936615504
+    ],
+    "ref_yes": 12,
+    "ann_yes": 13,
+    "by_stratum": {
+     "T": [
+      12,
+      13
+     ],
+     "R": [
+      0,
+      0
+     ]
+    }
+   },
+   "modification": {
+    "weighted": [
+     0.3324917086330323,
+     0.027272661604730967,
+     0.6120114791588614
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.35810810810810806,
+     0.10954755295395573,
+     0.5853364055299536
+    ],
+    "ref_yes": 34,
+    "ann_yes": 33,
+    "by_stratum": {
+     "T": [
+      23,
+      20
+     ],
+     "R": [
+      11,
+      13
+     ]
+    }
+   },
+   "invalid_among_60": 0
+  },
+  "Gemma 4": {
+   "testable": {
+    "weighted": [
+     0.5755943007835473,
+     0.32143487891456646,
+     0.7730977955991034
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.47368421052631604,
+     0.2212664934026391,
+     0.7099497557850908
+    ],
+    "ref_yes": 12,
+    "ann_yes": 18,
+    "by_stratum": {
+     "T": [
+      12,
+      18
+     ],
+     "R": [
+      0,
+      0
+     ]
+    }
+   },
+   "modification": {
+    "weighted": [
+     0.6842143037624175,
+     0.4410559758281156,
+     0.8935243022746158
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.7209302325581396,
+     0.5332530120481929,
+     0.8915662650602408
+    ],
+    "ref_yes": 34,
+    "ann_yes": 40,
+    "by_stratum": {
+     "T": [
+      23,
+      26
+     ],
+     "R": [
+      11,
+      14
+     ]
+    }
+   },
+   "invalid_among_60": 0
+  },
+  "Qwen4 (plan NM)": {
+   "testable": {
+    "weighted": [
+     0.7170628671890309,
+     0.49428393554602557,
+     0.8803977829659055
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.649122807017544,
+     0.41463414634146356,
+     0.8508324114542714
+    ],
+    "ref_yes": 12,
+    "ann_yes": 18,
+    "by_stratum": {
+     "T": [
+      12,
+      18
+     ],
+     "R": [
+      0,
+      0
+     ]
+    }
+   },
+   "modification": {
+    "weighted": [
+     0.7182786810254637,
+     0.4695823457418513,
+     0.9093981248958102
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.6903669724770641,
+     0.47916666666666663,
+     0.8617511520737328
+    ],
+    "ref_yes": 34,
+    "ann_yes": 37,
+    "by_stratum": {
+     "T": [
+      23,
+      26
+     ],
+     "R": [
+      11,
+      11
+     ]
+    }
+   },
+   "invalid_among_60": 1
+  },
+  "Gemini 4 (plan NF)": {
+   "testable": {
+    "weighted": [
+     0.8249444392274689,
+     0.6210950602973607,
+     0.9608555206489878
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.7916666666666666,
+     0.5673076923076923,
+     0.9522292993630571
+    ],
+    "ref_yes": 12,
+    "ann_yes": 12,
+    "by_stratum": {
+     "T": [
+      12,
+      12
+     ],
+     "R": [
+      0,
+      0
+     ]
+    }
+   },
+   "modification": {
+    "weighted": [
+     0.744360413739721,
+     0.5110422436006705,
+     0.9332794399309481
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.8325892857142856,
+     0.6874999999999999,
+     0.9659090909090908
+    ],
+    "ref_yes": 34,
+    "ann_yes": 31,
+    "by_stratum": {
+     "T": [
+      23,
+      22
+     ],
+     "R": [
+      11,
+      9
+     ]
+    }
+   },
+   "invalid_among_60": 2
+  },
+  "GPT 6 (plan NF)": {
+   "testable": {
+    "weighted": [
+     0.7895095393486354,
+     0.5623610980686757,
+     0.9503017736142457
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.7474747474747473,
+     0.5161290322580645,
+     0.9494949494949493
+    ],
+    "ref_yes": 12,
+    "ann_yes": 13,
+    "by_stratum": {
+     "T": [
+      12,
+      13
+     ],
+     "R": [
+      0,
+      0
+     ]
+    }
+   },
+   "modification": {
+    "weighted": [
+     0.8683523267996016,
+     0.677805265666482,
+     0.9999999999999996
+    ],
+    "boot_finite": 2000,
+    "unweighted": [
+     0.8986486486486486,
+     0.7666666666666666,
+     1.0
+    ],
+    "ref_yes": 34,
+    "ann_yes": 33,
+    "by_stratum": {
+     "T": [
+      23,
+      24
+     ],
+     "R": [
+      11,
+      9
+     ]
+    }
+   },
+   "invalid_among_60": 0
+  }
+ },
+ "H2": {
+  "Ensemble (main text)": [
+   93,
+   {
+    "modifier": 86,
+    "form": 77,
+    "evidence": 78
+   }
+  ],
+  "Qwen3.8 (prespecified)": [
+   83,
+   {
+    "modifier": 75,
+    "form": 67,
+    "evidence": 67
+   }
+  ],
+  "Claude Opus 5.5": [
+   62,
+   {
+    "modifier": 49,
+    "form": 41,
+    "evidence": 37
+   }
+  ],
+  "Gemma 4": [
+   88,
+   {
+    "modifier": 80,
+    "form": 70,
+    "evidence": 72
+   }
+  ],
+  "Qwen4 (plan NM)": [
+   87,
+   {
+    "modifier": 82,
+    "form": 63,
+    "evidence": 66
+   }
+  ],
+  "Gemini 4 (plan NF)": [
+   96,
+   {
+    "modifier": 86,
+    "form": 82,
+    "evidence": 85
+   }
+  ],
+  "GPT 6 (plan NF)": [
+   117,
+   {
+    "modifier": 112,
+    "form": 103,
+    "evidence": 106
+   }
+  ]
+ },
+ "H3": {
+  "testable": {
+   "weighted": [
+    0.8825665619469679,
+    0.7064868655729254,
+    0.9999999999999976
+   ],
+   "boot_finite": 2000,
+   "unweighted": [
+    0.8566878980891718,
+    0.6685082872928179,
+    1.0
+   ],
+   "ref_yes": 13,
+   "ann_yes": 14,
+   "by_stratum": {
+    "T": [
+     13,
+     14
+    ],
+    "R": [
+     0,
+     0
+    ]
+   }
+  },
+  "modification": {
+   "weighted": [
+    0.8684818009396491,
+    0.6839577528623899,
+    0.9999999999999994
+   ],
+   "boot_finite": 2000,
+   "unweighted": [
+    0.8988764044943819,
+    0.7666666666666666,
+    1.0
+   ],
+   "ref_yes": 32,
+   "ann_yes": 35,
+   "by_stratum": {
+    "T": [
+     23,
+     24
+    ],
+    "R": [
+     9,
+     11
+    ]
+   }
+  },
+  "adjudication": {
+   "abstracts": 60,
+   "agree": 23,
+   "agree_both_no_claim": 9,
+   "disagree": 37,
+   "abstracts_by_kind": {
+    "unmatched_lines": 23,
+    "field_difference": 27,
+    "any_testable": 3,
+    "any_modification": 3
+   },
+   "kind_combinations": {
+    "unmatched_lines+field_difference": 10,
+    "field_difference": 13,
+    "any_testable+unmatched_lines": 1,
+    "unmatched_lines": 9,
+    "any_modification+any_testable+unmatched_lines+field_difference": 1,
+    "any_modification+unmatched_lines+field_difference": 1,
+    "any_modification+field_difference": 1,
+    "any_testable+unmatched_lines+field_difference": 1
+   },
+   "lines_FZ_only": 33,
+   "lines_XY_only": 12,
+   "matched_lines_with_field_difference_by_field": {
+    "stronger_in": 37,
+    "xy_direction": 18,
+    "outcome": 14,
+    "form": 9,
+    "evidence": 9,
+    "modifier": 5,
+    "exposure": 4
+   },
+   "abstracts_with_field_difference_by_field": {
+    "stronger_in": 19,
+    "outcome": 10,
+    "xy_direction": 10,
+    "evidence": 7,
+    "form": 7,
+    "exposure": 3,
+    "modifier": 3
+   },
+   "prefill_rows": 40,
+   "zip": "forms/human_round_v2_adjudication.zip",
+   "zip_bytes": 58531
+  },
+  "consensus_status": {
+   "completed_consensus": 37,
+   "prefill_agreed": 23,
+   "consensus_rows_written": 159,
+   "rows_marked_unresolved": 0
+  }
+ },
+ "H4": {
+  "Ensemble (main text)": {
+   "ref1_testable": [
+    0.7428571428571428,
+    0.3473035117056855,
+    1.0
+   ],
+   "ref1_modification": [
+    0.5317725752508362,
+    0.3150684931506849,
+    0.7333333333333334
+   ],
+   "ref1_n": 60,
+   "ref1_yes_testable": 5,
+   "ref2_testable_w": [
+    0.7261598726894344,
+    0.49985569047028644,
+    0.8969041018167353
+   ],
+   "ref2_modification_w": [
+    0.6992923874505116,
+    0.46135229816500695,
+    0.9253329353540608
+   ]
+  },
+  "Qwen3.8 (prespecified)": {
+   "ref1_testable": [
+    0.8153846153846156,
+    0.45945945945945976,
+    1.0
+   ],
+   "ref1_modification": [
+    0.7336293007769147,
+    0.5547434648736961,
+    0.8988764044943819
+   ],
+   "ref1_n": 60,
+   "ref1_yes_testable": 5,
+   "ref2_testable_w": [
+    0.6463285839862891,
+    0.399228921539181,
+    0.8222214290452182
+   ],
+   "ref2_modification_w": [
+    0.6463303168992613,
+    0.3784693078562437,
+    0.8586986412970815
+   ]
+  },
+  "Claude Opus 5.5": {
+   "ref1_testable": [
+    0.5,
+    -0.025641025641024502,
+    0.8484848484848482
+   ],
+   "ref1_modification": [
+    0.4660734149054503,
+    0.2333333333333334,
+    0.6670366259711432
+   ],
+   "ref1_n": 60,
+   "ref1_yes_testable": 5,
+   "ref2_testable_w": [
+    0.5369209865670008,
+    0.2551031589784649,
+    0.7439529689290133
+   ],
+   "ref2_modification_w": [
+    0.3324917086330323,
+    0.027272661604730967,
+    0.6120114791588614
+   ]
+  },
+  "Gemma 4": {
+   "ref1_testable": [
+    0.40000000000000013,
+    -0.04651162790697707,
+    0.7413793103448273
+   ],
+   "ref1_modification": [
+    0.6986607142857142,
+    0.5054399243140965,
+    0.8660714285714286
+   ],
+   "ref1_n": 60,
+   "ref1_yes_testable": 5,
+   "ref2_testable_w": [
+    0.5755943007835473,
+    0.32143487891456646,
+    0.7730977955991034
+   ],
+   "ref2_modification_w": [
+    0.6842143037624175,
+    0.4410559758281156,
+    0.8935243022746158
+   ]
+  },
+  "Qwen4 (plan NM)": {
+   "ref1_testable": [
+    0.8799999999999997,
+    0.4871794871794877,
+    1.0
+   ],
+   "ref1_modification": [
+    0.7019867549668873,
+    0.5161290322580646,
+    0.8666666666666667
+   ],
+   "ref1_n": 60,
+   "ref1_yes_testable": 5,
+   "ref2_testable_w": [
+    0.7170628671890309,
+    0.49428393554602557,
+    0.8803977829659055
+   ],
+   "ref2_modification_w": [
+    0.7182786810254637,
+    0.4695823457418513,
+    0.9093981248958102
+   ]
+  },
+  "Gemini 4 (plan NF)": {
+   "ref1_testable": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ref1_modification": [
+    0.7353914002205072,
+    0.557417201317843,
+    0.896788990825688
+   ],
+   "ref1_n": 60,
+   "ref1_yes_testable": 5,
+   "ref2_testable_w": [
+    0.8249444392274689,
+    0.6210950602973607,
+    0.9608555206489878
+   ],
+   "ref2_modification_w": [
+    0.744360413739721,
+    0.5110422436006705,
+    0.9332794399309481
+   ]
+  },
+  "GPT 6 (plan NF)": {
+   "ref1_testable": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ref1_modification": [
+    0.8668146503884574,
+    0.7309341547009709,
+    0.9665924276169264
+   ],
+   "ref1_n": 60,
+   "ref1_yes_testable": 5,
+   "ref2_testable_w": [
+    0.7895095393486354,
+    0.5623610980686757,
+    0.9503017736142457
+   ],
+   "ref2_modification_w": [
+    0.8683523267996016,
+    0.677805265666482,
+    0.9999999999999996
+   ]
+  }
+ }
+}

@@ -1,0 +1,33 @@
+A3 BUILD RECORD (main session, 2026-11-21). Separate file so that addendum_A3_ensemble.txt stays unchanged after its implementation section.
+Subagents: 22 Claude Code subagents (model opus = Claude Opus 5.5), blind, guideline v1.1, batches 01-22 as hashed in A3. Every batch passed validate_lines.py on its first run; no format fixes were needed.
+build_ensemble.py: subagent_valid 869, agree_relay 1698, invalid 4 (a = 747, 1253, 1496, 2294: invalid in relay r2 and agreeing; kept per A3.3), missing 0.
+Compile (strict): testable 427 from 262 papers; by family sex 94, apoe4 66, race 21, age 29, education 27, amyloid 112, clinical_stage 78; by form M-sub 245, M-cont 45, M-null 137; instrument-equivalent 256.
+Compile (proxy): testable 592 from 347 papers.
+sha256:
+  cdb3a4e7a19208404f60f10d47c9c2e45926f6454a1332eaebeb4bc8a0d560ea  ensemble/out/batch_01.jsonl
+  9c3cb008683c9380fcc7a74b11b32c8c4658ac70fb5491e5e459a6046fdcba21  ensemble/out/batch_02.jsonl
+  01f9c7e01a45ceb0d414605581f42bbbadbac91f6470afdf05bc7511d3dfc0fd  ensemble/out/batch_03.jsonl
+  00c9f5bb1f34d6defd1ff5a24ce279ead84b9d54d8bf006b0db4385ead28510b  ensemble/out/batch_04.jsonl
+  928e5684ab1634af20dcb87705498c52dfdd8035034ea67d3690c76e68815730  ensemble/out/batch_05.jsonl
+  1eb237351b076f7385f4fc18086a978b67ed077ffea119372436f9fb3114c117  ensemble/out/batch_06.jsonl
+  438c9cb3a92c9eb8c88cf66499d139f2d222be7064ad117ba7014fe78ec37130  ensemble/out/batch_07.jsonl
+  fd89f0fea8bcea7e16b47bf240356c0703df041afe2dab2ca77b70fdb4501cb6  ensemble/out/batch_08.jsonl
+  da690265ccd9cb2fc2adc027165add913f9e84058895e09199a143f37ea64439  ensemble/out/batch_09.jsonl
+  a4862b49d3d89287f897583cc5aa8261345d70faccbae1c4fc1cbc28ae70e20b  ensemble/out/batch_10.jsonl
+  0b1a98b24c390a41d0f6736a3b21341d6aa4f508351c22c744f63d720fad65fd  ensemble/out/batch_11.jsonl
+  b9d0a66587443fc5c048bf2945f01319ca5bfa0734a6a0540a8d2f6a90a2a1fd  ensemble/out/batch_12.jsonl
+  5ada278c5b5af6ac887355aec4e0a758a8b8aeb6dbfdb384b1fb930811448561  ensemble/out/batch_13.jsonl
+  c44bc5adc2be9e87a7a043ea4af47a66254a67bab3ff0b794d5f133d60be0c9e  ensemble/out/batch_14.jsonl
+  4aa89c0f164547e5a1f7e7d49cf0ea37f129f68de93cb7d336bb7afa70df4701  ensemble/out/batch_15.jsonl
+  9054bb6d224777e6f6379f096133accf4942a877eb41dbac1b4548f7085562f7  ensemble/out/batch_16.jsonl
+  ce01a928873e009f1a54960a3a9bb486143828cdb816f3ba839f3398e1c1e7ff  ensemble/out/batch_17.jsonl
+  7a9fee1023e59aaf88e69136ac3d23913c47142ee2de1f24c15d49d2b9e2d823  ensemble/out/batch_18.jsonl
+  2c9ead3264b79becf9c1a04a28de89da6f5a79a97842435e91db0e92f54fe7fa  ensemble/out/batch_19.jsonl
+  b4cc7d9f1b4f65480b12aad8d78d1f2252cf0a7555cd21f83599bee28cbbf8dd  ensemble/out/batch_20.jsonl
+  48e960c38178ad7cf45be97ab5209aa651e726e36810f08382a17db9192255d9  ensemble/out/batch_21.jsonl
+  30916f7d2a3ed6ffe71b178d76d17266af3e0bdfd821944bd6435b0a29a9cb82  ensemble/out/batch_22.jsonl
+  7c66172d2e3f12165eba08c1499cf2b9e054c366259b7ed576543ca0c271e329  claims/ensemble_v1/claims.jsonl
+  6860bbf2bc21b51e9cfb40a225247dc1bcc1d6ed343ea1a5c11ff9e9d0f0a61f  claims/ensemble_v1/summary.json
+  2ec2ac5ee1e966aff5cbbda22f12cb8cf36485fe3be4fc3293d97b13710eac4e  claims/ensemble_v1_proxy/claims.jsonl
+  513c1b588465b6c9f58bfe7ac03ba9e5e8bfe86188f12985d88299fa684060c1  claims/ensemble_v1_proxy/summary.json
+  runs/ensemble_v1: 2567 files; tar-sha256 88a4aacf120c53e9ad198bbfebeb67aaff1e52218510a319e0262013cab8ccf7

@@ -1,0 +1,35 @@
+P4 WP2 AGREEMENT: Qwen3.8-27B (guideline v1, run pilot300_gemma4_v1.1) vs pilot Claude annotation (guideline v0, b1-b8)
+Prespecification: main/provenance/prespecified_WP2_agreement.txt. Both are MODEL annotations; neither is human.
+Abstracts: 300 ({'S2-P': 60, 'S1-N': 40, 'S1-P': 200}); Qwen result files missing: 0; Qwen validity: {'valid_after_retry': 41, 'valid_first_try': 257, 'no_claim_non_human': 18, 'invalid_after_retry': 2}
+
+1. PRIMARY (gate): abstract-level 'any testable (ext) claim', all 300 abstracts
+  any testable (ext) claim: kappa 0.739 [0.618, 0.843]; raw agreement 0.933; n 300; pilot yes 46, Qwen yes 44; table (pilot, Qwen): yes/yes 35, yes/no 11, no/yes 9, no/no 245
+  GATE kappa >= 0.80: FAIL
+
+2. SECONDARY (no gate)
+  any modification claim (M-sub / M-cont / M-null), all 300: kappa 0.700 [0.615, 0.779]; raw agreement 0.850; n 300; pilot yes 135, Qwen yes 152; table (pilot, Qwen): yes/yes 121, yes/no 14, no/yes 31, no/no 134
+  any six-family modification claim, all 300: kappa 0.741 [0.660, 0.820]; raw agreement 0.887; n 300; pilot yes 97, Qwen yes 97; table (pilot, Qwen): yes/yes 80, yes/no 17, no/yes 17, no/no 186
+  any testable (ext) claim, S1-P only: kappa 0.724 [0.595, 0.834]; raw agreement 0.910; n 200; pilot yes 41, Qwen yes 41; table (pilot, Qwen): yes/yes 32, yes/no 9, no/yes 9, no/no 150
+  any modification claim, S1-P only: kappa 0.669 [0.568, 0.768]; raw agreement 0.835; n 200; pilot yes 102, Qwen yes 117; table (pilot, Qwen): yes/yes 93, yes/no 9, no/yes 24, no/no 74
+  testable (ext) claim lines: pilot 79, Qwen 73; modification claim lines: pilot 268, Qwen 307; all claim lines: pilot 468, Qwen 497
+  abstracts where both found exactly one six-family claim: n = 37
+     same modifier  36/37 = 0.97 [0.86, 1.00]
+     same form      34/37 = 0.92 [0.78, 0.98]
+     same evidence  27/37 = 0.73 [0.56, 0.86]
+     same exposure  33/37 = 0.89 [0.75, 0.97]
+     same outcome   34/37 = 0.92 [0.78, 0.98]
+
+3. v1-only fields (Qwen, six-family modification claims; descriptive, all 300 abstracts)
+  n = 178
+  evidence (v1 codes): {'interaction_reported': 61, 'null_test': 15, 'null_similar': 24, 'subgroup_contrast': 38, 'comparative_unspecified': 16, 'interaction_methods_only': 24}
+  xy_direction: {'harmful': 116, 'protective': 34, 'worse in <group>': 11, 'unclear': 17}
+  main_effect: {'not_stated': 78, 'present': 85, 'null': 15}
+  effect_reported: {'none': 108, 'effect': 39, 'p_only': 31}
+  n_total stated: 169/178 = 0.95 [0.91, 0.98]
+  modification claims with modifier clinical_stage (v1 only; counted as 'other' above): 60 of 307
+
+4. Repairs and mapping log: 0 entries
+
+NOTE (appended by the WP2 fork 2026-11-20 22:48 EST): this file is the F1 run of addendum_WP2_annotator.txt. agree_pilot.py was run unchanged (sha256 8f9e5206...)
+with --run pilot300_gemma4_v1.1; its fixed labels 'Qwen3.8-27B (guideline v1)' / 'Qwen' refer here to the test annotator Gemma 4 31B (google/gemma-4-31B-it,
+revision 842da379...) with guideline v1.1 (sha256 d0b22ee9...). F1 GATE FAIL (kappa 0.739 < 0.80). Per addendum section 2, nothing further is run on these 300 abstracts.

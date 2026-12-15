@@ -1,0 +1,15 @@
+{
+  "_doc": "System-side outcome polarity, written once from the data dictionary descriptions (2026-11-15) and frozen. 'worse' = the raw direction of the column that means a worse clinical state. Outcomes not listed have no polarity: claims about them must use higher/lower. Shown to nobody but the compiler.",
+  "outcomes": {
+    "mmse":                           {"worse": "lower",  "source": "description: 0-30, higher = better"},
+    "mmse_slope_per_year":            {"worse": "lower",  "source": "description: points per year; negative = decline"},
+    "mmse_decline_per_year":          {"worse": "higher", "source": "description: MMSE points lost per year; positive = decline"},
+    "cdr_sb":                         {"worse": "higher", "source": "description: 0-18, higher = worse"},
+    "cdr_global":                     {"worse": "higher", "source": "CDR global 0 / 0.5 / 1 / 2 / 3, higher = more impaired"},
+    "adas_cog13":                     {"worse": "higher", "source": "description: 0-85, higher = worse"},
+    "cdr_sb_slope_per_year":          {"worse": "higher", "source": "description: points per year; positive = decline"},
+    "adas_cog13_slope_per_year":      {"worse": "higher", "source": "description: points per year; positive = decline"},
+    "progressed_to_worse_diagnosis":  {"worse": "higher", "source": "description: 1 if any later diagnosis is worse"},
+    "diagnosis":                      {"worse": "higher", "ordered_levels": ["CN", "MCI", "Dementia"], "source": "clinical staging CN < MCI < Dementia"}
+  }
+}

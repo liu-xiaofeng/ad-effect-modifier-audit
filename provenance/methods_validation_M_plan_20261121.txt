@@ -1,0 +1,195 @@
+METHODS-VALIDATION PLAN M1–M3 (main session, 2026-11-21). Development data ONLY (role D); no confirmation table read.
+Written BEFORE any M code exists.
+Approval: corresponding author, 2026-11-21 (novelty search first, then M1-M3 if it passes).
+Novelty check (same day, before this plan):
+  - no literature-scale audit of effect-modifier claims in independent observational cohorts was found;
+  - nearest relatives:
+    - the excess-significance test (Ioannidis & Trikalinos 2007);
+    - z-curve expected replication rate;
+    - relative effect size (requires reported original effects);
+    - attenuated-interaction power theory;
+    - range restriction;
+    - CONFIRM / NeuroClaimBench (agent reporting gates).
+  Verdict GO, with that positioning.
+
+Purpose
+  Validate the three design elements that the manuscript will present as a transferable method:
+  - the power-calibrated implied relative size r* with a paired main-effect yardstick (M1);
+  - its robustness to instrument / measurement differences between cohorts (M2);
+  - the information-equalized (exposure-matched) transport comparison (M3).
+The confirmation results are not touched or re-run here.
+
+Shared machinery
+  - Claims: the ensemble_v1 testable M-sub / M-cont claims with an R2 and an ME reading, compiled as in run_confirm
+    (strict grammar, primary variant). They are evaluated on D with each claim's own source cohorts excluded, as in the
+    D rehearsal.
+  - Planted worlds: expected_power_A1.ChunkData (the D7 generator, A1 routing):
+    - the base model is Y ~ 1 + z(X) + M, with permuted residuals, so any real interaction is destroyed;
+    - a planted interaction c z(X) M is solved so that the standardized interaction equals r × |ME_i|;
+    - the yardstick ME_i is the claim's own pooled standardized main effect on the base data.
+  - Per claim and per r in {0, 0.25, 0.5, 0.75, 1, 1.5}, a bank of claim-level e-values is stored. Each e-value is the
+    product over chunks and the minimum over options and scales, exactly as in the executor:
+    - OBSERVED bank: 300 draws;
+    - P bank: 1,000 independent draws.
+  - One simulated literature (replicate k) takes draw k from each claim's OBSERVED bank at its assigned true r_i. Then:
+    - e-BH (q = 0.10) gives O_i;
+    - t = m / (q max(R, 1));
+    - P_i(r) = share of the P bank with e >= t;
+    - r* comes from expected_power_A1.solve_rstar, and its 95% CI from bootstrap_rstar (cluster bootstrap over papers,
+      500 resamples).
+  - 200 replicates per scenario. Seeds are fixed in the scripts (base 20261124).
+
+M1 Does r* recover the truth? Is the raw replication rate confounded by power?
+  - Scenarios (r_i = true relative size of claim i):
+    - H0: all r_i = 0.
+    - H25 / H50 / H100: all r_i = 0.25 / 0.5 / 1.
+    - MIX: 70% r_i = 0 and 30% r_i = 1, assigned at random once (seed).
+    - HET: r_i uniform on {0, 0.25, 0.5, 0.75, 1}.
+    - POWER: H50 on a 50% random subsample of D participants. Both banks are rebuilt on the subsample, with the yardstick
+      re-estimated there.
+  - Target:
+    - homogeneous scenarios: r;
+    - MIX / HET: the power-equivalent size r_dagger, which solves sum_i P_i(r) = sum_i P_i(r_i) at the median depth t.
+  - Reported for each scenario:
+    - the median and IQR of r*;
+    - bias, as median r* minus the target;
+    - 95% CI coverage of the target;
+    - the raw replication rate (mean O).
+  - Success criteria, fixed now:
+    - (a) H50, H100, MIX, HET: |median r* − target| <= 0.05 and coverage >= 0.90.
+    - (b) H0: r* reported as "< 0.25" in >= 90% of replicates, and the CI upper limit is below 0.5 in >= 90%.
+    - (c) POWER vs H50: the raw replication rate differs by >= 50% (relative), while |median r* difference| <= 0.05.
+    - H25 lies at the grid floor: it is reported descriptively, with no criterion.
+
+M2 Is r* invariant to outcome measurement reliability?
+  - Numeric / ordered-outcome claims only.
+  - Classical noise is added to the outcome with reliability rho in {0.7, 0.5}. The noise SD for an outcome column is
+    sd(column on D) × sqrt((1 − rho) / rho).
+  - Truth is defined on the noise-free scale: the planted interaction is r × |ME_i(noise-free)|.
+  - OBSERVED bank: plant on the clean base, add noise to each draw, then evaluate.
+  - P bank: computed as the real analysis would compute it. It uses D with one fixed noise realization added to the
+    outcome columns, and its yardstick is ME_i re-estimated on that noisy D.
+  - Scenario: H50 (all r_i = 0.5) at rho = 1, 0.7 and 0.5.
+  - Success criteria, fixed now:
+    - |median r*(rho) − median r*(1)| <= 0.05 at rho = 0.7 and <= 0.10 at rho = 0.5;
+    - the raw replication rate falls monotonically with rho.
+
+M3 Does exposure matching separate range from effect in transport comparisons?
+  - Pseudo-strata on D: within the internal cohorts, every participant is assigned to a pseudo-group "PW" or "PG" (seed).
+  - The F4a machinery is reused unchanged, by setting F4_COHORTS = all internal D cohorts, F4_GROUPS = ["PG"] and
+    F4_REF = "PW". The modes are those of scripts/posthoc/ph_f4_diag.py:
+    - n, the original equal-n subsampling;
+    - c, the same-size random control;
+    - x, exposure-matched.
+  - Paired main effects of the same claim list, on real outcomes (no planting unless stated).
+  - Scenarios:
+    - T0: random 50/50 assignment. Effects are identical by construction.
+    - T1: composition difference. P(PG) = 0.6 for cognitively unimpaired participants and 0.25 for MCI or dementia.
+      Effects are identical within diagnosis; the PG disease range is narrower.
+    - T2: a true effect difference. T0 assignment, with the PG slope halved: in PG rows of each claim chunk,
+      y <- y − 0.5 b (x − mean x), where b is the chunk's pooled slope.
+  - Reported per scenario: the gap (PG − PW) with cluster-bootstrap CI under n, c and x.
+  - Success criteria, fixed now:
+    - T0: the CI includes 0 under n, c and x.
+    - T1: the n and c gaps are negative (CI excludes 0), and the x gap is at most 50% of the c gap or its CI includes 0.
+    - T2: the x gap is negative (CI excludes 0) and is at least 75% of the c gap.
+
+Reporting: the results go into a methods-validation figure (new Fig 2 or ED) and the Supplement, whatever they show. A failed
+criterion is reported and limits the claims made for the method. Any change to this plan is a dated note written before the
+affected run.
+
+AMENDMENT M-1 (2026-11-21 23:14 EST; after the smoke tests, BEFORE any full M run)
+  Smoke tests (development data only):
+    - m12_banks.py, noise70 condition, 16 claims (job 34178716): runs; binary-outcome claims are skipped in the noise
+      condition, as planned.
+    - m3_transport.py, 30 claims (job 34178754): T0 and T2 met their criteria; T1 did not (n -0.095, c -0.079, x -0.078).
+  Reading of T1: selecting PG on diagnosis narrows the OUTCOME (disease-stage) range more than the EXPOSURE range. Exposure
+  matching equalizes only the exposure distribution, so T1 does not test the mechanism that the method targets.
+  T1 stays as planned, with the same criterion, and is reported whatever it shows.
+  ADDED scenario T1b (exposure-range composition):
+    - P(PG) = 0.65 for participants below the median amyloid composite SUVR of their cohort and tracer, 0.35 above it,
+      and 0.5 if missing. This mimics the lower amyloid positivity of minority participants seen in the real data.
+    - Criterion, as for T1: the n and c gaps are negative (CI excludes 0), and the x gap is at most 50% of the c gap or its
+      CI includes 0.
+    - Also reported for T1b: the same three gaps restricted to claims whose exposure is amyloid PET.
+
+AMENDMENT M-2 (2026-11-21 23:25 EST; after the full M3 run (job 34178957), BEFORE the null runs below)
+  Full M3 results (results/methods/m3_transport.txt):
+    - T0 NOT MET: gaps n +0.042, c +0.036, x +0.053, with every CI excluding 0.
+    - T1 NOT MET.
+    - T1b NOT MET: the x gap was 54% of the c gap, against a criterion of <= 50%.
+    - T2 MET.
+  Reading of T0. One random split of a single population produced a systematic gap. Claims share participants, so one
+  split's chance imbalance is common to all claims. The cluster bootstrap over papers treats claims as independent and does
+  not include this participant-level variation. Also, x - c = +0.017 in T0: matching shifted the gap with no range
+  difference at all.
+  ADDED (D only): a split-permutation null.
+    - T0 is repeated with K = 50 new random 50/50 splits (seed [20261125, 0, k], k = 1..50).
+    - The three modes are as before. Point estimates only: no bootstrap, cluster CIs, or criteria.
+    - Reported: the null mean, SD and 2.5 / 97.5 percentiles of gap_n, gap_c, gap_x and of the matching change (x - c).
+  Purpose: to calibrate both quantities. The same null, computed on the confirmation cohorts, would calibrate the real F4a
+  and PH-A3 results. That would be a new post hoc analysis on confirmation data and needs a separate written plan and the
+  corresponding author's approval.
+
+AMENDMENT M-3 (2026-11-22 01:05 EST; after the full M1 / M2 analysis (job 34179623), the M-2 null (job 34179677) and a
+post hoc diagnostic (job 34186434); BEFORE the corrected M2 runs below)
+  As-run results (kept in the record and reported as run):
+    - M1 (results/methods/m12_results.txt):
+      - (a) H50, H100, MIX, HET MET: bias <= 0.01, coverage 0.94 / 0.94 / 1.00 / 1.00.
+      - (b) H0 MET.
+      - (c) POWER NOT MET: the raw replication rate fell 0.132 -> 0.081, a relative change of 0.38 against the
+        criterion of >= 0.50. r* was 0.499 vs 0.500.
+    - M2: rho 0.7 NOT MET (r* 0.501 -> 0.607); rho 0.5 NOT MET (-> 0.627); raw rate monotone MET.
+    - M-2 null (results/methods/m3_null.txt), K = 50:
+      - gap_n SD 0.036;
+      - matching change x - c: mean +0.010, SD 0.012, 95% range [-0.012, +0.032].
+  Diagnostic (scripts/methods/m2_diag.py; reads the existing banks, no new draws): an implementation inconsistency.
+    - The noise-condition P bank added noise to EVERY outcome column of the claim set (31 columns). The OBSERVED bank added
+      noise only to the claim's own outcome.
+    - For 117 / 254 claims, the exposure and/or modifier column is another claim's outcome. In those claims the predictor
+      is noisy in the P bank only, which attenuates the yardstick and the planted interaction and biases r* upward.
+      - |ME_p| / |ME_obs| median: 0.58 flagged vs 0.78 unflagged.
+      - r* at rho 0.7: 0.678 flagged vs 0.529 unflagged.
+    - At rho 0.5 the unflagged claims are in a near-zero-information regime: raw rate 0.003, about 0.4 discoveries per
+      literature. r* falls to the grid floor there and the cluster-bootstrap CI is degenerate.
+  CHANGE (D only): corrected conditions noise70own and noise50own.
+    - The P bank adds the same fixed noise realization ONLY to the claim's own outcome column(s) (the y of its R2 and ME
+      readings).
+    - The OBSERVED bank is unchanged (same seeds, hence the same draws as noise70 / noise50).
+    - Scenario, truth and criteria are unchanged.
+    - Run: m12_banks.py --condition noise70own / noise50own; then m12_analyze.py --m2only own.
+  Reporting:
+    - The as-run M2 result, its cause and the corrected result are all reported.
+    - Mean discoveries per literature are reported next to every M2 / M1 cell, so that the low-information regime is
+      visible.
+  Not changed: M1 (c) stays NOT MET; no criterion is altered.
+
+AMENDMENT M-4 (2026-11-22 01:20 EST; after the corrected M2 (job 34187239), BEFORE the run below; D only)
+  Corrected M2 result (results/methods/m2own_results.txt):
+    - r* 0.501 (clean) -> 0.522 (rho 0.7) -> 0.506 (rho 0.5).
+    - Coverage 0.96 at rho 0.7 and 0.92 at rho 0.5.
+    - Raw replication rate 0.142 -> 0.050 -> 0.014.
+    - All three M2 criteria MET.
+  Open issue that M1 does not test: correlation between claims through shared participants.
+    - In M1, every claim's observed draws use its own residual permutation, so claims are independent within a simulated
+      literature.
+    - In real data, claims tested on the same participants share one noise realization. M3 T0 and the M-2 null showed that
+      the cluster bootstrap over papers ignores exactly this kind of shared variation.
+    - The r* CI of the paper is the same cluster bootstrap.
+  ADDED check M1-S (shared-noise literatures):
+    - OBSERVED draws for condition "shared": in draw k, every participant row p of D gets the keys u1[k, p] and
+      u2[k, p] (seed [20261127, k]), shared by all claims.
+      - Numeric / ordered outcomes: the residuals of a chunk are permuted by the rank order of u1 over the chunk's rows.
+        Claims with the same rows therefore receive the same permutation.
+      - Binary outcomes: y = 1 if u2 < p_i.
+      - Everything else is as in the clean bank. The P bank is the clean P bank (the marginal power of each claim is
+        unchanged).
+    - Scenarios H0, H50, H100, MIX and HET, analysed exactly as M1, with the same replicate seeds.
+    - Criteria: those of M1 (a) and (b), applied to the shared-noise literatures.
+    - Also reported: the SD of r* across replicates and the median CI width, each next to its M1 counterpart.
+  Reading:
+    - If the criteria fail, the cluster-bootstrap CI of r* is anti-conservative when claims share participants, and the
+      paper's r* CI must be widened.
+      - Candidate remedy: a participant-level bootstrap on the confirmation data. That is a new analysis and needs the
+        corresponding author's approval.
+    - The size of the needed inflation would come from the ratio of the r* SDs (shared vs independent).

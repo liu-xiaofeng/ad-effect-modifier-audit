@@ -1,0 +1,3 @@
+SR-3 r* on the grid 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.5, 0.75, 1, 1.5
+ens: claims 274; observed 6; expected at r = 0 0.05, 0.1 0.08, 0.25 2.50, 0.5 24.65, 1 83.00; r* = 0.289 95% CI [0.229, 0.370] (share of resamples below 0: 0.003); check at 0.25: max |P_low - P_A1| = 0.00e+00
+q38: claims 266; observed 7; expected at r = 0 0.04, 0.1 0.09, 0.25 3.04, 0.5 27.82, 1 87.28; r* = 0.290 95% CI [0.231, 0.361] (share of resamples below 0: 0.002); check at 0.25: max |P_low - P_A1| = 0.00e+00

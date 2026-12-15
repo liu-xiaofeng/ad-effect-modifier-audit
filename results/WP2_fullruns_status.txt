@@ -1,0 +1,11 @@
+== full_claude_relay_v1.1: 2567/2567 abstracts with a result file; {'valid_first_try': 2383, 'valid_after_retry': 172, 'invalid_after_retry': 12}
+   finish reason, final attempt: {'end_turn': 2567}; all 2751 attempts: {'end_turn': 2751}
+   invalid abstracts: 12; error categories (abstracts per category): {'modifier <v> is not one of the codes [codes]': 5, 'exposure <v> is not one of the codes [codes]': 3, 'xy_direction <v> must be "harmful", "protective", "unclear" or "worse in <group>"': 2, 'modifier_type <v> is not one of the codes [codes]': 1, 'evidence <v> is not one of the codes [codes]': 1}
+   relay tokens: calls 2751, input 1145832, output 1162011, cache creation 24719766, cache read 20012801; reply model ids {'claude-opus-5-5': 2751}
+   transport errors logged: 1 tries; by type {'InternalServerError status=520': 1}
+== full_gemma4_v1.1: 2567/2567 abstracts with a result file; {'valid_first_try': 2255, 'valid_after_retry': 273, 'invalid_after_retry': 39}
+   finish reason, final attempt: {'stop': 2547, 'length': 20}; all 2879 attempts: {'stop': 2774, 'length': 105}
+   invalid abstracts: 39; error categories (abstracts per category): {'the reply was cut off (too long); give only the JSON lines': 20, 'no JSON object found; reply with the JSON lines of section N inside one ```json block': 20, 'xy_direction <v> must be "harmful", "protective", "unclear" or "worse in <group>"': 8, 'modifier <v> is not one of the codes [codes]': 5, 'evidence <v> is not one of the codes [codes]': 3, 'exposure <v> is not one of the codes [codes]': 2, 'ref <v> names a sentence that does not exist (this abstract has sN-sN)': 1}
+== full_q38_v1.1: 2567/2567 abstracts with a result file; {'valid_first_try': 2475, 'valid_after_retry': 91, 'invalid_after_retry': 1}
+   finish reason, final attempt: {'stop': 2567}; all 2659 attempts: {'stop': 2659}
+   invalid abstracts: 1; error categories (abstracts per category): {'evidence <v> is not one of the codes [codes]': 1}

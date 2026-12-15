@@ -1,0 +1,41 @@
+DESCRIPTIVE CONSISTENCY CHECK - NOT A GATE (main/provenance/addendum_WP2_annotator.txt section 6).
+Test annotator: Claude claude-opus-5-5 through a commercial API gateway (relay) (hidden relay system prompt), guideline v1.1, run pilot300_claude_relay_v1.1.
+Reference: the pilot's Claude v0 annotation (same model family, so agreement is expected to be inflated).
+The line 'GATE kappa >= 0.80' and the labels 'Qwen3.8-27B (guideline v1)' / 'Qwen' below are fixed text of the unchanged
+agree_pilot.py (sha256 8f9e5206...); here they refer to the relay Claude annotation, and no 0.80 gate applies.
+The only rule here is the sanity floor: kappa (any testable claim, all 300) < 0.60 -> stop before the full corpus.
+
+P4 WP2 AGREEMENT: Qwen3.8-27B (guideline v1, run pilot300_claude_relay_v1.1) vs pilot Claude annotation (guideline v0, b1-b8)
+Prespecification: main/provenance/prespecified_WP2_agreement.txt. Both are MODEL annotations; neither is human.
+Abstracts: 300 ({'S2-P': 60, 'S1-N': 40, 'S1-P': 200}); Qwen result files missing: 0; Qwen validity: {'valid_first_try': 278, 'valid_after_retry': 20, 'no_claim_non_human': 23, 'invalid_after_retry': 2}
+
+1. PRIMARY (gate): abstract-level 'any testable (ext) claim', all 300 abstracts
+  any testable (ext) claim: kappa 0.521 [0.389, 0.640]; raw agreement 0.860; n 300; pilot yes 46, Qwen yes 60; table (pilot, Qwen): yes/yes 32, yes/no 14, no/yes 28, no/no 226
+  GATE kappa >= 0.80: FAIL
+
+2. SECONDARY (no gate)
+  any modification claim (M-sub / M-cont / M-null), all 300: kappa 0.447 [0.338, 0.548]; raw agreement 0.723; n 300; pilot yes 135, Qwen yes 150; table (pilot, Qwen): yes/yes 101, yes/no 34, no/yes 49, no/no 116
+  any six-family modification claim, all 300: kappa 0.528 [0.418, 0.625]; raw agreement 0.787; n 300; pilot yes 97, Qwen yes 109; table (pilot, Qwen): yes/yes 71, yes/no 26, no/yes 38, no/no 165
+  any testable (ext) claim, S1-P only: kappa 0.484 [0.330, 0.621]; raw agreement 0.815; n 200; pilot yes 41, Qwen yes 52; table (pilot, Qwen): yes/yes 28, yes/no 13, no/yes 24, no/no 135
+  any modification claim, S1-P only: kappa 0.419 [0.291, 0.544]; raw agreement 0.710; n 200; pilot yes 102, Qwen yes 110; table (pilot, Qwen): yes/yes 77, yes/no 25, no/yes 33, no/no 65
+  testable (ext) claim lines: pilot 79, Qwen 105; modification claim lines: pilot 268, Qwen 257; all claim lines: pilot 468, Qwen 352
+  abstracts where both found exactly one six-family claim: n = 28
+     same modifier  26/28 = 0.93 [0.76, 0.99]
+     same form      26/28 = 0.93 [0.76, 0.99]
+     same evidence  19/28 = 0.68 [0.48, 0.84]
+     same exposure  19/28 = 0.68 [0.48, 0.84]
+     same outcome   21/28 = 0.75 [0.55, 0.89]
+
+3. v1-only fields (Qwen, six-family modification claims; descriptive, all 300 abstracts)
+  n = 178
+  evidence (v1 codes): {'subgroup_contrast': 80, 'null_test': 3, 'interaction_reported': 42, 'null_similar': 15, 'comparative_unspecified': 33, 'interaction_methods_only': 5}
+  xy_direction: {'worse in <group>': 29, 'unclear': 25, 'harmful': 110, 'protective': 14}
+  main_effect: {'null': 11, 'not_stated': 100, 'present': 67}
+  effect_reported: {'effect': 49, 'p_only': 41, 'none': 88}
+  n_total stated: 165/178 = 0.93 [0.88, 0.96]
+  modification claims with modifier clinical_stage (v1 only; counted as 'other' above): 35 of 257
+
+4. Repairs and mapping log: 0 entries
+
+FLOOR RESULT (appended 2026-11-21 00:26 EST): kappa 0.521 [0.389, 0.640] < 0.60 -> STOP. The full corpus (full_claude_relay_v1.1) was NOT run;
+the decision returns to the corresponding author (addendum section 6, order (i)).

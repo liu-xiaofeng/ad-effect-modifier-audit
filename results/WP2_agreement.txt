@@ -1,0 +1,31 @@
+P4 WP2 AGREEMENT: Qwen3.8-27B (guideline v1, run pilot300_q38_v1) vs pilot Claude annotation (guideline v0, b1-b8)
+Prespecification: main/provenance/prespecified_WP2_agreement.txt. Both are MODEL annotations; neither is human.
+Abstracts: 300 ({'S2-P': 60, 'S1-N': 40, 'S1-P': 200}); Qwen result files missing: 0; Qwen validity: {'valid_first_try': 293, 'no_claim_non_human': 18, 'valid_after_retry': 7}
+
+1. PRIMARY (gate): abstract-level 'any testable (ext) claim', all 300 abstracts
+  any testable (ext) claim: kappa 0.791 [0.684, 0.880]; raw agreement 0.947; n 300; pilot yes 46, Qwen yes 44; table (pilot, Qwen): yes/yes 37, yes/no 9, no/yes 7, no/no 247
+  GATE kappa >= 0.80: FAIL
+
+2. SECONDARY (no gate)
+  any modification claim (M-sub / M-cont / M-null), all 300: kappa 0.723 [0.640, 0.799]; raw agreement 0.863; n 300; pilot yes 135, Qwen yes 132; table (pilot, Qwen): yes/yes 113, yes/no 22, no/yes 19, no/no 146
+  any six-family modification claim, all 300: kappa 0.721 [0.631, 0.800]; raw agreement 0.880; n 300; pilot yes 97, Qwen yes 91; table (pilot, Qwen): yes/yes 76, yes/no 21, no/yes 15, no/no 188
+  any testable (ext) claim, S1-P only: kappa 0.768 [0.644, 0.870]; raw agreement 0.925; n 200; pilot yes 41, Qwen yes 40; table (pilot, Qwen): yes/yes 33, yes/no 8, no/yes 7, no/no 152
+  any modification claim, S1-P only: kappa 0.720 [0.620, 0.810]; raw agreement 0.860; n 200; pilot yes 102, Qwen yes 102; table (pilot, Qwen): yes/yes 88, yes/no 14, no/yes 14, no/no 84
+  testable (ext) claim lines: pilot 79, Qwen 65; modification claim lines: pilot 268, Qwen 225; all claim lines: pilot 468, Qwen 354
+  abstracts where both found exactly one six-family claim: n = 37
+     same modifier  34/37 = 0.92 [0.78, 0.98]
+     same form      35/37 = 0.95 [0.82, 0.99]
+     same evidence  25/37 = 0.68 [0.50, 0.82]
+     same exposure  30/37 = 0.81 [0.65, 0.92]
+     same outcome   30/37 = 0.81 [0.65, 0.92]
+
+3. v1-only fields (Qwen, six-family modification claims; descriptive, all 300 abstracts)
+  n = 147
+  evidence (v1 codes): {'interaction_reported': 47, 'comparative_unspecified': 26, 'null_test': 4, 'null_similar': 18, 'subgroup_contrast': 33, 'interaction_methods_only': 19}
+  xy_direction: {'unclear': 16, 'harmful': 105, 'protective': 21, 'worse in <group>': 5}
+  main_effect: {'not_stated': 57, 'present': 74, 'null': 16}
+  effect_reported: {'none': 95, 'effect': 31, 'p_only': 21}
+  n_total stated: 136/147 = 0.93 [0.87, 0.96]
+  modification claims with modifier clinical_stage (v1 only; counted as 'other' above): 32 of 225
+
+4. Repairs and mapping log: 0 entries

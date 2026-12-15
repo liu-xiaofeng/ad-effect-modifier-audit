@@ -1,0 +1,50 @@
+ADDENDUM A2: safeguard-selection pipeline (addendum_WP2_annotator.txt section 7; prespecification draft 1.4)
+Written 2026-11-21 13:16 EST by the WP2 fork, BEFORE the adjudicated consensus exists: neither
+forms/adjudication_v1.1/adjudication_sheet_completed.csv nor any signed statement was present when this file was written
+(forms/adjudication_v1.1/ held only the pack files). Both scripts were tested on a SYNTHETIC consensus built from model
+annotations only (no human data); they have not been run on human_R0 / human_R1 or on any human consensus.
+
+1. SCRIPTS (sha256)
+  cfe1601a32b756f89cd60c6ad12758f7e166f0182b730b130a605508c4ad39ae  scripts/build_consensus.py
+  579a4bc2dfcc40de14b9fe0888a07734d50531a2f24431741462a05ed85d8fa7  scripts/safeguard_select.py
+  Imported / called, unchanged:
+  4f9f4aea64b1573b44d8f004ff6b1c37625e082bcc7588b4c5ac78afaecc0312  scripts/human_ingest.py
+  2803e1c246e569e004ca69479113bbb476bcebd6a7891e5be3972fb4146afe41  scripts/compile_corpus.py (strict grammar = its default)
+  d93650176cf0021613374c268fbe6791e97c6ce4ece3d718ef85641648b9e965  engine/p4_core.py
+  d9fc77934777d4baf3416e913efba13032b8b79d1d8e9fa3bde4e8ebd545ad42  grammar/concept_columns_P4.json
+  f91a8303ab1d4c2297455ff0d49e24f705841067b18170ee648b1e3b9cf46878  scripts/build_adjudication.py (match / norm; blank statement)
+  7b420bc995cd4e3ad4caab2ce42b71c8cc18d60f259591b981dce77862c41f27  ../pilot/scripts/analyze_pilot.py (kappa / cp)
+
+2. CONSENSUS (build_consensus.py)
+  - Agreed abstracts from consensus_prefill.csv; disagreeing abstracts from the CONSENSUS rows of
+    adjudication_sheet_completed.csv. Completed CONSENSUS rows take precedence over prefill rows for the same abstract.
+  - A CONSENSUS row whose resolution_reason contains "unresolved" makes its whole abstract UNRESOLVED (no partial
+    consensus). A disagreeing abstract with no usable CONSENSUS row is MISSING. Both are left out of the consensus sheet;
+    they are counted and listed in forms/consensus/consensus_status.json and reported.
+  - Output sheet forms/consensus/coding_sheet_consensus.csv (exact coding-sheet columns) -> scripts/human_ingest.py ->
+    runs/human_consensus -> scripts/compile_corpus.py (strict) -> claims/human_consensus.
+  - Signed statements: presence reported (not blocking) for forms/adjudication_v1.1/, forms/reviewer0/, forms/reviewer1/.
+
+3. SELECTION (safeguard_select.py), exactly section 7
+  - Units: the 60 human-round abstracts minus unresolved / missing ones (number reported). Fresh = the 20 abstracts not
+    in the pilot sample.
+  - The consensus and the three r2 runs (full_claude_relay_v1.1_r2, full_q38_v1.1_r2, full_gemma4_v1.1_r2) are compiled
+    in one place with the same compile_corpus.py and the strict grammar.
+  - Primary: Cohen kappa on abstract-level "any testable claim", each annotator vs the consensus; 95% CI percentile
+    bootstrap over abstracts, 2,000 resamples, seed 20261121. An annotator abstract that is invalid or missing counts as
+    no claim.
+  - Also reported: kappa on the 20 fresh abstracts; "any modification claim" kappa; claim-level modifier / form / evidence
+    agreement on lines matched to the consensus (same ref or claim-text similarity >= 0.6), with Clopper-Pearson CIs.
+  - Rule: production switches to the best local model if relay kappa < 0.60, or if (best local kappa - relay kappa) > 0.10,
+    or if relay kappa is undefined; otherwise production stays with relay r2.
+    TIE RULE: when Qwen r2 and Gemma r2 have equal kappa, the best local model is Qwen r2 (reproducibility).
+    An undefined (NaN) kappa never wins. Comparisons use point estimates rounded to 10 decimals, so a difference of
+    exactly 0.10 does NOT trigger the switch.
+  - Output: main/results/safeguard_selection.txt, decision line first.
+
+4. TESTS (synthetic; scratch outputs only; test runs removed afterwards)
+  - Decision rule: 8 fixed cases (floor, margin > 0.10, exactly 0.10, tie -> Qwen, NaN relay, NaN local): all pass.
+  - End to end on a synthetic consensus (H01-H30 prefill from Gemma r2 lines; H31-H58 completed rows from Qwen r2 lines;
+    H59 unresolved; H60 missing): merge counts correct (30 / 28 / 1 / 1), 58 abstracts used; the sheet -> ingest ->
+    compile round trip reproduces the source model's indicators exactly (30/30 and 28/28, testable and modification);
+    the decision line is written first.

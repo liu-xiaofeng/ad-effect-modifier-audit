@@ -1,0 +1,117 @@
+NR-2 record (part of provenance/posthoc_NR_record_20261207.txt; plan provenance/posthoc_NR_nature_review_20261207.txt,
+sha256 5ab345a0c0dc23ab09158c93bec4026e2f4652946033a359e4b3fbc74fe63149). Dated entries, appended in order. An entry
+before a run on C1, C2 or E gives the sha256 of every script; an entry after the run gives the output files and their
+sha256. Aggregates only.
+
+2026-12-07  Code (development side; no NR code has run on C1, C2 or E). New files: scripts/posthoc/nr_power.py (shared
+            power module of NR-2, NR-4 and NR-1b) and scripts/posthoc/nr2_condme.py (driver). Imported unchanged (sha256
+            as in the P4 freeze and the A1 addendum, checked by nr_power.gate before any confirmation run):
+            run_confirm.py 0068a0b0..., expected_power_A1.py 8113b808..., run_power_A1.py bb9d3db1...,
+            analyze_main_A1.py 9945f0ba..., engine/p4_core.py d9365017...
+            Implementation as written in the plan:
+              ME_cond_i = coefficient of z(X) in z(Y) ~ z(X) + M (+ the reading's adjustment terms, none in the primary
+              variant), on the rows of the claim's first ME reading (first (X, Y) option, raw scale; its frame = the
+              claim's modifier defines the rows), M coded as in the paired R2 reading (0 / 1; z-scored if continuous),
+              logistic for a binary Y, HC3 variances; pooled over the same eligible chunks with inverse-variance weights
+              (p4_core.pool 'iv', as expected_power_A1.own_me). A modifier that does not vary in a chunk adds nothing to
+              the model and is left out of it there (the coefficient is then the marginal one), so that the same chunks
+              are pooled; a chunk whose fit fails is left out and counted.
+              P_i(r): the A1 power stage (expected_power_A1.ChunkData / prepare, unchanged) with the planted standardised
+              interaction r x |ME_cond,i|; grid 0, 0.05, ..., 0.45, 0.5, 0.75, 1, 1.5 (r = 0 is the size-zero label
+              'null', as SR-3); 1,000 draws per claim and r; seed 20261207 (generator [seed, crc32('R2|<label>|<claim>')]
+              per size, as expected_power); residuals permuted over the chunk (as now); thresholds = the power stage's
+              grid plus the F-R2 e-BH depth; observed replications O_i and depth from the sealed F-R2 family.
+              r*_cond: linear interpolation (expected_power_A1.solve_rstar) on the NR grid; cluster bootstrap over papers
+              (2,000, seed 20261121; the resampling stream of expected_power_A1.bootstrap_rstar). Reference beside it:
+              the primary r* (stored A1 P, grid 0.25-1.5) and the marginal yardstick on the same NR grid and seed (the
+              NR-4 base run, results/posthoc/NR_4_<tag>/power_base_hc3.jsonl).
+              Direct estimate (PH-B2): sum h1 b_R2 / sum s b_ME over numeric or ordered outcomes (D18 pooled standardised
+              estimates of the first option); conditional version with b_MEcond pooled the same way (sample-size weights,
+              p4_core.pool default) over the same chunks; cluster bootstrap of the ratio as PH-B2 (2,000, seed 20261121).
+              By modifier family: r* (marginal and conditional yardstick, NR grid, bootstrap groups as E2) and the
+              direct estimates; ratio |ME_cond| / |ME| of the yardsticks (median per claim, IQR, ratio of sums).
+            D-only checks planned before the confirmation run: (1) the wrapper with yardstick marginal and chunk
+            permutation reproduces expected_power_A1 (every F-R2 claim of the D rehearsal rehearsal_D_q38_r2), the stored
+            SR-3 development run and the stored M1 banks; the bootstrap reproduces expected_power_A1.bootstrap_rstar;
+            (2) planted sizes: mean planted standardised interaction against r x |ME_cond| and M1-type recovery of a
+            planted 0.5 and 1 in units of ME_cond (conditional observed and P banks of the 276 M1 claims); (3) modifier
+            misclassification as written in the plan (amyloid status flipped with probability 0.1 and 0.2 within 0.05
+            SUVR of the threshold; M1 H50 and H100 re-run; bias of r*). Details of (3): one fixed misclassification of D
+            per probability (seed [20261207, 77], one uniform draw per row, so the flips at 0.1 are a subset of those at
+            0.2); the observed banks are planted with the true status (size r x |ME| on the true data) and analysed with
+            the flipped status; P_i(r) are simulated and read on the flipped data, as the analysis would; claims that do
+            not use amyloid status keep their stored M1 banks (identical by construction); M1 generators and seeds; with
+            probability 0 the recomputed banks must equal the stored ones.
+
+2026-12-07  Development tests (role D only; code versions nr_power.py 794fd612..., nr2_condme.py 441106d0...; Slurm jobs
+            on scavenge / day; jobs 36086541 and 36086542 were preempted by the scheduler and re-run unchanged as 36088139
+            and 36088351-36088353; a smoke run with small limits, job 36086203, preceded them and led to one change: the
+            comparison with the stored M1 banks, computed on other nodes, uses a relative tolerance and the decisions
+            e >= t instead of bitwise equality, because BLAS kernels of different nodes differ in the last bit).
+            (1) Reproduction (results/posthoc/NR_2_dev/dev_repro.txt): nr_power.power_claim with the marginal yardstick,
+                chunk permutation, grid 0.25-1.5, seed 20261121 and 1,000 draws equals expected_power_A1.expected_power
+                for all 276 F-R2 claims of rehearsal_D_q38_r2 (269 usable; 22 binary, 89 with a log scale, 1 with a
+                routed chunk): max |dP| 0, every other field identical; the stored SR-3 development run (3 claims, grid
+                0-0.25) reproduced exactly; nr_power.boot equals expected_power_A1.bootstrap_rstar (identical); the
+                stored M1 banks at r = 0.5 (8 claims; P bank 8,000 and observed bank 2,400 e-values) within a relative
+                difference of 2e-14 with no decision change, own ME within 2e-16. PASSED.
+            (2) Planted sizes with the conditional yardstick (results/posthoc/NR_2_dev/dev_m1.txt; 276 M1 claims; P bank
+                on the NR grid, 1,000 draws, seed 20261207; observed banks at r = 0.5 and 1, 300 draws, generator
+                [20261207, crc32('obscond|r|claim')]): mean planted standardised interaction / (r x |ME_cond|) median 0.998
+                (IQR 0.975-1.020) over 2,484 claim-sizes; |ME_cond| / |ME| median 0.980; executor self-check 2.8e-9.
+                M1-type recovery (200 literatures, B 300): planted 0.5 x |ME_cond| -> r*_cond median 0.497 (bias -0.003),
+                coverage 0.94; planted 1 x |ME_cond| -> 0.999 (bias -0.001), coverage 0.94. PASSED.
+            (3) Modifier misclassification (plan, D only): of 7,085 D participants with an amyloid status, 880 lie within
+                0.05 SUVR of their threshold; 87 were flipped at probability 0.1 and 166 at 0.2; 62 of the 276 M1 claims
+                use amyloid status (502 chunks; none became ineligible). With probability 0 the recomputed banks equal the
+                stored M1 banks (relative difference <= 5e-13, no decision change) and M1 is reproduced exactly (H50
+                0.499, H100 1.009). Bias of r* (median - planted size; coverage): probability 0.1, H50 -0.001 (0.95), H100
+                -0.000 (0.94); probability 0.2, H50 -0.001 (0.94), H100 -0.008 (0.93). Reported in the Supplement as the
+                D-only part of NR-2.
+            (4) Driver paths on D: nr2_condme.py power on rehearsal_D_q38_r2 (276 claims, 0 exceptions, 269 usable, 7
+                without a yardstick as in the A1 stage, 0 failed conditional chunk fits, self-check 2.8e-9) and analyze
+                (results/posthoc/NR_2_dev/nr2.txt): all quantities of the plan produced (r*_cond with CI beside the
+                primary r* and the marginal NR-grid r*; |ME_cond| / |ME| by family; r* and direct estimates by family;
+                the reading). D values are not results of the study.
+
+2026-12-07  BEFORE THE RUNS ON C1, C2 AND E (no NR-2 output exists for them). Scripts (sha256), checked by nr_power.gate:
+              794fd612c5545da107a918ae81e7ad02b8774d0ff5443d6317e4f1fc08b6c60d  main/scripts/posthoc/nr_power.py
+              441106d0cffc72e29e3f014b7d7a5354f356131a44b652c9dcda7db620fd56c6  main/scripts/posthoc/nr2_condme.py
+            Imported unchanged: as listed in the first entry (and checked by run_confirm.gate / run_power_A1.a1_gate).
+            Runs, once each, partition day, 32 CPUs, roles C1,C2,E:
+              nr2_condme.py power --claims ensemble_v1 --name confirm_ensemble_v1 --tag ens -> NR_2_ens/power_cond.jsonl
+              nr2_condme.py power --claims full_q38_v1.1_r2 --name confirm_q38_r2 --tag q38 -> NR_2_q38/power_cond.jsonl
+              then nr2_condme.py analyze --tags ens,q38 (after the NR-4 base runs, whose marginal NR-grid P_i(r) is
+              shown beside r*_cond) -> NR_2_<tag>/nr2.txt, nr2.json
+
+2026-12-07 22:59  The confirmation jobs listed above (36090066-36090075, partition day, 32 CPUs, several runs per job)
+            were still pending on scheduler priority after almost two hours and never started; they are cancelled and
+            every run is resubmitted as its own job (one run per job), partition day or scavenge (whichever starts first),
+            16 CPUs, automatic requeue. Scripts, commands, data and seeds are unchanged (sha256 as in the entry above);
+            the number of CPUs does not change any result (one job per claim, generators fixed per claim and size). A run
+            interrupted by preemption has written nothing and restarts from the beginning; any such restart is noted
+            after the run.
+
+2026-12-08  AFTER THE RUNS ON C1, C2 AND E. Jobs (scripts unchanged: nr_power.py 794fd612..., nr2_condme.py 441106d0...):
+            36101785 (ensemble), 36101801 (Qwen3.8), single runs, no restart; analysis 36107128 (nr2_condme.py analyze
+            --tags ens,q38, run once). Both runs: 0 exceptions, self-check passed (3.2e-9), 0 failed conditional chunk fits,
+            274 / 266 claims with a usable P (7 / 6 without a yardstick, as in the A1 stage).
+            Results (results/posthoc/NR_2_<tag>/nr2.txt): r*_cond = 0.325 (95% CI 0.239-0.430) ensemble, 0.317 (0.241-0.412)
+            Qwen3.8; beside the primary r* 0.289 (<0.25-0.370) / 0.290 (<0.25-0.361) and the marginal yardstick on the same
+            NR grid 0.308 (0.228-0.407) / 0.301 (0.231-0.386). |ME_cond| / |ME| median (ratio of sums): all 0.965 (0.898) /
+            0.964 (0.910); amyloid status 0.826 (0.780) / 0.829 (0.779); clinical stage 0.822 (0.784) / 0.868 (0.859); age
+            0.919 / 0.940; APOE e4 0.985 / 0.972; sex 0.995 / 0.999; education or reserve 1.011 / 1.008; race or ethnicity
+            1.005 / 1.014. Direct estimate (numeric or ordered outcomes) ME | ME_cond: ensemble 0.113 (-0.016 to 0.242) |
+            0.124 (-0.018 to 0.268), 252 claims (the marginal value reproduces PH-B2); Qwen3.8 0.114 (-0.033 to 0.268) |
+            0.126 (-0.036 to 0.297), 244 claims. By family: see nr2.txt.
+            Reading (plan): r*_cond differs from 0.29 by 0.035 (ensemble) and 0.027 (Qwen3.8), not more than 0.05: the
+            Results' conversion to a ratio of slopes is not restated; upper limits 0.430 / 0.412 < 1: 'far smaller' holds.
+            Output files (sha256):
+              1c6e4302325fbd4490206a1851a2b2b8676ac54172b0f8667dce14a9b860ddea  main/results/posthoc/NR_2_ens/nr2.json
+              45a7ffedf7b8115f1a9c2076e4994f4e111a2f15e3be5296191c50a2f622e7e1  main/results/posthoc/NR_2_ens/nr2.txt
+              cb99ff44dbff0825d46ce6617f6e7153656cdb820783c3106fdaed5143b5cc45  main/results/posthoc/NR_2_ens/power_cond.jsonl
+              4d54b4f2e03fe414aa2869e98b74d1d89f0f49d9ac3ab89285dd0f537388319d  main/results/posthoc/NR_2_ens/power_cond_log.json
+              8cc12f7cbbdf74646d9e1a6632f64c1693a00fb23e5d17f241c7e3ddc5348ead  main/results/posthoc/NR_2_q38/nr2.json
+              79b65ac4eb66487922c9cffa6d5652d32b9679ef7e3f567f5fa1edd20c8b3c88  main/results/posthoc/NR_2_q38/nr2.txt
+              fed7932c84de7079a3e31cec83c5f1e8d015ef739116742849369500d8558921  main/results/posthoc/NR_2_q38/power_cond.jsonl
+              3ed34cc23c3d9db92df2ddc30938514cc1f1cb81bce0c3fedeb783cdfecce25c  main/results/posthoc/NR_2_q38/power_cond_log.json

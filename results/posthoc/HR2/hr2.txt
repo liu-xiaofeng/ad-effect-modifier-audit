@@ -1,0 +1,47 @@
+POST HOC HR2 - agreement with the second human reference (F.Z. + X.Y., adjudicated): 60 abstracts (T 30 of 268, R 30 of 1969); left out []. Design weights T 8.93, R 65.63. Functions of safeguard_select.py (sha256 579a4bc2dfcc40de); this script 0e9bfeb22a8e78f4. Weighted = unweighted with equal weights: checked on 16 pairs.
+
+H1 (primary): kappa against the consensus; weighted [stratified bootstrap CI]; unweighted on 60 [bootstrap CI]
+  Ensemble (main text)  (invalid or missing among the 60: 0)
+    any testable     weighted 0.726 [0.500, 0.897]  unweighted 0.667 [0.407, 0.879]  reference yes 12 (T 12, R 0), annotation yes 15 (T 15, R 0)
+    any modification weighted 0.699 [0.461, 0.925]  unweighted 0.793 [0.614, 0.932]  reference yes 34 (T 23, R 11), annotation yes 38 (T 24, R 14)
+  Qwen3.8 (prespecified)  (invalid or missing among the 60: 0)
+    any testable     weighted 0.646 [0.399, 0.822]  unweighted 0.561 [0.318, 0.785]  reference yes 12 (T 12, R 0), annotation yes 18 (T 18, R 0)
+    any modification weighted 0.646 [0.378, 0.859]  unweighted 0.581 [0.367, 0.783]  reference yes 34 (T 23, R 11), annotation yes 40 (T 28, R 12)
+  Claude Opus 5.5  (invalid or missing among the 60: 0)
+    any testable     weighted 0.537 [0.255, 0.744]  unweighted 0.444 [0.141, 0.697]  reference yes 12 (T 12, R 0), annotation yes 13 (T 13, R 0)
+    any modification weighted 0.332 [0.027, 0.612]  unweighted 0.358 [0.110, 0.585]  reference yes 34 (T 23, R 11), annotation yes 33 (T 20, R 13)
+  Gemma 4  (invalid or missing among the 60: 0)
+    any testable     weighted 0.576 [0.321, 0.773]  unweighted 0.474 [0.221, 0.710]  reference yes 12 (T 12, R 0), annotation yes 18 (T 18, R 0)
+    any modification weighted 0.684 [0.441, 0.894]  unweighted 0.721 [0.533, 0.892]  reference yes 34 (T 23, R 11), annotation yes 40 (T 26, R 14)
+  Qwen4 (plan NM)  (invalid or missing among the 60: 1)
+    any testable     weighted 0.717 [0.494, 0.880]  unweighted 0.649 [0.415, 0.851]  reference yes 12 (T 12, R 0), annotation yes 18 (T 18, R 0)
+    any modification weighted 0.718 [0.470, 0.909]  unweighted 0.690 [0.479, 0.862]  reference yes 34 (T 23, R 11), annotation yes 37 (T 26, R 11)
+  Gemini 4 (plan NF)  (invalid or missing among the 60: 2)
+    any testable     weighted 0.825 [0.621, 0.961]  unweighted 0.792 [0.567, 0.952]  reference yes 12 (T 12, R 0), annotation yes 12 (T 12, R 0)
+    any modification weighted 0.744 [0.511, 0.933]  unweighted 0.833 [0.687, 0.966]  reference yes 34 (T 23, R 11), annotation yes 31 (T 22, R 9)
+  GPT 6 (plan NF)  (invalid or missing among the 60: 0)
+    any testable     weighted 0.790 [0.562, 0.950]  unweighted 0.747 [0.516, 0.949]  reference yes 12 (T 12, R 0), annotation yes 13 (T 13, R 0)
+    any modification weighted 0.868 [0.678, 1.000]  unweighted 0.899 [0.767, 1.000]  reference yes 34 (T 23, R 11), annotation yes 33 (T 24, R 9)
+
+H2: matched lines (modifier / form / evidence agree)
+  Ensemble (main text)     matched 93: modifier 86/93; form 77/93; evidence 78/93
+  Qwen3.8 (prespecified)   matched 83: modifier 75/83; form 67/83; evidence 67/83
+  Claude Opus 5.5          matched 62: modifier 49/62; form 41/62; evidence 37/62
+  Gemma 4                  matched 88: modifier 80/88; form 70/88; evidence 72/88
+  Qwen4 (plan NM)          matched 87: modifier 82/87; form 63/87; evidence 66/87
+  Gemini 4 (plan NF)       matched 96: modifier 86/96; form 82/96; evidence 85/96
+  GPT 6 (plan NF)          matched 117: modifier 112/117; form 103/117; evidence 106/117
+
+H3: F.Z. vs X.Y. before adjudication
+  any testable     weighted 0.883 [0.706, 1.000]  unweighted 0.857 [0.669, 1.000]  F.Z. yes 13, X.Y. yes 14
+  any modification weighted 0.868 [0.684, 1.000]  unweighted 0.899 [0.767, 1.000]  F.Z. yes 32, X.Y. yes 35
+  abstracts to adjudication 37 of 60 (by kind {'unmatched_lines': 23, 'field_difference': 27, 'any_testable': 3, 'any_modification': 3}); consensus {'completed_consensus': 37, 'prefill_agreed': 23, 'consensus_rows_written': 159, 'rows_marked_unresolved': 0}
+
+H4: first reference (S.L. + Y.G., 60 abstracts, unweighted) vs second reference (weighted)
+  Ensemble (main text)     testable: ref1 0.743 [0.347, 1.000]  ref2 0.726 [0.500, 0.897] | modification: ref1 0.532 [0.315, 0.733]  ref2 0.699 [0.461, 0.925]
+  Qwen3.8 (prespecified)   testable: ref1 0.815 [0.459, 1.000]  ref2 0.646 [0.399, 0.822] | modification: ref1 0.734 [0.555, 0.899]  ref2 0.646 [0.378, 0.859]
+  Claude Opus 5.5          testable: ref1 0.500 [-0.026, 0.848]  ref2 0.537 [0.255, 0.744] | modification: ref1 0.466 [0.233, 0.667]  ref2 0.332 [0.027, 0.612]
+  Gemma 4                  testable: ref1 0.400 [-0.047, 0.741]  ref2 0.576 [0.321, 0.773] | modification: ref1 0.699 [0.505, 0.866]  ref2 0.684 [0.441, 0.894]
+  Qwen4 (plan NM)          testable: ref1 0.880 [0.487, 1.000]  ref2 0.717 [0.494, 0.880] | modification: ref1 0.702 [0.516, 0.867]  ref2 0.718 [0.470, 0.909]
+  Gemini 4 (plan NF)       testable: ref1 1.000 [1.000, 1.000]  ref2 0.825 [0.621, 0.961] | modification: ref1 0.735 [0.557, 0.897]  ref2 0.744 [0.511, 0.933]
+  GPT 6 (plan NF)          testable: ref1 1.000 [1.000, 1.000]  ref2 0.790 [0.562, 0.950] | modification: ref1 0.867 [0.731, 0.967]  ref2 0.868 [0.678, 1.000]

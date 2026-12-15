@@ -1,0 +1,30 @@
+NR-1b (POST HOC; plan NR, provenance/posthoc_NR_nature_review_20261207.txt). Run confirm_q38_r2; annotation q38; mode confirmation
+codes file main/results/posthoc/NR_1b_map/population_codes_checked.csv (sha256 6f2db4833d97a0adaaa2bc34ac1523b733b6537028e48dad3a054ada8a2af5a7); map sha256 ca93e7b944be866584ce0f6311e8b0c85cbacbb319512b87124c956e79d46b7e
+
+paired claims 272; codes: AGE>=60 2, AGE>=65 2, ALL 92, ANEG 1, APOS 17, CU 57, DEM 11, IMP 3, MCI 11, ND 58, NONE 18
+  not tested (NONE) 18; tested 254 (exceptions 0)
+  testable under restriction: R2 239, ME 239, both 239; not testable in R2 or ME 15
+  eligible chunk-readings (all options) without / with restriction: R2 2620 / 2318 (dropped 302); ME 2620 / 2318 (dropped 302)
+  engine reasons for the chunks lost by claims that became untestable: R2: n<30 35; ME: n<30 35; ME: modifier group <10 13; R2: m constant 12; R2: y constant 4; ME: y constant 4; R2: modifier group <10 1
+  replicated 2/239, detected 108/239; paired difference -0.444 [-0.513, -0.372] (restricted e-BH depths: R2 t = 1195.0, ME t = 22.1)
+  r* = 0.292 (95% CI <0 to 0.390; sum O 2); claims 233 (without usable P 6); P_i(r) on the restricted rows
+  reading (fixed in the plan): HOLDS (upper limit 0.390 < 1); unchanged (point estimate 0.292 within the main-analysis interval <0.25 to 0.37)
+  by restriction code:
+    AGE>=60            r* claims   2: 0.000 (95% CI 0.000 to 0.000; sum O 0); paired 2: replicated 0, detected 2, difference -1.000 [-1.000, -1.000]
+    AGE>=65            r* claims   2: 0.000 (95% CI 0.000 to 0.000; sum O 0); paired 2: replicated 0, detected 2, difference -1.000 [-1.000, -1.000]
+    ALL                r* claims  88: 0.262 (95% CI <0 to 0.466; sum O 1); paired 92: replicated 1, detected 44, difference -0.467 [-0.575, -0.349]
+    ANEG               r* claims   1: 0.000 (95% CI 0.000 to 0.000; sum O 0); paired 1: replicated 0, detected 0, difference +0.000 [+0.000, +0.000]
+    APOS               r* claims  15: <0 (95% CI <0 to 0.000; sum O 0); paired 15: replicated 0, detected 6, difference -0.400 [-0.562, -0.167]
+    CU                 r* claims  54: 0.354 (95% CI <0 to 0.357; sum O 1); paired 55: replicated 1, detected 21, difference -0.364 [-0.500, -0.231]
+    DEM                r* claims   4: 0.000 (95% CI 0.000 to 0.000; sum O 0); paired 5: replicated 0, detected 0, difference +0.000 [+0.000, +0.000]
+    IMP                r* claims   3: 0.000 (95% CI 0.000 to 0.000; sum O 0); paired 3: replicated 0, detected 1, difference -0.333 [-1.000, +0.000]
+    MCI                r* claims   7: <0 (95% CI <0 to 0.000; sum O 0); paired 7: replicated 0, detected 2, difference -0.286 [-0.667, +0.000]
+    ND                 r* claims  57: <0 (95% CI <0 to 0.000; sum O 0); paired 57: replicated 0, detected 30, difference -0.526 [-0.679, -0.364]
+  by modifier family:
+    age                r* claims  16: 0.348 (95% CI 0.000 to 0.357; sum O 1); paired 16: replicated 1, detected 7, difference -0.375 [-0.650, -0.083]
+    amyloid            r* claims  76: 0.445 (95% CI <0 to 0.676; sum O 1); paired 76: replicated 1, detected 30, difference -0.382 [-0.506, -0.268]
+    apoe4              r* claims  30: <0 (95% CI <0 to 0.000; sum O 0); paired 32: replicated 0, detected 12, difference -0.375 [-0.543, -0.200]
+    clinical_stage     r* claims  35: <0 (95% CI <0 to 0.000; sum O 0); paired 35: replicated 0, detected 20, difference -0.571 [-0.758, -0.367]
+    education_reserve  r* claims  15: <0 (95% CI <0 to 0.000; sum O 0); paired 15: replicated 0, detected 6, difference -0.400 [-0.647, -0.143]
+    race_ethnicity     r* claims  13: <0 (95% CI <0 to 0.000; sum O 0); paired 16: replicated 0, detected 7, difference -0.438 [-0.684, -0.143]
+    sex                r* claims  48: <0 (95% CI <0 to 0.000; sum O 0); paired 49: replicated 0, detected 26, difference -0.531 [-0.680, -0.377]

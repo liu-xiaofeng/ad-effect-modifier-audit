@@ -1,0 +1,37 @@
+POST HOC PLAN RC: four checks asked by a pre-submission review (paper/Review.md), on existing results only.
+STATUS: APPROVED (2026-12-12, by the author). Written and hashed before any of the code below was
+written or run. Every number is reported, whatever it shows; no criterion changes any number of the paper.
+
+Seen before this plan. All results of the study, including plan MA (source cleaning: 19 claims from 13 papers whose
+tests used a cohort that the full text shows the paper used; 6 replicated and 145 detected after cleaning; 3 and 102
+among the 185 tests judged strict or related; r* of those sets computed without the 19 claims, because power was not
+re-simulated), plan HR2 (second human reference) and the per-chunk estimates of every claim (sealed claim results).
+
+RC-1 Source-cleaned implied size with re-simulated power (review point 4). For the 19 claims, power is simulated again
+  with the frozen power code (scripts/expected_power_A1.py through scripts/run_power_A1.py's worker settings: same draws,
+  seed, grid, n_verify and thresholds, plus the source-cleaned e-BH depth), excluding their abstract-named sources and
+  their confirmed source cohorts (scripts/posthoc/rc1_cleaned_power.py; gate as run_power_A1.py; confirmation roles
+  C1, C2, E; ensemble annotation). r* (E1 code of scripts/analyze_main_A1.py, imported unchanged) with the source-cleaned
+  discoveries and depth of plan MA (scripts/posthoc/ma_audit.py cleaned_flags, imported unchanged) and the new power for
+  the 19 claims, for (i) all paired claims and (ii) the 185 judged strict or related; also the paired contrast of both
+  sets (as plan MA). Output results/posthoc/RC/rc1.{txt,json}.
+RC-2 Claim-level agreement of each annotation with the human references (review points 14, 16). For each of the seven
+  annotations and each reference (consensus of round 1, 60 abstracts; consensus of round 2, 60 abstracts, design
+  weights as plan HR2): claim lines matched to the consensus with the matching of scripts/build_adjudication.py
+  (imported unchanged); precision = matched / annotation lines, recall = matched / consensus lines (in the seven
+  families and all lines), and, among matched lines, agreement on exposure, outcome, modifier, stronger group,
+  direction, form and evidence; abstract-level counts (both claim / neither / one only). Round 2 shares weighted by the
+  stratum weights. Output results/posthoc/RC/rc2.{txt,json}.
+RC-3 The six replicated modifications and a stricter level (review points 8, 9). (a) For each of the six claims whose
+  modification replicated (ensemble), the per-chunk estimates in the primary option (cohort, tracer, n, standardized
+  estimate and SE, one-sided P in the claimed direction) and leave-one-cohort-out: the claim's e-value without each
+  cohort, against the observed e-BH depth. (b) e-BH at q = 0.05 instead of 0.10 on the sealed e-values of both families
+  (ensemble and Qwen3.8): discoveries, paired contrast, and r* at the q = 0.05 depth (E1 code with the threshold given,
+  power interpolated as in the main analysis). Output results/posthoc/RC/rc3.{txt,json}.
+RC-4 Calibration at the observed size (review point 6): no new analysis; the existing development-split calibration at
+  r = 0.30 (plan PC / SR records: coverage 0.85 on the prespecified grid, 0.94 on the finer grid) is reported in the
+  text beside the coverage at r >= 0.5.
+Reading (descriptive). RC-1 and RC-3b enter Supplementary Tables (contrast / r*) and one sentence each in the Results
+or Supplement; RC-2 enters Supplementary Table 14 (columns) and one sentence; RC-3a a Supplementary Table or Note; RC-4
+one clause. The authors' internal notes record the results in every case.
+Output: results/posthoc/RC/.

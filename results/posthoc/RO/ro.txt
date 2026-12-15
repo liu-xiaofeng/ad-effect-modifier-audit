@@ -1,0 +1,21 @@
+POST HOC RO - shared tests of the single-model annotations
+
+claude  paired claims 265; distinct tests 253
+q38     paired claims 272; distinct tests 263
+gemma   paired claims 280; distinct tests 269
+q4      paired claims 257; distinct tests 250
+
+first three (Claude Opus 5.5, Qwen3.8, Gemma 4): union 515; intersection 75; tests by number of annotations that compiled them {1: 320, 2: 120, 3: 75}
+   shared tests whose e-values differ between annotations: 0
+   claude  e-BH within the shared tests: modifications 0, main effects 45 of 75; discovered in the annotation's own families: 0, 45
+   q38     e-BH within the shared tests: modifications 0, main effects 45 of 75; discovered in the annotation's own families: 0, 45
+   gemma   e-BH within the shared tests: modifications 0, main effects 45 of 75; discovered in the annotation's own families: 0, 45
+
+all four (with Qwen4): union 574; intersection 55; tests by number of annotations that compiled them {1: 313, 2: 116, 3: 90, 4: 55}
+   shared tests whose e-values differ between annotations: 1
+   claude  e-BH within the shared tests: modifications 0, main effects 35 of 55; discovered in the annotation's own families: 0, 35
+   q38     e-BH within the shared tests: modifications 0, main effects 35 of 55; discovered in the annotation's own families: 0, 35
+   gemma   e-BH within the shared tests: modifications 0, main effects 35 of 55; discovered in the annotation's own families: 0, 35
+   q4      e-BH within the shared tests: modifications 0, main effects 35 of 55; discovered in the annotation's own families: 1, 35
+
+pairwise shared tests: claude-q38 113; claude-gemma 97; claude-q4 107; q38-gemma 135; q38-q4 149; gemma-q4 115

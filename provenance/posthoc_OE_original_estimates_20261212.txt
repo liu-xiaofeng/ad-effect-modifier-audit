@@ -1,0 +1,71 @@
+POST HOC PLAN OE: the estimates that the source papers report for the claimed modifications, extracted from the full
+texts, against the estimates of the replication.
+STATUS: APPROVED (2026-12-12). A pre-submission review (paper/Review.md, point 2) judged that the implied size r* (about
+0.3) could be read as "the original effects shrank to 0.3" and asked for a direct comparison of the estimates reported
+in the source papers with the replication estimates. Asked whether to start with a feasibility sample of about 30
+papers, the author replied that the full set should be done at once and that enough people are available. Written and
+hashed before any extraction, before the kit existed and before any original estimate was read by the analyst.
+
+Question. For the claimed modifications that were tested, how large were the modifications that the source papers
+reported, relative to the main effect of the same exposure on the same outcome in the same paper, and how does that
+relative size compare with the one observed in the replication?
+
+Seen before this plan. All results of the study (the sealed analysis, addenda A1-A3 and plans PH to HR2), including the
+replication estimates of every claim. No original estimate has been extracted; the full texts were read before only for
+the cohorts that each paper used (plan MA, source check), which recorded no estimate.
+
+1. Frame. The 281 paired claims of the ensemble annotation (the main analysis; the claims of the plan MA audit), from
+   195 papers. Every claim is extracted, whatever its audit judgment; the analyses are also reported within the claims
+   that the plan MA consensus judged strict or related.
+2. Kit (forms/original_estimates_v1/, built once by scripts/audit/build_original_estimates_kit.py, seed 20261212).
+   Papers renumbered P001-P195 in random order and split into 6 batches; claims within a paper lettered a, b, ...
+   For each claim the kit shows the record as annotated (the claim sentence of the abstract, exposure, outcome,
+   modifier, the group named as stronger, the direction, the evidence type and the population) and links to PubMed and,
+   where it exists, PMC. It shows no result of the study, no test, no cohort used by the tests and no audit judgment.
+   Chinese README, English guide, extraction sheet (xlsx, drop-down lists), statement. The key (P id -> PubMed id,
+   claim id) stays in forms/original_estimates_v1_internal/.
+3. Extractors. Each batch is extracted independently by two people from the full text and the supplementary material
+   (no abstract-only extraction), without AI tools, blind to the results; each signs a statement. The author assigns
+   people to batches; any one person may take several batches. Completeness check (scripts/audit/check_oe_sheet.py,
+   written before the sheets return): missing or invalid entries go back to the extractor before any comparison.
+4. Agreement and adjudication. For each claim, the two extractions agree if they agree on the analysis found (E1), the
+   effect metric (E4) and every number that both report, after rounding to the precision printed in the paper. Claims
+   that do not agree go to a third person (adjudicator, also blind to the results), who reads the paper and records the
+   final values with a reason; extractor agreement (kappa for E1 and E4, share of claims agreeing) is reported.
+5. Items per claim (full definitions in the guide). E1 the analysis of the claimed modification found in the paper:
+   interaction_test, subgroup_estimates, both, mentioned_only, not_found. E2 design: cross_sectional, longitudinal,
+   other. E3 model: linear, logistic, cox, correlation, other. E4 effect metric: unstandardized_beta, standardized_beta,
+   correlation_r, odds_ratio, hazard_ratio, other. E5 the interaction estimate with SE, 95% CI and P (as printed).
+   E6 / E7 the X-Y estimate in the group named as stronger and in the other group, with SE, CI, P and n. E8 the overall
+   X-Y estimate in all participants (the main effect), with SE, CI, P and N. E9 covariates. E10 units or scaling of X
+   and of Y. E11 SDs of X and Y where printed. E12 where the numbers are (table, figure, text, supplement). E13 numbers
+   read from a figure only (yes / no). E14 direction of the reported modification against the claim (agrees, reversed,
+   unclear). E15 whether the paper states the modification as a hypothesis before the results (yes, no, not stated).
+6. Derived quantities (fixed here; computed by scripts/posthoc/oe_analyze.py, written and tested on fictional sheets
+   before the real sheets are read).
+   - Interaction I and main effect M on the same metric within a paper: I from E5, or from E6 minus E7 (signed so that
+     a modification in the claimed direction is positive); M from E8, or, if E8 is missing, the n-weighted mean of E6
+     and E7. Odds and hazard ratios on the log scale. A claim is "convertible" if I and M exist on the same metric.
+   - Original relative size rho_orig = I / |M|; replication relative size rho_rep = b_R2 / |b_ME|, with b_R2 and b_ME the
+     pooled standardized estimates of the replication (the first option of each reading, as in the prespecified
+     "primary column only" sensitivity analysis; signed in the claimed direction), from the sealed claim results.
+   - Where the original interaction can be put on the replication's standardized scale (standardized betas, or raw
+     betas with the SDs of X and Y), the shrinkage ratio k = b_R2 / I_std.
+7. Analyses (results/posthoc/OE/; bootstrap over papers, 2,000 resamples, seed 20261121).
+   O1 (primary). Among convertible claims: median rho_orig and median rho_rep, and the median of the paired difference
+      rho_orig - rho_rep with its 95% CI; the share of claims with rho_rep < rho_orig.
+   O2. Coverage: the number of claims with each E1 category, with a convertible I and M, with an SE or CI, with a
+      standardized I; and the share of originals with P < 0.05 for a formal interaction test.
+   O3. Where available, the median shrinkage ratio k with its CI, and the share of k below 1.
+   O4. O1 to O3 within the claims judged strict or related by the plan MA consensus, and by E1 (interaction test
+      against subgroup estimates only).
+   O5. Direction: E14 against the direction of the pooled replication estimate.
+   O6. Sensitivity: O1 without figure-read numbers (E13), and with the 5% most extreme ratios trimmed on each side.
+8. Reading (descriptive; fixed here). If the 95% CI of the median paired difference in O1 lies above 0, the Results say
+   that the source papers reported modifications larger, relative to their main effects, than the replication
+   observed, with the two medians; if it includes 0, that the two relative sizes were similar; if it lies below 0, the
+   opposite. The coverage (O2) is reported with the result in every case. No number of the paper changes; r* stays the
+   prespecified primary endpoint. One Results paragraph, one Methods sentence, Supplementary Note text and a
+   Supplementary Table; the per-claim original estimates are released with the code if the author agrees.
+   The authors' internal notes record the result in every case.
+Output: results/posthoc/OE/.

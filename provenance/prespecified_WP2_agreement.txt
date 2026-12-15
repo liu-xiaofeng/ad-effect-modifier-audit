@@ -1,0 +1,87 @@
+PRE-SPECIFICATION: P4 WP2 agreement check - local-model annotation (guideline v1) vs the pilot's model annotation (v0)
+Written 2026-11-20 by the WP2 fork. It was written after the smoke test (8 of the 300 pilot abstracts; only format and
+validity counts were looked at, no annotation content) and BEFORE the 300-abstract run.
+Maps to: P4 Fig 1 (corpus anatomy) and to the choice of the production annotator for the full S1-positive corpus
+(plan.md section 0.2, WP2). Gate source: pilot/report_P4_pilot.md section 7 ("agreement with this
+pilot on 'any testable claim' kappa >= 0.80"). Public PubMed abstracts only; no person-level data.
+
+1. QUESTION
+  Can the locally served open-weight model replace the frontier-model subagents of the pilot as the production
+  annotator of the full corpus (2,567 abstracts)? The question is judged on the decision that drives the corpus count:
+  does an abstract contain at least one testable effect-modifier claim?
+
+2. UNITS
+  The 300 pilot-sample abstracts (pilot/lit/sample_P4.json: S1-P 200, S1-N 40, S2-P 60), file main/lit/pilot300.jsonl.
+  Each abstract is rendered exactly as in the pilot batches: index a, year, title, section labels, numbered sentences.
+  All 300 rendered blocks were checked to be identical to the pilot batch text.
+
+3. TEST ANNOTATION (run name pilot300_q38_v1; a new run, the smoke files are not reused)
+  Model: Qwen3.8-27B (llm_weights/Qwen3.8-27B, revision 37561816e66b5b9153b1b64c10968c18c1e6f4a0).
+  Serving profile q38: BF16, thinking on with reasoning_effort medium, MTP speculative decoding. Copied from
+  an earlier serving script (xg_worker.sbatch). GPU is H200 or RTX PRO 6000.
+  Client main/scripts/annotate_local.py:
+    - temperature 0, max_tokens 16384, one abstract per request;
+    - system prompt = guideline v1 + output note; user message = the rendered abstract;
+    - one retry when the format or a code is invalid. The retry is final. Still-invalid lines are kept and flagged.
+
+4. REFERENCE
+  The pilot's model annotation: claude-fable-5-2 subagents, guideline v0, batches b1-b8. It is loaded and derived by
+  the pilot's frozen pilot/scripts/analyze_pilot.py (load / derive, imported read-only), including its own format
+  repairs. Batch 9 (the second coder) is not used.
+
+5. MAPPING AND DEFINITIONS
+  v1 -> v0 before derive():
+    - evidence interaction_reported and interaction_methods_only -> interaction_test;
+    - modifier clinical_stage -> other.
+  As a result, 'six-family' and 'testable (ext)' mean exactly what they meant in the pilot (six modifier families;
+  X, Y and M all available in one non-source bundle cohort; pilot/grammar/availability_P4.json).
+  Out-of-list codes in Qwen final lines get the pilot's repair rules: form -> U-vague; exposure / outcome -> other;
+  modifier -> other. Each repair is logged.
+  Missing data: an abstract with no result file, or one whose only line is no_claim (including v1 "non-human"),
+  counts as having no claim.
+  Abstract-level indicator: >= 1 claim line with testable_ext = True.
+
+6. PRIMARY ENDPOINT AND GATE
+  Cohen's kappa between Qwen and the pilot on the abstract-level 'any testable (ext) claim' indicator, over all 300
+  abstracts. 95% CI: percentile bootstrap over abstracts, 2,000 resamples, seed 20261121.
+  GATE: point estimate kappa >= 0.80.
+    PASS -> launch the full-corpus run (main/lit/corpus_S1P.jsonl, run name full_q38_v1) with the same guideline,
+            client and sbatch, unchanged (hashes in section 9).
+    FAIL -> stop. Nothing is tuned on these 300 abstracts: not the guideline, the prompt, the client or the model
+            settings. The failure is reported to the main session, which decides together with the corresponding author (for example
+            a different annotator).
+
+7. SECONDARY (reported, no gate)
+  - kappa for 'any modification claim' (M-sub / M-cont / M-null) and 'any six-family modification claim'
+    (all 300 abstracts);
+  - both kappas restricted to S1-P (200 abstracts);
+  - claim-line counts (all, modification, testable) for each annotator;
+  - in abstracts where both found exactly one six-family claim: agreement on modifier, form, evidence (v0-mapped),
+    exposure and outcome, with Clopper-Pearson CIs;
+  - the v1-only fields over Qwen six-family modification claims: v1 evidence split, xy_direction, main_effect,
+    effect_reported, share with n_total stated (Clopper-Pearson), number of clinical_stage claims;
+  - validity counts (valid first try / after retry / invalid) and the repair log.
+  Output: main/results/WP2_agreement.txt (script main/scripts/agree_pilot.py).
+
+8. LIMITS STATED IN ADVANCE
+  - Both sides are MODEL annotations. Agreement with a model reference is not accuracy. The human check is the human
+    round v1 (60 abstracts, two annotators; main/forms/human_round_v1/), reported separately.
+  - v1 differs from v0 in ways that can move some codes even with a perfect annotator: the evidence split,
+    clinical_stage, the stricter subgroup_contrast definition and the non-human exclusion. The primary indicator is
+    affected only through the non-human rule and clinical_stage, which maps to 'other'.
+  - Development history: the client and the sbatch were tested on 8 of these 300 abstracts (smoke test, format only).
+    The agreement script was dry-run on synthetic annotations only.
+
+9. HASHES (sha256, recorded before the 300-abstract run was submitted)
+  df2887334751ad0d4ce622821b74c3c3a821be5bf56ecad10a4ccacfadcb8994  main/scripts/annotate_local.py
+  9f55ad4140c225eef34784bf3c2c73292290f644cb6faf780fb6033422d2bcbf  main/scripts/annot_worker.sbatch
+  8f9e5206838057afe182f325863d2f400ac2f412e0b00986b0f649fda148f811  main/scripts/agree_pilot.py
+  07845aeef82cfc55546024ec9547b6fff8ef007c551d622c2547120d915b4e0e  main/scripts/build_corpus.py
+  1ca1a6c5d36190b0e01810b68d09d7bde3be8aa39da3e9e4648453a671d68521  main/lit/GUIDELINE_P4_v1.md
+  afa7a029bc56978d4f6fe047a35909ee73f3afb4ecdea9fb617da631217d62ac  main/lit/pilot300.jsonl
+  7cd873f7185c2a1125b308292405f1af21351484724253b91070bc349765c0cc  main/lit/corpus_S1P.jsonl
+  7b420bc995cd4e3ad4caab2ce42b71c8cc18d60f259591b981dce77862c41f27  pilot/scripts/analyze_pilot.py
+  27c4fdf0b4557d7bf878ae358c3cad62da2860b69b2c26e15b1f276160eed1e2  pilot/scripts/prescreen.py
+  97ba7686d493fa6783a7f925bd612c95540da726b68e5ec43dbde809a598fce4  pilot/grammar/availability_P4.json
+  edd9a0eda86e40c6210b70eb684d9166205cf1c1d6747a396bf7d765bf3a198f  pilot/lit/sample_P4.json
+  recorded 2026-11-20 20:53 EST; pilot/scripts/analyze_pilot.py and pilot/grammar/availability_P4.json match the pilot prespecification hashes (7b420bc9..., 97ba7686...).

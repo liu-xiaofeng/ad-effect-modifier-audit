@@ -1,0 +1,66 @@
+{
+ "part": "NR-4",
+ "cmd": "power",
+ "model": "group",
+ "perm": "group",
+ "variant": "modelbased",
+ "cov": "nonrobust",
+ "mode": "confirmation",
+ "roles": [
+  "C1",
+  "C2",
+  "E"
+ ],
+ "claims": "full_q38_v1.1_r2",
+ "name": "confirm_q38_r2_modelbased",
+ "tag": "q38",
+ "files_sha256": {
+  "main/scripts/expected_power_A1.py": "8113b808b0276c5619a28c1dbec8e804edab121c49ce1e84cf0184ca22bb8eb9",
+  "main/scripts/run_power_A1.py": "bb9d3db15be44458611bd81e48da74a1748bc863acabae74a1018c4b3543bee3",
+  "main/scripts/analyze_main_A1.py": "9945f0bab63310053aff2ca58ceee5e1b4236fd1986fd260975a4c73c6cd4a80",
+  "main/scripts/posthoc/nr4_powermodel.py": "9d79576ffae37d3dbaa02f2b6645488e4a26a2c3641874a6a8c302f39224d9da",
+  "main/scripts/posthoc/nr_power.py": "794fd612c5545da107a918ae81e7ad02b8774d0ff5443d6317e4f1fc08b6c60d"
+ },
+ "compile": {
+  "testable": 390,
+  "recompile_failed": 0,
+  "record_mismatch_vs_stored": 0,
+  "grammar": "concept_columns_P4.json",
+  "claims_sha256": "23392abb581b852298ec4927795ca665887653a1496e7477e4f54d6bb16005a8"
+ },
+ "power": {
+  "grid": [
+   0.0,
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "draws": 1000,
+  "seed": 20261207,
+  "thresholds": 13,
+  "claims": 272,
+  "jobs": 272,
+  "exceptions": 0,
+  "exception_kinds": [],
+  "usable": 266,
+  "not_usable": 6,
+  "verify_max_dp": 3.2221280088506887e-09,
+  "self_check_pass": true,
+  "capped_chunk_sizes": 2,
+  "routed_chunks": 24,
+  "routed_log_draws": 0,
+  "sec_per_job_median": 27.85983443260193
+ },
+ "wall_s": 1050.0,
+ "finished": "2026-12-07 23:42:05"
+}

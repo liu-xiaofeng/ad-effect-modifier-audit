@@ -1,0 +1,30 @@
+{
+ "R1 discovered (RS-1)": {
+  "bounded_small|includes_zero": 30,
+  "bounded_small|opposite": 1,
+  "inconclusive|claimed_direction": 25,
+  "inconclusive|includes_zero": 31,
+  "inconclusive|opposite": 5,
+  "replicated|claimed_direction": 4,
+  "totals": {
+   "inconclusive": 61,
+   "replicated": 4,
+   "bounded_small": 31
+  }
+ },
+ "all paired claims": {
+  "bounded_small|claimed_direction": 5,
+  "bounded_small|includes_zero": 79,
+  "bounded_small|opposite": 2,
+  "inconclusive|claimed_direction": 40,
+  "inconclusive|includes_zero": 129,
+  "inconclusive|no_estimate": 7,
+  "inconclusive|opposite": 13,
+  "replicated|claimed_direction": 6,
+  "totals": {
+   "inconclusive": 189,
+   "replicated": 6,
+   "bounded_small": 86
+  }
+ }
+}

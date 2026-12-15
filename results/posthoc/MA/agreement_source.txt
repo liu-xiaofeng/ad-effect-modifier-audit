@@ -1,0 +1,9 @@
+Plan MA step 4, source check, agreement before consensus: 195 papers; determined by both 188
+undetermined (blank used, status unclear): SL 5, YB 7, both 5
+paper-level agreement of the used set (both determined): 0.995
+kappa on paper x cohort 'used' (10 cohorts): 1.00 (0.99 to 1.00; bootstrap over papers)
+papers with any of the ten cohorts used: SL 98, YB 98
+per cohort (SL / YB / both / differ): ADNI 81/81/81/0; ADNI_DOD 2/2/2/0; A4LEARN 8/8/8/0; AIBL 5/5/5/0; HABS 11/11/11/0; MCSA 9/9/9/0; OASIS 4/4/4/0; POINTER 1/1/1/0; SCAN 1/0/0/1
+status SL {'complete': 170, 'partial': 20, 'unclear': 5}; YB {'complete': 139, 'partial': 49, 'unclear': 7}
+papers with a possible_overlap entry: SL 29, YB 27
+to consensus: 3 papers (used set differs 1, determined by one only 2)

@@ -1,0 +1,44 @@
+P4 Fig 1 descriptive tables - run full_gem4_v1.1_r2 (annotator gemini-4-carbon). Aggregates only; Clopper-Pearson 95% CIs.
+MODEL annotation unless the run is the human round.
+
+Abstracts: 2567 in the corpus; valid 2486; invalid 81; missing 0.
+T1  Abstracts with >= 1 modification claim (M-sub / M-cont / M-null, any modifier): 1001/2486 = 0.403 [0.383, 0.422]
+T2  Claimed modifications (M-sub / M-cont / U-nodirection) that do not say which group is stronger: 309/1923 = 0.161 [0.145, 0.178]
+T3  Evidence type of claimed modifications (M-sub / M-cont / U-nodirection):
+      interaction_reported       911/1923 = 0.474 [0.451, 0.496]
+      interaction_methods_only   315/1923 = 0.164 [0.148, 0.181]
+      subgroup_contrast          493/1923 = 0.256 [0.237, 0.277]
+      comparative_unspecified    204/1923 = 0.106 [0.093, 0.121]
+    Evidence of M-null claims:
+      null_test                  254/500 = 0.508 [0.463, 0.553]
+      null_similar               246/500 = 0.492 [0.447, 0.537]
+T4  Testable share by modifier family (M-sub / M-cont / M-null; eligible non-source cohort with X, Y, M):
+      sex                62/315 = 0.197 [0.154, 0.245]
+      apoe4              64/367 = 0.174 [0.137, 0.217]
+      race_ethnicity     13/78 = 0.167 [0.092, 0.268]
+      age                20/147 = 0.136 [0.085, 0.202]
+      education_reserve  17/46 = 0.370 [0.232, 0.525]
+      amyloid            106/432 = 0.245 [0.205, 0.289]
+      clinical_stage     50/258 = 0.194 [0.147, 0.247]
+      all 7 families     332/1643 = 0.202 [0.183, 0.222]
+T5  Untestable reasons (7-family modification claims):
+      no_column                        1141/1311 = 0.870 [0.851, 0.888]
+      modifier_group_unparsed          117/1311 = 0.089 [0.074, 0.106]
+      subregion_no_column              18/1311 = 0.014 [0.008, 0.022]
+      other_dementia_contrast          16/1311 = 0.012 [0.007, 0.020]
+      amyloid_cutoff_not_applicable    6/1311 = 0.005 [0.002, 0.010]
+      direction_unparsed               5/1311 = 0.004 [0.001, 0.009]
+      direction_unclear                5/1311 = 0.004 [0.001, 0.009]
+      apoe_non_e4_contrast             2/1311 = 0.002 [0.000, 0.005]
+      modifier_from_outcome            1/1311 = 0.001 [0.000, 0.004]
+T6  Claim lines by modifier family x form:
+              M-sub        M-cont        M-null        S-only U-nodirection        U-form       U-vague
+      sex                         260             0            55            77            27            74            19
+      apoe4                       279             3            85            62            69            73            23
+      race_ethnicity               46             2            30            35             5            30            14
+      age                          60            44            43            29            36            51            13
+      education_reserve            16            16            14             4            11             4             2
+      amyloid                     246            91            95           151            58            86            10
+      clinical_stage              191             2            65           279            26           110            14
+      other                       222           136           113            82            77            83            23
+Sources: rule (a) annotator cohorts vs (b) alias matching on the abstract text, abstracts with claims: a_subset_b 3, b_subset_a 4, both_empty 1011, equal 431, only_a_names_bundle 9, only_b_names_bundle 7

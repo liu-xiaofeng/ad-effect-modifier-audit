@@ -1,0 +1,41 @@
+P4 Fig 1 descriptive tables - run screen3_consensus (annotator None). Aggregates only; Clopper-Pearson 95% CIs.
+MODEL annotation unless the run is the human round.
+
+Abstracts: 140 in the corpus; valid 140; invalid 0; missing 0.
+T1  Abstracts with >= 1 modification claim (M-sub / M-cont / M-null, any modifier): 84/140 = 0.600 [0.514, 0.682]
+T2  Claimed modifications (M-sub / M-cont / U-nodirection) that do not say which group is stronger: 13/149 = 0.087 [0.047, 0.145]
+T3  Evidence type of claimed modifications (M-sub / M-cont / U-nodirection):
+      interaction_reported       11/149 = 0.074 [0.037, 0.128]
+      interaction_methods_only   10/149 = 0.067 [0.033, 0.120]
+      subgroup_contrast          96/149 = 0.644 [0.562, 0.721]
+      comparative_unspecified    32/149 = 0.215 [0.152, 0.289]
+    Evidence of M-null claims:
+      null_test                  6/58 = 0.103 [0.039, 0.212]
+      null_similar               52/58 = 0.897 [0.788, 0.961]
+T4  Testable share by modifier family (M-sub / M-cont / M-null; eligible non-source cohort with X, Y, M):
+      sex                2/2 = 1.000 [0.158, 1.000]
+      apoe4              8/11 = 0.727 [0.390, 0.940]
+      race_ethnicity     2/2 = 1.000 [0.158, 1.000]
+      age                6/13 = 0.462 [0.192, 0.749]
+      education_reserve  1/1 = 1.000 [0.025, 1.000]
+      amyloid            14/28 = 0.500 [0.306, 0.694]
+      clinical_stage     41/93 = 0.441 [0.338, 0.548]
+      all 7 families     74/150 = 0.493 [0.411, 0.576]
+T5  Untestable reasons (7-family modification claims):
+      no_column                        50/76 = 0.658 [0.540, 0.763]
+      modifier_group_unparsed          13/76 = 0.171 [0.094, 0.275]
+      direction_unparsed               6/76 = 0.079 [0.030, 0.164]
+      subregion_no_column              5/76 = 0.066 [0.022, 0.147]
+      direction_unclear                1/76 = 0.013 [0.000, 0.071]
+      other_dementia_contrast          1/76 = 0.013 [0.000, 0.071]
+T6  Claim lines by modifier family x form:
+              M-sub        M-cont        M-null        S-only U-nodirection        U-form       U-vague
+      sex                           2             0             0             1             0             0             0
+      apoe4                         4             0             7             0             0             1             1
+      race_ethnicity                2             0             0             4             0             1             0
+      age                           7             1             5             1             0             3             0
+      education_reserve             0             1             0             0             0             0             0
+      amyloid                      15             1            12            14             2             5             0
+      clinical_stage               71             0            22            53             9            15             1
+      other                        26             6            12             9             2            33             1
+Sources: rule (a) annotator cohorts vs (b) alias matching on the abstract text, abstracts with claims: b_subset_a 1, both_empty 73, equal 39

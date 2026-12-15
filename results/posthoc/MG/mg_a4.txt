@@ -1,0 +1,8 @@
+POST HOC MG-A4 (amendments file sha d4be7929). Aggregates only.
+
+reason codes named by either annotator (tests judged strict or related): set | n | strict | population / measure / coding / region / direction / time / construct / other
+   strict or related, all         185 | 13 | 112 / 77 / 71 / 43 / 19 / 19 / 0 / 9
+   sex, bounded small              25 |  1 | 18 / 12 / 9 / 5 / 2 / 3 / 0 / 1
+   sex, inconclusive               20 |  4 | 13 / 8 / 1 / 4 / 0 / 3 / 0 / 1
+   clinical stage, bounded small    3 |  0 | 2 / 0 / 3 / 1 / 0 / 0 / 0 / 0
+   clinical stage, inconclusive    23 |  1 | 7 / 12 / 18 / 5 / 2 / 3 / 0 / 1

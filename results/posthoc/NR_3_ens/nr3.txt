@@ -1,0 +1,32 @@
+POST HOC NR-3 (provenance/posthoc_NR_nature_review_20261207.txt) - planned after unsealing - label confirm_ensemble_v1; claims ensemble_v1
+claims with both estimates 274; model on numeric or ordered outcomes: 252 claims, 182 papers; sealed r* 0.289 (95% CI <0.25 to 0.370; 274 claims with usable P_i); design factor f 1.1373
+observed: direct ratio 0.113; share in the claimed direction 163/274 = 0.595; 90% CI entirely in / against 51 / 15; e-BH replications 6
+code checks passed: rows = figdata_claims.build claim by claim; direct ratio and share = PH-B; counts = SR-1; r* = plan PC sealed value; sum P_i(r*) = observed replications
+
+=== (a) point mass at 0 + normal: pi0 0.320, mu 0.273, tau 0.446; log likelihood 382.83; converged True; |mu| or tau at the limit 5: [False, False] ===
+   mean r_i             0.186   95% CI 0.113 to 0.272   widened by f (CI_B) 0.103 to 0.284
+   share |r_i| < 0.1    0.420   95% CI 0.214 to 0.610   widened by f (CI_B) 0.186 to 0.636
+   share r_i >= 0.5     0.208   95% CI 0.136 to 0.279   widened by f (CI_B) 0.126 to 0.289
+   share r_i >= 1       0.035   95% CI 0.006 to 0.074   widened by f (CI_B) 0.002 to 0.080
+   bootstrap: 2000 resamples; failed 0; not converged 0; |mu| or tau at the limit 5: 0
+
+=== (b) NPMLE on the grid -1, -0.99, ..., 2: log likelihood 388.22; converged True ===
+   mean r_i             0.188   95% CI 0.115 to 0.277   widened by f (CI_B) 0.105 to 0.289
+   share |r_i| < 0.1    0.461   95% CI 0.150 to 0.662   widened by f (CI_B) 0.108 to 0.689
+   share r_i >= 0.5     0.104   95% CI 0.043 to 0.346   widened by f (CI_B) 0.034 to 0.380
+   share r_i >= 1       0.104   95% CI 0.000 to 0.155   widened by f (CI_B) 0.000 to 0.163
+   mass by interval: [-1, -0.1) 0.081; [-0.1, 0.1) 0.461; [0.1, 0.5) 0.354; [0.5, 1) 0.000; [1, 2) 0.104; at the grid end -1 0.000; at the grid end 2 0.000
+   bootstrap: 2000 resamples; failed 0; not converged 0
+   (grid of H 176 points; design factor f = 1.1373; fit 4 s, total 382 s)
+
+=== posterior-predictive check of the common-size model at r* = 0.289 (10000 replicate literatures, seed 20261207) ===
+   expected e-BH replications sum_i P_i(r*) = 6.00 (equal to the observed count by the definition of r*)
+   e-BH replications               observed 6.0; predicted 6.0 (95% interval 2.0 to 10.0); two-sided P 1.0000
+   share in the claimed direction  observed 0.595; predicted 0.692 (95% interval 0.642 to 0.741); two-sided P 0.0000
+   90% CI entirely in direction    observed 51.0; predicted 60.4 (95% interval 49.0 to 72.0); two-sided P 0.1246
+   90% CI entirely against         observed 15.0; predicted 9.9 (95% interval 5.0 to 16.0); two-sided P 0.1120
+   direct ratio (numeric)          observed 0.113; predicted 0.290 (95% interval 0.177 to 0.404); two-sided P 0.0018
+
+=== READING (plan NR-3, fixed before the run) ===
+mean r_i under (b): 0.188, upper limit of the widened 95% CI 0.289; below 0.5: True
+-> the Discussion keeps 'on average several-fold smaller'

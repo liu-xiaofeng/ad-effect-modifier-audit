@@ -1,0 +1,490 @@
+FILES TO FREEZE candidate (WP5, 2026-11-21; after Note 10, r2 claim lists PRIMARY). Paths are relative to the parent folder of main/.
+Paste the block below into prespecified_P4_main_DRAFT.txt, replacing its FILES TO FREEZE block. freeze_p4.py computes the hashes
+at the freeze; the sha256 table further down is for checking that nothing moved in between.
+PRIMARY claim lists = r2 (strict + proxy, three annotators). r1 lists are frozen too, as the sensitivity analysis (section 8).
+freeze_p4 hashes files only, so runs/human_R0 and runs/human_R1 are listed file by file (60 + 60).
+Not freezable by freeze_p4 (outside the project folder, so rel() refuses it): ADagent/shared/paths.py, imported by
+common.py, and the role registry (its hash is recorded by freeze_p4 separately). The project-local _pylib packages
+(pyreadr, openpyxl) are covered by the tar sha256 in main/engine/SNAPSHOT.txt.
+Note: provenance files (decisions, gates record, WP2 addendum) change whenever something is appended; re-check before the freeze.
+
+FILES TO FREEZE:
+  main/lit/GUIDELINE_P4_v1.1.md
+  main/lit/corpus_S1P.jsonl
+  main/provenance/addendum_registry_P4.txt
+  main/provenance/addendum_WP2_annotator.txt
+  main/provenance/decisions_design_20261121.txt
+  main/provenance/prespecified_WP5_gates_record.txt
+  main/claims/full_claude_relay_v1.1_r2/claims.jsonl
+  main/claims/full_claude_relay_v1.1_r2/summary.json
+  main/claims/full_claude_relay_v1.1_r2/fig1_tables.txt
+  main/claims/full_claude_relay_v1.1_r2_proxy/claims.jsonl
+  main/claims/full_claude_relay_v1.1_r2_proxy/summary.json
+  main/claims/full_claude_relay_v1.1_r2_proxy/fig1_tables.txt
+  main/claims/full_q38_v1.1_r2/claims.jsonl
+  main/claims/full_q38_v1.1_r2/summary.json
+  main/claims/full_q38_v1.1_r2/fig1_tables.txt
+  main/claims/full_q38_v1.1_r2_proxy/claims.jsonl
+  main/claims/full_q38_v1.1_r2_proxy/summary.json
+  main/claims/full_q38_v1.1_r2_proxy/fig1_tables.txt
+  main/claims/full_gemma4_v1.1_r2/claims.jsonl
+  main/claims/full_gemma4_v1.1_r2/summary.json
+  main/claims/full_gemma4_v1.1_r2/fig1_tables.txt
+  main/claims/full_gemma4_v1.1_r2_proxy/claims.jsonl
+  main/claims/full_gemma4_v1.1_r2_proxy/summary.json
+  main/claims/full_gemma4_v1.1_r2_proxy/fig1_tables.txt
+  main/claims/full_claude_relay_v1.1/claims.jsonl
+  main/claims/full_claude_relay_v1.1/summary.json
+  main/claims/full_claude_relay_v1.1/fig1_tables.txt
+  main/claims/full_claude_relay_v1.1_proxy/claims.jsonl
+  main/claims/full_claude_relay_v1.1_proxy/summary.json
+  main/claims/full_claude_relay_v1.1_proxy/fig1_tables.txt
+  main/claims/full_q38_v1.1/claims.jsonl
+  main/claims/full_q38_v1.1/summary.json
+  main/claims/full_q38_v1.1/fig1_tables.txt
+  main/claims/full_q38_v1.1_proxy/claims.jsonl
+  main/claims/full_q38_v1.1_proxy/summary.json
+  main/claims/full_q38_v1.1_proxy/fig1_tables.txt
+  main/claims/full_gemma4_v1.1/claims.jsonl
+  main/claims/full_gemma4_v1.1/summary.json
+  main/claims/full_gemma4_v1.1/fig1_tables.txt
+  main/claims/full_gemma4_v1.1_proxy/claims.jsonl
+  main/claims/full_gemma4_v1.1_proxy/summary.json
+  main/claims/full_gemma4_v1.1_proxy/fig1_tables.txt
+  main/runs/full_claude_relay_v1.1/_run_meta.json
+  main/runs/full_q38_v1.1/_run_meta.json
+  main/runs/full_gemma4_v1.1/_run_meta.json
+  main/runs/full_claude_relay_v1.1_r2/_run_meta.json
+  main/runs/full_claude_relay_v1.1_r2/_repair_meta.json
+  main/runs/full_claude_relay_v1.1_r2/_repair_summary.json
+  main/runs/full_q38_v1.1_r2/_run_meta.json
+  main/runs/full_q38_v1.1_r2/_repair_meta.json
+  main/runs/full_q38_v1.1_r2/_repair_summary.json
+  main/runs/full_gemma4_v1.1_r2/_run_meta.json
+  main/runs/full_gemma4_v1.1_r2/_repair_meta.json
+  main/runs/full_gemma4_v1.1_r2/_repair_summary.json
+  main/scripts/repair_consistency.py
+  main/scripts/human_ingest.py
+  main/forms/reviewer0/coding_sheet_reviewer0.csv
+  main/forms/reviewer1/coding_sheet_R1.csv
+  main/runs/human_R0/a00018.json
+  main/runs/human_R0/a00105.json
+  main/runs/human_R0/a00126.json
+  main/runs/human_R0/a00154.json
+  main/runs/human_R0/a00181.json
+  main/runs/human_R0/a00223.json
+  main/runs/human_R0/a00252.json
+  main/runs/human_R0/a00257.json
+  main/runs/human_R0/a00333.json
+  main/runs/human_R0/a00370.json
+  main/runs/human_R0/a00412.json
+  main/runs/human_R0/a00435.json
+  main/runs/human_R0/a00477.json
+  main/runs/human_R0/a00515.json
+  main/runs/human_R0/a00601.json
+  main/runs/human_R0/a00640.json
+  main/runs/human_R0/a00681.json
+  main/runs/human_R0/a00716.json
+  main/runs/human_R0/a00730.json
+  main/runs/human_R0/a00735.json
+  main/runs/human_R0/a00746.json
+  main/runs/human_R0/a00765.json
+  main/runs/human_R0/a00781.json
+  main/runs/human_R0/a00806.json
+  main/runs/human_R0/a00834.json
+  main/runs/human_R0/a00893.json
+  main/runs/human_R0/a00975.json
+  main/runs/human_R0/a00995.json
+  main/runs/human_R0/a01083.json
+  main/runs/human_R0/a01118.json
+  main/runs/human_R0/a01127.json
+  main/runs/human_R0/a01244.json
+  main/runs/human_R0/a01265.json
+  main/runs/human_R0/a01318.json
+  main/runs/human_R0/a01355.json
+  main/runs/human_R0/a01359.json
+  main/runs/human_R0/a01420.json
+  main/runs/human_R0/a01460.json
+  main/runs/human_R0/a01489.json
+  main/runs/human_R0/a01498.json
+  main/runs/human_R0/a01530.json
+  main/runs/human_R0/a01549.json
+  main/runs/human_R0/a01559.json
+  main/runs/human_R0/a01562.json
+  main/runs/human_R0/a01569.json
+  main/runs/human_R0/a01608.json
+  main/runs/human_R0/a01619.json
+  main/runs/human_R0/a01645.json
+  main/runs/human_R0/a01711.json
+  main/runs/human_R0/a01753.json
+  main/runs/human_R0/a01754.json
+  main/runs/human_R0/a01763.json
+  main/runs/human_R0/a01765.json
+  main/runs/human_R0/a01885.json
+  main/runs/human_R0/a01968.json
+  main/runs/human_R0/a02040.json
+  main/runs/human_R0/a02343.json
+  main/runs/human_R0/a02351.json
+  main/runs/human_R0/a02362.json
+  main/runs/human_R0/a02535.json
+  main/runs/human_R1/a00018.json
+  main/runs/human_R1/a00105.json
+  main/runs/human_R1/a00126.json
+  main/runs/human_R1/a00154.json
+  main/runs/human_R1/a00181.json
+  main/runs/human_R1/a00223.json
+  main/runs/human_R1/a00252.json
+  main/runs/human_R1/a00257.json
+  main/runs/human_R1/a00333.json
+  main/runs/human_R1/a00370.json
+  main/runs/human_R1/a00412.json
+  main/runs/human_R1/a00435.json
+  main/runs/human_R1/a00477.json
+  main/runs/human_R1/a00515.json
+  main/runs/human_R1/a00601.json
+  main/runs/human_R1/a00640.json
+  main/runs/human_R1/a00681.json
+  main/runs/human_R1/a00716.json
+  main/runs/human_R1/a00730.json
+  main/runs/human_R1/a00735.json
+  main/runs/human_R1/a00746.json
+  main/runs/human_R1/a00765.json
+  main/runs/human_R1/a00781.json
+  main/runs/human_R1/a00806.json
+  main/runs/human_R1/a00834.json
+  main/runs/human_R1/a00893.json
+  main/runs/human_R1/a00975.json
+  main/runs/human_R1/a00995.json
+  main/runs/human_R1/a01083.json
+  main/runs/human_R1/a01118.json
+  main/runs/human_R1/a01127.json
+  main/runs/human_R1/a01244.json
+  main/runs/human_R1/a01265.json
+  main/runs/human_R1/a01318.json
+  main/runs/human_R1/a01355.json
+  main/runs/human_R1/a01359.json
+  main/runs/human_R1/a01420.json
+  main/runs/human_R1/a01460.json
+  main/runs/human_R1/a01489.json
+  main/runs/human_R1/a01498.json
+  main/runs/human_R1/a01530.json
+  main/runs/human_R1/a01549.json
+  main/runs/human_R1/a01559.json
+  main/runs/human_R1/a01562.json
+  main/runs/human_R1/a01569.json
+  main/runs/human_R1/a01608.json
+  main/runs/human_R1/a01619.json
+  main/runs/human_R1/a01645.json
+  main/runs/human_R1/a01711.json
+  main/runs/human_R1/a01753.json
+  main/runs/human_R1/a01754.json
+  main/runs/human_R1/a01763.json
+  main/runs/human_R1/a01765.json
+  main/runs/human_R1/a01885.json
+  main/runs/human_R1/a01968.json
+  main/runs/human_R1/a02040.json
+  main/runs/human_R1/a02343.json
+  main/runs/human_R1/a02351.json
+  main/runs/human_R1/a02362.json
+  main/runs/human_R1/a02535.json
+  main/grammar/concept_columns_P4.json
+  main/grammar/concept_columns_P4_proxy.json
+  main/grammar/polarity_P4.json
+  main/grammar/availability_P4_main.json
+  main/grammar/P4_records.md
+  pilot/scripts/analyze_pilot.py
+  pilot/grammar/availability_P4.json
+  main/engine/p4_core.py
+  main/engine/SNAPSHOT.txt
+  main/engine/fig3/scripts/harmonise/common.py
+  main/engine/fig3/scripts/harmonise/exec_core.py
+  main/engine/fig3/scripts/harmonise/p4ext.py
+  main/engine/fig3/scripts/harmonise/p4ext_labels.py
+  main/engine/fig3/scripts/harmonise/build_tables.py
+  main/engine/fig3/scripts/harmonise/labels_adni.py
+  main/engine/fig3/scripts/harmonise/labels_adni_dod.py
+  main/engine/fig3/scripts/harmonise/labels_a4learn.py
+  main/engine/fig3/scripts/harmonise/labels_habs.py
+  main/engine/fig3/scripts/harmonise/labels_habs_hd.py
+  main/engine/fig3/scripts/harmonise/labels_mcsa.py
+  main/engine/fig3/scripts/harmonise/labels_pointer.py
+  main/engine/fig3/scripts/harmonise/labels_scan.py
+  main/engine/fig3/scripts/harmonise/labels_oasis.py
+  main/engine/fig3/scripts/harmonise/labels_aibl.py
+  main/engine/fig3/scripts/stats/evalues.py
+  main/engine/fig3/grammar/amyloid_cutoffs.json
+  main/engine/fig3/grammar/fig3_columns.json
+  main/engine/fig2_typed/scripts/typed_core.py
+  main/engine/fig2_typed/grammar/columns.json
+  main/engine/fig2_typed/grammar/polarity.json
+  main/engine/fig2_typed/grammar/subgroups.json
+  main/scripts/build_tables_p4.py
+  main/scripts/freeze_p4.py
+  main/scripts/build_D.sbatch
+  main/scripts/run_cpu.sbatch
+  main/scripts/compile_corpus.py
+  main/scripts/expected_power.py
+  main/scripts/run_confirm.py
+  main/scripts/analyze_main.py
+  main/scripts/p4_gates.py
+  main/results/WP5_gates.txt
+  main/results/WP5_gates_MODELBASED.txt
+  main/results/WP5_G5_rerun.txt
+  main/results/WP5_G5_rerun_MODELBASED.txt
+  main/results/WP5_G5_rerun_D19_seed20261123.txt
+  main/scripts/test_p4_core.py
+  main/scripts/test_compile_corpus.py
+  main/scripts/test_expected_power.py
+  main/scripts/test_run_confirm.py
+  main/scripts/test_wp4_pinned.py
+  main/scripts/fixtures/evalues_before_D18.json
+  main/scripts/dev/template_compile_hash.py
+  main/results/WP5_template_compile_hash_before_D24.json
+
+
+sha256 at candidate time, grouped:
+  # Corpus, guideline, provenance
+  d0b22ee91314d86e8b77678f4d1a4df9bc3f534881b2c6374f3a093c7193d1be  main/lit/GUIDELINE_P4_v1.1.md
+  7cd873f7185c2a1125b308292405f1af21351484724253b91070bc349765c0cc  main/lit/corpus_S1P.jsonl
+  863be6ec6a3fd789a3d80d221bde939a92e50c37705f246bea3d29b49bc86fdb  main/provenance/addendum_registry_P4.txt
+  65e430d575ed7b81c0bfabed18c7b2f075cffaf85d5481b31a1e500946cd1e9e  main/provenance/addendum_WP2_annotator.txt
+  551c2182db389fff4171a5ef87a0df359752fa1f0f2e5847a4442f3443cde71f  main/provenance/decisions_design_20261121.txt
+  00195a9867e6741b24d7facdb89818ac33f9f140d139b8461a1386de408c6173  main/provenance/prespecified_WP5_gates_record.txt
+  # PRIMARY claim lists: r2 (consistency repair, addendum_WP2_annotator section 8), strict + proxy, three annotators
+  0125b3a3de9e2b2782d676154e01435d291297b2811a52ba6da86fa01a8533eb  main/claims/full_claude_relay_v1.1_r2/claims.jsonl
+  adc1f7e3ccfbdc54b0b84e510d2d40b54927a347abb9546a3ab85d742845866d  main/claims/full_claude_relay_v1.1_r2/summary.json
+  3983ceb26ded5e3707963b6e850bb70414dfd249f544ac66c9fafc7106251fb9  main/claims/full_claude_relay_v1.1_r2/fig1_tables.txt
+  29503aff8a3e9e9ed8daa4ad1baa8a8d0cc7784ce3b79b0edef86683c8b26354  main/claims/full_claude_relay_v1.1_r2_proxy/claims.jsonl
+  dc52329edaeae8bc21ce8cb02ff1b669adb2ef9180ea04bb98636039cebc230d  main/claims/full_claude_relay_v1.1_r2_proxy/summary.json
+  3183c86512308aa3113b48e5cf5be38a48088fc5678368058dce2ff05f719b72  main/claims/full_claude_relay_v1.1_r2_proxy/fig1_tables.txt
+  23392abb581b852298ec4927795ca665887653a1496e7477e4f54d6bb16005a8  main/claims/full_q38_v1.1_r2/claims.jsonl
+  850d60019d47158069219510a3b4f1e0b3962cfef67edaa5f9295e3ecc3da2e8  main/claims/full_q38_v1.1_r2/summary.json
+  9c25d54f5d15793a59f2ddc2715e409694c3c97898d60ec28a2c06279230191d  main/claims/full_q38_v1.1_r2/fig1_tables.txt
+  a8af0ecc2f4ff7445e6e831d31ad78a2fc5f2d20ea07b4a7a6d68584709ebf6f  main/claims/full_q38_v1.1_r2_proxy/claims.jsonl
+  bcbfe53f9ef2b47c2cebc2ae36d8a336c5697fe86407fea7027cd96f2f1ab51b  main/claims/full_q38_v1.1_r2_proxy/summary.json
+  f5526494ea60996f2b9f3dafde2782ae0de2f8a67a807188412694da36c9fd34  main/claims/full_q38_v1.1_r2_proxy/fig1_tables.txt
+  6eba6ae962c8b35448c92d573d04d3ded54d33db42a9e7bd51aae04443b00e3c  main/claims/full_gemma4_v1.1_r2/claims.jsonl
+  9aebdbb272224fab9dce5327ef43dac0a6690f669e46cb5688404069a42132cb  main/claims/full_gemma4_v1.1_r2/summary.json
+  55068601a21cbf74eaba60d506bf0ef254c8451ab74606ea27df8cb98bbba2f5  main/claims/full_gemma4_v1.1_r2/fig1_tables.txt
+  590c36fa40f1816fa7eecdc48ef1711693b2a4d993b837052186093cfdb42ba2  main/claims/full_gemma4_v1.1_r2_proxy/claims.jsonl
+  6da0169e5d8d461504f9c650b931094ae33556aa8b726e6d6efa16e6792ec33d  main/claims/full_gemma4_v1.1_r2_proxy/summary.json
+  f0d09180cea3c753248fbdbc9afdb0e021e7b06d171db8633e697136867562a8  main/claims/full_gemma4_v1.1_r2_proxy/fig1_tables.txt
+  # SENSITIVITY claim lists: r1 (before the repair), strict + proxy, three annotators
+  b2f31adba4dcc17b024009d4a35d03186f0172036bd0f620c12534507ae5855b  main/claims/full_claude_relay_v1.1/claims.jsonl
+  f559e64bbd207da33b0bbbd1b4f133a90fe638aa43a59f1e0ff347ec286f9758  main/claims/full_claude_relay_v1.1/summary.json
+  6e3fa3a19b30d1bee50dcf5f684c19f3f28691ace8a6cb37956012d962c9fedb  main/claims/full_claude_relay_v1.1/fig1_tables.txt
+  fff7dabf0c292162594cebecd734387f6268968ff80f02cf660ab1c39d281a31  main/claims/full_claude_relay_v1.1_proxy/claims.jsonl
+  151378746ffb4fd7e94f8b21adf351338e183cf406ce4da710685b32c00b6fe6  main/claims/full_claude_relay_v1.1_proxy/summary.json
+  03787204d8f51bf6e31c8250d9ee5dc588e59127a11ff322f4f99a2433e39884  main/claims/full_claude_relay_v1.1_proxy/fig1_tables.txt
+  36cf8035c2a1ac13d79b567971fd7b4a3650115ac576c8491bd79475b64b54e9  main/claims/full_q38_v1.1/claims.jsonl
+  030da52698dbdc9f984772959043d4b9c3eae11d225b5e2a0d7b008cbc3c557b  main/claims/full_q38_v1.1/summary.json
+  626ef974c2106051d76674c49adf8b5d3c608ea9e278a9f1ebc4a4879c4c1624  main/claims/full_q38_v1.1/fig1_tables.txt
+  99d795fbef2b80a407ff04a1bb2b9ddad94e4aae9df900e5934bee82799c360b  main/claims/full_q38_v1.1_proxy/claims.jsonl
+  75f00ae02850077176b8133acf67baecf7c0feae6b9b7d6958ad2db6f47df0a5  main/claims/full_q38_v1.1_proxy/summary.json
+  e3ff255c425637cab1f755828b1cf98f306a4f52e32757d452b7f0f838660942  main/claims/full_q38_v1.1_proxy/fig1_tables.txt
+  2aa87d18c790c6d89bd1178d89c202e5f13239d1824d94878ec8eed6cc1b79ef  main/claims/full_gemma4_v1.1/claims.jsonl
+  9a51fa801ec14b9944f835df4e3bbf57b09e5d1c8aef82aac997a6bbe3f2a592  main/claims/full_gemma4_v1.1/summary.json
+  6bc6c97ec7b254133ca878d45171314b22bc738c1a2142c37360a802eb23a331  main/claims/full_gemma4_v1.1/fig1_tables.txt
+  0f8226919b4107e3849091d3fa8ebc9c6701c5ea96cbbacf0b191a13d2f21d28  main/claims/full_gemma4_v1.1_proxy/claims.jsonl
+  afd912db4ddc84e9bc3bb454e2368272768fe125b4833faf78884711891d48d8  main/claims/full_gemma4_v1.1_proxy/summary.json
+  cb6bcc7bfcff7c61271dabf05f6ad6a65873175caf0096e6f110d1ff4759d993  main/claims/full_gemma4_v1.1_proxy/fig1_tables.txt
+  # Annotator run metadata (r1; r2 with the repair record)
+  e177e2628f1388fb683349e27f7577ac4ffc37551c997bca600c03a66eb7708e  main/runs/full_claude_relay_v1.1/_run_meta.json
+  930c11d5d6aaa51c9e3e2c8054bea0d50fdf2bb51632cb0b9d98f47364f1201e  main/runs/full_q38_v1.1/_run_meta.json
+  b87e4a94f3df81637727745efc0cdd335c506126f7651838d4a47f25c19a13c2  main/runs/full_gemma4_v1.1/_run_meta.json
+  e177e2628f1388fb683349e27f7577ac4ffc37551c997bca600c03a66eb7708e  main/runs/full_claude_relay_v1.1_r2/_run_meta.json
+  89c60b8ed1f9ed78adf0f1789b239673813727572f9135a60e7936afb1335beb  main/runs/full_claude_relay_v1.1_r2/_repair_meta.json
+  ad13816087223b19c7b79bd20d45d20de26d10e90fca80560d92753cb0dd5d65  main/runs/full_claude_relay_v1.1_r2/_repair_summary.json
+  930c11d5d6aaa51c9e3e2c8054bea0d50fdf2bb51632cb0b9d98f47364f1201e  main/runs/full_q38_v1.1_r2/_run_meta.json
+  b7bdc4388ad9b4fdd83d02797af27ed8474f36ebfbf1411b229f1d07c4b20321  main/runs/full_q38_v1.1_r2/_repair_meta.json
+  33a1fb17265e7f3bb91f6ccb9c2c7e0d94de2bb4c2954eaff101999488374c77  main/runs/full_q38_v1.1_r2/_repair_summary.json
+  b87e4a94f3df81637727745efc0cdd335c506126f7651838d4a47f25c19a13c2  main/runs/full_gemma4_v1.1_r2/_run_meta.json
+  142bfd4e027d81c70afe89f84c82c7763bcc2626d437b1a7a5bbe3c31a5d84b7  main/runs/full_gemma4_v1.1_r2/_repair_meta.json
+  565a2223e64ddab7b1c463fcf040e2fbc1b6ca8e5787c2748da3ef3167876da1  main/runs/full_gemma4_v1.1_r2/_repair_summary.json
+  44a4698209a54f9caf4b391da1484fdcb3013a2b6fd0c0f208543d185e5ebbe1  main/scripts/repair_consistency.py
+  # Human round (sheets, ingest script, one file per abstract)
+  4f9f4aea64b1573b44d8f004ff6b1c37625e082bcc7588b4c5ac78afaecc0312  main/scripts/human_ingest.py
+  bc3eaed28c5179b194af112236b8dde700092818d51dc3f0dcc54df133e89688  main/forms/reviewer0/coding_sheet_reviewer0.csv
+  d3cebfa56e188ac540ab337268f6351669a5b27b666b3743412393621104ce7c  main/forms/reviewer1/coding_sheet_R1.csv
+  c685c81b3e5b685a02d6d85b8fb0b5ddb4d31a481e54ad508fb27ae88c6447ed  main/runs/human_R0/a00018.json
+  b4f1342ae209c71c94eb2ccef21b6340acf63dacdb86171cfc80368d2352f94d  main/runs/human_R0/a00105.json
+  1fb33ee5801fcb5bc62c52800c3ca3b4cbb0c6c2d006ef82a88c867d491f2b91  main/runs/human_R0/a00126.json
+  86dc2c72ff8d777defdb631c0e8cfc81b2632306523fed179931ac4084c79075  main/runs/human_R0/a00154.json
+  42fe0d11a0ac56093987f06ac7947eeb7e9e6abb8cba46c9c65b60d71b7c802f  main/runs/human_R0/a00181.json
+  490ecc5f9f19ef2431d91b02d95758949f8c045e67b6b752db6c4e4d776122f6  main/runs/human_R0/a00223.json
+  7ff7edd73deb00cc5b7eaf9bfa33bedd635972fcaf414e4e6652287343485fc7  main/runs/human_R0/a00252.json
+  9ce5a7b2a3db508be7ca848bfa15e8bb88b9f5ffeed85694d7d898b8ff7daa13  main/runs/human_R0/a00257.json
+  ca7e548f856c4a6e6d0bc3bbe40dcb45f4a5dad5bd2690b421bf055a6175d38f  main/runs/human_R0/a00333.json
+  5b10b2e26e95da88f70fa71b7bebeffe78447bca7b7f48e2a6e1a5168437c7d0  main/runs/human_R0/a00370.json
+  9b8470e1be9c957a8860a7da6e02ea06e724c1228e5e702555e433565dc086b4  main/runs/human_R0/a00412.json
+  399b54925fbe94cd5882b65f984ef39e059e65acf38eb8c67cbdd2f6738067df  main/runs/human_R0/a00435.json
+  4ca958c7c1c01c6215af7a4e7ef1393e0c6b82470e91f9db33b178e34b658f05  main/runs/human_R0/a00477.json
+  ca27c378e28eb3ef429d0c7dbac64de95365e51baf5eb4d74189a4646d5fd9b4  main/runs/human_R0/a00515.json
+  186744122c81bb684a9639f07bfcc44b411ec7848b8dde6586d01ab23b653439  main/runs/human_R0/a00601.json
+  1a03bb1ae2db12dab4b6dc89f116a0f2a21a269055bd29deee0aefda9ae56955  main/runs/human_R0/a00640.json
+  6ec9d48196b85cecbaf65f1151459ef497350bd682f7adb4c3c5a70c53d217db  main/runs/human_R0/a00681.json
+  85ad3266000a84abe8b32100fd2baad4fd5d6619908ccd75e52d4a0a2af3072c  main/runs/human_R0/a00716.json
+  3a46b14a4b4fdf5c82467b36776f970c8353240605b520f42950c338874aa1f3  main/runs/human_R0/a00730.json
+  8eceb0726f098df0ffc49f93d1ddeb947ba1829478d7e6383930fe5358f92172  main/runs/human_R0/a00735.json
+  daca5814db6211d1df24667e53288f9c9ee835bf608995cd037ef0f01f26b5c4  main/runs/human_R0/a00746.json
+  aa581ad785225f7bf27b69087e0de1598df3985a878e935019d9e15d962bde98  main/runs/human_R0/a00765.json
+  535cfeb942263cf1390ae4b13b2ce9efdc70853909eb230ca5bdce6e9d99a945  main/runs/human_R0/a00781.json
+  297ef2479299cf862b5981c4898faae0329ba350c8ee1f1835b030351d5dc8c3  main/runs/human_R0/a00806.json
+  f2affcf835d364c9180182cfe14548dbecbf76ebc034860780bd57b905af26e0  main/runs/human_R0/a00834.json
+  9d3ad4291df7d3731e84bf5a31bdde13496b64d7f117d888bd15145afd016be5  main/runs/human_R0/a00893.json
+  777f4bf672c3863dd0be838a9e50cab57d9393695a9d5a0dab298c654a37ff6c  main/runs/human_R0/a00975.json
+  809e83adc214c2219f8435af38febfa7af00c5a1aa56fab8603a4ac5ec54ac57  main/runs/human_R0/a00995.json
+  8fa70cbbd613e0f4dc74e16c2c8a7cf57c2eee695167ffe13f647d7671748553  main/runs/human_R0/a01083.json
+  d0843518abc574b33ceff0b0d8ba137ac4164c7f850e7de6ad86a6b9496a1be2  main/runs/human_R0/a01118.json
+  223513d2fabb9d818082ef4b67c9dafabb4d6a67c403b13fd79eac9defb72fda  main/runs/human_R0/a01127.json
+  11f990ee94cc17a9690312f2b2d83fe999fc17e53fe0aa9724fdf53ba1d88122  main/runs/human_R0/a01244.json
+  e1de275a907e95a7e56ac1f6ab03949ead8cafa7089b8859963931571d6ef9df  main/runs/human_R0/a01265.json
+  1ed43dc8b453c67b862cffab085a935d5ad1c3ace5330d5a119c0756e83fc189  main/runs/human_R0/a01318.json
+  dfa4f92785df6a4cb2d2a99d4a3bbb418f6c62a5dd777fcc2caf2e853590b693  main/runs/human_R0/a01355.json
+  31a95cc9f5d0d2ae307ab4420e46b26893935185b6361fee982fd18a025ca77d  main/runs/human_R0/a01359.json
+  afd958f032c2afbd176ddbfd38cc20aab237e8746897a3d2cb229e9bc1c8478f  main/runs/human_R0/a01420.json
+  760c9ee4bf93e080e122e55ee0f64baf02c125882540deb2d7b65d3e4610f51f  main/runs/human_R0/a01460.json
+  ecfaee6b9d56c7ec40e0a89028d3cd0ff350289eb78630b7d82636da41ceba04  main/runs/human_R0/a01489.json
+  915fba6b9cc03309e7b5e5becf57ce443901881c9b0d98c22740f48d8b8351c5  main/runs/human_R0/a01498.json
+  44d379fb5dd9970ae7c9e8dc5032647751358bfd316a6bad76a10c7cd38ac59e  main/runs/human_R0/a01530.json
+  0b4b9525bd854f80030b1c33e01046d2983aa02659339ea487e78af85eb2fba4  main/runs/human_R0/a01549.json
+  f2148b8673a4285d1634090dddf7e08db2b30cd3f91265ff5f193a414a2d36a0  main/runs/human_R0/a01559.json
+  27573d0f2591d52256aa343bc26c4015dddd5df9825e171d862c862bc7530b2f  main/runs/human_R0/a01562.json
+  a14106a4a8829d1a5a70edc186752d085f5366d894a125299a3199f0c16fed26  main/runs/human_R0/a01569.json
+  a399a9bef0790567bb23963df86aedbd57014bc6aaf537b086f92ec0af493b09  main/runs/human_R0/a01608.json
+  fc5380ee62e2e2e9073e9a58303c314d0e952af80a986e588c3597c51e1601c2  main/runs/human_R0/a01619.json
+  c5b92cc620c5721b75bf1fb0421d4b534dabb26b7d0156547a9e6a171937b8a7  main/runs/human_R0/a01645.json
+  1bb26f7c2450dfa425b68249fd4e97f9c173cba185c93737b38dc9923a1d1aba  main/runs/human_R0/a01711.json
+  b05f529b44249e733c1267c26a9f4b97e68a49f705ab60e7893a24eaa88104d5  main/runs/human_R0/a01753.json
+  d8e6f1e48af816a72e7ac20f922fa59e33dd11b96122a9a5217e2482e9a24607  main/runs/human_R0/a01754.json
+  bc65c3aa979d2e6e0b45934708f44e06b77cf2f18fdd4898b24723c49e336e02  main/runs/human_R0/a01763.json
+  5f8fd6c4376446baaaa0de5a7f023cd772c6c07e1919376135996c76df564f65  main/runs/human_R0/a01765.json
+  7e953172c814b23a764490aa47ba0e2898cff365585ed550a2b3ef305745e720  main/runs/human_R0/a01885.json
+  f5fd8c3517f776c6b91868793c723d6fbb2473ff07666c52d392979880b2d957  main/runs/human_R0/a01968.json
+  8989e8f7a8d0705a4b52a8b3be0ee02f4d44dbe0f8593fbddb3fd2ab304c5812  main/runs/human_R0/a02040.json
+  99ac619d816c3d67ca5d49673096aaaaec91e002ff54ed707449863b6dc61d2c  main/runs/human_R0/a02343.json
+  b09d69349d109ee33cb123b916fca6b20598a86bc45ce13c07e45af6a0b98c3e  main/runs/human_R0/a02351.json
+  f5c40b6c8130f4a81f99e76b542ac4458615b0c9eb3d1bc5847716c419424ded  main/runs/human_R0/a02362.json
+  d6f82be66ee24edc249191b3f50b53b3365cfdb631283a4e01a9c084ed210e26  main/runs/human_R0/a02535.json
+  15836ccd98da40ea25994ecfa5f8c387927cfe4a72e731f04026b7088a0e10d6  main/runs/human_R1/a00018.json
+  04ee2c2ff0cf0b9bc2a87cc7ad253fa987991495c73ca0fa97cc9ae98fc6ebed  main/runs/human_R1/a00105.json
+  6e944defcebf870ee991c19b1efccc48ee9bef856e7de257bb22cc4b6d06042e  main/runs/human_R1/a00126.json
+  9ccffbb10cc7ffbae2e01f30073b3d98d59e27f48d3034e70c5273cb9b8b3b90  main/runs/human_R1/a00154.json
+  3d9bcafbe71665109466964a8057032df067b7b98663d804f45b6f0e6459e5e0  main/runs/human_R1/a00181.json
+  5b7d60833e9fec5745939cb19a83c852c665d8f135e5c8f9bd64ed934a5bd518  main/runs/human_R1/a00223.json
+  009a84635112f6d6c5626d166b4a5dafd5382963f585f91080a6c84a41ed0ee4  main/runs/human_R1/a00252.json
+  d63bb7e15148782475d1295df41088df2078ebee202ee501b66b7c62f2dc9e8f  main/runs/human_R1/a00257.json
+  ba86014bac93dde68761d2841541f3f401e0d5c8f2aae3944168886faf23b6cf  main/runs/human_R1/a00333.json
+  5d54ada4d4a432859a13419c94fc4f4d09ed90342e0e1ee03a81ea069b8cf5f4  main/runs/human_R1/a00370.json
+  064f52f956be4544f5c005a1d3e9199d979c8856f6dde306616e11821db7b3b1  main/runs/human_R1/a00412.json
+  4be950e9b200c5621b8d58d7f8989e9b6f88a72a4ea1564e6298a3c39b67e40e  main/runs/human_R1/a00435.json
+  90d01221c45de4c08bbfd437a32d1e9a6403733c9b4423c14d54197ede6de571  main/runs/human_R1/a00477.json
+  8a2992dff73631d6ec6aeccfb91a776ca8f75a1c57f9b0a784fcdababf61409f  main/runs/human_R1/a00515.json
+  cd8ae2fb138a9a10090cc3bef511e54d0f362170e266db83fd8cd052e1eac250  main/runs/human_R1/a00601.json
+  1b9b39bbbb8a3bf07b1c586ea6590b459664825e66e7e2b0eb2e9caae6b8e2b5  main/runs/human_R1/a00640.json
+  224e338ef715228f5f7386b90885ce01c075899e3ead91f01a463cab00b9cf7d  main/runs/human_R1/a00681.json
+  a5e619b5d30c04a91db2654fdbf9186acf025c65dbc4a1ad7daae656ff047134  main/runs/human_R1/a00716.json
+  11572d234cb36640ee7ae71f1869e0bbffc5586276b102aeed2afaf990744e0c  main/runs/human_R1/a00730.json
+  ecbe1dde3911f8f67d731aec619502962af8d1fe4bd8efee7b32eaf5ffa2d2f7  main/runs/human_R1/a00735.json
+  81f3328f10f47b1d51f203c040e101a0390c1241f910f382cfd71cf35340362e  main/runs/human_R1/a00746.json
+  f8e6af5507985225419e49b3f50177e3d397674860b8daa0b196430609aff269  main/runs/human_R1/a00765.json
+  a8ac4e6db40676a04e8671d0ba76ed2c9225ac05bac4e5cef936c77701709a79  main/runs/human_R1/a00781.json
+  349c931aab6adbae247f0b0a92c2e9420960bc684ddbfde741ac618babf39b24  main/runs/human_R1/a00806.json
+  4deb709b35df22aba4bed7adfb14f90a611156f0d100260e34be4aad47d7b185  main/runs/human_R1/a00834.json
+  bc00298211ff201ccc33de0a94ea352de0057adfedc9c46c1af8d31a1a9090e6  main/runs/human_R1/a00893.json
+  9bd13afa0feccc9d4c7e194f156c53db69aca6dd7865486a9165034a47482faf  main/runs/human_R1/a00975.json
+  886375f5cacf5b72385de70a1816cdea071c1b467815d6ba03d34ae0e5b4ea28  main/runs/human_R1/a00995.json
+  90a952844b75dd9b8ad2e708dcc5aaeb935a0a2dda2d2c54a14932e1f7ebed59  main/runs/human_R1/a01083.json
+  6659c503342e50fe0cb9fb449829bd0dd415580a5d71f42294c1e7557b8eba53  main/runs/human_R1/a01118.json
+  73abfb3ca23df3c1d222025246ca0ac4cf447d2fbc389aee793d1d1464fc7ba7  main/runs/human_R1/a01127.json
+  9e3871f02444095cef14ebd9965f2bdec415c393b8dab734023304461ed0ab01  main/runs/human_R1/a01244.json
+  1ea684be4ae284f09d1090579d668408dffe62eaf5df3fbce87f847d5c1e4d3c  main/runs/human_R1/a01265.json
+  7068e525b0add3a5ff6e2072b22f648f5153feb30bba802a2027cb0073c55c04  main/runs/human_R1/a01318.json
+  bbe401d8e6c959553917b9a6058ed984b868cac74a142a233424244e34ce1acd  main/runs/human_R1/a01355.json
+  a6962566aa61f1f006adb6294ac8c5f556d8659fed8e20c78857533bc75ff384  main/runs/human_R1/a01359.json
+  b2daa1e2fcf64ddec24e353dfd7e272def5e2d487a2a35d932e1b2280e489057  main/runs/human_R1/a01420.json
+  ea0a0ab2955cd6305558fca1bf57dfca3266817dadc432565d1711d59445e1a7  main/runs/human_R1/a01460.json
+  0122c66d9f1d4a648b101063a6a9e52914ab82b7f444ebe7970f3184044f67bf  main/runs/human_R1/a01489.json
+  c6731d5545818e45a4bafc7a90132f36e5b2bb69c40b6c1d4114a844e28a490d  main/runs/human_R1/a01498.json
+  7a97c5aebd47ad56d435b6d176a0b756ea60dba5ca5a96d634fc5107677f691b  main/runs/human_R1/a01530.json
+  c9dd36aad84c0cfdde947889b9711bd8870f908f55fdeac33d5af6985933822f  main/runs/human_R1/a01549.json
+  b827298cd3e6b3a590f0b5182ac29a67bbf1ec5448495fe64ec30ef8fe7bed10  main/runs/human_R1/a01559.json
+  a8c8bad00ccca7ad32f024c603d5cfb969345c81d826eb4ab68b69a8bf69eedb  main/runs/human_R1/a01562.json
+  ce87b5f02d355145aac049f7837766a32b70d1fabfa27d42be10ffb74c6a2068  main/runs/human_R1/a01569.json
+  05e02302a008393a9139f94ec08b57654c6ddfd35792c6718f07b84a1697c947  main/runs/human_R1/a01608.json
+  79ca6320b76254bea0dc5c1c2b4b9c397c8c97c1aab88596131bf02d153d9f6d  main/runs/human_R1/a01619.json
+  8fc25ae6ef96553248153792b12698ec3888b1c2ea6af34da9f73802299f2ae7  main/runs/human_R1/a01645.json
+  9f2605fb2983139aeba5d47816faf86a8da27b0da44b7698df278aea3535d683  main/runs/human_R1/a01711.json
+  23bbbef5470e6582db83e3d093f48ffd29b7b446b86d4a2f9082f208c6925242  main/runs/human_R1/a01753.json
+  55ec410c79b980c1ebbea8a3bb8c879291b1329f4161d40c85349308e09c6d34  main/runs/human_R1/a01754.json
+  fce30b26b0b47bb7277d768fbb9cb2e95c33381e8eb4ca642321bcd5174c5a4a  main/runs/human_R1/a01763.json
+  08490cd0150eddb18c01f5b1c74e055947586b8a865ee30fa4b87b4f18d4f215  main/runs/human_R1/a01765.json
+  746058c384bf0685a23f014a5aba32fe58c4dab9522e7f686bfa685e185381c7  main/runs/human_R1/a01885.json
+  17e9701b25c141d37a4c230055546c4f63307743ba3d146794f040ec7c902b07  main/runs/human_R1/a01968.json
+  eeece78c983d53dffd79ca71171ae150cfee42814738ff4b85d83721010f481c  main/runs/human_R1/a02040.json
+  531299bc9f51918798a1f4f7b852e2b28954836af7eb543fdaf8430a20c188d5  main/runs/human_R1/a02343.json
+  df7dbb919a0180b5c2f570e89c52be958a414eaeeb4346dffbfc096608e0688b  main/runs/human_R1/a02351.json
+  98a77d6fc4aabbe4576688c71287f2ee83fabb03ea5f0947ddc9ea518c552bf6  main/runs/human_R1/a02362.json
+  372c9b1d401a06fad88b1d0dd8952e6a52e62f47da4b08d7e2c1c9b5a32f4b1c  main/runs/human_R1/a02535.json
+  # Grammar
+  d9fc77934777d4baf3416e913efba13032b8b79d1d8e9fa3bde4e8ebd545ad42  main/grammar/concept_columns_P4.json
+  e15d4420b2e10ac0bfebe3792cc0f149f6fbe7dec015be6896e97d2a0cf06c8f  main/grammar/concept_columns_P4_proxy.json
+  8d62b7e633631a7b0eabb323063fdd0f0542464cfd604da1965538f1f6dbde34  main/grammar/polarity_P4.json
+  ec4eae6729e5fbf922ced1c9b768bd6ff86679eef24b296626fe17401655e40b  main/grammar/availability_P4_main.json
+  d865ce955543c13a9f3a7c6f385e76d366ea5fd71b97fcc29e90d86b6e38ebde  main/grammar/P4_records.md
+  # Pilot code imported by compile_corpus.py (source rules, alias table, cp)
+  7b420bc995cd4e3ad4caab2ce42b71c8cc18d60f259591b981dce77862c41f27  pilot/scripts/analyze_pilot.py
+  97ba7686d493fa6783a7f925bd612c95540da726b68e5ec43dbde809a598fce4  pilot/grammar/availability_P4.json
+  # Engine (snapshot + P4 layer)
+  d93650176cf0021613374c268fbe6791e97c6ce4ece3d718ef85641648b9e965  main/engine/p4_core.py
+  6ea157fbdaad7df7e64d946bbf3f1221fa0e16b8a79836d7e80fcdd48785ddd7  main/engine/SNAPSHOT.txt
+  771da51de032f448af1c9582570441c144fb75cddee36ed6467dcdd2c57000db  main/engine/fig3/scripts/harmonise/common.py
+  c9c75dfe448033780ecd77df372c812add803a001faaa3dcf13fe033d23c56b3  main/engine/fig3/scripts/harmonise/exec_core.py
+  482578a2f42e90653cc0d61a09e171df4c37bab2297fb9789e22b8f2f419a485  main/engine/fig3/scripts/harmonise/p4ext.py
+  1eeabf745ef5ec8ad8545c0c08e7bcf4e6bc32cfcf7a6088144e0973c3e635ca  main/engine/fig3/scripts/harmonise/p4ext_labels.py
+  2497f728f4e760c29721a038633ea56112b1c83fd933fdf082aa428e4b379201  main/engine/fig3/scripts/harmonise/build_tables.py
+  2a22df71a6c5b4fe023b431b22d24f0967612fdda6d8083382d456ec46d393a1  main/engine/fig3/scripts/harmonise/labels_adni.py
+  836118fecc9a00569a5cdc87c74962399db971c4a7557d595d94b1a48494de29  main/engine/fig3/scripts/harmonise/labels_adni_dod.py
+  25cc63bf37ba558a60e11c588e8a1ca9de160dbf3a26ce2d0768935f72f586c7  main/engine/fig3/scripts/harmonise/labels_a4learn.py
+  8882cf0d90116999d46cdd85c6802508120dbdb29251c275709a239420fcd8f8  main/engine/fig3/scripts/harmonise/labels_habs.py
+  6839cf0c70e95feaf888bd09c28ec50be7b434df5fe7d2a89acd2e7893fe69ff  main/engine/fig3/scripts/harmonise/labels_habs_hd.py
+  c78967e911dfd8979e0f780e5b003626c0f6563d97fa7de5d94721236b6e9713  main/engine/fig3/scripts/harmonise/labels_mcsa.py
+  ca5fee160f0bdeaebb443c3602fe72135800529637835a1252e5ea1313337313  main/engine/fig3/scripts/harmonise/labels_pointer.py
+  1d86d820d990f8feaea307e306fd0e2e8b5f6193cc75a4e36f576e0e0f28172a  main/engine/fig3/scripts/harmonise/labels_scan.py
+  8d6cd09a4703ef9d23f08338a63141a9db26c164406cf0d2ef3bd979b1921202  main/engine/fig3/scripts/harmonise/labels_oasis.py
+  7df5abcc2f5241497f8fafd1fde5e5cf8ce028e88511b1f2aa451b35416178fc  main/engine/fig3/scripts/harmonise/labels_aibl.py
+  1bc37c6225384516a8ba185c2f51138a4a3fa69b60c9f68f7fb9019dcfd2259f  main/engine/fig3/scripts/stats/evalues.py
+  137772456e5265d376da6b6d8b9780c82e30a509826513bc80ab4947f1444b6b  main/engine/fig3/grammar/amyloid_cutoffs.json
+  59fd0f9e105e4a858ae45d03bfedcd08a6e2843fa592bba1a2f64e89018a2581  main/engine/fig3/grammar/fig3_columns.json
+  207011a0a2d8129e3e1d51258c3c0a1fc27bb4c60a6d6e1af14220530b08fe0b  main/engine/fig2_typed/scripts/typed_core.py
+  65c7772753b1a6041a38288abcdfbb23223ace3f448b6f7f9f952303b28fa2e8  main/engine/fig2_typed/grammar/columns.json
+  a34ecd69301c9b7550b9d32e78a08e01b8e3f633aed52715e908fd4a27c3bf41  main/engine/fig2_typed/grammar/polarity.json
+  6d9ac6b62878e1dc41d36b7f4445211c8dd6908c9f6675a5cd79ca020475b90e  main/engine/fig2_typed/grammar/subgroups.json
+  # Builder and freeze
+  f1f3f3fef04eec64be6215c9cef84683fa513a7cfb4f854290db737e22267a22  main/scripts/build_tables_p4.py
+  bfec0fb765bd7d937cb796c3b1b15d5efdeff55a9ad3145043a1ddbc7c813983  main/scripts/freeze_p4.py
+  15cd4701868cba9c5fe189d85fc61189f08955a7ff9726a3ac480bac704c95cc  main/scripts/build_D.sbatch
+  e75ec0b844218e0d1fbfca1ab5fefab39064a809e760ea5d44c9c9f96b45cf65  main/scripts/run_cpu.sbatch
+  # Pipeline
+  2803e1c246e569e004ca69479113bbb476bcebd6a7891e5be3972fb4146afe41  main/scripts/compile_corpus.py
+  38c3417b1a3f7a0ed58f449d43cbd41e3dd56541f58202ea298b009996402bc3  main/scripts/expected_power.py
+  0068a0b018bc857c16e448c106f3d18d226deaa9bfc03e2342caa3d01a7fc040  main/scripts/run_confirm.py
+  10c25a963ec155f9f4c45c9e5bf4e6828984a675c6807b2914180e29e208aa5e  main/scripts/analyze_main.py
+  801a3975c9943e9e9bb2d48b235f73ec0853e1211707e1e4d0e05f153e68e549  main/scripts/p4_gates.py
+  # Fig 2 runs of record
+  3c8a52a79ef9faafc2ec2cd3def464a9d8892b774e0772e228de101dc710046d  main/results/WP5_gates.txt
+  87720fca7cf891126b11333ae05b8a9f0cd97e50baeeb4fda00ca13b2734df15  main/results/WP5_gates_MODELBASED.txt
+  6a405d7e61fdeb775e3729480f72e451a78b88902a5597e9d33828401cb9848c  main/results/WP5_G5_rerun.txt
+  7abe7ab30e1e452f52d6a6a31d6253263ab7e154538d1c5f4c509844ab7a6dab  main/results/WP5_G5_rerun_MODELBASED.txt
+  87bab1daaa41e37578ef33fa4bec2381f722c9b72600385834d0d7c524e1c7f4  main/results/WP5_G5_rerun_D19_seed20261123.txt
+  # Tests and fixtures
+  6f19d989fd32869d9134a072f0ad1fb627726941a59dc51914b148b5f369f697  main/scripts/test_p4_core.py
+  fca666b8e8542d4227703a1015fab7604adaecff4d286413ed3de77b175caf07  main/scripts/test_compile_corpus.py
+  0d7d1d96e6ccb32d406fded29fc8b2ea20dfc34ab0a4e2cac204383db291bfcc  main/scripts/test_expected_power.py
+  7c1f003898205f6a27c31eaed4c258e2d849507991ca634bfac6c1ccf2ec7374  main/scripts/test_run_confirm.py
+  15c0433aa350864292d40e6009d080b36259d6a73cc2e70e66d1f5db2fabe8a8  main/scripts/test_wp4_pinned.py
+  618031b842d6b8dd755d0ff226f74060f0fe50ae412b44a2af25cd66267a1f50  main/scripts/fixtures/evalues_before_D18.json
+  dd0cc1b7e4319e1361d302d0a5559f9bbd4ef2ff35cb8bbc6fcd1f89ae02ad58  main/scripts/dev/template_compile_hash.py
+  7495e1f0e2927de1e5171d70480210a143c4ee8e7421aee7189e5b0db5c55628  main/results/WP5_template_compile_hash_before_D24.json
+
+External (not in the block): 37e050568f872786235de63e81ab7bd04bdb02bdd2e27b7bdaf582e9c3a575a7  ADagent/shared/paths.py

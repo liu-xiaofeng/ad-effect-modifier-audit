@@ -1,0 +1,87 @@
+ADDENDUM A3 (post-freeze, PRE-UNSEALING): ensemble annotation with blind Claude adjudication. Written 2026-11-21 by the
+main session, BEFORE any ensemble annotation exists and BEFORE any confirmation result has been opened. All confirmation
+outputs are sealed: confirm/*/SEALED and SEALED_A1, with hashes in CONFIRMATION_RUN_RECORD_20261121.txt and
+A1_RUN_RECORD_20261121.txt.
+
+A3.1 Decision of the corresponding author (2026-11-21): where the gateway Claude annotation, Qwen and Gemma all
+  agree, the annotation is accepted; where Claude Opus 5.5 differs from the other two, the abstract is annotated again
+  by Claude Code subagents. The human annotations are delivered separately.
+
+A3.2 Agreement rule, per abstract, on the r2 lists (strict compile). The three annotators are relay, Qwen and Gemma.
+  The abstract AGREES when both of these hold:
+  (i)  all three give the same "any seven-family modification claim" (M-sub / M-cont / M-null), yes or no;
+  (ii) all three give the same SET of testable claim keys. A key is (family, form, exposure code, outcome code,
+       normalised stronger_in, xy_direction), where normalised stronger_in is lower-case with only [a-z0-9ε+-] kept.
+  Counted on 2026-11-21 (structural only; no result involved):
+  - 2,567 abstracts: 1,698 agree, 869 disagree (655 on (i), 352 on (ii), union 869);
+  - of the agreeing abstracts, 31 have a non-empty testable set.
+
+A3.3 Final annotation per abstract.
+  - AGREE: the relay r2 lines, unchanged.
+  - DISAGREE: a BLIND re-annotation by Claude Code subagents.
+    - Model "opus" (Claude Opus 5.5 in this Claude Code session), guideline v1.1 text.
+    - Abstracts shown as in the corpus block (index, title, year, numbered sentences). No PMID, journal, annotator
+      outputs or agreement status.
+    - At most 40 abstracts per subagent, in shuffled order (seed 20261121).
+    - Output: JSON lines per guideline section 4. The subagent may run the frozen format validator
+      (annotate_local.validate) on its own output and fix FORMAT errors only.
+    - The subagent annotation is the final annotation for that abstract. These are MODEL annotations and are never
+      called human.
+  - Result: run "ensemble_v1", in the standard run format. Each file records its source: agree_relay or
+    subagent_batch_<k>.
+
+A3.4 Analysis.
+  - ensemble_v1 is compiled (strict and proxy) and run through the frozen run_confirm, the A1 power stage and
+    analyze_main_A1. It covers all variants that the r2 primary candidates have: proxy, model-based and adjusted.
+  - Outputs are SEALED as before.
+  - Headline rule, fixed now:
+    - the MAIN TEXT reports ensemble_v1;
+    - the PREREGISTERED analysis (the annotator chosen by the section 7 safeguard on the human consensus) is
+      reported in full in the Supplement and named as the preregistered analysis;
+    - if the two differ materially (E1 flip status differs, or the E1 r* point estimates differ by more than 0.25),
+      the main text says so in one sentence and shows both.
+  - Human round: on the adjudicated consensus, ensemble_v1 κ (any testable claim; any modification claim) is
+    reported alongside the three annotators. This is descriptive; the safeguard rule itself is unchanged.
+  - Descriptive: agreement between relay and the genuine-Claude subagent annotation on the 869 disagreeing abstracts.
+
+A3.5 Order: build ensemble_v1 → compile → confirmation runs (sealed) → human consensus → safeguard selection →
+  unseal (F-R2 / F-ME / F-null → Fig 3 → Fig 4).
+
+A3 implementation (appended by the WP2 fork 2026-11-21 14:12 EST, BEFORE any subagent run; ensemble/out/ does not exist yet)
+  Scripts (sha256):
+    0dabfe3ffc66a9a8f09eaef1c9f664f6e7a319e23560cbb4d396758f6e66bec3  scripts/ensemble_split.py
+    692d9397e37e6bb078dab11d739d997b8cbae497cc3ba749ca0dcdeef19a4637  scripts/validate_lines.py
+    f39edf40936f72a6e525b059d91c4a2f8010e5c15c66e693254a477d72097a4e  scripts/build_ensemble.py
+  Imported, unchanged: a3bd07b9e8e88519... scripts/annotate_local.py (validate); 2803e1c246e569e0... scripts/compile_corpus.py (FAM7, MOD_FORMS)
+  Split (scripts/ensemble_split.py on claims/<run>_r2, strict): 2,567 abstracts; agree 1,698; disagree 869 (on (i) 655, on (ii) 352, both 138);
+    agreeing abstracts with a non-empty testable set 31. Matches the A3.2 count.
+    Note: 4 agreeing abstracts are invalid in relay r2 (a = 747, 1253, 1496, 2294); by A3.3 they keep the relay r2 file and stay invalid.
+    99c6cd778469c56179d48436333f0a5144b686db709d6727c1c3f39a2ef2ca2a  ensemble/agree_disagree.json
+  Batches: 869 disagreeing abstracts shuffled with seed 20261121, 22 batches (21 x 40, 1 x 29); each abstract is exactly its corpus block.
+    03e07e9bafa8c65520e5bf2c71b8012afd41dc4566594e9a2fc476618c3c03c8  ensemble/batches/manifest.json
+    5e19d6aaa8e9e2fd129fcf8e77dbfafac1a671c2bbe7a30b3fb6e132358c8f72  ensemble/batches/batch_01.txt
+    3e48f2f8d112b13ffa1f195ddcbbcf260b4820326f4f3982a89e778fd1155c09  ensemble/batches/batch_02.txt
+    e7da1668c47ef3cf776ada7ab045e54327ab89fae64545de2a85427a8f1d809d  ensemble/batches/batch_03.txt
+    b9c0ead842a2145e8ec30ef0c2c5823c6a088a11e48485db64d93f9f2ffffc47  ensemble/batches/batch_04.txt
+    8ebbc3bad4986017e617c33705d99bcb0416af1cc8ef7054ceba52815307df23  ensemble/batches/batch_05.txt
+    912b71c99963ff171320803080521917635d1eb3ee97ae98ad2cea4508744c76  ensemble/batches/batch_06.txt
+    2714fe380ce54dc28e221e11cf8eaa2c03b98c73d2176d52eddfa9daa2f2eadf  ensemble/batches/batch_07.txt
+    8a7b5cc90fd85c9bbda71c683b3c9143be1ff2eecd1022042b140865bd2e7aa5  ensemble/batches/batch_08.txt
+    83a22ab461fdfc1870ba55998cbbf3b3765b59b08ec87219295cff9732e76b1f  ensemble/batches/batch_09.txt
+    f279c8389921cffdb74c19fd80ff08fa7279a63e44b06d1232acffb8d1d3cc8a  ensemble/batches/batch_10.txt
+    37a9d1e82e417f352293205968fa5ded18b875cab0a285698991c332a7e0e407  ensemble/batches/batch_11.txt
+    ab921df18fefaa0db4443addd9a04fa2f0372582052f9e7aea2dd807a0415f50  ensemble/batches/batch_12.txt
+    7d2c6f3fbd00e232945011000742032bd1fd3a243c2b2c4398b30d3028d0582e  ensemble/batches/batch_13.txt
+    f2d3f7f0960140fa76ce6f591f9bfea820c586f7e8b67a59c045c97d02090fd8  ensemble/batches/batch_14.txt
+    a7707a06ecdf7851dfe690eda0aaef0c3439144a60883b8e87bba1b49d96c2cd  ensemble/batches/batch_15.txt
+    eaa46885e5d7e8000c418a01053c567d5b1c0ff2bc377a20ea9d29ec6cceaa4e  ensemble/batches/batch_16.txt
+    9bf5c35aadd52186e28621735a8e0e3a726a7f2fd4dea31a04847ab2c39bd3ae  ensemble/batches/batch_17.txt
+    2bc6b4efb93f173e44342988ef3204baa878eead686ffcfd4efd33095f92883a  ensemble/batches/batch_18.txt
+    9661798954cf015b1ba95dfb01b4c06900169a24547009f503cd19b3cacffc39  ensemble/batches/batch_19.txt
+    d0b5cbf14fb101e2814ffa4aca25fd4af2594b08cc424d2b856f318d0171d499  ensemble/batches/batch_20.txt
+    657ee945c590d2143be8b259c525204ed25dba1f05c09ecaa1c335fe35675973  ensemble/batches/batch_21.txt
+    ab432104494c7f6acf28c3876815f60db56d07d6bbfeb688139b7349a00abd24  ensemble/batches/batch_22.txt
+  Format checker for subagents: python3 -B main/scripts/validate_lines.py <out.jsonl> main/ensemble/batches/batch_<kk>.txt
+  Tests (synthetic, scratch only, test runs removed): validate_lines OK on a valid file (exit 0), NOT OK on planted errors (bad code, bad ref,
+    missing abstract, foreign index, invalid JSON; exit 1); build_ensemble counts correct (1,698 agree_relay; 828 valid + 1 invalid + 40 missing
+    = 869), agree files identical to relay r2 plus 'source', and the built run compiles with compile_corpus.

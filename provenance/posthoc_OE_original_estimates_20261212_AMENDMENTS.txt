@@ -1,0 +1,77 @@
+AMENDMENTS to plan OE (provenance/posthoc_OE_original_estimates_20261212.txt, sha 8ac68eff...). Each written before any comparison
+of the extractions with each other or with the replication.
+
+OE-A1 (2026-12-12 23:57, after the first sheets returned; no comparison run). P013 (PubMed 33327913) has no accessible journal full
+  text; both extractions record its claim as not_found, as the guide requires, and the primary analysis keeps it so. The author
+  reports that the first author's doctoral dissertation (section 5.1) lists the same DOI and reports the same 39 participants
+  with full methods, results and figures. Its numbers are recorded separately: both extractors fill a one-row sheet
+  (forms/original_estimates_v1_P013/) with the items of the guide from the dissertation, with page numbers, and differences
+  go to the adjudicator as for the other claims. They enter only a sensitivity analysis (O7: O1 with the dissertation values
+  for P013); no other source outside the paper and its supplement is used.
+  Also recorded here: the completeness checker (scripts/audit/check_oe_sheet.py) was revised before any comparison to accept
+  numbers printed in scientific notation, with a leading "+" or with "%", and to let E13 / E15 stay empty for a paper without
+  full text; the rules of the plan are unchanged. The statement of the second extraction set was first signed with a wrong
+  name and re-signed by its extractor (S.L.) on 2026-12-12 23:52.
+
+OE-A2 (2026-12-13, about 11:43 - between the re-signature at 11:40 and the analysis-script entry of 11:45; first written as
+  11:50, corrected on 2026-12-13 17:05 from the file times - after the adjudication returned; no analysis run, no original estimate compared with the replication).
+  Adjudicator. The 93 disagreeing claims were adjudicated by the external rater (not an author; the rater of plan
+  XR, who has seen no result of the study), 3.5 hours, 0 unresolved. The statement was first returned with the author's name
+  by mistake and was re-signed by the adjudicator on 2026-12-13 11:40; the adjudication sheet is unchanged (sha 514361e2...).
+  Added sensitivity (requested by the author on 2026-12-13, before any analysis). O8: O1 and O3 with the 93 disagreeing
+  claims taken wholly from one extractor's row (once YH, once S.L.) instead of the adjudicated row; agreeing claims as
+  pre-filled. Reported with O6; the reading of step 8 stays on the adjudicated values.
+  Operational details of scripts/posthoc/oe_analyze.py, fixed here before it is run on the real sheets:
+  - Values: agreeing claims from the 'agreed (no action)' sheet of the issued pack, disagreeing claims from the FINAL rows of
+    the returned sheet. P013a keeps its not_found extraction in the primary analysis; O7 replaces it by P013a-dissertation.
+  - Numbers are parsed with the normalization of check_oe_sheet.py; an estimate printed with < or > is treated as missing;
+    a trailing % is dropped. Odds and hazard ratios enter as natural logarithms (a ratio <= 0 is treated as missing).
+  - Metric: claims with E4 'other' are not convertible (their numbers may be test statistics).
+  - Sign: the size of I is |E5| if E5 is printed, otherwise |E6 - E7| (odds and hazard ratios on the log scale); its sign is
+    + if E14 = agrees and - if E14 = reversed (E14 records whether the stronger group shows the stronger association,
+    judged on the paper's own coding); with E14 unclear the claim is not convertible. |M| = |E8|, otherwise the n-weighted
+    mean of E6 and E7 if both n are printed; M = 0 is not convertible.
+  - rho_rep = h1 b_R2 / |b_ME| with b_R2 the pooled standardized estimate of the first R2 option and b_ME that of the ME
+    option with the same columns and scale, h1 the claimed sign of the R2 reading (the alignment of plan PH-B2); a claim
+    without a matching ME option or estimate has no rho_rep and leaves O1.
+  - k (O3): I_std = I for standardized betas, I x SD X / SD Y for unstandardized betas with both SDs printed; k = h1 b_R2 / I_std.
+  - O2 P < 0.05: among formal tests (E1 interaction_test or both) with an E5 P printed; "<x" counts as P < 0.05 if x <= 0.05.
+  - O4 strata: plan MA consensus category strict or related; E1 interaction_test or both versus subgroup_estimates.
+  - O6 trimming: claims whose rho_orig or rho_rep lies below the 5th or above the 95th percentile among convertible claims.
+  - Bootstrap: papers resampled with replacement, 2,000 resamples, seed 20261121, percentile 95% intervals.
+
+OE-A3 (2026-12-13 16:35 - first written as 17:10, corrected on 2026-12-13 17:05 from the file time - after an external
+  pre-submission review, paper/Review_2026-12-13.md; written before any of the
+  analyses below is run).
+  Correction. O3 as planned needs only an interaction that can be put on the replication's standardized scale. The first run
+  built the standardized interaction only for claims that also had a main effect (an implementation error in
+  oe_analyze.py derive(), found by the review). O3 is recomputed with the standardized interaction built whenever the paper's
+  signed interaction exists; the other analyses do not use it and are unchanged.
+  Added sensitivity analyses (descriptive; the reading of step 8 stays on O1):
+  O9a unsigned: median |I|/|M| in the papers against median |b_R2|/|b_ME| in the replication, and the share with the smaller
+      unsigned ratio in the replication, on the claims of O1.
+  O9b binary modifiers only: claims of form M-sub whose first R2 reading compares groups (modifier kind binary, levels or
+      median split), removing ratios per unit of a continuous modifier.
+  O9c direct estimates only: I from a printed interaction term (E5) and M from a printed estimate in all participants (E8).
+  O9d each extractor's complete extraction, from the archived corrected returns, for all claims (no adjudication, no merge).
+  O9e excluding the claims whose replication used a cohort that the paper's full text showed it had used (plan MA source
+      consensus, as in plan RC-1).
+  O10 full-text evidence: for the 281 paired claims, whether the abstract reported a formal interaction test (evidence code
+      interaction_reported) against whether the full text did (adjudicated E1 interaction_test or both); modifications
+      replicated and main effects detected (the published family flags) in each group, overall and among the claims judged
+      strict or related; cluster-bootstrap CIs over papers for the shares.
+
+OE-A4 (appended 2026-12-14 15:18; the file with OE-A1 to OE-A3 had sha256 6893e61d50388c8c). Written before its code existed.
+An AI-assisted review (paper/latex/Review_2026-12-14_1200_Nature_Communications.md) read 33 source records against the
+papers and flagged six of the 128 claims of O1: a02136_c2 (the paper's interaction is per year of education, the cohort
+test standardizes the modifier); a00476_c1 (the interval printed in the paper does not contain its estimate); a02359_c1
+(the claim's exposure is visceral adipose tissue, the cohort test uses body-mass index); a00198_c1 (the extraction records
+the modifier as continuous, the paper uses a threshold); a00433_c1 and a01333_c1 (the paper models amyloid as continuous,
+the cohort test compares two groups). The author's decision (2026-12-14): no extraction and no audit rating is changed;
+the records stay as the two extractors and the adjudicator left them. The review reported that the medians of O1 do not
+change without the first two (seen: 1.44 and 0.23). This amendment adds a sensitivity analysis only.
+  O1 (oe_analyze.o1 unchanged: medians in the papers and in the cohort tests, median paired difference, share lower in the
+  cohort test, cluster bootstrap over papers with the seed of the plan) on the claims of O1 without the six flagged claims,
+  and on the two-group subset of O9b without those of the six that it contains. Input: results/posthoc/OE/oe_claims.csv.
+  Code check: O1 has 128 claims with medians 1.44 and 0.23; O9b has 109 claims with medians 1.48 and 0.22.
+  Output: results/posthoc/OE/oe_a4.txt, oe_a4.json. Code: scripts/posthoc/oe_a4.py.

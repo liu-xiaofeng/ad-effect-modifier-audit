@@ -1,0 +1,35 @@
+AMENDMENTS to plan RS (provenance/posthoc_RS_story_tabulations_20261213.txt, sha 8dd95a20).
+
+RS-A1, written 2026-12-13 22:46 before its code (scripts/posthoc/rs_a1.py) existed. A second AI-assisted review of the draft
+(paper/latex/Review_2026-12-13_2206_Independent.md) printed a cross-table of the 96 claims of RS-1 (so its counts have been
+seen): the sealed R2 verdict against the position of the 90% CI of the first R2 option, oriented by the claimed sign h1 as in
+plan PH-B1 (entirely in the claimed direction / includes zero / entirely opposite). RS-A1 computes this table for the 96
+claims and for all 281 paired claims, from the sealed claim-level results only. Purpose: to say exactly what "inconclusive"
+covers. Descriptive; runs once; no earlier number changes. Code check: the row totals reproduce RS-1 (4 / 31 / 61) and the
+281 paired verdicts (6 / 86 / 189).
+
+RS-A2 (appended 2026-12-14 11:33; the file with RS-A1 alone had sha256 0ba265feb0144e16). Written before its code existed. The same
+review printed counts of the tests that replicate under the six single-model annotations (seen: 21 distinct replicated
+tests, none under all six; one test with the same e-value, 294.10, under all six and a discovery only under Qwen4). This
+amendment fixes how the study computes them, with the test key of plan RO and the six annotations of plan RS-5
+(ro_overlap.load unchanged). Sealed claim-level results only; no e-BH re-run; runs once; descriptive.
+  (a) Distinct tests whose modification is a discovery in at least one annotation's own F-R2 family; how many of them are
+  discoveries under one, two, ... six annotations; how many of them are compiled under all six; and, for the tests compiled
+  under all six, how many are discoveries under every annotation. Also the distinct papers (PubMed identifiers) with a
+  paired test under at least one and under all six annotations.
+  (b) The e-BH depth of each annotation's F-R2 family (code check: m / (q R) with the family size and its discoveries).
+  For every test compiled under all six that is a discovery under some but not all of them: its e-value under each
+  annotation (code check of plan RO: identical) and the annotations under which it is a discovery.
+  Output: results/posthoc/RS/rs_a2.txt, rs_a2.json. Code: scripts/posthoc/rs_a2.py.
+
+RS-A3 (appended 2026-12-14 13:57; the file with RS-A1 and RS-A2 had sha256 d5a14d0dfda16bd0). Written before its code existed. The
+same review cross-tabulated, for the 21 distinct tests of RS-A2, the number of annotations that compiled a test against the
+number under which it replicated (seen: 11 compiled once; 9 of the other 10 replicated whenever compiled; one compiled
+under six and replicated under one; one test with mixed decisions among the 334 compiled under at least two annotations).
+This amendment fixes how the study computes it, with the test key and the loader of RS-A2 unchanged. Sealed claim-level
+results only; runs once; descriptive.
+  For the tests that replicate under at least one annotation: the table of (annotations that compiled the test,
+  annotations under which it replicated). For all tests compiled under at least two annotations: how many have the same
+  decision (replicated or not) under every annotation that compiled them, and how many differ.
+  Code check: 669 tests, 21 replicated under at least one annotation, 334 compiled under at least two.
+  Output: results/posthoc/RS/rs_a3.txt, rs_a3.json. Code: scripts/posthoc/rs_a3.py.

@@ -1,0 +1,304 @@
+{
+ "A1": {
+  "strict": {
+   "n": 13,
+   "share": 0.046263345195729534,
+   "ci": [
+    0.021660649819494584,
+    0.07317073170731707
+   ]
+  },
+  "related": {
+   "n": 172,
+   "share": 0.6120996441281139,
+   "ci": [
+    0.541958041958042,
+    0.6824817518248175
+   ]
+  },
+  "not_a_test": {
+   "n": 96,
+   "share": 0.3416370106761566,
+   "ci": [
+    0.27402135231316727,
+    0.4125874125874126
+   ]
+  },
+  "strict_Q5_not_stated": {
+   "both": 2,
+   "either": 3,
+   "n": 13
+  },
+  "related_Q5_not_stated": {
+   "both": 11,
+   "either": 14,
+   "n": 172
+  }
+ },
+ "A2": {
+  "affected": 19,
+  "affected_papers": 13,
+  "by_cohort": {
+   "ADNI": 6,
+   "OASIS": 3,
+   "A4LEARN": 3,
+   "HABS": 6,
+   "AIBL": 7,
+   "ADNI_DOD": 1,
+   "MCSA": 3,
+   "SCAN": 1
+  },
+  "before": {
+   "R2": {
+    "m": 281,
+    "R": 6,
+    "t": 468.33333333333326,
+    "readings_without_chunk": 0
+   },
+   "ME": {
+    "m": 281,
+    "R": 149,
+    "t": 18.859060402684563,
+    "readings_without_chunk": 0
+   }
+  },
+  "after": {
+   "R2": {
+    "m": 281,
+    "R": 6,
+    "t": 468.33333333333326,
+    "readings_without_chunk": 0
+   },
+   "ME": {
+    "m": 281,
+    "R": 145,
+    "t": 19.379310344827587,
+    "readings_without_chunk": 0
+   }
+  },
+  "lost_R2": 0,
+  "gained_R2": 0
+ },
+ "A3": {
+  "(i) all 281, as published": {
+   "n": 281,
+   "papers": 195,
+   "O": 6,
+   "Q": 149,
+   "diff": -0.5088967971530249,
+   "ci": [
+    -0.5765124555160143,
+    -0.4420289855072464
+   ]
+  },
+  "(i) all 281, source-cleaned": {
+   "n": 281,
+   "papers": 195,
+   "O": 6,
+   "Q": 145,
+   "diff": -0.49466192170818507,
+   "ci": [
+    -0.5604395604395604,
+    -0.42857142857142855
+   ]
+  },
+  "(ii) strict + related (decision set), source-cleaned": {
+   "n": 185,
+   "papers": 137,
+   "O": 3,
+   "Q": 102,
+   "diff": -0.5351351351351351,
+   "ci": [
+    -0.6182795698924731,
+    -0.4585635359116022
+   ]
+  },
+  "(iii) strict only, source-cleaned": {
+   "n": 13,
+   "papers": 12,
+   "O": 0,
+   "Q": 10,
+   "diff": -0.7692307692307693,
+   "ci": [
+    -1.0,
+    -0.5
+   ]
+  }
+ },
+ "A4": {
+  "(i) all 281, as published": {
+   "claims": 274,
+   "without_P": 7,
+   "rstar": 0.28946180242838676,
+   "bound": null,
+   "O": 6.0,
+   "expected_r1": 83.00499999723695,
+   "ci": [
+    -Infinity,
+    0.3702315259273595
+   ],
+   "text": "r* = 0.289  95% CI [<0.25, 0.370]  (sum O 6)"
+  },
+  "(i) all 281": {
+   "claims": 255,
+   "without_P": 7,
+   "rstar": 0.29086096406526274,
+   "bound": null,
+   "O": 5.0,
+   "expected_r1": 70.52999999756328,
+   "ci": [
+    -Infinity,
+    0.3727207722738574
+   ],
+   "text": "r* = 0.291  95% CI [<0.25, 0.373]  (sum O 5)"
+  },
+  "(ii) strict + related (decision set)": {
+   "claims": 165,
+   "without_P": 6,
+   "rstar": 0.2622989119605836,
+   "bound": null,
+   "O": 2.0,
+   "expected_r1": 46.536999998498786,
+   "ci": [
+    -Infinity,
+    0.3247736381288358
+   ],
+   "text": "r* = 0.262  95% CI [<0.25, 0.325]  (sum O 2)"
+  },
+  "(iii) strict only": {
+   "claims": 13,
+   "without_P": 0,
+   "rstar": null,
+   "bound": "<0.25",
+   "O": 0.0,
+   "expected_r1": 7.092999999902095,
+   "ci": [
+    -Infinity,
+    -Infinity
+   ],
+   "text": "r* = <0.25  95% CI [<0.25, <0.25]  (sum O 0)"
+  }
+ },
+ "A5": {
+  "as published": {
+   "n": 6,
+   "by_category": {
+    "related": 3,
+    "not_a_test": 3
+   },
+   "with_source": 1
+  },
+  "source-cleaned": {
+   "n": 6,
+   "by_category": {
+    "related": 3,
+    "not_a_test": 3
+   },
+   "with_source": 1
+  }
+ },
+ "S": {
+  "S1 Qwen3.8": {
+   "paired": 272,
+   "shared": 179,
+   "contrast": {
+    "n": 123,
+    "papers": 92,
+    "O": 1,
+    "Q": 64,
+    "diff": -0.5121951219512195,
+    "ci": [
+     -0.6129032258064516,
+     -0.4214876033057851
+    ]
+   },
+   "rstar": {
+    "claims": 113,
+    "without_P": 3,
+    "rstar": null,
+    "bound": "<0.25",
+    "O": 1.0,
+    "expected_r1": 31.639000001630766,
+    "ci": [
+     -Infinity,
+     0.3186915327232902
+    ],
+    "text": "r* = <0.25  95% CI [<0.25, 0.319]  (sum O 1)"
+   },
+   "ebh": {
+    "R2": {
+     "m": 272,
+     "R": 7,
+     "t": 388.57142857142856,
+     "readings_without_chunk": 0
+    },
+    "ME": {
+     "m": 272,
+     "R": 135,
+     "t": 20.14814814814815,
+     "readings_without_chunk": 0
+    }
+   }
+  },
+  "S2 undetermined removed": {
+   "removed": 4,
+   "contrast": {
+    "n": 181,
+    "papers": 134,
+    "O": 3,
+    "Q": 101,
+    "diff": -0.5414364640883977,
+    "ci": [
+     -0.6190476190476191,
+     -0.4585635359116022
+    ]
+   },
+   "rstar": {
+    "claims": 161,
+    "without_P": 6,
+    "rstar": 0.2634686604767308,
+    "bound": null,
+    "O": 2.0,
+    "expected_r1": 45.530999998498785,
+    "ci": [
+     -Infinity,
+     0.32721105528891914
+    ],
+    "text": "r* = 0.263  95% CI [<0.25, 0.327]  (sum O 2)"
+   }
+  },
+  "S3 version families": {
+   "families_merged": 21,
+   "dropped": 1,
+   "contrast": {
+    "n": 184,
+    "papers": 136,
+    "O": 3,
+    "Q": 101,
+    "diff": -0.532608695652174,
+    "ci": [
+     -0.6130952380952381,
+     -0.453125
+    ]
+   },
+   "rstar": {
+    "claims": 164,
+    "without_P": 6,
+    "rstar": 0.26230466141854153,
+    "bound": null,
+    "O": 2.0,
+    "expected_r1": 45.543999998498784,
+    "ci": [
+     -Infinity,
+     0.3244960372251368
+    ],
+    "text": "r* = 0.262  95% CI [<0.25, 0.324]  (sum O 2)"
+   }
+  }
+ },
+ "reading": {
+  "contrast": true,
+  "rstar_upper_below_1": true,
+  "stands": true
+ }
+}

@@ -1,0 +1,81 @@
+POST HOC RC-3
+
+(a) replicated modifications, ensemble: 6; published e-BH depth (R2) 468.3
+  claim 1 (age): e 3.21e+09; pooled std b 0.246 (SE 0.034, n 4572, chunks 13); options 2
+      A4LEARN|amy:AV45         n   392  b_std -0.030  SE 0.096  one-sided P 0.63
+      ADNI_DOD|amy:AV45        n    88  b_std +0.086  SE 0.250  one-sided P 0.37
+      AIBL|amy:AV45            n   117  b_std +0.093  SE 0.166  one-sided P 0.29
+      AIBL|amy:FMM             n   202  b_std +0.079  SE 0.143  one-sided P 0.29
+      AIBL|amy:PIB             n   336  b_std +0.380  SE 0.104  one-sided P 0.00014
+      HABS_HD|amy:FBB          n  1206  b_std +0.403  SE 0.086  one-sided P 1.4e-06
+      HABS|amy:PIB             n   138  b_std +0.128  SE 0.194  one-sided P 0.26
+      MCSA|amy:PIB             n   821  b_std +0.350  SE 0.068  one-sided P 1.5e-07
+      OASIS|amy:AV45           n   626  b_std +0.077  SE 0.080  one-sided P 0.17
+      SCAN|amy:AV45            n    83  b_std +0.135  SE 0.265  one-sided P 0.31
+      SCAN|amy:FBB             n   279  b_std +0.126  SE 0.130  one-sided P 0.17
+      SCAN|amy:NAV4694         n    36  b_std -0.279  SE 0.567  one-sided P 0.69
+      SCAN|amy:PIB             n   248  b_std +0.394  SE 0.128  one-sided P 0.001
+      leave one cohort out: A4LEARN 5.52e+10; ADNI_DOD 5.69e+09; AIBL 8.98e+07; HABS 5.58e+09; HABS_HD 9e+04; MCSA 3.23e+04; OASIS 9.21e+09; SCAN 6.25e+08 -> below the depth without: none
+  claim 2 (apoe4): e 6.55e+05; pooled std b 0.147 (SE 0.033, n 4224, chunks 7); options 2
+      A4LEARN                  n   394  b_std -0.018  SE 0.103  one-sided P 0.57
+      ADNI_DOD                 n    85  b_std -0.226  SE 0.282  one-sided P 0.79
+      AIBL                     n   603  b_std +0.422  SE 0.072  one-sided P 2e-09
+      HABS_HD                  n  1229  b_std +0.065  SE 0.068  one-sided P 0.17
+      MCSA                     n   816  b_std +0.095  SE 0.076  one-sided P 0.1
+      OASIS                    n   317  b_std +0.210  SE 0.108  one-sided P 0.026
+      SCAN                     n   780  b_std +0.216  SE 0.073  one-sided P 0.0017
+      leave one cohort out: A4LEARN 6.34e+06; ADNI_DOD 3.55e+06; AIBL 0.115; HABS_HD 3.24e+06; MCSA 1.4e+06; OASIS 2.27e+05; SCAN 2.96e+04 -> below the depth without: ['AIBL']
+  claim 3 (apoe4): e 2.73e+13; pooled std b 0.254 (SE 0.031, n 5344, chunks 15); options 2
+      A4LEARN|amy:AV45         n   392  b_std +0.027  SE 0.113  one-sided P 0.41
+      ADNI_DOD|amy:AV45        n    88  b_std +0.114  SE 0.262  one-sided P 0.33
+      ADNI|amy:AV45            n   569  b_std +0.061  SE 0.079  one-sided P 0.22
+      ADNI|amy:FBB             n   203  b_std +0.294  SE 0.133  one-sided P 0.014
+      ADNI|amy:PIB             n    36  b_std -0.237  SE 0.338  one-sided P 0.76
+      AIBL|amy:AV45            n   117  b_std -0.083  SE 0.355  one-sided P 0.59
+      AIBL|amy:FMM             n   202  b_std +0.250  SE 0.154  one-sided P 0.053
+      AIBL|amy:PIB             n   336  b_std +0.364  SE 0.107  one-sided P 0.00033
+      HABS_HD|amy:FBB          n  1206  b_std +0.415  SE 0.066  one-sided P 1.4e-10
+      HABS|amy:PIB             n   138  b_std +0.292  SE 0.262  one-sided P 0.13
+      MCSA|amy:PIB             n   821  b_std +0.387  SE 0.079  one-sided P 4.6e-07
+      OASIS|amy:AV45           n   626  b_std +0.205  SE 0.083  one-sided P 0.0068
+      SCAN|amy:AV45            n    83  b_std -0.074  SE 0.298  one-sided P 0.6
+      SCAN|amy:FBB             n   279  b_std +0.070  SE 0.136  one-sided P 0.3
+      SCAN|amy:PIB             n   248  b_std +0.366  SE 0.182  one-sided P 0.022
+      leave one cohort out: A4LEARN 1.59e+14; ADNI 5.4e+13; ADNI_DOD 5.11e+13; AIBL 4.96e+11; HABS 2.76e+13; HABS_HD 1.03e+05; MCSA 5.72e+08; OASIS 4.02e+12; SCAN 8.45e+13 -> below the depth without: none
+  claim 4 (apoe4): e 6.55e+05; pooled std b 0.147 (SE 0.033, n 4224, chunks 7); options 2
+      A4LEARN                  n   394  b_std -0.018  SE 0.103  one-sided P 0.57
+      ADNI_DOD                 n    85  b_std -0.226  SE 0.282  one-sided P 0.79
+      AIBL                     n   603  b_std +0.422  SE 0.072  one-sided P 2e-09
+      HABS_HD                  n  1229  b_std +0.065  SE 0.068  one-sided P 0.17
+      MCSA                     n   816  b_std +0.095  SE 0.076  one-sided P 0.1
+      OASIS                    n   317  b_std +0.210  SE 0.108  one-sided P 0.026
+      SCAN                     n   780  b_std +0.216  SE 0.073  one-sided P 0.0017
+      leave one cohort out: A4LEARN 6.34e+06; ADNI_DOD 3.55e+06; AIBL 0.115; HABS_HD 3.24e+06; MCSA 1.4e+06; OASIS 2.27e+05; SCAN 2.96e+04 -> below the depth without: ['AIBL']
+  claim 5 (amyloid): e 8.41e+04; pooled std b 0.163 (SE 0.039, n 3864, chunks 10); options 2
+      A4LEARN|amy:AV45         n   393  b_std -0.226  SE 0.117  one-sided P 0.97
+      ADNI_DOD|amy:AV45        n    88  b_std -0.574  SE 0.529  one-sided P 0.86
+      AIBL|amy:AV45            n   113  b_std +0.355  SE 0.183  one-sided P 0.026
+      AIBL|amy:PIB             n   313  b_std +0.344  SE 0.109  one-sided P 0.00082
+      HABS_HD|amy:FBB          n  1231  b_std +0.194  SE 0.072  one-sided P 0.0036
+      MCSA|amy:PIB             n   825  b_std +0.153  SE 0.083  one-sided P 0.033
+      OASIS|amy:AV45           n   309  b_std +0.118  SE 0.162  one-sided P 0.23
+      SCAN|amy:AV45            n    83  b_std +0.493  SE 0.175  one-sided P 0.0024
+      SCAN|amy:FBB             n   257  b_std +0.437  SE 0.114  one-sided P 6.9e-05
+      SCAN|amy:PIB             n   252  b_std +0.271  SE 0.132  one-sided P 0.02
+      leave one cohort out: A4LEARN 5.44e+06; ADNI_DOD 5.77e+05; AIBL 400; HABS_HD 9.74e+03; MCSA 5.99e+04; OASIS 2.19e+05; SCAN 2.2 -> below the depth without: ['AIBL', 'SCAN']
+  claim 6 (amyloid): e 8.41e+04; pooled std b 0.163 (SE 0.039, n 3864, chunks 10); options 2
+      A4LEARN|amy:AV45         n   393  b_std -0.226  SE 0.117  one-sided P 0.97
+      ADNI_DOD|amy:AV45        n    88  b_std -0.574  SE 0.529  one-sided P 0.86
+      AIBL|amy:AV45            n   113  b_std +0.355  SE 0.183  one-sided P 0.026
+      AIBL|amy:PIB             n   313  b_std +0.344  SE 0.109  one-sided P 0.00082
+      HABS_HD|amy:FBB          n  1231  b_std +0.194  SE 0.072  one-sided P 0.0036
+      MCSA|amy:PIB             n   825  b_std +0.153  SE 0.083  one-sided P 0.033
+      OASIS|amy:AV45           n   309  b_std +0.118  SE 0.162  one-sided P 0.23
+      SCAN|amy:AV45            n    83  b_std +0.493  SE 0.175  one-sided P 0.0024
+      SCAN|amy:FBB             n   257  b_std +0.437  SE 0.114  one-sided P 6.9e-05
+      SCAN|amy:PIB             n   252  b_std +0.271  SE 0.132  one-sided P 0.02
+      leave one cohort out: A4LEARN 5.44e+06; ADNI_DOD 5.77e+05; AIBL 400; HABS_HD 9.74e+03; MCSA 5.99e+04; OASIS 2.19e+05; SCAN 2.2 -> below the depth without: ['AIBL', 'SCAN']
+
+(b) e-BH at q = 0.05 (sealed e-values; families as frozen)
+  confirm_ensemble_v1: depth R2 936.7, ME 38.2; discoveries R2 6, ME 147; paired n 281: modifications 6, main effects 147, difference -0.502 [-0.570, -0.436]; r* = 0.297  95% CI [<0.25, 0.386]  (sum O 6) (claims 274)
+  confirm_q38_r2: depth R2 777.1, ME 39.7; discoveries R2 7, ME 137; paired n 272: modifications 7, main effects 137, difference -0.478 [-0.547, -0.405]; r* = 0.298  95% CI [<0.25, 0.374]  (sum O 7) (claims 266)

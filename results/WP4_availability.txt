@@ -1,0 +1,48 @@
+P4 WP4 availability on the D role (people with a non-missing harmonised column; min n 100); E cohorts from the pilot file or 'h' (headers only)
+
+concept                     ADNI   HABS_HD      SCAN      MCSA   A4LEARN   POINTER      HABS  ADNI_DOD     OASIS      AIBL
+sex                         1462      1952      1506      1246       598       533       211       144       738       673
+age                         1462      1952      1504      1246       596       372       211       144       738       673
+education_reserve           1461      1952      1506      1246       598         -       211       144         h         -
+apoe4                       1415      1863      1336      1222       595         -       208       139         h       655
+race_ethnicity              1454      1952      1502      1239       593         -       211       140         h         -
+amyloid_pet                 1288      1882      1210      1246       593       522       210       142       629       673
+amyloid_pet_change           671       487       134       598         -       387       169         -         h         h
+tau_pet                      836      1143      1021         -         -       517       158         -       463         -
+tau_pet_change               327       285       120         -         -       383       122         -         h         -
+fdg_pet                      928         -       224         -         -         -       190         -       106         -
+mri_hippocampus             1440      1929      1497      1246       597       526       200       144       690       647
+mri_structure_other         1440      1929      1497      1246       597       526       200       144         h         h
+mri_change                   738       398       132       596         -       360       134         -         h         h
+mri_wmh                     1104         -      1282         -         -       521         -         -         h         -
+cog_global                  1458      1924      1465      1236       597         -       208       144       714       653
+cog_global_change           1131       894       960      1042         -         -       200       113       623       296
+cog_domain                  1139      1924      1419      1230       597         -         -       144         h         h
+cog_domain_change            873       906       890      1020         -         -         -       114         h         h
+diagnosis                   1460      1915      1396      1243       597       433       208       144       693       650
+progression                 1194       893      1015      1036         -         -       204       120       600       351
+vascular_metabolic          1453      1948      1499      1245       597         -         -         -         h         -
+lifestyle_psychosocial       769      1927      1489      1246       597         -         -         -         h         h
+neuropsychiatric_sleep      1456      1900      1441      1243       597         -         -       144         h         -
+
+columns per cohort (D non-missing):
+  ADNI: race_ethnicity 1454, memory_score 1139, memory_score_slope_per_year 873, executive_score 1138, executive_score_slope_per_year 868, hypertension 1453, diabetes 1453, smoking_ever 769, bmi 1451, depression_score 1456, npiq_total 795, wmh_volume_cm3 1104, wmh_tcv_pct 1104, cortical_gm_volume_mm3 1440, cortical_gm_icv_ratio 1440, ad_signature_volume_mm3 1440, ad_signature_icv_ratio 1440, entorhinal_volume_mm3 1440, amygdala_volume_mm3 1440, lateral_ventricle_volume_mm3 1440, lateral_ventricle_icv_ratio 1440, hippocampus_icv_ratio_slope_per_year 738, n_label_maps_slope 738, amyloid_composite_suvr_slope_per_year 671, n_amyloid_scans_slope 671, tau_metaroi_suvr_slope_per_year 327, n_tau_scans_slope 327, fdg_metaroi_suvr_slope_per_year 411, n_fdg_scans_slope 411
+  HABS_HD: race_ethnicity 1952, memory_score 1924, memory_score_slope_per_year 906, executive_score 1892, executive_score_slope_per_year 889, hypertension 1947, diabetes 1948, smoking_ever 1791, depression_score 1900, physical_activity 1927, thickness_ad_signature_mm 1827, cortical_gm_volume_mm3 1929, cortical_gm_icv_ratio 1929, ad_signature_volume_mm3 1929, ad_signature_icv_ratio 1929, entorhinal_volume_mm3 1929, amygdala_volume_mm3 1929, lateral_ventricle_volume_mm3 1929, lateral_ventricle_icv_ratio 1929, hippocampus_icv_ratio_slope_per_year 398, n_label_maps_slope 398, amyloid_composite_suvr_slope_per_year 487, n_amyloid_scans_slope 487, tau_metaroi_suvr_slope_per_year 285, n_tau_scans_slope 285
+  SCAN: race_ethnicity 1502, memory_score 1419, memory_score_slope_per_year 890, executive_score 1310, executive_score_slope_per_year 839, hypertension 1499, diabetes 1499, smoking_ever 1489, bmi 1291, depression_score 1441, npiq_total 1376, wmh_volume_cm3 1282, wmh_tcv_pct 1282, thickness_ad_signature_mm 1411, cortical_gm_volume_mm3 1497, cortical_gm_icv_ratio 1497, ad_signature_volume_mm3 1497, ad_signature_icv_ratio 1497, entorhinal_volume_mm3 1497, amygdala_volume_mm3 1497, lateral_ventricle_volume_mm3 1497, lateral_ventricle_icv_ratio 1497, hippocampus_icv_ratio_slope_per_year 132, n_label_maps_slope 132, amyloid_composite_suvr_slope_per_year 134, n_amyloid_scans_slope 134, tau_metaroi_suvr_slope_per_year 120, n_tau_scans_slope 120, fdg_metaroi_suvr_slope_per_year 71, n_fdg_scans_slope 71
+  MCSA: race_ethnicity 1239, memory_score 1230, memory_score_slope_per_year 1020, executive_score 1203, executive_score_slope_per_year 995, hypertension 1245, diabetes 1232, smoking_ever 1246, bmi 1235, depression_score 1243, physical_activity 579, cortical_gm_volume_mm3 1246, cortical_gm_icv_ratio 1246, ad_signature_volume_mm3 1246, ad_signature_icv_ratio 1246, entorhinal_volume_mm3 1246, amygdala_volume_mm3 1246, lateral_ventricle_volume_mm3 1246, lateral_ventricle_icv_ratio 1246, hippocampus_icv_ratio_slope_per_year 596, n_label_maps_slope 596, amyloid_composite_suvr_slope_per_year 598, n_amyloid_scans_slope 598
+  A4LEARN: excluded by decision: executive_score (D14)
+  A4LEARN: race_ethnicity 593, memory_score 597, bmi 597, depression_score 597, physical_activity 597, sleep_hours 597, cortical_gm_volume_mm3 597, cortical_gm_icv_ratio 597, ad_signature_volume_mm3 597, ad_signature_icv_ratio 597, entorhinal_volume_mm3 597, amygdala_volume_mm3 597, lateral_ventricle_volume_mm3 597, lateral_ventricle_icv_ratio 597
+  POINTER: wmh_volume_cm3 521, wmh_tcv_pct 521, thickness_ad_signature_mm 521, cortical_gm_volume_mm3 526, cortical_gm_icv_ratio 526, ad_signature_volume_mm3 526, ad_signature_icv_ratio 526, entorhinal_volume_mm3 526, amygdala_volume_mm3 526, lateral_ventricle_volume_mm3 526, lateral_ventricle_icv_ratio 526, hippocampus_icv_ratio_slope_per_year 360, n_label_maps_slope 360, amyloid_composite_suvr_slope_per_year 387, n_amyloid_scans_slope 387, tau_metaroi_suvr_slope_per_year 383, n_tau_scans_slope 383
+  HABS: race_ethnicity 211, cortical_gm_volume_mm3 200, cortical_gm_icv_ratio 200, ad_signature_volume_mm3 200, ad_signature_icv_ratio 200, entorhinal_volume_mm3 200, amygdala_volume_mm3 200, lateral_ventricle_volume_mm3 200, lateral_ventricle_icv_ratio 200, hippocampus_icv_ratio_slope_per_year 134, n_label_maps_slope 134, amyloid_composite_suvr_slope_per_year 169, n_amyloid_scans_slope 169, tau_metaroi_suvr_slope_per_year 122, n_tau_scans_slope 122, fdg_metaroi_suvr_slope_per_year 63, n_fdg_scans_slope 63
+  ADNI_DOD: race_ethnicity 140, memory_score 144, memory_score_slope_per_year 114, executive_score 142, executive_score_slope_per_year 91, depression_score 144, cortical_gm_volume_mm3 144, cortical_gm_icv_ratio 144, ad_signature_volume_mm3 144, ad_signature_icv_ratio 144, entorhinal_volume_mm3 144, amygdala_volume_mm3 144, lateral_ventricle_volume_mm3 144, lateral_ventricle_icv_ratio 144, hippocampus_icv_ratio_slope_per_year 39, n_label_maps_slope 39, amyloid_composite_suvr_slope_per_year 4, n_amyloid_scans_slope 4, tau_metaroi_suvr_slope_per_year 31, n_tau_scans_slope 31
+
+race / ethnicity groups (D people; cells < 10 suppressed):
+  ADNI: NH_White 1095, NH_Black 166, Hispanic 105, Asian 63, Other 25   [eligible: >= 2 groups of >= 45]
+  HABS_HD: NH_Black 678, Hispanic 662, NH_White 612   [eligible: >= 2 groups of >= 45]
+  SCAN: NH_White 1061, NH_Black 267, Hispanic 84, Other 62, Asian 28   [eligible: >= 2 groups of >= 45]
+  MCSA: NH_White 1215, Other 19, Hispanic <10
+  A4LEARN: NH_White 535, Hispanic 21, Asian 17, Other 10, NH_Black 10
+  HABS: NH_White 169, NH_Black 30, Asian <10, Other <10, Hispanic <10
+  ADNI_DOD: NH_White 114, Hispanic 11, NH_Black 10, Other <10, Asian <10
+
+concepts not built (no harmonised column): plasma_ptau, plasma_abeta, plasma_nfl_gfap, csf_abeta, csf_tau, fluid_other, imaging_other, treatment, genetic_other, neuropathology, other

@@ -1,0 +1,233 @@
+{
+ "_doc": "Fig 3 multi-cohort dictionary (metadata only): the 48 columns of dictionary c1d1559108a5 with their frozen names and\nmeanings, plus 'cohort' and 'tau_tracer'; descriptions updated where the multi-cohort build differs (tracer levels,\nMNI-space volumes). Writes grammar/fig3_columns.json.",
+ "columns": [
+  {
+   "name": "person_code",
+   "description": "Pseudonymous participant code (one row per participant; prefix = cohort)"
+  },
+  {
+   "name": "cohort",
+   "description": "Study cohort of the participant (one harmonised table per cohort; tests run within cohort x tracer chunks)"
+  },
+  {
+   "name": "age",
+   "description": "Age in years at the anchor date (anchor = baseline amyloid PET, else baseline tau PET, else baseline FDG PET)"
+  },
+  {
+   "name": "sex",
+   "description": "Sex (Male / Female)"
+  },
+  {
+   "name": "education_years",
+   "description": "Years of formal education"
+  },
+  {
+   "name": "apoe4_count",
+   "description": "Number of APOE e4 alleles (0, 1, 2)"
+  },
+  {
+   "name": "apoe4_carrier",
+   "description": "APOE e4 carrier (1 = at least one e4 allele, 0 = none); from apoe4_count, or from released carrier status where no genotype count exists (MCSA)"
+  },
+  {
+   "name": "amyloid_tracer",
+   "description": "Amyloid PET tracer of the baseline amyloid scan: AV45 = florbetapir, FBB = florbetaben, PIB = Pittsburgh compound B, FMM = flutemetamol, NAV4694 = flutafuranol"
+  },
+  {
+   "name": "amyloid_cortical_composite_suvr",
+   "description": "Baseline amyloid PET cortical composite SUVR (frontal, cingulate, lateral parietal, lateral temporal; whole-cerebellum reference, HABS PIB cerebellar grey); tracer-specific scale"
+  },
+  {
+   "name": "amyloid_suvr_precuneus",
+   "description": "Baseline amyloid PET SUVR in the bilateral precuneus (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "amyloid_suvr_posteriorcingulate",
+   "description": "Baseline amyloid PET SUVR in the bilateral posteriorcingulate (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "amyloid_suvr_isthmuscingulate",
+   "description": "Baseline amyloid PET SUVR in the bilateral isthmuscingulate (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "amyloid_suvr_medialorbitofrontal",
+   "description": "Baseline amyloid PET SUVR in the bilateral medialorbitofrontal (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "amyloid_suvr_superiorfrontal",
+   "description": "Baseline amyloid PET SUVR in the bilateral superiorfrontal (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "amyloid_suvr_inferiorparietal",
+   "description": "Baseline amyloid PET SUVR in the bilateral inferiorparietal (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "amyloid_suvr_middletemporal",
+   "description": "Baseline amyloid PET SUVR in the bilateral middletemporal (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "amyloid_suvr_lateraloccipital",
+   "description": "Baseline amyloid PET SUVR in the bilateral lateraloccipital (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "tau_tracer",
+   "description": "Tau PET tracer of the baseline tau scan: AV1451 = flortaucipir, MK6240, PI2620"
+  },
+  {
+   "name": "tau_temporal_metaroi_suvr",
+   "description": "Baseline tau PET temporal meta-ROI SUVR (entorhinal, amygdala, parahippocampal, fusiform, inferior and middle temporal; inferior cerebellar grey reference); tracer-specific scale"
+  },
+  {
+   "name": "tau_suvr_entorhinal",
+   "description": "Baseline tau PET SUVR in the bilateral entorhinal (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "tau_suvr_parahippocampal",
+   "description": "Baseline tau PET SUVR in the bilateral parahippocampal (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "tau_suvr_amygdala",
+   "description": "Baseline tau PET SUVR in the bilateral amygdala (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "tau_suvr_hippocampus",
+   "description": "Baseline tau PET SUVR in the bilateral hippocampus (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "tau_suvr_fusiform",
+   "description": "Baseline tau PET SUVR in the bilateral fusiform (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "tau_suvr_inferiortemporal",
+   "description": "Baseline tau PET SUVR in the bilateral inferiortemporal (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "tau_suvr_precuneus",
+   "description": "Baseline tau PET SUVR in the bilateral precuneus (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "tau_suvr_lateraloccipital",
+   "description": "Baseline tau PET SUVR in the bilateral lateraloccipital (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "fdg_metaroi_suvr",
+   "description": "Baseline FDG PET meta-ROI SUVR (inferior parietal, posterior and isthmus cingulate, inferior temporal; pons/vermis reference)"
+  },
+  {
+   "name": "fdg_suvr_posteriorcingulate",
+   "description": "Baseline FDG PET SUVR in the bilateral posteriorcingulate (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "fdg_suvr_isthmuscingulate",
+   "description": "Baseline FDG PET SUVR in the bilateral isthmuscingulate (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "fdg_suvr_precuneus",
+   "description": "Baseline FDG PET SUVR in the bilateral precuneus (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "fdg_suvr_inferiorparietal",
+   "description": "Baseline FDG PET SUVR in the bilateral inferiorparietal (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "fdg_suvr_inferiortemporal",
+   "description": "Baseline FDG PET SUVR in the bilateral inferiortemporal (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "fdg_suvr_superiorfrontal",
+   "description": "Baseline FDG PET SUVR in the bilateral superiorfrontal (FastSurfer DKT/aseg region)"
+  },
+  {
+   "name": "hippocampus_volume_mm3",
+   "description": "Bilateral hippocampal volume (mm^3) of the FastSurfer label map of the T1 matched to the anchor PET, measured in MNI152 space (approximately head-size normalised by the registration)"
+  },
+  {
+   "name": "brain_mask_volume_mm3",
+   "description": "FastSurfer brain-mask volume (mm^3) in the same MNI-space label map (head-size proxy)"
+  },
+  {
+   "name": "hippocampus_icv_ratio",
+   "description": "Hippocampal volume divided by the brain-mask (intracranial) volume, x 1000"
+  },
+  {
+   "name": "amyloid_scan_years_from_anchor",
+   "description": "Years between the baseline amyloid PET and the anchor date"
+  },
+  {
+   "name": "tau_scan_years_from_anchor",
+   "description": "Years between the baseline tau PET and the anchor date"
+  },
+  {
+   "name": "fdg_scan_years_from_anchor",
+   "description": "Years between the baseline FDG PET and the anchor date"
+  },
+  {
+   "name": "diagnosis",
+   "description": "Clinical diagnosis at the anchor date (CN = cognitively normal, MCI = mild cognitive impairment, Dementia)"
+  },
+  {
+   "name": "mmse",
+   "description": "Mini-Mental State Examination total score at the anchor date (0-30, higher = better)"
+  },
+  {
+   "name": "cdr_sb",
+   "description": "Clinical Dementia Rating sum of boxes at the anchor date (0-18, higher = worse)"
+  },
+  {
+   "name": "cdr_global",
+   "description": "Global Clinical Dementia Rating at the anchor date (0, 0.5, 1, 2, 3)"
+  },
+  {
+   "name": "adas_cog13",
+   "description": "ADAS-Cog 13-item total score at the anchor date (0-85, higher = worse)"
+  },
+  {
+   "name": "mmse_slope_per_year",
+   "description": "Annualised change in MMSE from the anchor date onward (points per year; negative = decline)"
+  },
+  {
+   "name": "cdr_sb_slope_per_year",
+   "description": "Annualised change in CDR sum of boxes from the anchor date onward (points per year; positive = decline)"
+  },
+  {
+   "name": "adas_cog13_slope_per_year",
+   "description": "Annualised change in ADAS-Cog 13 from the anchor date onward (points per year; positive = decline)"
+  },
+  {
+   "name": "followup_years",
+   "description": "Years of clinical follow-up after the anchor date (CDR visits)"
+  },
+  {
+   "name": "n_followup_visits",
+   "description": "Number of CDR visits used for the slope"
+  },
+  {
+   "name": "progressed_to_worse_diagnosis",
+   "description": "1 if any later diagnosis (>= 6 months after anchor) is worse than the anchor diagnosis, 0 if not, empty if no follow-up diagnosis"
+  }
+ ],
+ "categorical": {
+  "sex": [
+   "Female",
+   "Male"
+  ],
+  "diagnosis": [
+   "CN",
+   "MCI",
+   "Dementia"
+  ],
+  "amyloid_tracer": [
+   "AV45",
+   "FBB",
+   "PIB",
+   "FMM",
+   "NAV4694"
+  ],
+  "tau_tracer": [
+   "AV1451",
+   "MK6240",
+   "PI2620"
+  ]
+ },
+ "volume_note": "Volumes are voxel counts (1 mm^3) of the FastSurfer DKT+aseg map of the matched T1 in MNI152 space. Absolute volumes are therefore scaled by the MRI-to-MNI registration (approximately head-size normalised); the hippocampus / brain-mask ratio is invariant to a global (affine) scaling."
+}

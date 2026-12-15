@@ -1,0 +1,482 @@
+{
+ "Reference 1 (S.L. + Y.G.)": {
+  "Ensemble (main text)": {
+   "precision": 0.68,
+   "precision_ci": [
+    0.5466666666666666,
+    0.8024691358024691
+   ],
+   "recall": 0.4146341463414634,
+   "recall_ci": [
+    0.3049594731509625,
+    0.5317551332459589
+   ],
+   "precision7": 0.7592592592592593,
+   "recall7": 0.5466666666666666,
+   "lines": {
+    "consensus": 123,
+    "annotation": 75,
+    "matched": 51
+   },
+   "agree": {
+    "exposure": 41,
+    "outcome": 42,
+    "modifier": 46,
+    "stronger_in": 31,
+    "xy_direction": 30,
+    "form": 41,
+    "evidence": 30
+   },
+   "abstracts": {
+    "both": 33,
+    "neither": 17,
+    "reference_only": 8,
+    "annotation_only": 2
+   }
+  },
+  "Qwen3.8 (prespecified)": {
+   "precision": 0.7794117647058824,
+   "precision_ci": [
+    0.6615322580645161,
+    0.8933484848484847
+   ],
+   "recall": 0.43089430894308944,
+   "recall_ci": [
+    0.3252032520325203,
+    0.5384782608695651
+   ],
+   "precision7": 0.7547169811320755,
+   "recall7": 0.5333333333333333,
+   "lines": {
+    "consensus": 123,
+    "annotation": 68,
+    "matched": 53
+   },
+   "agree": {
+    "exposure": 44,
+    "outcome": 43,
+    "modifier": 49,
+    "stronger_in": 30,
+    "xy_direction": 39,
+    "form": 45,
+    "evidence": 38
+   },
+   "abstracts": {
+    "both": 33,
+    "neither": 19,
+    "reference_only": 8,
+    "annotation_only": 0
+   }
+  },
+  "Claude Opus 5.5": {
+   "precision": 0.696969696969697,
+   "precision_ci": [
+    0.567545045045045,
+    0.8275996767241378
+   ],
+   "recall": 0.37398373983739835,
+   "recall_ci": [
+    0.27867783321454026,
+    0.4661779448621553
+   ],
+   "precision7": 0.6470588235294118,
+   "recall7": 0.44,
+   "lines": {
+    "consensus": 123,
+    "annotation": 66,
+    "matched": 46
+   },
+   "agree": {
+    "exposure": 29,
+    "outcome": 30,
+    "modifier": 35,
+    "stronger_in": 19,
+    "xy_direction": 27,
+    "form": 30,
+    "evidence": 22
+   },
+   "abstracts": {
+    "both": 34,
+    "neither": 17,
+    "reference_only": 7,
+    "annotation_only": 2
+   }
+  },
+  "Gemma 4": {
+   "precision": 0.7171717171717171,
+   "precision_ci": [
+    0.6,
+    0.8235294117647058
+   ],
+   "recall": 0.5772357723577236,
+   "recall_ci": [
+    0.4715447154471545,
+    0.6782686335403726
+   ],
+   "precision7": 0.7236842105263158,
+   "recall7": 0.7333333333333333,
+   "lines": {
+    "consensus": 123,
+    "annotation": 99,
+    "matched": 71
+   },
+   "agree": {
+    "exposure": 53,
+    "outcome": 55,
+    "modifier": 66,
+    "stronger_in": 42,
+    "xy_direction": 49,
+    "form": 53,
+    "evidence": 48
+   },
+   "abstracts": {
+    "both": 36,
+    "neither": 16,
+    "reference_only": 5,
+    "annotation_only": 3
+   }
+  },
+  "Qwen4": {
+   "precision": 0.8484848484848485,
+   "precision_ci": [
+    0.7531655844155845,
+    0.9350754084625051
+   ],
+   "recall": 0.45528455284552843,
+   "recall_ci": [
+    0.34166158536585367,
+    0.5652536231884056
+   ],
+   "precision7": 0.8269230769230769,
+   "recall7": 0.5733333333333334,
+   "lines": {
+    "consensus": 123,
+    "annotation": 66,
+    "matched": 56
+   },
+   "agree": {
+    "exposure": 42,
+    "outcome": 48,
+    "modifier": 53,
+    "stronger_in": 37,
+    "xy_direction": 44,
+    "form": 46,
+    "evidence": 45
+   },
+   "abstracts": {
+    "both": 32,
+    "neither": 18,
+    "reference_only": 9,
+    "annotation_only": 1
+   }
+  },
+  "Gemini 4 Carbon": {
+   "precision": 0.8714285714285714,
+   "precision_ci": [
+    0.793646480331263,
+    0.9508395029085138
+   ],
+   "recall": 0.4959349593495935,
+   "recall_ci": [
+    0.3583180894308943,
+    0.6315894736842105
+   ],
+   "precision7": 0.7884615384615384,
+   "recall7": 0.5466666666666666,
+   "lines": {
+    "consensus": 123,
+    "annotation": 70,
+    "matched": 61
+   },
+   "agree": {
+    "exposure": 54,
+    "outcome": 54,
+    "modifier": 48,
+    "stronger_in": 46,
+    "xy_direction": 41,
+    "form": 50,
+    "evidence": 50
+   },
+   "abstracts": {
+    "both": 30,
+    "neither": 19,
+    "reference_only": 11,
+    "annotation_only": 0
+   }
+  },
+  "GPT 6.2 Sol": {
+   "precision": 0.8695652173913043,
+   "precision_ci": [
+    0.8037303298985542,
+    0.9306930693069307
+   ],
+   "recall": 0.8130081300813008,
+   "recall_ci": [
+    0.7196951996601529,
+    0.8963095238095237
+   ],
+   "precision7": 0.8378378378378378,
+   "recall7": 0.8266666666666667,
+   "lines": {
+    "consensus": 123,
+    "annotation": 115,
+    "matched": 100
+   },
+   "agree": {
+    "exposure": 86,
+    "outcome": 81,
+    "modifier": 92,
+    "stronger_in": 75,
+    "xy_direction": 84,
+    "form": 89,
+    "evidence": 80
+   },
+   "abstracts": {
+    "both": 39,
+    "neither": 19,
+    "reference_only": 2,
+    "annotation_only": 0
+   }
+  }
+ },
+ "Reference 2 (F.Z. + X.Y., weighted)": {
+  "Ensemble (main text)": {
+   "precision": 0.7780107925628501,
+   "precision_ci": [
+    0.6694029652944131,
+    0.8870150415588306
+   ],
+   "recall": 0.5940402653110375,
+   "recall_ci": [
+    0.45830792769393885,
+    0.7259190650940391
+   ],
+   "precision7": 0.7089945456416589,
+   "recall7": 0.6034300028904518,
+   "lines": {
+    "consensus": 148,
+    "annotation": 114,
+    "matched": 93
+   },
+   "agree": {
+    "exposure": 85,
+    "outcome": 78,
+    "modifier": 86,
+    "stronger_in": 62,
+    "xy_direction": 65,
+    "form": 77,
+    "evidence": 78
+   },
+   "abstracts": {
+    "both": 46,
+    "neither": 9,
+    "reference_only": 3,
+    "annotation_only": 2
+   }
+  },
+  "Qwen3.8 (prespecified)": {
+   "precision": 0.7913621325446255,
+   "precision_ci": [
+    0.6131247511683741,
+    0.925747307876321
+   ],
+   "recall": 0.5433799168136639,
+   "recall_ci": [
+    0.40760344488413025,
+    0.6956874655869286
+   ],
+   "precision7": 0.7233775865130513,
+   "recall7": 0.6065919820616804,
+   "lines": {
+    "consensus": 148,
+    "annotation": 108,
+    "matched": 83
+   },
+   "agree": {
+    "exposure": 70,
+    "outcome": 69,
+    "modifier": 75,
+    "stronger_in": 52,
+    "xy_direction": 52,
+    "form": 67,
+    "evidence": 67
+   },
+   "abstracts": {
+    "both": 47,
+    "neither": 9,
+    "reference_only": 2,
+    "annotation_only": 2
+   }
+  },
+  "Claude Opus 5.5": {
+   "precision": 0.6917479591604703,
+   "precision_ci": [
+    0.572057803254549,
+    0.8154562454405488
+   ],
+   "recall": 0.3960268435406917,
+   "recall_ci": [
+    0.28310874519962603,
+    0.5114398373386332
+   ],
+   "precision7": 0.6372862485369266,
+   "recall7": 0.3910606206588479,
+   "lines": {
+    "consensus": 148,
+    "annotation": 87,
+    "matched": 62
+   },
+   "agree": {
+    "exposure": 51,
+    "outcome": 46,
+    "modifier": 49,
+    "stronger_in": 35,
+    "xy_direction": 42,
+    "form": 41,
+    "evidence": 37
+   },
+   "abstracts": {
+    "both": 41,
+    "neither": 9,
+    "reference_only": 8,
+    "annotation_only": 2
+   }
+  },
+  "Gemma 4": {
+   "precision": 0.7691207881086265,
+   "precision_ci": [
+    0.6596279884549654,
+    0.8687327946068588
+   ],
+   "recall": 0.5742460831472814,
+   "recall_ci": [
+    0.42911940984424496,
+    0.7124138799369777
+   ],
+   "precision7": 0.6953854705351028,
+   "recall7": 0.6136341739000954,
+   "lines": {
+    "consensus": 148,
+    "annotation": 117,
+    "matched": 88
+   },
+   "agree": {
+    "exposure": 78,
+    "outcome": 73,
+    "modifier": 80,
+    "stronger_in": 59,
+    "xy_direction": 59,
+    "form": 70,
+    "evidence": 72
+   },
+   "abstracts": {
+    "both": 46,
+    "neither": 9,
+    "reference_only": 3,
+    "annotation_only": 2
+   }
+  },
+  "Qwen4": {
+   "precision": 0.8520637515324887,
+   "precision_ci": [
+    0.7502356668736276,
+    0.9390752814905274
+   ],
+   "recall": 0.5835736277183642,
+   "recall_ci": [
+    0.441150699969584,
+    0.7399959532628904
+   ],
+   "precision7": 0.8043518874663443,
+   "recall7": 0.6410847077577977,
+   "lines": {
+    "consensus": 148,
+    "annotation": 107,
+    "matched": 87
+   },
+   "agree": {
+    "exposure": 80,
+    "outcome": 71,
+    "modifier": 82,
+    "stronger_in": 53,
+    "xy_direction": 75,
+    "form": 63,
+    "evidence": 66
+   },
+   "abstracts": {
+    "both": 46,
+    "neither": 9,
+    "reference_only": 3,
+    "annotation_only": 2
+   }
+  },
+  "Gemini 4 Carbon": {
+   "precision": 0.8529196297752206,
+   "precision_ci": [
+    0.7027711236804789,
+    0.9587211638259168
+   ],
+   "recall": 0.6214175524470973,
+   "recall_ci": [
+    0.44788902611562137,
+    0.7935736304986245
+   ],
+   "precision7": 0.8287617955908543,
+   "recall7": 0.709255577258275,
+   "lines": {
+    "consensus": 148,
+    "annotation": 113,
+    "matched": 96
+   },
+   "agree": {
+    "exposure": 87,
+    "outcome": 86,
+    "modifier": 86,
+    "stronger_in": 62,
+    "xy_direction": 70,
+    "form": 82,
+    "evidence": 85
+   },
+   "abstracts": {
+    "both": 42,
+    "neither": 10,
+    "reference_only": 7,
+    "annotation_only": 1
+   }
+  },
+  "GPT 6.2 Sol": {
+   "precision": 0.8492139339777494,
+   "precision_ci": [
+    0.6951497532963173,
+    0.9641949279032264
+   ],
+   "recall": 0.7576986415502079,
+   "recall_ci": [
+    0.609503396004496,
+    0.9006249951200801
+   ],
+   "precision7": 0.8078277752005911,
+   "recall7": 0.8236561588522279,
+   "lines": {
+    "consensus": 148,
+    "annotation": 137,
+    "matched": 117
+   },
+   "agree": {
+    "exposure": 110,
+    "outcome": 107,
+    "modifier": 112,
+    "stronger_in": 84,
+    "xy_direction": 85,
+    "form": 103,
+    "evidence": 106
+   },
+   "abstracts": {
+    "both": 48,
+    "neither": 11,
+    "reference_only": 1,
+    "annotation_only": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "tests": 669,
+ "tests_under_all_six": 36,
+ "replicated_in_at_least_one": 21,
+ "replicated_by_number_of_annotations": {
+  "1": 12,
+  "2": 4,
+  "3": 2,
+  "4": 2,
+  "5": 1
+ },
+ "replicated_tests_compiled_under_all_six": 1,
+ "tests_under_all_six_replicated_under_every_annotation": 0,
+ "papers_union": 333,
+ "papers_all_six": 76,
+ "depth": {
+  "claude": {
+   "m": 265,
+   "discoveries": 2,
+   "depth": 1325.0
+  },
+  "q38": {
+   "m": 272,
+   "discoveries": 7,
+   "depth": 388.57142857142856
+  },
+  "gemma": {
+   "m": 280,
+   "discoveries": 8,
+   "depth": 350.0
+  },
+  "q4": {
+   "m": 257,
+   "discoveries": 11,
+   "depth": 233.63636363636363
+  },
+  "gem4": {
+   "m": 242,
+   "discoveries": 7,
+   "depth": 345.71428571428567
+  },
+  "gpt6": {
+   "m": 255,
+   "discoveries": 4,
+   "depth": 637.5
+  }
+ },
+ "shared_tests_with_mixed_decisions": [
+  {
+   "pmid": "28097205",
+   "e": 294.10057964418155,
+   "discovered_under": [
+    "q4"
+   ]
+  }
+ ]
+}

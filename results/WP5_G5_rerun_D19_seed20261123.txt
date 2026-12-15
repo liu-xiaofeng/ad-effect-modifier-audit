@@ -1,0 +1,21 @@
+registry sha256 ok: 85410cc26f4e7fa9
+G5 RE-RUN OF RECORD (Amendment 3, D18 pooling)  D tables: /path/to/project/main/engine/fig3/data/D (7787 people)
+variance of OLS readings: HC3 (primary, D1); seed base 20261123; draws per world per chunk 2000
+BINARY-OUTCOME TEMPLATES ONLY (Amendment 4, D19)
+eligible (template, chunk) pairs: 9  F 9
+max |fast - executor| (|b| and se of the standardised interaction, first 10 draws at +delta per chunk): 2.00e-15
+
+G5 (D18 pooling = sample-size weights; gate on these). Rate of 'no modification supported' (90% CI within +-delta) | recovered planted size (mean pooled b) | old inverse-variance weights on the same draws
+  F: +delta 0.0385  -delta 0.0335  | b at +delta 0.419, at -delta -0.435  | old weights 0.0425 / 0.0490 (b 0.409)
+  G5 (mean over 2 cells <= 0.06 and every cell <= 0.08): mean 0.0360, max 0.0385 -> PASS
+
+Equivalence power at b = 0 ('no modification supported' when no interaction exists), D18 weights vs old inverse-variance weights; mean pooled SE
+  F: D size 0.998 (old 0.999; SE 0.084 vs 0.082)   confirmation size 0.957 (old 0.976; SE 0.106 vs 0.103)
+
+D19 exclusions (binary templates): chunks left out of the pooling per draw - mean, share of draws with >= 1, max
+  F EQ_+     : mean 0.048, draws with >= 1 0.047, max 2 of 9 chunks
+  F EQ_-     : mean 0.032, draws with >= 1 0.031, max 2 of 9 chunks
+  F EQ_0_D   : mean 0.030, draws with >= 1 0.029, max 2 of 9 chunks
+  F EQ_0_conf: mean 0.069, draws with >= 1 0.069, max 1 of 9 chunks
+
+runtime 17 s

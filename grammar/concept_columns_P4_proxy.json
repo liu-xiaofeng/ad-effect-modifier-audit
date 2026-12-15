@@ -1,0 +1,529 @@
+{
+ "_doc": [
+  "P4 concept -> column map (WP5, 2026-11-20). Deterministic compilation of guideline-v1 concept codes into dictionary columns.",
+  "  columns      : default alternative readings (claim e-value = min over readings, snapshot convention).",
+  "  text_rules   : [regex, [columns]] applied in order to exposure_text / outcome_text (case-insensitive); every rule that",
+  "                 matches contributes its columns; if any rule matches, its columns REPLACE the defaults.",
+  "  roi_family   : regional SUVR columns <family>_suvr_<roi> are used when the text names ROIs of that family (roi_regex).",
+  "  group        : the concept enters as a group indicator (snapshot named subgroup), not a column.",
+  "  levels       : the concept enters as levels of a categorical column (level_regex maps text to levels).",
+  "  hook         : no column in the snapshot dictionary yet; WP4 adds columns here (and polarity entries in polarity_P4.json).",
+  "  positivity   : regex; when the X text matches it, the X term is the group (amyloid_positive) instead of the column.",
+  "Only the dictionary of the analysis tables decides availability: a listed column missing from the tables -> untestable.",
+  "PROXY GRAMMAR (D25c sensitivity): concept mappings (columns, text_rules) of the grammar state immediately BEFORE the D24e edit (WP4 default columns, broader text rules, composite / whole-region slope fallback); all other tables (levels, ROIs, directions, exclusions, instrument tags, positive scale) as the primary grammar."
+ ],
+ "roi_regex": {
+  "precuneus": "precune",
+  "posteriorcingulate": "posterior cingulate|\\bPCC\\b",
+  "isthmuscingulate": "isthmus",
+  "medialorbitofrontal": "orbitofrontal",
+  "superiorfrontal": "superior frontal",
+  "inferiorparietal": "inferior parietal",
+  "middletemporal": "middle temporal",
+  "lateraloccipital": "occipital",
+  "entorhinal": "entorhinal",
+  "parahippocampal": "parahippocamp",
+  "amygdala": "amygdal",
+  "hippocampus": "(?<!para)hippocamp",
+  "fusiform": "fusiform",
+  "inferiortemporal": "inferior temporal"
+ },
+ "concepts": {
+  "amyloid_pet": {
+   "columns": [
+    "amyloid_cortical_composite_suvr"
+   ],
+   "roi_family": "amyloid",
+   "positivity": "positiv|status|\\bA\\+|\\bA[-−]|Aβ\\+|Aβ[-−]|elevated|abnormal|amyloid[- ]?\\+",
+   "instrument_equivalent": true
+  },
+  "tau_pet": {
+   "columns": [
+    "tau_temporal_metaroi_suvr"
+   ],
+   "roi_family": "tau",
+   "instrument_equivalent": true
+  },
+  "fdg_pet": {
+   "columns": [
+    "fdg_metaroi_suvr"
+   ],
+   "roi_family": "fdg",
+   "text_rules": [
+    [
+     "chang|declin|longitudinal|slope|over time|annual|trajector",
+     [
+      "fdg_metaroi_suvr_slope_per_year"
+     ]
+    ]
+   ],
+   "instrument_equivalent": true
+  },
+  "mri_hippocampus": {
+   "columns": [
+    "hippocampus_icv_ratio",
+    "hippocampus_volume_mm3"
+   ],
+   "instrument_equivalent": true
+  },
+  "cog_global": {
+   "columns": [
+    "mmse",
+    "cdr_sb",
+    "adas_cog13"
+   ],
+   "text_rules": [
+    [
+     "\\bMMSE\\b|mini[- ]mental",
+     [
+      "mmse"
+     ]
+    ],
+    [
+     "\\bCDR",
+     [
+      "cdr_sb"
+     ]
+    ],
+    [
+     "ADAS",
+     [
+      "adas_cog13"
+     ]
+    ]
+   ],
+   "instrument_equivalent": true
+  },
+  "cog_global_change": {
+   "columns": [
+    "mmse_slope_per_year",
+    "cdr_sb_slope_per_year",
+    "adas_cog13_slope_per_year"
+   ],
+   "text_rules": [
+    [
+     "\\bMMSE\\b|mini[- ]mental",
+     [
+      "mmse_slope_per_year"
+     ]
+    ],
+    [
+     "\\bCDR",
+     [
+      "cdr_sb_slope_per_year"
+     ]
+    ],
+    [
+     "ADAS",
+     [
+      "adas_cog13_slope_per_year"
+     ]
+    ]
+   ],
+   "instrument_equivalent": true
+  },
+  "diagnosis": {
+   "columns": [
+    "diagnosis"
+   ],
+   "levels": "diagnosis",
+   "instrument_equivalent": true
+  },
+  "progression": {
+   "columns": [
+    "progressed_to_worse_diagnosis"
+   ],
+   "instrument_equivalent": true
+  },
+  "sex": {
+   "group": "female",
+   "instrument_equivalent": true
+  },
+  "apoe4": {
+   "group": "apoe4_carrier",
+   "instrument_equivalent": true
+  },
+  "age": {
+   "columns": [
+    "age"
+   ],
+   "instrument_equivalent": true
+  },
+  "education_reserve": {
+   "columns": [
+    "education_years"
+   ],
+   "instrument_equivalent": true
+  },
+  "race_ethnicity": {
+   "columns": [
+    "race_ethnicity"
+   ],
+   "levels": "race_ethnicity",
+   "wp4": "column race_ethnicity, levels NH_White / NH_Black / Hispanic / Asian / Other (p4ext.RACE_LEVELS)",
+   "instrument_equivalent": true
+  },
+  "amyloid_pet_change": {
+   "columns": [
+    "amyloid_composite_suvr_slope_per_year"
+   ],
+   "hook": "WP4",
+   "wp4_added": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): composite SUVR slope, same tracer as baseline, >= 2 scans over >= 1 y",
+   "instrument_equivalent": true
+  },
+  "tau_pet_change": {
+   "columns": [
+    "tau_metaroi_suvr_slope_per_year"
+   ],
+   "hook": "WP4",
+   "wp4_added": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): temporal meta-ROI SUVR slope, same tracer as baseline",
+   "instrument_equivalent": true
+  },
+  "mri_structure_other": {
+   "columns": [
+    "ad_signature_icv_ratio",
+    "cortical_gm_icv_ratio"
+   ],
+   "hook": "WP4",
+   "text_rules": [
+    [
+     "thick",
+     [
+      "thickness_ad_signature_mm"
+     ]
+    ],
+    [
+     "ventric",
+     [
+      "lateral_ventricle_icv_ratio"
+     ]
+    ],
+    [
+     "amygdal",
+     [
+      "amygdala_volume_mm3"
+     ]
+    ],
+    [
+     "entorhinal",
+     [
+      "entorhinal_volume_mm3"
+     ]
+    ],
+    [
+     "grey matter|gray matter|cortical volume|whole[- ]brain|brain volume",
+     [
+      "cortical_gm_icv_ratio"
+     ]
+    ],
+    [
+     "signature|meta-?ROI",
+     [
+      "ad_signature_icv_ratio",
+      "thickness_ad_signature_mm"
+     ]
+    ]
+   ],
+   "wp4_added": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): label-map volumes (MNI voxel counts; ratios to brain mask x 1000) in all cohorts; signature thickness released by SCAN / POINTER / HABS-HD only",
+   "instrument_equivalent": true
+  },
+  "mri_change": {
+   "columns": [
+    "hippocampus_icv_ratio_slope_per_year"
+   ],
+   "hook": "WP4",
+   "wp4_added": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): hippocampus / brain-mask ratio slope from >= 2 label maps over >= 1 y (|PET-MRI gap| <= 90 d)",
+   "instrument_equivalent": true
+  },
+  "mri_wmh": {
+   "columns": [
+    "wmh_tcv_pct",
+    "wmh_volume_cm3"
+   ],
+   "wp4": "WP4 p4ext.EXT_COLS; mapping added by WP5 2026-11-21; no log reading (0 possible)",
+   "instrument_equivalent": false
+  },
+  "cog_domain": {
+   "columns": [],
+   "text_rules": [
+    [
+     "memory|recall|episodic",
+     [
+      "memory_score"
+     ]
+    ],
+    [
+     "executive|attention|trail|TMT",
+     [
+      "executive_score"
+     ]
+    ]
+   ],
+   "wp4": "columns from WP4 p4ext.EXT_COLS (higher = better, p4ext_labels.py); mapping added by WP5 2026-11-21 for the gate templates; WP4 may extend",
+   "instrument_equivalent": false
+  },
+  "cog_domain_change": {
+   "columns": [],
+   "text_rules": [
+    [
+     "memory|recall|episodic",
+     [
+      "memory_score_slope_per_year"
+     ]
+    ],
+    [
+     "executive|attention|trail|TMT",
+     [
+      "executive_score_slope_per_year"
+     ]
+    ]
+   ],
+   "wp4": "as cog_domain",
+   "instrument_equivalent": false
+  },
+  "vascular_metabolic": {
+   "columns": [],
+   "hook": "WP4",
+   "text_rules": [
+    [
+     "hypertens|blood pressure|\\bHTN\\b",
+     [
+      "hypertension"
+     ]
+    ],
+    [
+     "diabet|glucose|insulin|HbA1c",
+     [
+      "diabetes"
+     ]
+    ],
+    [
+     "\\bBMI\\b|body mass|obes|adipos",
+     [
+      "bmi"
+     ]
+    ]
+   ],
+   "wp4_added": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): no default: a generic 'vascular risk' text has no built composite and stays untestable",
+   "instrument_equivalent": false
+  },
+  "lifestyle_psychosocial": {
+   "columns": [],
+   "hook": "WP4",
+   "text_rules": [
+    [
+     "smok|tobacco|cigarette",
+     [
+      "smoking_ever"
+     ]
+    ],
+    [
+     "physical activity|exercise|aerobic|fitness|sedentar",
+     [
+      "physical_activity"
+     ]
+    ]
+   ],
+   "wp4_added": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): no default; physical_activity instruments differ by cohort (HABS-HD RAPA, MCSA score, A4 h/week)",
+   "instrument_equivalent": false
+  },
+  "neuropsychiatric_sleep": {
+   "columns": [],
+   "hook": "WP4",
+   "text_rules": [
+    [
+     "depress|\\bGDS\\b|geriatric depression|\\bBDI\\b|mood",
+     [
+      "depression_score"
+     ]
+    ],
+    [
+     "\\bNPI|neuropsychiatric",
+     [
+      "npiq_total"
+     ]
+    ],
+    [
+     "sleep",
+     [
+      "sleep_hours"
+     ]
+    ]
+   ],
+   "wp4_added": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): no default; depression_score is GDS-15 (ADNI, SCAN, A4, ADNI-DOD), GDS-30 (HABS-HD), BDI-II (MCSA)",
+   "instrument_equivalent": false
+  },
+  "plasma_ptau": {
+   "columns": [],
+   "hook": "WP4",
+   "instrument_equivalent": false
+  },
+  "plasma_abeta": {
+   "columns": [],
+   "hook": "WP4",
+   "instrument_equivalent": false
+  },
+  "plasma_nfl_gfap": {
+   "columns": [],
+   "hook": "WP4",
+   "instrument_equivalent": false
+  },
+  "csf_abeta": {
+   "columns": [],
+   "hook": "WP4",
+   "instrument_equivalent": false
+  },
+  "csf_tau": {
+   "columns": [],
+   "hook": "WP4",
+   "instrument_equivalent": false
+  },
+  "fluid_other": {
+   "columns": [],
+   "instrument_equivalent": false
+  },
+  "imaging_other": {
+   "columns": [],
+   "instrument_equivalent": false
+  },
+  "treatment": {
+   "columns": [],
+   "instrument_equivalent": false
+  },
+  "genetic_other": {
+   "columns": [],
+   "instrument_equivalent": false
+  },
+  "neuropathology": {
+   "columns": [],
+   "instrument_equivalent": false
+  },
+  "other": {
+   "columns": [],
+   "instrument_equivalent": false
+  }
+ },
+ "level_regex": {
+  "diagnosis": [
+   [
+    "preclinical AD|preclinical Alzheimer|\\bCN\\b|\\bCU\\b|\\bNC\\b|\\bHC\\b|normal|unimpaired|healthy|controls?\\b|asymptomatic|cognitively intact|\\bSCD\\b|subjective cognitive",
+    [
+     "CN"
+    ]
+   ],
+   [
+    "\\bMCI\\b( due to (AD|Alzheimer'?s( disease)?))?|mild cognitive impairment( due to (AD|Alzheimer'?s( disease)?))?|prodromal( (AD|Alzheimer'?s( disease)?))?",
+    [
+     "MCI"
+    ]
+   ],
+   [
+    "dementia|\\bADD\\b|\\bAD\\b|Alzheimer'?s disease (patients|participants)|probable AD",
+    [
+     "Dementia"
+    ]
+   ],
+   [
+    "impaired|symptomatic",
+    [
+     "MCI",
+     "Dementia"
+    ]
+   ],
+   [
+    "patients",
+    [
+     "MCI",
+     "Dementia"
+    ],
+    "only_if_none"
+   ]
+  ],
+  "race_ethnicity": [
+   [
+    "non[- ]?Hispanic White|\\bwhite\\b|caucasian|european",
+    [
+     "NH_White"
+    ]
+   ],
+   [
+    "non[- ]?Hispanic Black|\\bblack\\b|african[- ]american",
+    [
+     "NH_Black"
+    ]
+   ],
+   [
+    "hispanic|latin[oax]|mexican",
+    [
+     "Hispanic"
+    ]
+   ],
+   [
+    "\\basian\\b",
+    [
+     "Asian"
+    ]
+   ]
+  ]
+ },
+ "default_direction": {
+  "_doc": "Guideline v1 section 3.3: standard pathological directions, used only when xy_direction is 'unclear'.",
+  "harmful": [
+   "amyloid_pet",
+   "tau_pet",
+   "apoe4",
+   "age"
+  ],
+  "protective": [
+   "fdg_pet",
+   "mri_hippocampus",
+   "mri_structure_other"
+  ]
+ },
+ "positive_by_definition": {
+  "_doc": "Outcome columns that are > 0 by definition get the log-scale reading (fixed by column name, not by data).",
+  "suffixes": [
+   "_suvr",
+   "_mm3",
+   "_icv_ratio"
+  ],
+  "columns": [
+   "hippocampus_icv_ratio",
+   "thickness_ad_signature_mm"
+  ]
+ },
+ "cohort_column_exclusions": {
+  "_doc": "D14: a column that does not measure the concept in a cohort; chunks of that cohort are ineligible for any reading using the column",
+  "executive_score": [
+   "A4LEARN"
+  ],
+  "executive_score_slope_per_year": [
+   "A4LEARN"
+  ]
+ },
+ "instrument_equivalent_columns": {
+  "_doc": "D13 column-level overrides of the concept tag (a claim is instrument-equivalent when every column / group its readings use is). WP5 reading of D13 for concepts D13 does not list: MMSE / CDR-SB / ADAS-Cog (same instrument everywhere) true; education years true; BMI true; smoking history and sleep hours false.",
+  "thickness_ad_signature_mm": false,
+  "bmi": true,
+  "sleep_hours": false,
+  "smoking_ever": false,
+  "hypertension": false,
+  "diabetes": false,
+  "physical_activity": false,
+  "depression_score": false,
+  "npiq_total": false,
+  "memory_score": false,
+  "executive_score": false,
+  "memory_score_slope_per_year": false,
+  "executive_score_slope_per_year": false,
+  "wmh_tcv_pct": false,
+  "wmh_volume_cm3": false,
+  "female": true,
+  "apoe4_carrier": true,
+  "amyloid_positive": true,
+  "age_at_least": true,
+  "diagnosis": true,
+  "race_ethnicity": true
+ },
+ "_amendment_1": "WP5 2026-11-21 (record amendment 1): FDG change rule; executive rule without processing speed / digit symbol (D14); cohort_column_exclusions (D14); instrument_equivalent tags (D13); positive_by_definition extended to _icv_ratio and thickness. WP4 entries kept unchanged (D12)."
+}

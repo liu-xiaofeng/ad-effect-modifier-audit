@@ -1,0 +1,282 @@
+claim,paper,claim_id,e1,metric,src,e14,fig,I,M,rho,rho_rep,h1bR2,I_std,k,cat,conv,why
+P001a,P001,a00643_c2,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,0.4600000000000001,0.37457364341085275,1.228062913907285,0.14758408859789662,0.05338345395998435,,,not_a_test,True,
+P002a,P002,a00693_c3,both,unstandardized_beta,E5,agrees,False,357.611,340.045,1.0516578688114808,-0.08584166758682812,-0.0070415035596015614,,,not_a_test,True,
+P003a,P003,a00655_c1,both,standardized_beta,E5,agrees,False,0.41,0.01,41.0,-0.17948391473111958,-0.011540798909719305,0.41,-0.028148290023705624,related,True,
+P003b,P003,a00655_c2,both,standardized_beta,E5,agrees,False,0.41,0.01,41.0,-0.17948391473111958,-0.011540798909719305,0.41,-0.028148290023705624,related,True,
+P004a,P004,a02083_c1,interaction_test,unstandardized_beta,E5,agrees,True,0.097,0.102,0.9509803921568628,16.85571868602843,0.04104553958238974,,,related,True,
+P005a,P005,a01326_c1,interaction_test,standardized_beta,E5,agrees,False,,,,-0.20017138817035413,-0.06090274393105439,,,related,False,no main effect
+P005b,P005,a01326_c5,interaction_test,standardized_beta,E5,agrees,False,,,,0.17200824627236141,0.05233402372091286,,,related,False,no main effect
+P006a,P006,a00546_c1,both,unstandardized_beta,E6-E7,agrees,False,0.85,0.6012332439678284,1.413760813341657,1.1554437248123803,0.10819302111619648,,,related,True,
+P007a,P007,a01620_c3,mentioned_only,other,,not_applicable,True,,,,0.1646027340058593,0.04576701962250311,,,not_a_test,False,mentioned_only
+P007b,P007,a01620_c4,mentioned_only,other,,not_applicable,True,,,,0.431881399261089,0.05895647497443178,,,not_a_test,False,mentioned_only
+P008a,P008,a02562_c1,both,unstandardized_beta,E5,agrees,False,0.223,0.2625,0.8495238095238095,0.11968350977539922,0.058667588414848995,0.2378666666666667,0.2466406463628741,strict,True,
+P008b,P008,a02562_c3,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,0.21600000000000003,0.56,0.38571428571428573,0.2553507833965521,0.07779560874946467,0.03207920792079209,2.425110025832077,related,True,
+P009a,P009,a00168_c1,both,other,,agrees,True,,,,0.20896444741255915,0.028246707671055627,,,not_a_test,False,metric other
+P010a,P010,a01002_c1,both,standardized_beta,E6-E7,agrees,True,0.38,0.3262606232294617,1.1647130329078754,-0.5851669428169827,-0.24224461152628768,0.38,-0.6374858198060201,related,True,
+P010b,P010,a01002_c2,both,standardized_beta,E6-E7,agrees,True,0.31,0.40511363636363634,0.7652173913043478,-0.22829459768480456,-0.07380290891433777,0.31,-0.23807389972367024,related,True,
+P011a,P011,a00849_c1,both,unstandardized_beta,E6-E7,agrees,True,0.003,0.0012,2.5000000000000004,11.953289905756328,0.22001976035666956,,,not_a_test,True,
+P012a,P012,a00305_c2,interaction_test,unstandardized_beta,E5,agrees,True,,,,0.18068889119844259,0.042592988395829964,,,not_a_test,False,no main effect
+P013a,P013,a00832_c3,not_found,,,not_applicable,False,,,,-0.07895258132072704,-0.023136942655134204,,,related,False,not_found
+P014a,P014,a00062_c2,both,standardized_beta,E6-E7,agrees,False,0.23,0.11,2.090909090909091,0.18579447339017335,0.04315974927178895,0.23,0.18765108379038672,related,True,
+P014b,P014,a00062_c3,both,standardized_beta,E6-E7,agrees,False,0.4,0.14,2.857142857142857,0.586831747238576,0.1679479186009558,0.4,0.4198697965023894,related,True,
+P015a,P015,a01321_c4,interaction_test,unstandardized_beta,E5,agrees,False,0.51,0.04,12.75,0.37264853781389284,0.0029675896184279626,,,related,True,
+P016a,P016,a00481_c1,both,unstandardized_beta,E5,agrees,False,4.261,0.594,7.173400673400674,0.19112949711619542,0.0378413959395573,,,related,True,
+P017a,P017,a00325_c1,interaction_test,unstandardized_beta,E5,agrees,False,,,,,,,,related,False,no main effect
+P018a,P018,a01988_c1,mentioned_only,other,,not_applicable,False,,,,-0.20270108607512505,-0.0410353162005502,,,related,False,mentioned_only
+P019a,P019,a00448_c4,both,unstandardized_beta,E5,agrees,False,,,,0.07536907336480088,0.007054579445791471,,,related,False,no main effect
+P019b,P019,a00448_c5,both,unstandardized_beta,E5,agrees,False,,,,-0.17948391473111958,-0.011540798909719305,,,related,False,no main effect
+P020a,P020,a01882_c1,mentioned_only,other,,not_applicable,False,,,,-1.1764049532154672,-0.23733730492410202,,,not_a_test,False,mentioned_only
+P020b,P020,a01882_c2,mentioned_only,other,,not_applicable,False,,,,-1.1764049532154672,-0.23733730492410202,,,not_a_test,False,mentioned_only
+P021a,P021,a00949_c4,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,,,,-0.9818698855336387,-0.4784044834644926,,,related,False,no main effect
+P022a,P022,a01124_c1,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,16.274,5.115975609756098,3.181015947176468,0.6221291890373796,0.15302439913261928,,,not_a_test,True,
+P023a,P023,a00598_c1,both,unstandardized_beta,E5,agrees,False,,,,-0.10189296562336331,-0.02627237225005616,,,related,False,no main effect
+P024a,P024,a01192_c1,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,5.56,2.6,2.1384615384615384,1.403742013268388,0.05959289162239187,,,not_a_test,True,
+P025a,P025,a00083_c1,subgroup_estimates,correlation_r,,agrees,True,,,,0.26292878864239827,0.06444689222864523,,,not_a_test,False,no interaction size
+P026a,P026,a01439_c2,both,standardized_beta,E5,unclear,True,,,,0.16114289137605942,0.05139960868484744,,,related,False,E14 unclear
+P027a,P027,a01400_c2,subgroup_estimates,other,,reversed,False,,,,-1.2020837840145013,-0.2769108615997517,,,not_a_test,False,metric other
+P027b,P027,a01400_c4,subgroup_estimates,odds_ratio,E6-E7,reversed,False,-0.22259545593189461,0.46608339649342856,-0.47758718205065487,-0.2694396825937278,-0.1670799461532544,,,not_a_test,True,
+P027c,P027,a01400_c5,both,odds_ratio,E6-E7,reversed,False,-0.2683987907917875,0.37494551080202915,-0.7158341227173721,-1.0207904132582692,-0.39222784700412233,,,not_a_test,True,
+P028a,P028,a00591_c4,both,standardized_beta,E6-E7,agrees,False,0.79,0.7365051903114187,1.0726333098426122,-0.6534498587765776,-0.06987749541232757,0.79,-0.08845252583838933,related,True,
+P028b,P028,a00591_c5,both,standardized_beta,E6-E7,agrees,False,0.19,0.09979238754325259,1.9039528432732318,-1.201425832606944,-0.21196336037083305,0.19,-1.1155966335307002,related,True,
+P029a,P029,a01831_c1,subgroup_estimates,odds_ratio,E6-E7,agrees,False,0.412109650826833,0.1118150449669863,3.6856368563685638,-1.028206303373944,-0.10354945748228062,,,not_a_test,True,
+P029b,P029,a01831_c2,subgroup_estimates,odds_ratio,E6-E7,reversed,False,-0.03460552917747556,0.3608749082117292,-0.0958934201021594,1.0282063033739428,0.10354945748228052,,,not_a_test,True,
+P029c,P029,a01831_c3,subgroup_estimates,odds_ratio,E6-E7,agrees,False,0.27996002635787065,0.33558331338271435,0.8342489486018979,-6.1092337198692945,-0.12898592777074597,,,not_a_test,True,
+P029d,P029,a01831_c4,subgroup_estimates,odds_ratio,E6-E7,reversed,False,-0.22203796800646003,0.6574211385949145,-0.33774084064442284,6.1092337198692865,0.1289859277707458,,,not_a_test,True,
+P030a,P030,a00884_c1,subgroup_estimates,other,,agrees,False,,,,6.187882147275807,0.07902224252046289,,,not_a_test,False,metric other
+P031a,P031,a02184_c1,interaction_test,unstandardized_beta,E5,agrees,True,,,,0.014711014300935622,0.004211716430755419,,,related,False,no main effect
+P032a,P032,a00003_c1,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.345,0.459,0.7516339869281045,-1.4764174816805244,-0.32945520052695093,,,not_a_test,True,
+P032b,P032,a00003_c2,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.2849999999999999,0.525,0.5428571428571427,-2.273076943647216,-0.5214672930788116,,,not_a_test,True,
+P033a,P033,a01457_c1,both,standardized_beta,E5,agrees,False,,,,0.10434754850816395,0.017787688164629098,,,not_a_test,False,no main effect
+P033b,P033,a01457_c3,interaction_test,standardized_beta,E5,agrees,True,,,,,,,,related,False,no main effect
+P033c,P033,a01457_c4,interaction_test,standardized_beta,E5,agrees,True,,,,0.28569562435291707,0.023530675265436025,,,strict,False,no main effect
+P033d,P033,a01457_c5,interaction_test,standardized_beta,E5,agrees,True,,,,-2.2400049717163895,-0.0990243016791073,,,strict,False,no main effect
+P034a,P034,a00229_c1,subgroup_estimates,other,,agrees,False,,,,1.6617288165017443,0.15946558497875907,,,related,False,metric other
+P034b,P034,a00229_c2,mentioned_only,other,,not_applicable,False,,,,0.7157041937071849,0.10844334531195803,,,related,False,mentioned_only
+P035a,P035,a00944_c1,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.366,0.371,0.9865229110512129,0.3071956094062417,0.010034204605330457,,,related,True,
+P036a,P036,a00059_c1,subgroup_estimates,other,,agrees,False,,,,,,,,related,False,metric other
+P037a,P037,a01605_c1,both,unstandardized_beta,E5,agrees,True,,,,1.21200706088323,0.06414999534607825,,,related,False,no main effect
+P038a,P038,a01264_c1,both,unstandardized_beta,E5,agrees,False,0.684,0.251,2.7250996015936257,2.3989864418527636,0.1385135621704762,,,not_a_test,True,
+P038b,P038,a01264_c2,both,unstandardized_beta,E5,agrees,False,0.467,0.251,1.860557768924303,-2.1791905700728136,-0.0529815790986985,,,not_a_test,True,
+P038c,P038,a01264_c3,both,unstandardized_beta,E5,agrees,False,0.74,0.251,2.948207171314741,1.426141140211408,0.033632170119393,,,not_a_test,True,
+P039a,P039,a01117_c3,both,hazard_ratio,E5,agrees,False,,,,-0.06367938348250289,-0.016755777018189182,,,related,False,no main effect
+P040a,P040,a02270_c1,both,unstandardized_beta,E5,agrees,False,,,,0.011492638402623472,0.0012193209752905084,,,related,False,no main effect
+P041a,P041,a00353_c1,subgroup_estimates,hazard_ratio,E6-E7,agrees,False,0.02400854005200903,0.6135411543351307,0.03913109965382208,0.3522733584524122,0.15687400787477046,,,related,True,
+P041b,P041,a00353_c2,subgroup_estimates,hazard_ratio,E6-E7,agrees,False,0.9266001015330163,0.6315406487388099,1.4672057980486952,0.3522733584524122,0.15687400787477046,,,related,True,
+P041c,P041,a00353_c3,subgroup_estimates,hazard_ratio,E6-E7,agrees,False,0.036933255045682366,0.022720214067720793,1.6255680926067688,-0.5903264305618726,-0.11466400533609888,,,related,True,
+P042a,P042,a01277_c1,interaction_test,other,,agrees,True,,,,0.26755943226726975,0.02170685969784115,,,not_a_test,False,metric other
+P042b,P042,a01277_c3,interaction_test,unstandardized_beta,E5,agrees,True,,,,-0.012073649134993347,-0.0034019417138703503,,,not_a_test,False,no main effect
+P043a,P043,a00578_c1,interaction_test,standardized_beta,E5,agrees,False,,,,-0.3032682632122119,-0.03253379884297722,,,related,False,no main effect
+P044a,P044,a02164_c1,interaction_test,standardized_beta,E5,agrees,False,,,,1.4232883829307137,0.22912276710640855,,,strict,False,no main effect
+P045a,P045,a02359_c1,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.14999999999999997,0.36,0.4166666666666666,0.8167485525945432,0.04344482616318918,,,related,True,
+P045b,P045,a02359_c5,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.37999999999999995,0.21,1.8095238095238093,0.46015648411540344,0.09316150503628379,,,related,True,
+P046a,P046,a01747_c2,both,other,,agrees,True,,,,0.895819801534436,0.08557787133602682,,,not_a_test,False,metric other
+P047a,P047,a01720_c3,interaction_test,unstandardized_beta,E5,agrees,True,0.015,0.021,0.7142857142857142,-0.07314752900472818,-0.008092988204913453,,,related,True,
+P047b,P047,a01720_c4,interaction_test,unstandardized_beta,E5,agrees,True,0.002,0.021,0.09523809523809523,0.7105971518322536,0.10717946028086585,,,related,True,
+P048a,P048,a02125_c1,not_found,other,,not_applicable,False,,,,-0.09781590806036373,-0.020372278314537497,,,not_a_test,False,not_found
+P048b,P048,a02125_c3,not_found,unstandardized_beta,,not_applicable,False,,,,-0.2972905222269994,-0.05200500730511553,,,not_a_test,False,not_found
+P049a,P049,a00230_c2,mentioned_only,unstandardized_beta,,not_applicable,True,,,,-0.20994062850025702,-0.023312497809781802,,,related,False,mentioned_only
+P050a,P050,a02118_c1,interaction_test,unstandardized_beta,E5,agrees,True,0.004,0.09,0.044444444444444446,-4.433612349860692,-0.12687218423624483,,,related,True,
+P051a,P051,a01268_c1,both,unstandardized_beta,E5,agrees,False,0.12,0.05,2.4,-0.48998759192412883,-0.05142136290938017,,,not_a_test,True,
+P052a,P052,a00008_c1,subgroup_estimates,unstandardized_beta,E6-E7,reversed,False,,,,-0.11294871462795322,-0.03986650317638559,,,not_a_test,False,no main effect
+P052b,P052,a00008_c3,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,,,,1.9235714706281637,0.31757680565444296,,,strict,False,no main effect
+P052c,P052,a00008_c4,interaction_test,unstandardized_beta,,agrees,True,,,,-0.259227190213577,-0.07693917843776106,,,related,False,no interaction size
+P053a,P053,a00802_c1,mentioned_only,other,,not_applicable,True,,,,-1.2982836332599457,-0.4463599846616758,,,not_a_test,False,mentioned_only
+P054a,P054,a00698_c1,interaction_test,standardized_beta,E5,agrees,True,,,,-0.30917823508228337,-0.04454149304057116,,,related,False,no main effect
+P055a,P055,a00052_c3,both,hazard_ratio,E5,agrees,False,0.4054651081081644,0.1743533871447778,2.3255361696614383,-0.27196947432243324,-0.09458249217515168,,,related,True,
+P056a,P056,a02437_c2,subgroup_estimates,standardized_beta,E6-E7,agrees,True,,,,0.2776850162914083,0.0537541754500514,,,not_a_test,False,no main effect
+P056b,P056,a02437_c3,subgroup_estimates,standardized_beta,E6-E7,agrees,True,,,,-0.13682387147854724,-0.05948709644841254,,,not_a_test,False,no main effect
+P057a,P057,a01776_c1,interaction_test,unstandardized_beta,E5,agrees,False,97.6,109.1,0.8945921173235564,0.3549576311191205,0.03568101189836341,,,related,True,
+P058a,P058,a00987_c1,both,odds_ratio,E6-E7,agrees,False,0.43850496218636453,0.3148107398400336,1.39291614513909,0.2825666248789291,0.02996915088636867,,,related,True,
+P059a,P059,a02560_c2,both,odds_ratio,E5,agrees,False,0.7419373447293773,0.131028262406404,5.662422221765762,1.0504148799919497,0.018236756372006443,,,related,True,
+P060a,P060,a01548_c1,interaction_test,unstandardized_beta,E5,agrees,False,,,,-0.6398897755604437,-0.07837291008066767,,,not_a_test,False,no main effect
+P061a,P061,a00283_c1,subgroup_estimates,standardized_beta,,agrees,False,,,,1.9787041396976521,0.09923253145255281,,,related,False,no interaction size
+P061b,P061,a00283_c2,subgroup_estimates,standardized_beta,,agrees,False,,,,0.11640241299826204,0.011438670279813195,,,related,False,no interaction size
+P061c,P061,a00283_c3,subgroup_estimates,standardized_beta,,agrees,False,,,,-31.563407790200788,-0.21325546295872486,,,related,False,no interaction size
+P062a,P062,a01352_c1,both,unstandardized_beta,E6-E7,agrees,False,0.48,0.5958019504876219,0.8056368388978147,0.21922249247085213,0.05534817580272024,,,related,True,
+P063a,P063,a00985_c1,interaction_test,other,,agrees,False,,,,1.3822610342860324,0.10006885551963852,,,related,False,metric other
+P063b,P063,a00985_c2,interaction_test,other,,unclear,True,,,,0.030480196100782692,0.00914114444960356,,,related,False,metric other
+P064a,P064,a02136_c2,interaction_test,unstandardized_beta,E5,agrees,False,0.035,0.013,2.6923076923076925,0.2743546629762245,0.10440738187187629,,,related,True,
+P065a,P065,a00476_c1,interaction_test,unstandardized_beta,E5,agrees,True,0.2,1.0,0.2,0.026512237532710904,0.006470971565245375,,,related,True,
+P066a,P066,a01554_c1,interaction_test,other,,agrees,True,,,,1.0776084843083757,0.04103240219486494,,,related,False,metric other
+P066b,P066,a01554_c2,interaction_test,other,,agrees,True,,,,2.1188400987976,0.0781448977715889,,,related,False,metric other
+P067a,P067,a01505_c1,interaction_test,standardized_beta,,agrees,True,,,,0.15386841562055908,0.015519391706464911,,,strict,False,no interaction size
+P068a,P068,a02001_c1,mentioned_only,unstandardized_beta,,not_applicable,False,,,,-0.22045506763308273,-0.044918614866325035,,,related,False,mentioned_only
+P069a,P069,a00186_c1,both,other,,agrees,True,,,,0.623923929131386,0.063917016460695,,,related,False,metric other
+P070a,P070,a01153_c3,both,standardized_beta,E6-E7,agrees,True,0.19999999999999998,0.215,0.9302325581395349,0.23186658426076565,0.012103881651481076,0.19999999999999998,0.060519408257405385,related,True,
+P070b,P070,a01153_c4,both,standardized_beta,E6-E7,agrees,True,0.5800000000000001,0.642,0.9034267912772587,0.06400629567065606,0.017492458055521097,0.5800000000000001,0.030159410440553612,strict,True,
+P071a,P071,a00137_c2,mentioned_only,other,,not_applicable,False,,,,0.1838376784831773,0.023915185674877694,,,related,False,mentioned_only
+P072a,P072,a01743_c3,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,0.1677,0.1199,1.398665554628857,-0.6016209046242008,-0.10550455997877353,,,related,True,
+P072b,P072,a01743_c4,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,0.05600000000000001,0.104,0.5384615384615385,0.21643619578980777,0.022253842686587026,,,related,True,
+P073a,P073,a02371_c3,both,unstandardized_beta,E5,agrees,False,0.347,0.044,7.886363636363637,-3.005433304665009,-0.22614225977864394,161.10714285714286,-0.0014036761857242363,related,True,
+P074a,P074,a00716_c2,both,unstandardized_beta,E5,agrees,False,0.001942,0.8962941176470588,0.0021666994815252344,0.7546387214346915,0.22916613094954036,,,related,True,
+P075a,P075,a01571_c1,both,unstandardized_beta,E5,agrees,False,0.35,0.238,1.4705882352941175,-0.09279276452180088,-0.010239544192423443,,,related,True,
+P076a,P076,a01091_c2,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,,,,-14.952332151230568,-0.1947751266451651,,,not_a_test,False,no main effect
+P077a,P077,a02349_c1,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,,,,0.5031947155382167,0.05605261375733662,,,related,False,no main effect
+P078a,P078,a00791_c1,interaction_test,unstandardized_beta,,agrees,False,,,,,,,,related,False,no interaction size
+P079a,P079,a00116_c1,mentioned_only,other,,not_applicable,True,,,,0.28216979835251177,0.12544347195868377,,,related,False,mentioned_only
+P079b,P079,a00116_c2,mentioned_only,other,,not_applicable,True,,,,-0.6907287987441696,-0.25697040570895135,,,related,False,mentioned_only
+P080a,P080,a00097_c1,mentioned_only,other,,not_applicable,True,,,,-1.5682010882231339,-0.5385134577086563,,,related,False,mentioned_only
+P081a,P081,a01040_c1,interaction_test,other,,agrees,True,,,,0.0640613153576489,0.01611037832375741,,,related,False,metric other
+P082a,P082,a02040_c1,both,odds_ratio,E6-E7,agrees,False,0.7966878595007856,0.4637340162321402,1.7179845161541314,0.11769044000216107,0.018692067830762323,,,not_a_test,True,
+P083a,P083,a00501_c1,interaction_test,standardized_beta,E5,agrees,False,0.19,0.11,1.7272727272727273,3.7131629153667296,0.11536428923192645,0.19,0.6071804696417181,related,True,
+P084a,P084,a01933_c1,both,unstandardized_beta,E6-E7,agrees,False,0.043,0.016,2.6874999999999996,0.23186658426076565,0.012103881651481076,,,not_a_test,True,
+P085a,P085,a00094_c1,interaction_test,unstandardized_beta,E5,agrees,True,,,,0.17948391473111958,0.011540798909719305,,,related,False,no main effect
+P086a,P086,a00418_c1,both,unstandardized_beta,E5,agrees,False,,,,0.5221695475464909,0.08106790075555528,,,not_a_test,False,no main effect
+P086b,P086,a00418_c3,both,unstandardized_beta,E5,agrees,False,,,,-0.4380518703356484,-0.07471203825328053,,,not_a_test,False,no main effect
+P087a,P087,a00755_c1,interaction_test,unstandardized_beta,,agrees,True,,,,-0.9374951315366805,-0.2790711237460132,,,related,False,no interaction size
+P087b,P087,a00755_c2,interaction_test,standardized_beta,,agrees,True,,,,-0.9438212115446458,-0.08047844515912965,,,related,False,no interaction size
+P088a,P088,a00234_c1,both,unstandardized_beta,E5,agrees,False,0.866,0.053,16.339622641509433,0.09617287703051362,0.009290832745474492,,,related,True,
+P089a,P089,a01224_c1,interaction_test,other,,unclear,True,,,,0.6271328817320108,0.08216828556569722,,,not_a_test,False,metric other
+P090a,P090,a02385_c2,mentioned_only,hazard_ratio,,not_applicable,False,,,,-0.3041989513798308,-0.08411797152212666,,,related,False,mentioned_only
+P091a,P091,a00706_c1,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,0.036,0.019660377358490567,1.8310940499040305,0.5272038979650319,0.037010451630501345,,,not_a_test,True,
+P091b,P091,a00706_c2,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,0.012,0.00888679245283019,1.3503184713375795,3.095160818559892,0.0688327025040265,,,not_a_test,True,
+P092a,P092,a01573_c1,interaction_test,unstandardized_beta,E5,agrees,False,,,,0.13682387147854724,0.05948709644841254,,,strict,False,no main effect
+P093a,P093,a01455_c1,interaction_test,standardized_beta,E5,agrees,True,,,,-399.8746468065288,-0.15562045405505026,,,not_a_test,False,no main effect
+P093b,P093,a01455_c3,interaction_test,standardized_beta,E5,agrees,True,,,,-0.05926505219591927,-0.0019166771727532161,,,not_a_test,False,no main effect
+P094a,P094,a02473_c1,both,correlation_r,E6-E7,agrees,False,0.299,0.04134335839598998,7.232116876818622,-2.6338911918442744,-0.08314299354129298,,,strict,True,
+P095a,P095,a02137_c2,interaction_test,unstandardized_beta,E5,agrees,True,,,,0.38102568685271376,0.12400156501811305,,,related,False,no main effect
+P096a,P096,a00800_c1,interaction_test,other,,agrees,True,,,,-1.5784945338618317,-0.184930930876104,,,not_a_test,False,metric other
+P097a,P097,a02055_c1,interaction_test,unstandardized_beta,E5,agrees,False,,,,0.9605583732629835,0.20585422699384123,,,related,False,no main effect
+P098a,P098,a01198_c1,interaction_test,other,,agrees,True,,,,-0.2638166011226254,-0.03771141323992254,,,related,False,metric other
+P099a,P099,a02048_c2,subgroup_estimates,standardized_beta,E6-E7,agrees,True,,,,0.3531307224870759,0.1070866667610307,,,not_a_test,False,no main effect
+P100a,P100,a02132_c1,interaction_test,odds_ratio,E5,agrees,True,,,,-0.6479220431437479,-0.1723008800061202,,,related,False,no main effect
+P101a,P101,a02470_c1,both,standardized_beta,E5,agrees,False,0.03,0.35,0.08571428571428572,1.475798818205052,0.27054261669714136,0.03,9.018087223238046,related,True,
+P101b,P101,a02470_c2,subgroup_estimates,standardized_beta,E6-E7,agrees,False,0.44,0.1,4.3999999999999995,-0.05868810368763848,-0.008849141763710303,0.44,-0.020111685826614326,related,True,
+P102a,P102,a01852_c1,both,other,,agrees,False,,,,0.3586378559181443,0.05409339417485817,,,related,False,metric other
+P103a,P103,a01676_c1,both,unstandardized_beta,E6-E7,agrees,False,0.068,0.021,3.238095238095238,-0.07538370957306534,-0.0019352554589223635,,,related,True,
+P104a,P104,a01606_c1,interaction_test,standardized_beta,E5,agrees,False,0.0002,0.0115,0.017391304347826087,0.30194251599943,0.07737821976513579,0.0002,386.8910988256789,not_a_test,True,
+P105a,P105,a02375_c2,both,unstandardized_beta,E6-E7,agrees,False,0.63,0.98,0.6428571428571429,0.1865463660147265,0.0464547042494972,,,not_a_test,True,
+P106a,P106,a00672_c1,interaction_test,unstandardized_beta,E5,agrees,True,,,,-0.3085197447731535,-0.0927928635431587,,,not_a_test,False,no main effect
+P107a,P107,a01005_c1,interaction_test,other,,unclear,True,,,,1.228620192640302,0.0663765092585356,,,related,False,metric other
+P108a,P108,a01162_c2,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,0.12000000000000001,0.023576642335766427,5.089783281733745,0.6021468693088365,0.11203795535251321,,,not_a_test,True,
+P109a,P109,a00587_c1,mentioned_only,other,,not_applicable,False,,,,-0.017955252298929258,-0.007674983150879321,,,not_a_test,False,mentioned_only
+P109b,P109,a00587_c2,mentioned_only,other,,not_applicable,False,,,,0.017955252298929258,0.007674983150879321,,,related,False,mentioned_only
+P109c,P109,a00587_c3,mentioned_only,unstandardized_beta,,not_applicable,False,,,,1.3845613020057272,0.3157068855667912,,,not_a_test,False,mentioned_only
+P109d,P109,a00587_c4,mentioned_only,unstandardized_beta,,not_applicable,False,,,,-4.7803659329542585,-0.5093044456227172,,,not_a_test,False,mentioned_only
+P110a,P110,a00784_c1,both,correlation_r,E5,agrees,False,0.0006,0.093,0.006451612903225806,-0.40854480859370945,-0.12764564781486912,,,not_a_test,True,
+P111a,P111,a00917_c2,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,0.08700000000000001,0.0838362760834671,1.037736932797243,-0.857384461900062,-0.06596015971594656,,,related,True,
+P112a,P112,a02510_c1,interaction_test,unstandardized_beta,E5,agrees,True,0.000355,0.000941,0.37725823591923485,0.5315242572865096,0.1366262361733141,,,not_a_test,True,
+P112b,P112,a02510_c2,interaction_test,unstandardized_beta,E5,agrees,True,8.8e-05,0.000941,0.09351753453772582,0.2294700097464433,0.056023868178589446,,,related,True,
+P113a,P113,a00334_c1,both,other,,agrees,False,,,,0.016192351379929398,0.004027766269965361,,,related,False,metric other
+P113b,P113,a00334_c2,interaction_test,other,,agrees,False,,,,-0.016192351379929398,-0.004027766269965361,,,related,False,metric other
+P113c,P113,a00334_c3,interaction_test,other,,agrees,False,,,,-0.010388584792478523,-0.002370138999675599,,,related,False,metric other
+P113d,P113,a00334_c4,both,other,,agrees,False,,,,1.416508414746077,0.18261977674514684,,,related,False,metric other
+P114a,P114,a00786_c1,both,unstandardized_beta,E5,agrees,False,1.02,0.64,1.59375,0.2228928998120185,0.0420831046163799,,,related,True,
+P115a,P115,a01460_c2,interaction_test,unstandardized_beta,E5,agrees,False,0.116,0.303,0.38283828382838286,5.0503523187513615,0.09035750338653711,,,not_a_test,True,
+P116a,P116,a01626_c1,mentioned_only,other,,not_applicable,False,,,,1.6617288165017443,0.15946558497875907,,,related,False,mentioned_only
+P117a,P117,a00914_c1,interaction_test,standardized_beta,E5,agrees,True,,,,0.3032682632122119,0.03253379884297722,,,not_a_test,False,no main effect
+P118a,P118,a00695_c2,interaction_test,unstandardized_beta,E5,agrees,False,0.06,0.1,0.6,1.0580778984925021,0.09750439843034821,,,related,True,
+P119a,P119,a00891_c2,both,unstandardized_beta,E5,agrees,False,,,,-0.08416675569612103,-0.004876627441630623,,,not_a_test,False,no main effect
+P119b,P119,a00891_c3,both,unstandardized_beta,E5,agrees,False,,,,0.6387678678289619,0.21217431648374224,,,not_a_test,False,no main effect
+P119c,P119,a00891_c4,both,unstandardized_beta,E5,agrees,False,,,,-0.08416675569612103,-0.004876627441630623,,,not_a_test,False,no main effect
+P120a,P120,a00413_c1,both,unstandardized_beta,,agrees,True,,,,0.27588008142298903,0.040866406621747814,,,related,False,no interaction size
+P121a,P121,a02507_c1,subgroup_estimates,unstandardized_beta,E6-E7,agrees,True,0.19,0.307,0.6188925081433225,-0.9401218953985597,-0.07442204873219113,,,related,True,
+P121b,P121,a02507_c2,subgroup_estimates,unstandardized_beta,E6-E7,agrees,True,0.44300000000000006,0.396,1.1186868686868687,1.0947158887086963,0.09543485745272419,,,related,True,
+P121c,P121,a02507_c3,subgroup_estimates,other,,unclear,True,,,,0.6786248936292004,0.08225083267574121,,,related,False,metric other
+P122a,P122,a00926_c1,interaction_test,unstandardized_beta,E5,agrees,True,,,,1.6090714664656374,0.19176697922485655,,,related,False,no main effect
+P123a,P123,a00088_c1,subgroup_estimates,hazard_ratio,E6-E7,agrees,False,1.7619065060783738,0.9127655062578783,1.930294795321278,0.21595312100368055,0.03356507177084401,,,related,True,
+P123b,P123,a00088_c2,subgroup_estimates,hazard_ratio,E6-E7,agrees,False,0.19948936041631998,0.1304074629087281,1.5297388352378434,-1.2660717178950796,-0.19040036628051524,,,not_a_test,True,
+P123c,P123,a00088_c3,subgroup_estimates,hazard_ratio,E6-E7,agrees,False,0.03704127168034911,0.082585117084205,0.44852236078543406,0.6880691594783562,0.3165547509991831,,,related,True,
+P123d,P123,a00088_c4,subgroup_estimates,hazard_ratio,E6-E7,agrees,False,1.1548254335086623,0.7378969820266024,1.5650225731198735,-0.5691269496914708,-0.08845720324277456,,,related,True,
+P123e,P123,a00088_c5,subgroup_estimates,hazard_ratio,E6-E7,agrees,False,0.42285685082003355,0.9194435875610563,0.45990516062188913,0.15420655623770113,0.0439604570816716,,,related,True,
+P124a,P124,a01296_c1,both,odds_ratio,E6-E7,agrees,True,2.1651660828208033,0.6590732002261939,3.2851678418690344,0.35755651267965105,0.048344893893378,,,related,True,
+P124b,P124,a01296_c2,subgroup_estimates,odds_ratio,E6-E7,agrees,True,0.13353139262452263,0.08773891430800675,1.5219175399841598,-0.022185509222026358,-0.003520628720695112,,,related,True,
+P125a,P125,a00482_c1,interaction_test,unstandardized_beta,E5,agrees,True,,,,0.17920500866335998,0.02227451780483067,,,related,False,no main effect
+P125b,P125,a00482_c2,interaction_test,unstandardized_beta,E5,agrees,True,,,,0.9642175709940141,0.05030454621121994,,,related,False,no main effect
+P126a,P126,a00191_c4,mentioned_only,other,,not_applicable,False,,,,5.220683744913017,0.6053452922674053,,,not_a_test,False,mentioned_only
+P127a,P127,a02195_c1,both,hazard_ratio,E5,agrees,False,,,,-0.4405155123660456,-0.22537468902929705,,,not_a_test,False,no main effect
+P127b,P127,a02195_c2,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,0.05000000000000002,0.25,0.20000000000000007,0.6321132410753405,0.16316540691697476,,,not_a_test,True,
+P128a,P128,a01602_c1,both,correlation_r,E6-E7,agrees,False,0.33999999999999997,0.14390501319261215,2.3626696002933625,-0.8125472372886808,-0.20092745008533416,,,not_a_test,True,
+P128b,P128,a01602_c2,both,correlation_r,E6-E7,agrees,False,0.33,0.09849604221635884,3.350388427538173,-0.8125472372886808,-0.20092745008533416,,,not_a_test,True,
+P129a,P129,a01874_c2,interaction_test,unstandardized_beta,E5,agrees,True,,,,-4.108298147363287,-0.34297484297038894,,,related,False,no main effect
+P130a,P130,a00409_c2,subgroup_estimates,standardized_beta,E6-E7,agrees,False,0.03,0.15768656716417911,0.19025082820634168,0.5400957836930323,0.14689909704500212,0.03,4.896636568166738,related,True,
+P131a,P131,a01647_c1,interaction_test,unstandardized_beta,E5,agrees,False,246.2,109.1,2.2566452795600367,0.3549576311191205,0.03568101189836341,,,related,True,
+P132a,P132,a02135_c1,both,unstandardized_beta,E6-E7,agrees,True,0.0756,0.042,1.7999999999999998,-0.34400968699271595,-0.023531143698631952,0.4403368421052632,-0.053438961832330156,related,True,
+P133a,P133,a00545_c2,interaction_test,unstandardized_beta,,agrees,True,,,,0.6037710682383225,0.15956840761049218,,,related,False,no interaction size
+P134a,P134,a00674_c1,interaction_test,unstandardized_beta,E5,agrees,False,,,,-0.004495073106056845,-0.002011010974240437,,,related,False,no main effect
+P134b,P134,a00674_c2,interaction_test,unstandardized_beta,E5,agrees,False,,,,-0.004495073106056845,-0.002011010974240437,,,not_a_test,False,no main effect
+P135a,P135,a00720_c3,interaction_test,unstandardized_beta,E5,agrees,True,0.327,0.346,0.9450867052023122,0.020070409042689124,0.002286850283406786,,,related,True,
+P135b,P135,a00720_c4,interaction_test,unstandardized_beta,E5,agrees,True,0.065,0.049,1.3265306122448979,0.020409035613880414,0.00030084291396927684,,,related,True,
+P135c,P135,a00720_c5,interaction_test,unstandardized_beta,E5,agrees,True,0.754,0.848,0.8891509433962265,0.8313477044325291,0.1490194430623983,,,related,True,
+P136a,P136,a01592_c1,both,unstandardized_beta,E6-E7,agrees,False,0.07400000000000001,0.03,2.4666666666666672,0.5667901082831688,0.130018109089346,,,related,True,
+P137a,P137,a00262_c2,interaction_test,standardized_beta,E5,agrees,True,,,,0.6703629149562754,0.17487671453627607,,,related,False,no main effect
+P137b,P137,a00262_c5,subgroup_estimates,hazard_ratio,E6-E7,unclear,False,,,,0.22393438953711145,0.10465468917844555,,,not_a_test,False,E14 unclear
+P138a,P138,a00183_c1,both,correlation_r,E6-E7,agrees,False,0.385,0.025,15.4,-0.22631322804506104,-0.025664702938729966,,,not_a_test,True,
+P139a,P139,a01250_c1,interaction_test,standardized_beta,E5,agrees,True,,,,1.6887562913599476,0.053842427711687124,,,related,False,no main effect
+P140a,P140,a02183_c5,interaction_test,unstandardized_beta,,agrees,True,,,,0.9959550657737634,0.18389529608424418,,,related,False,no interaction size
+P141a,P141,a02170_c2,subgroup_estimates,standardized_beta,E6-E7,agrees,True,0.292,0.239,1.2217573221757323,0.819272034893741,0.25619668204606977,0.292,0.8773858974180472,related,True,
+P142a,P142,a01014_c2,interaction_test,unstandardized_beta,E5,agrees,False,,,,0.3134516170918395,0.0650119931338972,,,not_a_test,False,no main effect
+P143a,P143,a01291_c3,interaction_test,unstandardized_beta,E5,agrees,True,1.26,0.38,3.3157894736842106,0.5400957836930323,0.14689909704500212,,,related,True,
+P144a,P144,a01545_c1,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.04999999999999999,0.31,0.16129032258064513,1.2202565789133266,0.07638247245442664,,,related,True,
+P144b,P144,a01545_c2,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.459,0.38,1.2078947368421054,1.2202565789133266,0.07638247245442664,,,related,True,
+P144c,P144,a01545_c4,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.39799999999999996,0.24,1.6583333333333332,-1.0292916101721745,-0.1489466828396018,,,related,True,
+P144d,P144,a01545_c5,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.378,0.24,1.5750000000000002,-1.0292916101721745,-0.1489466828396018,,,related,True,
+P145a,P145,a00202_c1,interaction_test,unstandardized_beta,E5,agrees,True,0.14,3.2,0.043750000000000004,0.5392733556917044,0.10646841958216838,,,related,True,
+P146a,P146,a01489_c1,interaction_test,unstandardized_beta,E5,agrees,True,,,,-0.5395852207947343,-0.1300542279272951,,,related,False,no main effect
+P147a,P147,a01306_c1,interaction_test,unstandardized_beta,E5,agrees,True,,,,-1.688555408805307,-0.13263226339352016,,,related,False,no main effect
+P148a,P148,a02205_c1,both,unstandardized_beta,E5,agrees,False,0.15,0.03,5.0,-0.6675950415077776,-0.04336882336806895,,,related,True,
+P149a,P149,a01343_c2,mentioned_only,other,,not_applicable,True,,,,0.038907878030244744,0.005712786977836168,,,not_a_test,False,mentioned_only
+P150a,P150,a01617_c1,interaction_test,unstandardized_beta,E5,unclear,False,,,,0.3134516170918395,0.0650119931338972,,,related,False,E14 unclear
+P151a,P151,a00433_c1,interaction_test,standardized_beta,E5,agrees,True,0.01,0.02,0.5,1.036440489243403,0.38822341357093626,0.01,38.82234135709363,not_a_test,True,
+P152a,P152,a01431_c1,both,unstandardized_beta,E5,agrees,True,,,,0.9185503388856401,0.05829293226349579,,,related,False,no main effect
+P152b,P152,a01431_c2,both,unstandardized_beta,E5,agrees,True,,,,0.14793797442497453,0.012065983675263766,,,related,False,no main effect
+P152c,P152,a01431_c4,both,unstandardized_beta,E5,agrees,True,,,,-0.312335022891752,-0.025315265661908237,,,related,False,no main effect
+P152d,P152,a01431_c5,both,unstandardized_beta,E5,agrees,True,0.084,0.061,1.377049180327869,-0.6711069399838013,-0.05325477641783516,,,related,True,
+P153a,P153,a01121_c1,subgroup_estimates,standardized_beta,E6-E7,agrees,True,0.0325,0.050398936170212766,0.6448548812664908,0.295529006785957,0.0833051610011608,0.0325,2.5632357231126397,related,True,
+P153b,P153,a01121_c2,subgroup_estimates,standardized_beta,E6-E7,agrees,True,0.08299999999999999,0.012499999999999999,6.64,0.4768513604319505,0.04336681527113236,0.08299999999999999,0.5224917502546068,related,True,
+P153c,P153,a01121_c4,subgroup_estimates,standardized_beta,E6-E7,agrees,True,0.051,0.031836363636363635,1.6019417475728155,-0.14550907031658397,-0.014744358334883023,0.051,-0.2891050653898632,related,True,
+P153d,P153,a01121_c5,subgroup_estimates,standardized_beta,E6-E7,agrees,True,0.14400000000000002,0.0298909090909091,4.8175182481751815,,,0.14400000000000002,,related,True,
+P154a,P154,a02210_c1,both,odds_ratio,E6-E7,agrees,False,1.6509185135548192,0.62057648772511,2.660298200479211,-0.12957304959373148,-0.017036659989921286,,,not_a_test,True,
+P155a,P155,a00646_c1,interaction_test,unstandardized_beta,E5,agrees,True,,,,-0.4346814302629229,-0.10100780230750539,,,not_a_test,False,no main effect
+P155b,P155,a00646_c2,interaction_test,unstandardized_beta,E5,agrees,True,,,,-0.4346814302629229,-0.10100780230750539,,,not_a_test,False,no main effect
+P156a,P156,a00564_c1,interaction_test,unstandardized_beta,E5,agrees,True,0.49,0.12,4.083333333333333,,,,,not_a_test,True,
+P157a,P157,a00782_c3,mentioned_only,other,,not_applicable,True,,,,1.0756075694329332,0.2544099489380304,,,not_a_test,False,mentioned_only
+P158a,P158,a00997_c1,interaction_test,unstandardized_beta,E5,agrees,True,,,,1.1686157691717185,0.07347462251269662,,,not_a_test,False,no main effect
+P159a,P159,a00957_c1,both,unstandardized_beta,E5,agrees,True,,,,-0.3032682632122119,-0.03253379884297722,,,related,False,no main effect
+P160a,P160,a01859_c1,interaction_test,standardized_beta,E5,agrees,True,0.19,0.54,0.35185185185185186,0.13682387147854724,0.05948709644841254,0.19,0.31308998130743443,strict,True,
+P160b,P160,a01859_c2,interaction_test,standardized_beta,E5,agrees,True,0.76,0.48,1.5833333333333335,-0.11507722048057668,-0.024845531763208733,0.76,-0.032691489162116755,related,True,
+P161a,P161,a00764_c2,interaction_test,standardized_beta,E5,agrees,True,7.35,2.31,3.1818181818181817,0.23353223879112112,0.06561016415730896,7.35,0.008926552946572647,related,True,
+P162a,P162,a00198_c1,both,standardized_beta,E5,agrees,True,3.63,0.19,19.105263157894736,-0.05901273602779702,-0.009199083324243915,3.63,-0.002534182733951492,related,True,
+P163a,P163,a01371_c2,interaction_test,unstandardized_beta,E5,agrees,True,,,,-0.05807785471121856,-0.01517324187749797,,,not_a_test,False,no main effect
+P164a,P164,a00270_c1,interaction_test,other,,agrees,True,,,,0.029363825385566186,0.006877692395423453,,,not_a_test,False,metric other
+P165a,P165,a00610_c1,interaction_test,standardized_beta,E5,agrees,True,0.39,0.287,1.358885017421603,0.408341376541261,0.08756859053371953,0.39,0.22453484752235775,related,True,
+P166a,P166,a01333_c1,interaction_test,unstandardized_beta,E5,agrees,True,0.65,0.11,5.909090909090909,-1.866131107194785,-0.09567617734909363,,,related,True,
+P167a,P167,a00893_c2,mentioned_only,unstandardized_beta,,not_applicable,False,,,,-0.5373586803795848,-0.07844595919819253,,,related,False,mentioned_only
+P168a,P168,a02175_c2,interaction_test,unstandardized_beta,E5,agrees,False,,,,-0.47056021853876656,-0.013571318825480107,,,related,False,no main effect
+P169a,P169,a02032_c1,both,unstandardized_beta,E6-E7,agrees,False,1.0699999999999998,0.18799999999999997,5.691489361702128,0.2519687157129195,0.07080322972159075,,,not_a_test,True,
+P170a,P170,a02400_c2,subgroup_estimates,unstandardized_beta,E6-E7,agrees,False,0.05000000000000002,0.25,0.20000000000000007,0.6321132410753405,0.16316540691697476,0.013281250000000007,12.285395344336917,not_a_test,True,
+P170b,P170,a02400_c4,both,hazard_ratio,E5,agrees,False,,,,-0.4405155123660456,-0.22537468902929705,,,not_a_test,False,no main effect
+P171a,P171,a00273_c1,interaction_test,other,,agrees,False,,,,0.4875417303234084,0.10053955612960198,,,not_a_test,False,metric other
+P172a,P172,a00267_c1,subgroup_estimates,correlation_r,E6-E7,agrees,True,0.42000000000000004,0.13286301369863013,3.1611506340859887,0.20005187926642023,0.05551512869338676,,,related,True,
+P172b,P172,a00267_c2,subgroup_estimates,correlation_r,E6-E7,agrees,True,0.8200000000000001,0.11742937853107345,6.982920375270628,0.3464760397569572,0.0985045159647535,,,not_a_test,True,
+P173a,P173,a01909_c1,both,unstandardized_beta,E5,agrees,False,0.25,0.24,1.0416666666666667,-8.092225680421812,-0.3229231058634538,,,related,True,
+P174a,P174,a01316_c2,interaction_test,unstandardized_beta,E5,agrees,True,,,,-1.1466368969935459,-0.07174166521162599,,,related,False,no main effect
+P175a,P175,a01200_c1,both,hazard_ratio,E6-E7,agrees,False,0.15415067982725833,0.07257069283483537,2.1241450757276352,-0.2956723823697123,-0.1803638109551741,,,not_a_test,True,
+P176a,P176,a00271_c1,interaction_test,other,,agrees,False,,,,,,,,related,False,metric other
+P177a,P177,a01359_c1,interaction_test,other,,agrees,True,,,,-0.4053118022659554,-0.09718517713977436,,,not_a_test,False,metric other
+P178a,P178,a00220_c1,interaction_test,unstandardized_beta,E5,agrees,False,,,,1.5784945338618317,0.184930930876104,,,related,False,no main effect
+P178b,P178,a00220_c2,interaction_test,unstandardized_beta,E5,agrees,False,,,,1.5784945338618317,0.184930930876104,,,related,False,no main effect
+P179a,P179,a01595_c4,subgroup_estimates,other,,agrees,False,,,,-0.08844659609145693,-0.004399166477471562,,,related,False,metric other
+P180a,P180,a01897_c1,interaction_test,standardized_beta,E5,agrees,True,,,,0.05590501772943409,0.026403627955724995,,,related,False,no main effect
+P180b,P180,a01897_c3,interaction_test,standardized_beta,E5,agrees,True,,,,-0.4029314170876405,-0.12090392320428528,,,related,False,no main effect
+P181a,P181,a00817_c1,interaction_test,unstandardized_beta,E5,agrees,True,0.55,0.33,1.6666666666666667,0.40484887766510264,0.060792770172024155,,,related,True,
+P182a,P182,a01314_c1,both,unstandardized_beta,E5,agrees,False,0.088,0.0019759036144578303,44.53658536585368,0.3988006474882106,0.040849673117787186,,,related,True,
+P183a,P183,a01978_c1,interaction_test,standardized_beta,E5,agrees,True,,,,-5.7965066046016664,-0.14798057254978222,,,related,False,no main effect
+P183b,P183,a01978_c3,interaction_test,standardized_beta,E5,agrees,True,,,,-0.0336376158658165,-0.00916459238056304,,,not_a_test,False,no main effect
+P184a,P184,a00954_c1,interaction_test,unstandardized_beta,,agrees,True,,,,0.17200824627236141,0.05233402372091286,,,strict,False,no interaction size
+P185a,P185,a02491_c1,both,other,,agrees,True,,,,0.11827585681977149,0.023911254010067877,,,related,False,metric other
+P186a,P186,a00442_c1,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.279,0.045,6.200000000000001,0.6656509007634345,0.05268563846858443,,,related,True,
+P187a,P187,a00222_c2,interaction_test,unstandardized_beta,E5,agrees,True,,,,0.18739845659126686,0.02227351230217857,,,related,False,no main effect
+P188a,P188,a00599_c1,interaction_test,unstandardized_beta,E5,agrees,False,0.25,0.05,5.0,0.48953499181793997,0.08750815827440137,,,strict,True,
+P188b,P188,a00599_c2,interaction_test,unstandardized_beta,E5,agrees,True,,,,1.0737743007229714,0.14922439066882925,,,not_a_test,False,no main effect
+P189a,P189,a00042_c1,interaction_test,other,,agrees,True,,,,0.9013321576944395,0.245708599030411,,,related,False,metric other
+P190a,P190,a01456_c2,both,other,,unclear,True,,,,0.058504836745954414,0.007407709282717594,,,related,False,metric other
+P191a,P191,a02531_c1,subgroup_estimates,hazard_ratio,E6-E7,agrees,False,0.45281122870536267,0.30678795145243387,1.4759746155662474,0.5146899305156604,0.12231388974745874,,,related,True,
+P192a,P192,a01719_c1,mentioned_only,other,,not_applicable,False,,,,1.6617288165017443,0.15946558497875907,,,related,False,mentioned_only
+P193a,P193,a00623_c1,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.32899999999999996,0.45772727272727276,0.7187686196623633,1.594614305190747,0.29896019800226786,,,not_a_test,True,
+P193b,P193,a00623_c2,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.379,0.3482307692307692,1.0883587364700686,0.7644954278529025,0.08662645431499952,,,strict,True,
+P193c,P193,a00623_c3,subgroup_estimates,correlation_r,E6-E7,agrees,False,0.236,0.27449056603773586,0.8597745394555952,0.9881772889862251,0.1519276721787337,,,not_a_test,True,
+P194a,P194,a00181_c1,both,unstandardized_beta,E5,agrees,False,,,,1.1273065863251208,0.3424983456442623,,,not_a_test,False,no main effect
+P194b,P194,a00181_c2,both,unstandardized_beta,E5,agrees,False,,,,0.3301432624589946,0.04657728364468033,,,related,False,no main effect
+P195a,P195,a00134_c4,mentioned_only,other,,not_applicable,False,,,,-0.763682502194408,-0.06344955937916796,,,not_a_test,False,mentioned_only
+P195b,P195,a00134_c5,mentioned_only,other,,not_applicable,False,,,,-0.3459368702750857,-0.07299380479011323,,,related,False,mentioned_only

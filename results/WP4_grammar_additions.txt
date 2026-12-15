@@ -1,0 +1,28 @@
+WP4 additions to WP5-owned grammar files (D12: add only; needs a WP5 record amendment)
+concept amyloid_pet_change: columns ['amyloid_composite_suvr_slope_per_year']
+concept tau_pet_change: columns ['tau_metaroi_suvr_slope_per_year']
+concept mri_structure_other: columns ['ad_signature_icv_ratio', 'cortical_gm_icv_ratio']; text_rules ['thick', 'ventric', 'amygdal', 'entorhinal', 'grey matter|gray matter|cortical volume|whole[- ]brain|brain volume', 'signature|meta-?ROI']
+concept mri_change: columns ['hippocampus_icv_ratio_slope_per_year']
+concept vascular_metabolic: columns []; text_rules ['hypertens|blood pressure|\\bHTN\\b', 'diabet|glucose|insulin|HbA1c', '\\bBMI\\b|body mass|obes|adipos']
+concept lifestyle_psychosocial: columns []; text_rules ['smok|tobacco|cigarette', 'physical activity|exercise|aerobic|fitness|sedentar']
+concept neuropsychiatric_sleep: columns []; text_rules ['depress|\\bGDS\\b|geriatric depression|\\bBDI\\b|mood', '\\bNPI|neuropsychiatric', 'sleep']
+polarity amyloid_composite_suvr_slope_per_year: worse = higher
+polarity tau_metaroi_suvr_slope_per_year: worse = higher
+polarity fdg_metaroi_suvr_slope_per_year: worse = lower
+polarity hippocampus_icv_ratio_slope_per_year: worse = lower
+polarity ad_signature_icv_ratio: worse = lower
+polarity ad_signature_volume_mm3: worse = lower
+polarity cortical_gm_icv_ratio: worse = lower
+polarity cortical_gm_volume_mm3: worse = lower
+polarity entorhinal_volume_mm3: worse = lower
+polarity amygdala_volume_mm3: worse = lower
+polarity thickness_ad_signature_mm: worse = lower
+polarity lateral_ventricle_icv_ratio: worse = higher
+polarity lateral_ventricle_volume_mm3: worse = higher
+polarity hypertension: worse = higher
+polarity diabetes: worse = higher
+polarity smoking_ever: worse = higher
+polarity depression_score: worse = higher
+polarity npiq_total: worse = higher
+polarity physical_activity: worse = lower
+NOT given a polarity (ambiguous as an outcome): bmi, sleep_hours, race_ethnicity

@@ -1,0 +1,68 @@
+Amendments to plan NF (provenance/posthoc_NF_frontier_models_20261211.txt, sha256 1d9a0ca8...; the plan file is unchanged).
+
+NF-A1 (2026-12-11, after the Gemini 4 smoke gate passed: 40 valid, 4 retried, 0 cut; no annotation content read).
+Throughput only. At thinking level HIGH a reply takes about 4 minutes, so 16 parallel requests would need about 11 hours
+for the corpus. The number of parallel requests is raised from 16 to 32 for the rest of the Gemini 4 run (each request
+is independent; the model, settings, prompts and validation are unchanged). The running job was stopped and the same
+script resubmitted with 32 workers; abstracts with a result file are skipped, and requests in flight at the stop are
+sent again from the start. The job runs on the CPU partition that starts first (devel, 6-hour limit) and is resubmitted
+until all 2,567 abstracts have a result file.
+
+NF-A2 (2026-12-11 14:25, before any GPT 6 output on a study abstract; author decision). GPT 6 through Codex.
+The author has no OpenAI API key and asked to run GPT 6 through the Codex client instead (model gpt-6.2-sol
+confirmed). Changes for GPT 6 only; Gemini 4 is unchanged.
+  Route     The Codex command-line client that comes with the author's Codex extension on this cluster (codex-cli
+            0.177.0-alpha.2.1; the version of every session is logged), signed in with the author's ChatGPT account.
+            'codex exec', one fresh session per abstract, run by scripts/annotate_codex_nf.py (new) through
+            scripts/nf_codex_run.sh (new: smoke, gate, full run and repair pass, as nf_gemini_cpu.sbatch). The
+            official-API path (annotate_api_nf.py --backend openai, check_openai_model.py, send_requests_nf.py and
+            the task folder external/codex_gpt6/) is not used.
+  Prompt    Codex's built-in agent instructions are REPLACED by the system text of the API route (guideline v1.1 +
+            annotate_local.OUTPUT_NOTE) through Codex's model_instructions_file; the abstract block is a user turn,
+            as before. Every session record is checked for model, reasoning effort and the sha256 of its instructions
+            (result field codex.instructions_sha_ok).
+            Switched off: Codex's user-level config.toml, AGENTS.md, the environment, permission, app and collaboration
+            context, web search, the shell and the other optional tools (list in the script), approvals (never);
+            sandbox read-only. Codex still adds, in every session, a short developer message naming one deferred tool
+            (message_user) and its four system skills (about 660 characters) and a multi-agent role note (about 2,430
+            characters); these cannot be switched off and are a difference from the API route. In the code tests a
+            request had 9,217 input tokens and no tool call. Any tool item in a session is listed per attempt in the
+            result file; no abstract is excluded for it.
+  Turns     The retry turn (same text) and the repair turn (same REPAIR text, scripts/nf_repair.py --export/--import,
+            unchanged) are sent by resuming the abstract's own session. For an abstract whose first reply was retried
+            and that is then flagged for repair, the repair turn therefore follows the whole session (first reply,
+            retry text, final reply), whereas the API route sends only the final reply before it; recorded, not
+            corrected.
+  Settings  model gpt-6.2-sol, model_reasoning_effort high (on a failed gate: medium, run full_gpt6_codex_v1.1_medium,
+            as the plan); sampling = model defaults. Codex exposes no output-token cap (plan: 32768); finish is "stop"
+            when the turn completed, and a failed turn is retried by the same backoff (5 tries; hard stop after more
+            than 20 consecutive failures). The gate's "cut" count is therefore 0 by construction and the gate reduces
+            to at least 38 valid of 40. Eight parallel sessions (plan: 16), to stay within the ChatGPT plan's limits;
+            a usage-limit message stops the client, the job is started again later and abstracts with a result file
+            are skipped.
+  Names     run runs/full_gpt6_codex_v1.1 (plan: full_gpt6_v1.1); labels confirm_gpt6_r2 and the rest of the plan
+            unchanged. Paper label "GPT 6"; the route is described where the models' settings are described.
+  Who runs  The job uses the author's ChatGPT account; it is started only after the author agrees.
+  Tests     Fictional abstract a=900001 only (scripts/fixtures/nf_fictional_abstract.jsonl): three direct codex exec
+            calls to set the switches, one client run (runs/_nf_codetest_codex: valid, model gpt-6.2-sol, effort high,
+            instructions hash matched, no tool item, 29 s) and one resumed turn (valid), and a mock test of the repair
+            wrapper. No study abstract was sent.
+  Code      sha256
+            50f32f9fc613351f7824360a21047486294b5e6c7f1a3b1a5d4944593c52f141  main/scripts/annotate_codex_nf.py
+            2946eb00e1c318213d28b4cdeb9813fa6ca3131530cc5a58826d0e09e4a01e97  main/scripts/nf_codex_run.sh
+            unchanged and imported or called: annotate_api_nf.py f10cb04c..., annotate_local.py a3bd07b9...,
+            nf_repair.py 67f24a80..., posthoc/nm_smoke_gate.py fc14a005...; guideline d0b22ee9..., corpus 7cd873f7....
+
+NF-A3 (2026-12-11 19:00, during the GPT 6 run; no annotation content read). Where the resumed turns run.
+On the compute nodes Codex cannot resume a session ("thread/resume failed: list_turns is not supported yet"); on the
+login node where the author's Codex extension runs, resuming works (code test on the fictional abstract: fails on the
+job's node, works on the login node, same client and settings). Consequences, with the code unchanged:
+  - An abstract whose first reply needs the retry turn fails on a compute node and is left without a result file
+    ("errored"), as the plan treats any failed call; so far 1 of about 2,200 (a=1805). After the compute-node job ends,
+    the same client is run on the login node (2 parallel sessions) for the abstracts without a result file; they start
+    again from the first turn (the plan's rule for errored abstracts), and a retry turn, if needed, now works.
+  - The repair pass (nf_repair.py --export, annotate_codex_nf.py --repair-requests, nf_repair.py --import, as in
+    nf_codex_run.sh) is run on the login node.
+  - A resumed turn can carry a short note that Codex adds itself (seen once in the code tests: a 181-character
+    "model catalog changed" developer message); recorded, not removable.
+The Gemini 4 run is unaffected (its job timed out at 2,440 of 2,567 files and was resubmitted as job 36899733).

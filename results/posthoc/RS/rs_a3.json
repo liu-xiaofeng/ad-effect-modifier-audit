@@ -1,0 +1,45 @@
+{
+ "tests": 669,
+ "replicated_in_at_least_one": 21,
+ "table": [
+  {
+   "compiled_under": 1,
+   "replicated_under": 1,
+   "tests": 11
+  },
+  {
+   "compiled_under": 2,
+   "replicated_under": 2,
+   "tests": 4
+  },
+  {
+   "compiled_under": 3,
+   "replicated_under": 3,
+   "tests": 2
+  },
+  {
+   "compiled_under": 4,
+   "replicated_under": 4,
+   "tests": 2
+  },
+  {
+   "compiled_under": 5,
+   "replicated_under": 5,
+   "tests": 1
+  },
+  {
+   "compiled_under": 6,
+   "replicated_under": 1,
+   "tests": 1
+  }
+ ],
+ "replicated_and_compiled_once": 11,
+ "replicated_and_compiled_at_least_twice": 10,
+ "of_these_replicated_whenever_compiled": 9,
+ "compiled_under_at_least_two": 334,
+ "same_decision_everywhere": 333,
+ "differing_decisions": 1,
+ "differing_pmids": [
+  "28097205"
+ ]
+}

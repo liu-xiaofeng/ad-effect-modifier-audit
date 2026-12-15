@@ -1,0 +1,188 @@
+{
+ "abstracts": {
+  "claims": 396,
+  "no_claim": 304
+ },
+ "abstracts_multiple_bundle_sources": 14,
+ "abstracts_naming_outside_bundle_only": 69,
+ "annotator": null,
+ "claim_lines": 992,
+ "claims_sha256": "d269709afd6e42418f8ca0b86c383765de0abeec2f5fa647c0e4dc7674c9f739",
+ "eligible_nonsource_cohorts_median": 7,
+ "family_by_form": {
+  "age": {
+   "M-cont": 1,
+   "M-null": 7,
+   "M-sub": 14,
+   "S-only": 4,
+   "U-form": 5,
+   "U-nodirection": 1
+  },
+  "amyloid": {
+   "M-cont": 4,
+   "M-null": 13,
+   "M-sub": 35,
+   "S-only": 19,
+   "U-form": 20,
+   "U-nodirection": 7,
+   "U-vague": 1
+  },
+  "apoe4": {
+   "M-null": 9,
+   "M-sub": 7,
+   "S-only": 2,
+   "U-form": 2,
+   "U-nodirection": 4,
+   "U-vague": 1
+  },
+  "clinical_stage": {
+   "M-null": 30,
+   "M-sub": 66,
+   "S-only": 138,
+   "U-form": 47,
+   "U-nodirection": 10,
+   "U-vague": 5
+  },
+  "education_reserve": {
+   "S-only": 2
+  },
+  "other": {
+   "M-cont": 22,
+   "M-null": 72,
+   "M-sub": 111,
+   "S-only": 90,
+   "U-form": 178,
+   "U-nodirection": 17,
+   "U-vague": 3
+  },
+  "race_ethnicity": {
+   "M-null": 9,
+   "M-sub": 4,
+   "S-only": 4,
+   "U-form": 10
+  },
+  "sex": {
+   "M-null": 4,
+   "M-sub": 7,
+   "S-only": 4,
+   "U-form": 2,
+   "U-nodirection": 1
+  }
+ },
+ "grammar_file": "concept_columns_P4.json",
+ "guideline_sha256": null,
+ "invalid_reasons": {},
+ "modification_claims_7fam": 210,
+ "no_claim_reasons": {
+  "no claim": 273,
+  "non-human": 31
+ },
+ "outside_bundle_names_top": {
+  "abcd": 5,
+  "adni3": 7,
+  "age-well": 7,
+  "alfa+": 5,
+  "biocard": 6,
+  "british 1946 birth cohort": 5,
+  "cima-q": 6,
+  "dian": 15,
+  "eadi": 5,
+  "framingham heart study": 8,
+  "insight pre-ad": 5,
+  "rosmap": 7,
+  "sunnybrook dementia study": 5,
+  "uk biobank": 21,
+  "washington heights-inwood columbia aging project": 5
+ },
+ "run": "screen1_consensus",
+ "source_a_vs_b": {
+  "a_subset_b": 2,
+  "b_subset_a": 2,
+  "both_empty": 297,
+  "equal": 94,
+  "only_b_names_bundle": 1
+ },
+ "source_b_extra_from_generic_alias_only": {
+  "OASIS via washington university": 1
+ },
+ "source_rule": {
+  "assumed_ADNI": 228,
+  "named_bundle": 99,
+  "named_outside_bundle": 69
+ },
+ "testable": 19,
+ "testable_by_family": {
+  "age": [
+   3,
+   22
+  ],
+  "amyloid": [
+   1,
+   52
+  ],
+  "apoe4": [
+   3,
+   16
+  ],
+  "clinical_stage": [
+   12,
+   96
+  ],
+  "education_reserve": [
+   0,
+   0
+  ],
+  "race_ethnicity": [
+   0,
+   13
+  ],
+  "sex": [
+   0,
+   11
+  ]
+ },
+ "testable_by_form": {
+  "M-cont": [
+   0,
+   5
+  ],
+  "M-null": [
+   8,
+   72
+  ],
+  "M-sub": [
+   11,
+   133
+  ]
+ },
+ "testable_instrument_equivalent": 15,
+ "testable_multi_column": 9,
+ "testable_papers": 12,
+ "untestable_details_top": {
+  "modifier_unparsed": 40,
+  "no_column:cog_domain": 4,
+  "no_column:csf_tau": 4,
+  "no_column:fluid_other": 9,
+  "no_column:genetic_other": 3,
+  "no_column:imaging_other": 22,
+  "no_column:lifestyle_psychosocial": 6,
+  "no_column:mri_structure_other": 10,
+  "no_column:neuropsychiatric_sleep": 4,
+  "no_column:other": 27,
+  "no_column:plasma_abeta": 3,
+  "no_column:plasma_ptau": 17,
+  "no_column:treatment": 10,
+  "no_column:vascular_metabolic": 13,
+  "other_dementia_contrast": 7
+ },
+ "untestable_reasons": {
+  "amyloid_cutoff_not_applicable": 2,
+  "direction_unclear": 1,
+  "direction_unparsed": 1,
+  "modifier_from_outcome": 2,
+  "modifier_group_unparsed": 40,
+  "no_column": 136,
+  "other_dementia_contrast": 7,
+  "x_equals_m_or_y": 2
+ }
+}

@@ -1,0 +1,101 @@
+Plan SN (sha 404bee9e...) log.
+2026-12-12 00:15  plan hashed. 00:16 lit/corpus_S1N.jsonl built (scripts/build_corpus_negatives.py; 9,138 abstracts, a = 10001-19138,
+  corpus render imported unchanged). 00:16:40 phase-1 kit forms/screen_check_v1/ + .zip (scripts/make_screen_check_kit.py; seed
+  20261213; 600 negatives + 100 positives from 2,177 eligible; 7 batches x 100; negatives per batch 89/83/88/84/88/81/87; leak
+  check passed). Key in forms/screen_check_v1_internal/.
+00:20  minimal generalizations, no change for existing runs: annotate_local.py INPUTS gains corpus_S1N (sha a3bd07b9 -> b4103e2f);
+  repair_consistency.py reads lit/corpus_S1N.jsonl when the run's input is corpus_S1N (-> 6c99dc10); human_ingest.py also loads
+  lit/corpus_S1N.jsonl by PubMed id (10eac2bc -> 9c703742).
+  Phase 2 submitted: annotation job 36922230 (annot_worker.sbatch q38 corpus_S1N full_q38_neg_v1.1 GUIDELINE_P4_v1.1.md 0 32; the
+  Qwen3.8 corpus-run profile), repair job 36922231 (repair_worker.sbatch q38, after 36922230). Compile after repair (strict, --corpus
+  lit/corpus_S1N.jsonl) -> claims/full_q38_neg_v1.1_r2.
+00:35  freeze gate: scripts/repair_consistency.py and scripts/human_ingest.py are frozen; both restored (44a46982 / 4f9f4aea).
+  The plan-SN reading of lit/corpus_S1N.jsonl moved to copies: scripts/repair_consistency_sn.py (run by the new
+  scripts/repair_worker_sn.sbatch) and scripts/human_ingest_v2.py. Repair job 36922231 cancelled before it started and
+  resubmitted as 36922707 (after 36922230). annotate_local.py (not frozen) keeps its corpus_S1N input.
+2026-12-12 23:40  phase-1 sheets returned: forms/screen_check_v1_FZ/ (all 7 batches; statement F.Z., 19.5 h) and forms/screen_check_v1_XY/
+  (all 7 batches; statement X.Y., 20 h). Combined per coder (unchanged rows) -> forms/screen_check_v1_internal/combined_sheet_*.csv.
+  scripts/human_ingest_v2.py (id field "n" added) -> runs/screen1_FZ, runs/screen1_XY: 700/700 valid each (FZ 688 claim lines,
+  437 no-claim abstracts; XY 889, 311). Sample corpus forms/screen_check_v1_internal/corpus_screen_sample.jsonl (the 700 records);
+  compile_corpus.py --corpus it -> claims/screen1_FZ, claims/screen1_XY. Adjudication pack forms/screen_check_v1_adjudication.zip
+  (scripts/build_adjudication_sn.py = copy of build_adjudication_v2.py with plan-SN inputs; rule unchanged): 330 agree (296 both no
+  claim), 370 to adjudication. Guard: 0 PubMed ids; flagged words come from abstract text and the coders' own entries.
+  23:50  GPU jobs 36922230 / 36922707 still pending (Priority) after ~23 h: partition scavenge_gpu added, Requeue=1.
+
+2026-12-13 11:20  Phase 2 done. Annotation job 36922230 (gpu_h200, 02:25-03:46): 9,138 abstracts, ok 9,057, ok after retry 80, invalid 1
+  (evidence). Repair job 36922707 (05:25-05:40): 8 inconsistent lines in 8 abstracts; 7 accepted, 1 rejected -> runs/full_q38_neg_v1.1_r2.
+  Compiled with the strict compiler (compile_corpus.py full_q38_neg_v1.1_r2 --corpus lit/corpus_S1N.jsonl) -> claims/full_q38_neg_v1.1_r2
+  (claims sha 489325ed...): 1,908 abstracts with a claim line, 7,229 no claim (325 non-human), 1 invalid; 3,325 claim lines;
+  1,098 modification claims in the seven families; 124 testable claims from 99 abstracts. No phase-1 sheet was read.
+2026-12-13 11:22  Phase 3 kit forms/screen_check_v2/ + zip (scripts/make_screen_check_kit_v2.py = copy of the phase-1 builder with the
+  phase-3 selection; reads only the phase-1 key for sample membership; seed 20261215): of the 8,538 prescreen-negative abstracts
+  outside the phase-1 sample, 90 with a model-testable claim (all taken; 9 more lie inside the phase-1 sample) and 50 fillers
+  from the other 8,448; shuffled, M001-M140, 2 batches of 70 (model-testable per batch 40 / 50). Key and build log in
+  forms/screen_check_v2_internal/. Leak check passed (no PubMed id, no model or selection words in README / sheets / statement).
+2026-12-13 11:23  Phase-1 adjudication returned (forms/screen_check_v1_adjudication/, files dated 11:13; a .DS_Store came along).
+  Archived with hashes: forms/screen_check_v1_received/20261213_1123_adjudication/ (adjudication_sheet_N.csv 2352b461...,
+  consensus_prefill_N.csv a1ffa840..., statement_adjudication_N.txt 248f77f1...). Issued zip intact (89f0821b...).
+  Statement signed by F.Z. and X.Y., 2026-12-13: 370 adjudicated, 0 unresolved, 8 h; abstract text + guideline only, no AI tool,
+  no model annotation. Checks against the issued pack: the 1,977 FZ / XY / ABSTRACT rows unchanged except 207 cells where a
+  spreadsheet re-save upper-cased true/false (no other change); the prefill likewise (14 such cells, nothing else); 370/370
+  disagreeing abstracts with a usable CONSENSUS row (937 rows, 929 claim rows, 8 no-claim rows; the 8 no-claim rows carry no
+  reason, all claim rows do); no "unresolved"; no row outside its block. Consensus against the coders, descriptive: of the 370,
+  362 end with a claim line and 8 with none (one coder had none in 156 of them).
+  scripts/build_consensus.py generalized without changing its rules (sha c2cac6e7... -> 218de241...): ids from the key's "n"
+  field; --corpus passed on to compile_corpus.py. Blank statement extracted from the issued zip to
+  forms/screen_check_v1_internal/statement_adjudication_N_blank.txt. Run: --completed / --prefill = archived copies, --run
+  screen1_consensus, --key _KEY_screen_check_v1.json, --corpus forms/screen_check_v1_internal/corpus_screen_sample.jsonl ->
+  forms/screen_check_v1_consensus/coding_sheet_consensus_N.csv (+ consensus_status.json): 370 completed + 330 prefill, 0
+  unresolved, 0 missing; human_ingest_v2: 700/700 valid, 992 claim lines, 304 no-claim abstracts; claims/screen1_consensus
+  compiled. The phase-3 kit (11:22) was built before this consensus existed. No phase-1 sheet has been compared with the model.
+2026-12-13 13:33  Phase-3 sheets returned (forms/screen_check_v2_FZ/, forms/screen_check_v2_XY/, files dated 13:27; .DS_Store came
+  along): both batches each; one statement per coder for batches 1-2 (F.Z. 2 h, X.Y. 2 h). Archived with hashes in
+  forms/screen_check_v2_received/20261213_1333/ (RECEIPTS.sha256). Combined per coder, rows unchanged ->
+  forms/screen_check_v2_internal/combined_sheet_{FZ,XY}.csv (headers as issued, every M id of each batch present, no foreign id,
+  no data in header-less columns). Sample corpus forms/screen_check_v2_internal/corpus_screen_sample_v2.jsonl (the 140 records).
+  human_ingest_v2.py with _KEY_screen_check_v2.json -> runs/screen3_FZ (140/140 valid, 389 claim lines, 17 no-claim abstracts),
+  runs/screen3_XY (140/140 valid, 304, 38); compile_corpus.py --corpus the sample -> claims/screen3_FZ, claims/screen3_XY.
+  Independence: 2 of the claim rows identical in every field (claim sentences copied from the same abstracts coincide for 106).
+  Adjudication pack forms/screen_check_v2_adjudication/ + zip (scripts/build_adjudication_sn3.py = copy of build_adjudication_sn.py
+  with the phase-3 inputs; rule unchanged): 34 agree (17 both no claim), 106 to adjudication (unmatched lines 74, field differences
+  68, any testable 11, any modification 15; lines FZ only 125, XY only 40). Guard: 0 PubMed ids; flagged words come from abstract
+  text and guideline codes. No model output has been compared with any human sheet.
+2026-12-13 14:06  N6 condition checked: claims/full_q38_neg_v1.1_r2 has 124 testable claims, 80 with both an R2 and an ME reading
+  (>= 30), so the claim list goes once through the frozen confirmation pipeline, primary variant only, label confirm_q38neg_r2:
+  run_confirm.py --roles C1,C2,E --claims full_q38_neg_v1.1_r2 --label confirm_q38neg_r2/SEALED; run_power_A1.py --name
+  confirm_q38neg_r2 --variant primary; analyze_main_A1.py --label confirm_q38neg_r2 --claims-run full_q38_neg_v1.1_r2 --sealed.
+  submitted jobs 37125107 (confirm) -> 37125108 (power) -> 37125109 (analysis), partitions scavenge,day
+2026-12-13 14:08  scripts/posthoc/sn_analyze.py written (sha c81797236c60...): N1, N2, N4, N5 now; N3 and the phase-3 part of N5 when the
+  phase-3 consensus exists, N6 when the confirmation chain has finished (deterministic seeds: a later complete run reproduces the
+  N1/N2/N4 numbers exactly). Run now on the available inputs.
+2026-12-13 14:09  sn_analyze.py run 1 (logs/sn_analyze_1.log; results/posthoc/SN/sn.{txt,json}). N1 testable: p_pos 4/100, p_neg 8/600;
+  recall 0.457 (0.123-0.717); with p_pos from the ensemble (0.102) 0.683 (0.551-0.852). N2 modification: p_pos 56/100, p_neg
+  137/600; recall 0.408 (0.354-0.463); ensemble p_pos 0.469 -> 0.366 (0.336-0.401). N4 kappa testable 0.702 (0.392-0.908),
+  modification 0.500 (0.417-0.583). N5: testable claims in negatives mostly clinical stage (human 10/14, Qwen3.8 64/124; corpus
+  78/427); why missed (human, 8 abstracts): no modifier term 4, no modification wording 3, terms never in one sentence 1.
+  N3 and N6 pending.
+2026-12-13 14:19  N6 chain done: 37125107 run_confirm (gate mode "confirmation"; 124 testable, recompile_failed 0, record_mismatch 0),
+  37125108 run_power_A1, 37125109 analyze_main_A1 -> confirm/confirm_q38neg_r2/SEALED_A1/analysis.txt. sn_analyze.py run 2
+  (logs/sn_analyze_2.log): N1-N5 identical to run 1; N6: E3 paired rates over 77 claims, modifications 7/77 = 0.091
+  (0.037-0.178) vs main effects 42/77 = 0.545 (0.428-0.659), difference -0.455 (-0.590 to -0.321); E1 r* = 0.519
+  (0.285-0.759; sum O 6; 74 claims with usable P).
+2026-12-13 14:20  Amendment SN-A1 (diagnostic: the phase-1 positive frame is depleted of testable abstracts, ensemble share 0.065
+  vs 0.102 in the corpus; N3 to report both p_pos variants), sha e836b25b... sn_analyze.py updated accordingly (sha 14928f1807c1...),
+  before the phase-3 consensus exists.
+2026-12-13 15:41  Phase-3 adjudication returned (forms/screen_check_v2_adjudication/, files 15:40; .DS_Store came along); statement
+  signed by F.Z. and X.Y.: 106 adjudicated, 0 unresolved, 2 h. Archived with hashes in forms/screen_check_v2_received/
+  20261213_1541_adjudication/. Checks against the issued pack: 720 FZ / XY / ABSTRACT rows unchanged except 339 cells where a
+  spreadsheet re-save upper-cased true/false; prefill likewise (50 such cells); 106/106 abstracts with a usable CONSENSUS row
+  (310 rows: 300 claim rows, 10 no-claim rows), every row with a reason, none unresolved, no row outside its block.
+  build_consensus.py (key v2, --corpus the phase-3 sample) -> forms/screen_check_v2_consensus/ + runs/screen3_consensus
+  (140/140 valid, 350 claim lines, 27 no-claim abstracts) -> claims/screen3_consensus. Next: sn_analyze.py run 3 (complete).
+2026-12-13 15:42  sn_analyze.py run 3 (complete; logs/sn_analyze_3.log; results/posthoc/SN/sn.{txt,json}); N1, N2, N4, N6 identical
+  to run 2. N3: Qwen3.8-testable abstracts 99, confirmed by the phase-3 consensus 51/90; others 9,039 with human share 2/591;
+  estimated prescreen-negative abstracts with a testable claim 87 (51-136); recall 0.542 (0.190-0.749) with the human p_pos,
+  0.751 (0.658-0.838) with the ensemble p_pos (SN-A1); fillers 0/50. N5 (human, phases 1 + 3): 88 testable claims in 59
+  abstracts, clinical stage 51; why missed: no modification wording 24, no modifier term 15, never in one sentence 20.
+
+2026-12-13 17:05  Times corrected: entries whose time had been typed by hand were checked against the file modification times
+  (logs, results, amendments, Slurm submit time) and corrected in place; the original typed times are given in the amendment
+  texts where an amendment was affected.
+  SN log: 14:06 (was 13:50), 14:09 (was 14:05), 14:20 (was 14:35), 15:42 (was 15:45); SN-A1 time in the amendments.

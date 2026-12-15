@@ -1,0 +1,57 @@
+POST HOC, planned after unsealing: plan NR, part NR-5 (provenance/posthoc_NR_nature_review_20261207.txt).
+Transport gap by cohort and by outcome type. Claims full_q38_v1.1_r2; roles ['C1', 'C2', 'E']; claims with a paired ME 369; K = 200 label permutations per group (plan PN, seed [20261126, g, k], within cohort and data split over the three cohorts; the same labellings for every cell).
+Script sha256 of all runs: 7d4fdb5fd55ed5879d68f6bdab1a3f48b9d7cb47adcf89c2025a48e4d883b97d. Exceptions over all runs and cohort sets: 0.
+Reproduction of the cell 'all' (reference PH-A3: PH_A_q38_r2; PN records: PN_q38_<group>):
+  NH_Black: PH-A3 (gaps, CIs, rates, SD ratios) max |diff| 0, claims / chunks dropped / reading equal True; PN records k = 0..200: compared 201, missing 0, max |diff| 0, claim counts equal True -> PASS
+  Hispanic: PH-A3 (gaps, CIs, rates, SD ratios) max |diff| 0, claims / chunks dropped / reading equal True; PN records k = 0..200: compared 201, missing 0, max |diff| 0, claim counts equal True -> PASS
+
+People per cohort and group (rows of the F4 cohorts in these roles; cells below 11 suppressed):
+  NH_White  HABS_HD 419; ADNI 733; SCAN 700
+  NH_Black  HABS_HD 460; ADNI 119; SCAN 164
+  Hispanic  HABS_HD 419; ADNI 69; SCAN 78
+Claims by outcome type (outcome code of the annotation; 'other' belongs to neither cell): COG_CLIN 174 (cog_domain 45, cog_domain_change 22, cog_global 40, cog_global_change 29, diagnosis 8, progression 30); PET_MRI 192 (amyloid_pet 31, amyloid_pet_change 3, fdg_pet 28, mri_change 16, mri_hippocampus 33, mri_structure_other 7, mri_wmh 16, tau_pet 39, tau_pet_change 19); other 3 (neuropsychiatric_sleep 3)
+
+Cells with fewer than 30 claims (rule of plan CX-1) are not reported; their claim counts are given.
+Claims: eligible for the equal-n comparison / eligible in both matched and control draws. Gap [95% CI, cluster bootstrap over papers] (one-sided permutation P). Change = matched - control (null mean; P). Share closed, net = (change - null mean) / |control gap|. Reading: rule of plan PH (amendment PH-1).
+
+Group NH_Black vs NH_White
+  All three cohorts                claims 322 / 312; equal-n gap -0.053 [-0.092, -0.014] (P 0.020); control -0.069 (P 0.005); matched -0.041 (P 0.030); change +0.028 (+0.005; P 0.005); share closed, net 0.34; reading: partly explained by exposure range
+  HABS-HD                          claims 264 / 253; equal-n gap -0.164 [-0.219, -0.114] (P 0.025); control -0.151 (P 0.010); matched -0.122 (P 0.015); change +0.029 (+0.008; P 0.109); share closed, net 0.14; reading: not explained by exposure range
+  ADNI                             claims  69 /  69; equal-n gap -0.015 [-0.075, +0.049] (P 0.189); control -0.011 (P 0.194); matched +0.034 (P 0.438); change +0.045 (-0.006; P 0.005); share closed, net 4.52; reading: partly explained by exposure range
+  SCAN                             claims 204 / 204; equal-n gap -0.029 [-0.087, +0.029] (P 0.119); control -0.025 (P 0.124); matched +0.050 (P 0.378); change +0.075 (+0.007; P 0.005); share closed, net 2.71; reading: not explained by exposure range
+  Without HABS-HD (ADNI, SCAN)     claims 226 / 226; equal-n gap -0.027 [-0.077, +0.023] (P 0.100); control -0.019 (P 0.124); matched +0.042 (P 0.398); change +0.061 (+0.004; P 0.005); share closed, net 3.00; reading: not explained by exposure range
+  PET and MRI outcomes             claims 160 / 150; equal-n gap -0.117 [-0.175, -0.067] (P 0.005); control -0.120 (P 0.015); matched -0.095 (P 0.020); change +0.025 (+0.005; P 0.055); share closed, net 0.16; reading: not explained by exposure range
+  Cognitive and clinical outcomes  claims 159 / 159; equal-n gap +0.012 [-0.049, +0.071] (P 0.607); control -0.025 (P 0.184); matched +0.005 (P 0.433); change +0.031 (+0.004; P 0.015); share closed, net 1.05; reading: largely explained by exposure range
+  readings of plan PN: All three cohorts: gap calibrated, change exceeds the matching artefact; HABS-HD: gap calibrated, change within the matching artefact; ADNI: gap within label-exchangeability noise, change exceeds the matching artefact; SCAN: gap within label-exchangeability noise, change exceeds the matching artefact; Without HABS-HD (ADNI, SCAN): gap within label-exchangeability noise, change exceeds the matching artefact; PET and MRI outcomes: gap calibrated, change within the matching artefact; Cognitive and clinical outcomes: gap within label-exchangeability noise, change exceeds the matching artefact
+  within-group discovery rates (group / NH_White), equal n; control; matched; and geometric-mean SD of X, NH_White / group (full strata, control, matched):
+    All three cohorts                0.222 / 0.275; 0.151 / 0.220; 0.153 / 0.194; SD ratio 1.103, 1.096, 0.977; chunks dropped by matching 43
+    HABS-HD                          0.125 / 0.289; 0.011 / 0.163; 0.011 / 0.133; SD ratio 1.108, 1.110, 1.026; chunks dropped by matching 11
+    ADNI                             0.087 / 0.102; 0.087 / 0.098; 0.087 / 0.053; SD ratio 1.076, 1.053, 0.968; chunks dropped by matching 0
+    SCAN                             0.142 / 0.171; 0.142 / 0.167; 0.142 / 0.093; SD ratio 1.107, 1.088, 0.949; chunks dropped by matching 32
+    Without HABS-HD (ADNI, SCAN)     0.159 / 0.186; 0.164 / 0.183; 0.164 / 0.122; SD ratio 1.100, 1.084, 0.953; chunks dropped by matching 32
+    PET and MRI outcomes             0.200 / 0.317; 0.159 / 0.279; 0.160 / 0.255; SD ratio 1.078, 1.077, 0.977; chunks dropped by matching 41
+    Cognitive and clinical outcomes  0.249 / 0.238; 0.147 / 0.172; 0.150 / 0.145; SD ratio 1.147, 1.129, 0.977; chunks dropped by matching 0
+
+Group Hispanic vs NH_White
+  All three cohorts                claims 314 / 309; equal-n gap -0.144 [-0.196, -0.093] (P 0.005); control -0.105 (P 0.015); matched -0.039 (P 0.119); change +0.066 (+0.014; P 0.010); share closed, net 0.50; reading: partly explained by exposure range
+  HABS-HD                          claims 264 / 250; equal-n gap -0.167 [-0.231, -0.105] (P 0.010); control -0.103 (P 0.075); matched -0.040 (P 0.194); change +0.063 (+0.019; P 0.090); share closed, net 0.43; reading: partly explained by exposure range
+  ADNI                             claims  52 /  52; equal-n gap -0.009 [-0.015, -0.004] (P 0.358); control -0.010 (P 0.343); matched -0.003 (P 0.438); change +0.007 (-0.001; P 0.085); share closed, net 0.78; reading: partly explained by exposure range
+  SCAN                             claims 111 / 111; equal-n gap -0.016 [-0.030, -0.006] (P 0.204); control -0.015 (P 0.214); matched -0.005 (P 0.299); change +0.011 (+0.006; P 0.224); share closed, net 0.33; reading: partly explained by exposure range
+  Without HABS-HD (ADNI, SCAN)     claims 143 / 143; equal-n gap -0.018 [-0.037, -0.000] (P 0.134); control -0.015 (P 0.179); matched +0.002 (P 0.338); change +0.017 (+0.005; P 0.030); share closed, net 0.80; reading: largely explained by exposure range
+  PET and MRI outcomes             claims 153 / 148; equal-n gap -0.260 [-0.333, -0.191] (P 0.005); control -0.194 (P 0.010); matched -0.121 (P 0.045); change +0.072 (+0.012; P 0.025); share closed, net 0.31; reading: partly explained by exposure range
+  Cognitive and clinical outcomes  claims 159 / 159; equal-n gap -0.036 [-0.109, +0.035] (P 0.313); control -0.028 (P 0.303); matched +0.019 (P 0.567); change +0.047 (+0.015; P 0.065); share closed, net 1.11; reading: partly explained by exposure range
+  readings of plan PN: All three cohorts: gap calibrated, change exceeds the matching artefact; HABS-HD: gap calibrated, change within the matching artefact; ADNI: gap within label-exchangeability noise, change within the matching artefact; SCAN: gap within label-exchangeability noise, change within the matching artefact; Without HABS-HD (ADNI, SCAN): gap within label-exchangeability noise, change exceeds the matching artefact; PET and MRI outcomes: gap calibrated, change exceeds the matching artefact; Cognitive and clinical outcomes: gap within label-exchangeability noise, change within the matching artefact
+  within-group discovery rates (group / NH_White), equal n; control; matched; and geometric-mean SD of X, NH_White / group (full strata, control, matched):
+    All three cohorts                0.102 / 0.245; 0.057 / 0.163; 0.059 / 0.098; SD ratio 1.137, 1.116, 0.979; chunks dropped by matching 24
+    HABS-HD                          0.110 / 0.277; 0.066 / 0.169; 0.065 / 0.105; SD ratio 1.058, 1.053, 1.004; chunks dropped by matching 24
+    ADNI                             0.000 / 0.009; 0.000 / 0.010; 0.000 / 0.003; SD ratio 1.119, 1.082, 0.942; chunks dropped by matching 0
+    SCAN                             0.000 / 0.016; 0.000 / 0.015; 0.000 / 0.005; SD ratio 1.315, 1.266, 0.953; chunks dropped by matching 0
+    Without HABS-HD (ADNI, SCAN)     0.007 / 0.025; 0.007 / 0.022; 0.007 / 0.005; SD ratio 1.248, 1.212, 0.950; chunks dropped by matching 0
+    PET and MRI outcomes             0.059 / 0.319; 0.041 / 0.235; 0.043 / 0.164; SD ratio 1.074, 1.061, 0.973; chunks dropped by matching 15
+    Cognitive and clinical outcomes  0.145 / 0.181; 0.076 / 0.104; 0.075 / 0.057; SD ratio 1.242, 1.205, 0.987; chunks dropped by matching 9
+
+Reading of plan NR-5 (report whatever it shows; the Results name the cohort that dominates each group):
+  NH_Black: HABS_HD contributes 460 of 743 group participants of the three cohorts (61.9%); shares HABS_HD 61.9%, ADNI 16.0%, SCAN 22.1%
+  Hispanic: HABS_HD contributes 419 of 566 group participants of the three cohorts (74.0%); shares HABS_HD 74.0%, ADNI 12.2%, SCAN 13.8%
+
+wall time of the summary 1 s; node compute-node

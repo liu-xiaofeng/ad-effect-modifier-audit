@@ -1,0 +1,1 @@
+OE-A4: amendments file sha 74a994ff3715e494 (with OE-A1 to OE-A3: 6893e61d50388c8c); code scripts/posthoc/oe_a4.py sha d98c3c0ab5336329; run once 2026-12-14 15:18 with PYTHONPATH=scratch/pylib_openpyxl; outputs results/posthoc/OE/oe_a4.{txt,json}; code checks passed (O1 128 claims, 1.44 and 0.23; O9b 109 claims, 1.48 and 0.22).

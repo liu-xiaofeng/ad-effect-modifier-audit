@@ -1,0 +1,258 @@
+{
+ "_doc": "P4 system-side outcome polarity (WP5, 2026-11-20). 'worse' = raw direction of the column meaning a worse clinical state / more pathology. Snapshot entries copied verbatim; biomarker entries added by fixed rule from the column names. Columns without an entry have no polarity: claims with such an outcome are untestable (no_polarity). WP4 adds entries for its new columns here (one line each, with source).",
+ "outcomes": {
+  "mmse": {
+   "worse": "lower",
+   "source": "snapshot fig2_typed/grammar/polarity.json (verbatim)"
+  },
+  "mmse_slope_per_year": {
+   "worse": "lower",
+   "source": "snapshot fig2_typed/grammar/polarity.json (verbatim)"
+  },
+  "mmse_decline_per_year": {
+   "worse": "higher",
+   "source": "snapshot fig2_typed/grammar/polarity.json (verbatim)"
+  },
+  "cdr_sb": {
+   "worse": "higher",
+   "source": "snapshot fig2_typed/grammar/polarity.json (verbatim)"
+  },
+  "cdr_global": {
+   "worse": "higher",
+   "source": "snapshot fig2_typed/grammar/polarity.json (verbatim)"
+  },
+  "adas_cog13": {
+   "worse": "higher",
+   "source": "snapshot fig2_typed/grammar/polarity.json (verbatim)"
+  },
+  "cdr_sb_slope_per_year": {
+   "worse": "higher",
+   "source": "snapshot fig2_typed/grammar/polarity.json (verbatim)"
+  },
+  "adas_cog13_slope_per_year": {
+   "worse": "higher",
+   "source": "snapshot fig2_typed/grammar/polarity.json (verbatim)"
+  },
+  "progressed_to_worse_diagnosis": {
+   "worse": "higher",
+   "source": "snapshot fig2_typed/grammar/polarity.json (verbatim)"
+  },
+  "diagnosis": {
+   "worse": "higher",
+   "ordered_levels": [
+    "CN",
+    "MCI",
+    "Dementia"
+   ],
+   "source": "snapshot fig2_typed/grammar/polarity.json (verbatim)"
+  },
+  "amyloid_cortical_composite_suvr": {
+   "worse": "higher",
+   "source": "P4 rule: more amyloid = more pathology"
+  },
+  "amyloid_suvr_precuneus": {
+   "worse": "higher",
+   "source": "P4 rule: more amyloid = more pathology"
+  },
+  "amyloid_suvr_posteriorcingulate": {
+   "worse": "higher",
+   "source": "P4 rule: more amyloid = more pathology"
+  },
+  "amyloid_suvr_isthmuscingulate": {
+   "worse": "higher",
+   "source": "P4 rule: more amyloid = more pathology"
+  },
+  "amyloid_suvr_medialorbitofrontal": {
+   "worse": "higher",
+   "source": "P4 rule: more amyloid = more pathology"
+  },
+  "amyloid_suvr_superiorfrontal": {
+   "worse": "higher",
+   "source": "P4 rule: more amyloid = more pathology"
+  },
+  "amyloid_suvr_inferiorparietal": {
+   "worse": "higher",
+   "source": "P4 rule: more amyloid = more pathology"
+  },
+  "amyloid_suvr_middletemporal": {
+   "worse": "higher",
+   "source": "P4 rule: more amyloid = more pathology"
+  },
+  "amyloid_suvr_lateraloccipital": {
+   "worse": "higher",
+   "source": "P4 rule: more amyloid = more pathology"
+  },
+  "tau_temporal_metaroi_suvr": {
+   "worse": "higher",
+   "source": "P4 rule: more tau = more pathology"
+  },
+  "tau_suvr_entorhinal": {
+   "worse": "higher",
+   "source": "P4 rule: more tau = more pathology"
+  },
+  "tau_suvr_parahippocampal": {
+   "worse": "higher",
+   "source": "P4 rule: more tau = more pathology"
+  },
+  "tau_suvr_amygdala": {
+   "worse": "higher",
+   "source": "P4 rule: more tau = more pathology"
+  },
+  "tau_suvr_hippocampus": {
+   "worse": "higher",
+   "source": "P4 rule: more tau = more pathology"
+  },
+  "tau_suvr_fusiform": {
+   "worse": "higher",
+   "source": "P4 rule: more tau = more pathology"
+  },
+  "tau_suvr_inferiortemporal": {
+   "worse": "higher",
+   "source": "P4 rule: more tau = more pathology"
+  },
+  "tau_suvr_precuneus": {
+   "worse": "higher",
+   "source": "P4 rule: more tau = more pathology"
+  },
+  "tau_suvr_lateraloccipital": {
+   "worse": "higher",
+   "source": "P4 rule: more tau = more pathology"
+  },
+  "fdg_metaroi_suvr": {
+   "worse": "lower",
+   "source": "P4 rule: less metabolism = more neurodegeneration"
+  },
+  "fdg_suvr_posteriorcingulate": {
+   "worse": "lower",
+   "source": "P4 rule: less metabolism = more neurodegeneration"
+  },
+  "fdg_suvr_isthmuscingulate": {
+   "worse": "lower",
+   "source": "P4 rule: less metabolism = more neurodegeneration"
+  },
+  "fdg_suvr_precuneus": {
+   "worse": "lower",
+   "source": "P4 rule: less metabolism = more neurodegeneration"
+  },
+  "fdg_suvr_inferiorparietal": {
+   "worse": "lower",
+   "source": "P4 rule: less metabolism = more neurodegeneration"
+  },
+  "fdg_suvr_inferiortemporal": {
+   "worse": "lower",
+   "source": "P4 rule: less metabolism = more neurodegeneration"
+  },
+  "fdg_suvr_superiorfrontal": {
+   "worse": "lower",
+   "source": "P4 rule: less metabolism = more neurodegeneration"
+  },
+  "hippocampus_volume_mm3": {
+   "worse": "lower",
+   "source": "P4 rule: less volume = more atrophy"
+  },
+  "hippocampus_icv_ratio": {
+   "worse": "lower",
+   "source": "P4 rule: less volume = more atrophy"
+  },
+  "memory_score": {
+   "worse": "lower",
+   "source": "P4 WP5 2026-11-21: WP4 p4ext_labels.py: oriented higher = better"
+  },
+  "executive_score": {
+   "worse": "lower",
+   "source": "P4 WP5 2026-11-21: WP4 p4ext_labels.py: oriented higher = better"
+  },
+  "memory_score_slope_per_year": {
+   "worse": "lower",
+   "source": "P4 WP5 2026-11-21: slope of a higher = better score; negative = decline"
+  },
+  "executive_score_slope_per_year": {
+   "worse": "lower",
+   "source": "P4 WP5 2026-11-21: slope of a higher = better score; negative = decline"
+  },
+  "wmh_volume_cm3": {
+   "worse": "higher",
+   "source": "P4 WP5 2026-11-21: more white-matter hyperintensity = more small-vessel disease"
+  },
+  "wmh_tcv_pct": {
+   "worse": "higher",
+   "source": "P4 WP5 2026-11-21: more white-matter hyperintensity = more small-vessel disease"
+  },
+  "amyloid_composite_suvr_slope_per_year": {
+   "worse": "higher",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): faster amyloid accumulation = more pathology"
+  },
+  "tau_metaroi_suvr_slope_per_year": {
+   "worse": "higher",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): faster tau accumulation = more pathology"
+  },
+  "fdg_metaroi_suvr_slope_per_year": {
+   "worse": "lower",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): faster metabolic decline = more neurodegeneration"
+  },
+  "hippocampus_icv_ratio_slope_per_year": {
+   "worse": "lower",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): faster hippocampal loss = more neurodegeneration"
+  },
+  "ad_signature_icv_ratio": {
+   "worse": "lower",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): less volume = more neurodegeneration"
+  },
+  "ad_signature_volume_mm3": {
+   "worse": "lower",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): less volume = more neurodegeneration"
+  },
+  "cortical_gm_icv_ratio": {
+   "worse": "lower",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): less volume = more neurodegeneration"
+  },
+  "cortical_gm_volume_mm3": {
+   "worse": "lower",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): less volume = more neurodegeneration"
+  },
+  "entorhinal_volume_mm3": {
+   "worse": "lower",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): less volume = more neurodegeneration"
+  },
+  "amygdala_volume_mm3": {
+   "worse": "lower",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): less volume = more neurodegeneration"
+  },
+  "thickness_ad_signature_mm": {
+   "worse": "lower",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): thinner cortex = more neurodegeneration"
+  },
+  "lateral_ventricle_icv_ratio": {
+   "worse": "higher",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): larger ventricles = more atrophy"
+  },
+  "lateral_ventricle_volume_mm3": {
+   "worse": "higher",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): larger ventricles = more atrophy"
+  },
+  "hypertension": {
+   "worse": "higher",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): 1 = present"
+  },
+  "diabetes": {
+   "worse": "higher",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): 1 = present"
+  },
+  "smoking_ever": {
+   "worse": "higher",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): 1 = ever smoked"
+  },
+  "depression_score": {
+   "worse": "higher",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): higher GDS / BDI = more depressive symptoms"
+  },
+  "npiq_total": {
+   "worse": "higher",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): higher NPI-Q severity = more symptoms"
+  },
+  "physical_activity": {
+   "worse": "lower",
+   "source": "WP4 2026-11-21 (p4ext.py / p4ext_labels.py): less activity = worse (risk direction)"
+  }
+ }
+}

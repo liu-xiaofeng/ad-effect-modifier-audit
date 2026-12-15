@@ -1,0 +1,216 @@
+{
+ "abstracts": {
+  "claims": 1768,
+  "invalid": 39,
+  "no_claim": 760
+ },
+ "abstracts_multiple_bundle_sources": 52,
+ "abstracts_naming_outside_bundle_only": 422,
+ "annotator": "local-gemma4",
+ "claim_lines": 4317,
+ "claims_sha256": "6eba6ae962c8b35448c92d573d04d3ded54d33db42a9e7bd51aae04443b00e3c",
+ "eligible_nonsource_cohorts_median": 5,
+ "family_by_form": {
+  "age": {
+   "M-cont": 62,
+   "M-null": 52,
+   "M-sub": 81,
+   "S-only": 33,
+   "U-form": 46,
+   "U-nodirection": 22,
+   "U-vague": 12
+  },
+  "amyloid": {
+   "M-cont": 39,
+   "M-null": 129,
+   "M-sub": 368,
+   "S-only": 163,
+   "U-form": 49,
+   "U-nodirection": 52,
+   "U-vague": 2
+  },
+  "apoe4": {
+   "M-cont": 7,
+   "M-null": 92,
+   "M-sub": 338,
+   "S-only": 49,
+   "U-form": 33,
+   "U-nodirection": 50,
+   "U-vague": 11
+  },
+  "clinical_stage": {
+   "M-cont": 4,
+   "M-null": 113,
+   "M-sub": 315,
+   "S-only": 265,
+   "U-form": 64,
+   "U-nodirection": 22,
+   "U-vague": 11
+  },
+  "education_reserve": {
+   "M-cont": 20,
+   "M-null": 13,
+   "M-sub": 25,
+   "S-only": 1,
+   "U-form": 8,
+   "U-nodirection": 5,
+   "U-vague": 2
+  },
+  "other": {
+   "M-cont": 132,
+   "M-null": 170,
+   "M-sub": 409,
+   "S-only": 81,
+   "U-form": 144,
+   "U-nodirection": 76,
+   "U-vague": 9
+  },
+  "race_ethnicity": {
+   "M-null": 52,
+   "M-sub": 73,
+   "S-only": 26,
+   "U-form": 24,
+   "U-nodirection": 9,
+   "U-vague": 6
+  },
+  "sex": {
+   "M-null": 80,
+   "M-sub": 345,
+   "S-only": 42,
+   "U-form": 49,
+   "U-nodirection": 21,
+   "U-vague": 11
+  }
+ },
+ "grammar_file": "concept_columns_P4.json",
+ "guideline_sha256": "d0b22ee91314d86e8b77678f4d1a4df9bc3f534881b2c6374f3a093c7193d1be",
+ "invalid_reasons": {
+  "evidence": 3,
+  "exposure": 2,
+  "modifier": 5,
+  "ref": 1,
+  "the reply was cut off (too long); give only the JSON lines": 20,
+  "xy_direction": 8
+ },
+ "modification_claims_7fam": 2208,
+ "no_claim_reasons": {
+  "no claim": 693,
+  "non-human": 67
+ },
+ "outside_bundle_names_top": {
+  "age-well": 20,
+  "alfa": 37,
+  "amsterdam dementia cohort": 20,
+  "aric": 15,
+  "biofinder": 22,
+  "biofinder-2": 28,
+  "delcode": 18,
+  "kbase": 19,
+  "prevent-ad": 27,
+  "rotterdam study": 19,
+  "triad": 18,
+  "uk biobank": 100,
+  "washington heights-inwood columbia aging project": 24,
+  "wisconsin registry for alzheimer's prevention": 28,
+  "wrap": 33
+ },
+ "run": "full_gemma4_v1.1_r2",
+ "source_a_vs_b": {
+  "a_subset_b": 7,
+  "b_subset_a": 2,
+  "both_empty": 1245,
+  "equal": 488,
+  "only_a_names_bundle": 7,
+  "only_b_names_bundle": 19
+ },
+ "source_b_extra_from_generic_alias_only": {
+  "OASIS via washington university": 1,
+  "SCAN via adrc": 2,
+  "SCAN via adrc/alzheimer's disease research center": 1,
+  "SCAN via alzheimer's disease research center": 3
+ },
+ "source_rule": {
+  "assumed_ADNI": 823,
+  "named_bundle": 523,
+  "named_outside_bundle": 422
+ },
+ "testable": 398,
+ "testable_by_family": {
+  "age": [
+   33,
+   195
+  ],
+  "amyloid": [
+   105,
+   536
+  ],
+  "apoe4": [
+   61,
+   437
+  ],
+  "clinical_stage": [
+   66,
+   432
+  ],
+  "education_reserve": [
+   20,
+   58
+  ],
+  "race_ethnicity": [
+   15,
+   125
+  ],
+  "sex": [
+   98,
+   425
+  ]
+ },
+ "testable_by_form": {
+  "M-cont": [
+   39,
+   132
+  ],
+  "M-null": [
+   115,
+   531
+  ],
+  "M-sub": [
+   244,
+   1545
+  ]
+ },
+ "testable_instrument_equivalent": 263,
+ "testable_multi_column": 172,
+ "testable_papers": 261,
+ "untestable_details_top": {
+  "modifier_unparsed": 285,
+  "no_column:csf_abeta": 36,
+  "no_column:csf_tau": 47,
+  "no_column:fluid_other": 140,
+  "no_column:genetic_other": 92,
+  "no_column:imaging_other": 194,
+  "no_column:lifestyle_psychosocial": 51,
+  "no_column:mri_change": 30,
+  "no_column:mri_structure_other": 146,
+  "no_column:neuropsychiatric_sleep": 33,
+  "no_column:other": 378,
+  "no_column:plasma_nfl_gfap": 30,
+  "no_column:plasma_ptau": 51,
+  "no_column:treatment": 66,
+  "no_column:vascular_metabolic": 55
+ },
+ "untestable_reasons": {
+  "amyloid_cutoff_not_applicable": 9,
+  "apoe_non_e4_contrast": 3,
+  "direction_unclear": 3,
+  "direction_unparsed": 23,
+  "modifier_from_outcome": 3,
+  "modifier_group_unparsed": 285,
+  "no_column": 1427,
+  "other_dementia_contrast": 24,
+  "outcome_not_a_measure": 1,
+  "stronger_in_missing": 5,
+  "subregion_no_column": 26,
+  "x_equals_m_or_y": 1
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "ALL": {
+  "pairs": 272,
+  "papers": 194,
+  "diff": -0.48161764705882354,
+  "diff_ci": [
+   -0.5519713261648745,
+   -0.40942028985507245
+  ],
+  "diff_within": -0.48161764705882354,
+  "diff_within_ci": [
+   -0.5519713261648745,
+   -0.40942028985507245
+  ],
+  "rstar": 0.2899665011762115,
+  "rstar_ci": [
+   -Infinity,
+   0.3607176768244997
+  ],
+  "e1_claims": 266
+ },
+ "S1 (NB + NO): abstract names >= 1 cohort": {
+  "pairs": 153,
+  "papers": 110,
+  "diff": -0.48366013071895425,
+  "diff_ci": [
+   -0.58,
+   -0.39072847682119205
+  ],
+  "diff_within": -0.48366013071895425,
+  "diff_within_ci": [
+   -0.58,
+   -0.39072847682119205
+  ],
+  "rstar": 0.2847968319411216,
+  "rstar_ci": [
+   -Infinity,
+   0.4012897282043921
+  ],
+  "e1_claims": 153
+ },
+ "S2 (NB): abstract names a cohort in our data": {
+  "pairs": 112,
+  "papers": 79,
+  "diff": -0.4375,
+  "diff_ci": [
+   -0.5471698113207547,
+   -0.3252032520325203
+  ],
+  "diff_within": -0.4375,
+  "diff_within_ci": [
+   -0.5471698113207547,
+   -0.3252032520325203
+  ],
+  "rstar": 0.3439593439349431,
+  "rstar_ci": [
+   -Infinity,
+   0.5340572792089321
+  ],
+  "e1_claims": 112
+ },
+ "NO: abstract names only cohorts outside our data": {
+  "pairs": 41,
+  "papers": 31,
+  "diff": -0.6097560975609756,
+  "diff_ci": [
+   -0.775,
+   -0.43902439024390244
+  ],
+  "diff_within": -0.6097560975609756,
+  "diff_within_ci": [
+   -0.775,
+   -0.43902439024390244
+  ],
+  "rstar": null,
+  "rstar_ci": [
+   -Infinity,
+   -Infinity
+  ],
+  "e1_claims": 41
+ },
+ "U: abstract names no cohort (ADNI assumed)": {
+  "pairs": 119,
+  "papers": 84,
+  "diff": -0.4789915966386555,
+  "diff_ci": [
+   -0.5819672131147541,
+   -0.37209302325581395
+  ],
+  "diff_within": -0.4789915966386555,
+  "diff_within_ci": [
+   -0.5819672131147541,
+   -0.37209302325581395
+  ],
+  "rstar": 0.29728478111128637,
+  "rstar_ci": [
+   -Infinity,
+   0.40292724919701317
+  ],
+  "e1_claims": 113
+ }
+}

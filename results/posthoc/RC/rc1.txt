@@ -1,0 +1,12 @@
+POST HOC RC-1 - source-cleaned implied size with re-simulated power (ensemble; confirmation roles C1, C2, E)
+claims with a confirmed source cohort 19 (with a power record 19); new power records ok 19, usable 19; self-check max |dp| 1.67e-16
+e-BH depth R2: published 468.3 -> source-cleaned 468.3; discoveries R2 6, ME 145
+
+(i) all paired claims: n 281 (195 papers); modifications 6, main effects 145; difference -0.495 [-0.560, -0.429]
+   r* with re-simulated power for the 19: r* = 0.296  95% CI [<0.25, 0.379]  (sum O 6); claims 274 (without P 7)
+   r* without the 19 (plan MA approach, cleaned depth): r* = 0.291  95% CI [<0.25, 0.373]  (sum O 5); claims 255
+   r* as reported by plan MA (without the 19, published depth and discoveries): r* = 0.291  95% CI [<0.25, 0.373]  (sum O 5)
+(ii) strict or related: n 185 (137 papers); modifications 3, main effects 102; difference -0.535 [-0.618, -0.459]
+   r* with re-simulated power for the 19: r* = 0.274  95% CI [<0.25, 0.341]  (sum O 3); claims 179 (without P 6)
+   r* without the 19 (plan MA approach, cleaned depth): r* = 0.262  95% CI [<0.25, 0.325]  (sum O 2); claims 165
+   r* as reported by plan MA (without the 19, published depth and discoveries): r* = 0.262  95% CI [<0.25, 0.325]  (sum O 2)

@@ -1,0 +1,45 @@
+POST HOC PLAN MX: two mechanism displays for the main result, and the reporting of the leave-one-cohort-out analysis.
+STATUS: APPROVED (2026-12-02). I proposed six mechanism displays and recommended three (1 effect within the named
+group, 2 selection on significance in the source studies, 4 transport-gap waterfall). Approval: corresponding
+author, 2026-12-02.
+This plan was written and hashed before any R1 result was read and before any source-size calculation was run. What I
+had seen: every result of the paper, plan CX (results/posthoc/CX_*), the claim-level pooled R2 and ME estimates
+(Fig. 3c), and, from the claim list only, that 232 of the 281 paired claims have an R1 specification and 258 state the
+size of the source study.
+Item 4 (waterfall of Supplementary Table 2) is not part of this plan: its numbers are already in the Supplement; the
+decision not to draw it is recorded in the authors' internal notes.
+
+No new test, threshold or selection enters the main analysis. Nothing frozen or sealed is modified. Only claim-level
+sealed results and the claim list are read (no participant rows).
+
+MX-1  Effect within the named group (R1, prespecified reading, section 4.2; never summarized)
+  Claims   the 281 paired claims of E3 (F-R2 and F-ME) that have an R1 reading in the sealed result file.
+  Discovery   e-BH at q = 0.10 over the R1 claim e-values (ev.R1.e, the minimum over options as for every reading) of
+          all F-R2 claims with an R1 reading, with the engine's e-BH (p4_core.ebh). Secondary: claim-level e >= 10.
+  Statistics   on the common subset: rates of R2 (O), R1 (R) and ME (Q) discovery, Clopper-Pearson 95% CIs; R - O and
+          Q - R with a cluster bootstrap over papers (2,000 resamples, seed 20261121); share of pooled R1 estimates
+          in the claimed direction (first option, as PH-B1).
+  Annotations   ensemble_v1 (main text) and full_q38_v1.1_r2 (prespecified), same code.
+  Reading (ensemble)   "the effect is present in the named group" if (i) R >= Q / 2 and (ii) the 95% CI of R - O lies
+          above 0. If met: R1 is added to Fig. 3a and to the Results. Otherwise README only.
+
+MX-2  Selection on significance in the source studies (analytic model on claim-level values)
+  Claims   the 252 paired claims with a continuous or ordered outcome (Fig. 3c) whose annotation states the source
+          sample size (n_total, numeric, >= 20).
+  Model    true modification d_i = r* x max(ME_i, 0), with ME_i the pooled oriented standardized main effect in the
+          confirmation cohorts and r* = 0.289 (E1, ensemble). Standard error of the modification in the source study
+          s_i = 2 / sqrt(n_i) for a modifier with two groups (the smallest possible, equal groups) and 1 / sqrt(n_i)
+          for a continuous modifier. A claim is published if its estimate exceeds 1.96 s_i in the claimed direction.
+  Per claim   power_i = P(estimate > 1.96 s_i); M_i = E[estimate | estimate > 1.96 s_i] (normal model).
+  Summary   median n; median power; predicted published size relative to the main effect, rho = sum M_i / sum ME_i
+          over claims with ME_i > 0; the same at r* = 0 (no true modification) and at r* = 1 for reference.
+  Secondary   the direct ratio (PH-B2 estimator) within tertiles of n_i, cluster bootstrap over papers.
+  Reading   "selection on significance can account for the overstatement" if rho >= 0.75 and the median power is
+          <= 0.5. If met: one panel (Supplementary Figure) and one or two sentences in the Discussion; the secondary
+          tertile result enters only if its lowest tertile has the lowest point estimate. Otherwise README only.
+
+MX-3  Leave-one-cohort-out direct estimate (computed in plan CX-1; author decision above)
+  Reported in the Supplement as computed in results/posthoc/CX_ens and CX_q38 (leave-one-out rows), with one sentence
+  in the Results. The per-cohort sign shares of CX-1 stay in the README (author decision).
+
+Reporting   All outcomes are recorded in the authors' internal notes.

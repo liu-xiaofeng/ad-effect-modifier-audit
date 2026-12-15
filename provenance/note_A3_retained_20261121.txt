@@ -1,0 +1,30 @@
+NOTE (main session, 2026-11-21 16:22 EST): A3 headline rule retained; human files received.
+Written BEFORE build_consensus.py or safeguard_select.py was run: forms/consensus/, runs/human_consensus and
+claims/human_consensus did not exist. Every confirmation output was still sealed.
+
+1. Decision of the corresponding author (2026-11-21): keep the wording of addendum A3; the main text uses the ensemble annotation.
+   - The main text reports ensemble_v1, as A3.4 says.
+   - The preregistered analysis is the annotator chosen by the section 7 safeguard on the human consensus. It is
+     reported in full in the Supplement.
+   - If the two differ materially, the main text says so and shows both.
+   - The alternative (main text = the annotation with the highest human agreement) was offered and declined.
+     No addendum A4.
+   - addendum_A3_ensemble.txt is unchanged: sha256 78657279f4135c2bd5de36084e4f786e21569308e3c60bf5c92951765bd78653.
+
+2. Files received from the corresponding author (sha256):
+   907cc2cb4e7522d931cc8a9d59c86a00167f8b832784abfd1c0f17d5be8dd185  forms/adjudication_v1.1/adjudication_sheet_completed.csv
+   cf55810357774359a6360534574e7915e69e94542db6a9579a82ee8fa64c4c9c  forms/adjudication_v1.1/statement_adjudication.txt
+   e9aa1a2cf5968886e9435c9829cbd8abcebaa7c41747c76c87a67bf86999c5c6  forms/reviewer0/statement_reviewer0.txt
+   479f1ac3955b7f57fe820f1f16313727dec2b218286fb54f3928f65ca17792d7  forms/reviewer1/statement_reviewer1.txt
+   Unchanged since ingestion:
+   bc3eaed28c5179b194af112236b8dde700092818d51dc3f0dcc54df133e89688  forms/reviewer0/coding_sheet_reviewer0.csv
+   d3cebfa56e188ac540ab337268f6351669a5b27b666b3743412393621104ce7c  forms/reviewer1/coding_sheet_R1.csv
+   e60067078e19797ba33b7af10d5b4e598a32a47c1afeb693a8aece4389b2964f  forms/adjudication_v1.1/consensus_prefill.csv
+   Statements: adjudication signed by both reviewers (30 abstracts adjudicated, 0 unresolved, 2.5 h); each annotator
+   statement signed (14 h; 11.5 h).
+   Minor discrepancy, recorded only: reviewer 1's statement names the file "coding_sheet_reviewer1.csv", but the
+   file handed in is forms/reviewer1/coding_sheet_R1.csv.
+
+3. Next steps, as frozen in A2 and A3.5:
+   build_consensus.py (defaults) -> safeguard_select.py (defaults) -> descriptive ensemble_v1 kappa vs the consensus
+   -> unseal F-R2 / F-ME / F-null -> Fig 3 -> Fig 4.

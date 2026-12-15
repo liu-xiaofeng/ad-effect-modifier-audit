@@ -1,0 +1,66 @@
+{
+ "addendum": "A1",
+ "name": "confirm_gemma_r2_adjusted",
+ "roles": [
+  "C1",
+  "C2",
+  "E"
+ ],
+ "mode": "confirmation",
+ "claims": "full_gemma4_v1.1_r2",
+ "variant": "adjusted",
+ "draws": 1000,
+ "workers": 32,
+ "a1_files_sha256": {
+  "main/scripts/expected_power_A1.py": "8113b808b0276c5619a28c1dbec8e804edab121c49ce1e84cf0184ca22bb8eb9",
+  "main/scripts/run_power_A1.py": "bb9d3db15be44458611bd81e48da74a1748bc863acabae74a1018c4b3543bee3",
+  "main/scripts/analyze_main_A1.py": "9945f0bab63310053aff2ca58ceee5e1b4236fd1986fd260975a4c73c6cd4a80"
+ },
+ "lev_route": 0.99,
+ "started": "2026-11-21 13:03:33",
+ "compile": {
+  "testable": 398,
+  "recompile_failed": 0,
+  "record_mismatch_vs_stored": 0,
+  "grammar": "concept_columns_P4.json",
+  "claims_sha256": "6eba6ae962c8b35448c92d573d04d3ded54d33db42a9e7bd51aae04443b00e3c"
+ },
+ "power": {
+  "jobs": 284,
+  "claims": 279,
+  "vascular_noADNI": 5,
+  "exceptions": 0,
+  "not_usable": 9,
+  "verify_max_dp": 2.7755575615628914e-15,
+  "self_check_pass": true,
+  "capped_chunk_sizes": 5,
+  "routed_chunks": {
+   "primary_jobs": 37,
+   "noADNI_jobs": 0,
+   "chunks_primary_jobs": 1970,
+   "jobs_with_routed_chunk": 30
+  },
+  "routed_log_draws": 0,
+  "thresholds": 13,
+  "draws": 1000,
+  "sec_per_job_median": 7.071668028831482
+ },
+ "finished": "2026-11-21 13:06:49",
+ "stages": {
+  "0_load": {
+   "wall_s": 0.2,
+   "maxrss_self_mb": 228.7,
+   "maxrss_children_mb": 0.0
+  },
+  "1_compile": {
+   "wall_s": 0.1,
+   "maxrss_self_mb": 228.7,
+   "maxrss_children_mb": 0.0
+  },
+  "4_power_A1": {
+   "wall_s": 195.7,
+   "maxrss_self_mb": 232.8,
+   "maxrss_children_mb": 212.3
+  }
+ }
+}

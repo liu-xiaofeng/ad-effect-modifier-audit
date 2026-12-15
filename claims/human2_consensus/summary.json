@@ -1,0 +1,166 @@
+{
+ "abstracts": {
+  "claims": 49,
+  "missing": 2507,
+  "no_claim": 11
+ },
+ "abstracts_multiple_bundle_sources": 0,
+ "abstracts_naming_outside_bundle_only": 14,
+ "annotator": null,
+ "claim_lines": 148,
+ "claims_sha256": "67cfd80cfb517c4adf0b7bd99418fa0776c2846d6349eda46eae8f602f0e5bd9",
+ "eligible_nonsource_cohorts_median": 5,
+ "family_by_form": {
+  "age": {
+   "M-sub": 1
+  },
+  "amyloid": {
+   "M-null": 7,
+   "M-sub": 6,
+   "S-only": 4,
+   "U-form": 4,
+   "U-nodirection": 3
+  },
+  "apoe4": {
+   "M-null": 6,
+   "M-sub": 10,
+   "U-form": 2,
+   "U-nodirection": 7
+  },
+  "clinical_stage": {
+   "M-null": 3,
+   "M-sub": 9,
+   "S-only": 23,
+   "U-form": 1,
+   "U-vague": 1
+  },
+  "education_reserve": {
+   "M-cont": 1
+  },
+  "other": {
+   "M-cont": 3,
+   "M-null": 5,
+   "M-sub": 6,
+   "S-only": 2,
+   "U-form": 14,
+   "U-nodirection": 3
+  },
+  "race_ethnicity": {
+   "M-null": 4,
+   "S-only": 3,
+   "U-nodirection": 3
+  },
+  "sex": {
+   "M-null": 5,
+   "M-sub": 7,
+   "S-only": 2,
+   "U-form": 1,
+   "U-nodirection": 1,
+   "U-vague": 1
+  }
+ },
+ "grammar_file": "concept_columns_P4.json",
+ "guideline_sha256": null,
+ "invalid_reasons": {},
+ "modification_claims_7fam": 59,
+ "no_claim_reasons": {
+  "no claim": 10,
+  "non-human": 1
+ },
+ "outside_bundle_names_top": {
+  "adni2": 3,
+  "ahead 3-45": 5,
+  "biocard": 3,
+  "biofinder-1": 5,
+  "biofinder-2": 9,
+  "delcode": 4,
+  "dian-tu open-label extension": 3,
+  "dian-tu-001": 3,
+  "j-trc": 5,
+  "kbase": 2,
+  "leads": 5,
+  "mayo clinic alzheimer disease research center": 3,
+  "tramiprosate trial": 4,
+  "uk biobank": 2,
+  "wrap": 5
+ },
+ "run": "human2_consensus",
+ "source_a_vs_b": {
+  "both_empty": 36,
+  "equal": 13
+ },
+ "source_b_extra_from_generic_alias_only": {},
+ "source_rule": {
+  "assumed_ADNI": 22,
+  "named_bundle": 13,
+  "named_outside_bundle": 14
+ },
+ "testable": 19,
+ "testable_by_family": {
+  "age": [
+   0,
+   1
+  ],
+  "amyloid": [
+   2,
+   13
+  ],
+  "apoe4": [
+   6,
+   16
+  ],
+  "clinical_stage": [
+   5,
+   12
+  ],
+  "education_reserve": [
+   1,
+   1
+  ],
+  "race_ethnicity": [
+   1,
+   4
+  ],
+  "sex": [
+   4,
+   12
+  ]
+ },
+ "testable_by_form": {
+  "M-cont": [
+   1,
+   1
+  ],
+  "M-null": [
+   9,
+   25
+  ],
+  "M-sub": [
+   9,
+   33
+  ]
+ },
+ "testable_instrument_equivalent": 13,
+ "testable_multi_column": 6,
+ "testable_papers": 12,
+ "untestable_details_top": {
+  "direction_group_unparsed": 3,
+  "modifier_unparsed": 2,
+  "no_column:cog_domain": 2,
+  "no_column:csf_abeta": 1,
+  "no_column:fluid_other": 2,
+  "no_column:genetic_other": 2,
+  "no_column:imaging_other": 7,
+  "no_column:mri_structure_other": 4,
+  "no_column:neuropsychiatric_sleep": 2,
+  "no_column:other": 8,
+  "no_column:plasma_ptau": 2,
+  "subregion_no_column:mri_change": 5
+ },
+ "untestable_reasons": {
+  "direction_unparsed": 3,
+  "modifier_group_unparsed": 2,
+  "no_column": 30,
+  "subregion_no_column": 5
+ }
+}

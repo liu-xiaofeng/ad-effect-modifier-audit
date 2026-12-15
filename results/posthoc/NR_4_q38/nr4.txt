@@ -1,0 +1,31 @@
+NR-4 (POST HOC; plan NR, provenance/posthoc_NR_nature_review_20261207.txt). Error model and interpolation of the power simulation; NR grid 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.75, 1, 1.5; 1,000 draws; seed 20261207; cluster bootstrap over papers (2,000, seed 20261121)
+
+--- annotation q38 (run confirm_q38_r2) ---
+(a) error model: residuals permuted within modifier group x exposure tertile (centred within cells), NR grid
+  group permutation, HC3: r* = 0.345 (95% CI 0.263 to 0.486; sum O 7); claims 266 (without usable P 6); t = 388.6
+  group permutation, model-based errors: r* = 0.460 (95% CI 0.344 to 0.567; sum O 21); claims 266 (without usable P 6); t = 129.5
+  chunk permutation (as now), HC3, NR grid: r* = 0.301 (95% CI 0.231 to 0.386; sum O 7); claims 266 (without usable P 6); t = 388.6  [reference]
+  chunk permutation (as now), model-based errors, NR grid: r* = 0.431 (95% CI 0.338 to 0.530; sum O 21); claims 266 (without usable P 6); t = 129.5  [reference]
+  prespecified primary (stored A1 P, grid 0.25-1.5): r* = 0.290 (95% CI <0.25 to 0.361; sum O 7); claims 266 (without usable P 6); t = 388.6  [reference]
+  prespecified model-based variant (stored A1 P, grid 0.25-1.5): r* = 0.417 (95% CI 0.332 to 0.531; sum O 21); claims 266 (without usable P 6); t = 129.5  [reference]
+(b) interpolation: linear (as now) and monotone cubic (PCHIP) of the summed curve
+  prespecified grid, linear (= primary): r* = 0.290 (95% CI <0.25 to 0.361; sum O 7); claims 266 (without usable P 6); t = 388.6  [reference]
+  prespecified grid, PCHIP: r* = 0.297 (95% CI <0.25 to 0.382; sum O 7); claims 266 (without usable P 6); t = 388.6
+  NR grid, linear (base model): r* = 0.301 (95% CI 0.231 to 0.386; sum O 7); claims 266 (without usable P 6); t = 388.6
+  NR grid, PCHIP (base model): r* = 0.301 (95% CI 0.234 to 0.387; sum O 7); claims 266 (without usable P 6); t = 388.6
+(c) each cohort left out in turn (F-R2 and e-BH recomputed without the cohort; P_i(r) re-simulated without it)
+  without A4LEARN (F-R2 m 270, discoveries 8): r* = 0.304 (95% CI 0.229 to 0.393; sum O 8); claims 264 (without usable P 6); t = 337.5
+  without ADNI (F-R2 m 272, discoveries 7): r* = 0.319 (95% CI 0.256 to 0.407; sum O 7); claims 264 (without usable P 8); t = 388.6
+  without ADNI_DOD (F-R2 m 271, discoveries 11): r* = 0.317 (95% CI 0.253 to 0.408; sum O 11); claims 265 (without usable P 6); t = 246.4
+  without HABS (F-R2 m 271, discoveries 8): r* = 0.318 (95% CI 0.245 to 0.417; sum O 8); claims 264 (without usable P 7); t = 338.8
+  without HABS_HD (F-R2 m 270, discoveries 12): r* = 0.363 (95% CI 0.273 to 0.468; sum O 12); claims 264 (without usable P 6); t = 225.0
+  without MCSA (F-R2 m 271, discoveries 7): r* = 0.312 (95% CI 0.248 to 0.398; sum O 7); claims 265 (without usable P 6); t = 387.1
+  without POINTER (F-R2 m 272, discoveries 6): r* = 0.287 (95% CI 0.214 to 0.365; sum O 6); claims 266 (without usable P 6); t = 453.3
+  without SCAN (F-R2 m 264, discoveries 7): r* = 0.332 (95% CI 0.260 to 0.419; sum O 7); claims 242 (without usable P 22); t = 377.1
+  without OASIS (F-R2 m 272, discoveries 7): r* = 0.300 (95% CI 0.229 to 0.382; sum O 7); claims 265 (without usable P 7); t = 388.6
+  without AIBL (F-R2 m 271, discoveries 3): r* = 0.264 (95% CI <0 to 0.326; sum O 3); claims 265 (without usable P 6); t = 903.3
+
+RULE (fixed in the plan): 'excluded 0.5' stays in the Results only if every upper limit of this part is below 0.5;
+otherwise the sentence gives the largest upper limit.
+  upper limits counted: 30 (parts a, b and c, annotations ens, q38); largest 0.567 (group permutation, model-based errors, q38)
+  -> EXCLUDED 0.5 DOES NOT STAY: the sentence gives the largest upper limit

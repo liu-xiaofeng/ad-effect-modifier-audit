@@ -1,0 +1,85 @@
+{
+ "label": "confirm_ensemble_v1_C1",
+ "roles": [
+  "C1"
+ ],
+ "mode": "confirmation",
+ "claims": "ensemble_v1",
+ "variant": "primary",
+ "draws": 1000,
+ "workers": 16,
+ "started": "2026-12-05 16:23:06",
+ "tables": {
+  "rows_per_role_cohort": {
+   "C1:A4LEARN": 199,
+   "C1:ADNI": 493,
+   "C1:ADNI_DOD": 49,
+   "C1:HABS": 71,
+   "C1:HABS_HD": 651,
+   "C1:MCSA": 416,
+   "C1:POINTER": 179,
+   "C1:SCAN": 558
+  },
+  "columns": 89,
+  "ext2_choroid_rows_HABS_HD": 382
+ },
+ "stages": {
+  "0_load": {
+   "wall_s": 0.2,
+   "maxrss_self_mb": 226.4,
+   "maxrss_children_mb": 0.0
+  },
+  "1_compile": {
+   "wall_s": 0.1,
+   "maxrss_self_mb": 227.4,
+   "maxrss_children_mb": 0.0
+  },
+  "2_execute": {
+   "wall_s": 5.8,
+   "maxrss_self_mb": 229.4,
+   "maxrss_children_mb": 195.2
+  },
+  "3_ebh_verdicts": {
+   "wall_s": 0.0,
+   "maxrss_self_mb": 229.4,
+   "maxrss_children_mb": 195.2
+  }
+ },
+ "compile": {
+  "testable": 427,
+  "recompile_failed": 0,
+  "record_mismatch_vs_stored": 0,
+  "grammar": "concept_columns_P4.json",
+  "claims_sha256": "7c66172d2e3f12165eba08c1499cf2b9e054c366259b7ed576543ca0c271e329"
+ },
+ "execute": {
+  "claims": 427,
+  "exceptions": 0,
+  "exception_kinds": {},
+  "failed_chunk_fits": 28,
+  "claims_with_eligible_R2": 268,
+  "claims_with_eligible_ME": 383,
+  "claims_with_eligible_EQ": 127,
+  "chunks_per_claim_R2_median": 3.0,
+  "cohorts_tested": {
+   "SCAN": "306",
+   "HABS_HD": "294",
+   "MCSA": "184",
+   "HABS": "166",
+   "A4LEARN": "129",
+   "ADNI": "126",
+   "ADNI_DOD": "59",
+   "POINTER": "48"
+  },
+  "sec_per_claim_median": 0.14772748947143555
+ },
+ "ebh": {
+  "family_sizes": {
+   "F-R2": 268,
+   "F-ME": 268,
+   "F-null": 127
+  },
+  "verdict_records": 427
+ },
+ "finished": "2026-12-05 16:23:12"
+}

@@ -1,0 +1,136 @@
+Plan DM descriptive characteristics (aggregates only; counts 1-9 shown as <10). Registry 85410cc26f4e7fa9.
+
+== split D
+  participants 7787
+  women 4234 (54.4%); men 3418 (43.9%); sex not recorded 135 (1.7%)
+  age mean (s.d.) 68.8 (10.5), n 7487; age not recorded 300 (3.9%)
+  education years mean (s.d.) 15.3 (3.2), n 7118
+  APOE e4 carriers 2462 (36.3%) of 6778 genotyped
+  diagnosis: cognitively unimpaired 5432 (69.8%); MCI 1490 (19.1%); dementia 474 (6.1%); not recorded 391 (5.0%)
+  race and ethnicity: non-Hispanic White 4801 (61.7%); non-Hispanic Black 1161 (14.9%); Hispanic 891 (11.4%); Asian 115 (1.5%); other 123 (1.6%); not recorded 696 (8.9%)
+
+== split C1
+  participants 2616
+  women 1440 (55.0%); men 1128 (43.1%); sex not recorded 48 (1.8%)
+  age mean (s.d.) 68.8 (10.8), n 2515; age not recorded 101 (3.9%)
+  education years mean (s.d.) 15.4 (3.1), n 2388
+  APOE e4 carriers 812 (35.7%) of 2272 genotyped
+  diagnosis: cognitively unimpaired 1802 (68.9%); MCI 513 (19.6%); dementia 154 (5.9%); not recorded 147 (5.6%)
+  race and ethnicity: non-Hispanic White 1621 (62.0%); non-Hispanic Black 399 (15.3%); Hispanic 290 (11.1%); Asian 38 (1.5%); other 35 (1.3%); not recorded 233 (8.9%)
+
+== split C2
+  participants 2562
+  women 1438 (56.1%); men 1081 (42.2%); sex not recorded 43 (1.7%)
+  age mean (s.d.) 68.7 (10.7), n 2460; age not recorded 102 (4.0%)
+  education years mean (s.d.) 15.4 (3.1), n 2343
+  APOE e4 carriers 832 (37.0%) of 2247 genotyped
+  diagnosis: cognitively unimpaired 1805 (70.5%); MCI 499 (19.5%); dementia 138 (5.4%); not recorded 120 (4.7%)
+  race and ethnicity: non-Hispanic White 1576 (61.5%); non-Hispanic Black 384 (15.0%); Hispanic 303 (11.8%); Asian 35 (1.4%); other 37 (1.4%); not recorded 227 (8.9%)
+
+== split E
+  participants 1411
+  women 780 (55.3%); men 631 (44.7%); sex not recorded 0 (0.0%)
+  age mean (s.d.) 72.1 (7.8), n 1411; age not recorded 0 (0.0%)
+  education years mean (s.d.) 16.1 (2.5), n 738
+  APOE e4 carriers 534 (38.4%) of 1389 genotyped
+  diagnosis: cognitively unimpaired 1040 (73.7%); MCI 133 (9.4%); dementia 170 (12.0%); not recorded 68 (4.8%)
+  race and ethnicity: non-Hispanic White 612 (43.4%); non-Hispanic Black 94 (6.7%); Hispanic <10; Asian <10; other <10; not recorded 698 (49.5%)
+
+== C1 + C2 + E
+  participants 6589
+  women 3658 (55.5%); men 2840 (43.1%); sex not recorded 91 (1.4%)
+  age mean (s.d.) 69.5 (10.2), n 6386; age not recorded 203 (3.1%)
+  education years mean (s.d.) 15.5 (3.0), n 5469
+  APOE e4 carriers 2178 (36.9%) of 5908 genotyped
+  diagnosis: cognitively unimpaired 4647 (70.5%); MCI 1145 (17.4%); dementia 462 (7.0%); not recorded 335 (5.1%)
+  race and ethnicity: non-Hispanic White 3809 (57.8%); non-Hispanic Black 877 (13.3%); Hispanic 594 (9.0%); Asian 77 (1.2%); other 74 (1.1%); not recorded 1158 (17.6%)
+
+-- A4/LEARN (C1 + C2 + E)
+  participants 398
+  women 260 (65.3%); men 138 (34.7%); sex not recorded 0 (0.0%)
+  age mean (s.d.) 72.1 (5.1), n 398; age not recorded 0 (0.0%)
+  education years mean (s.d.) 16.3 (2.9), n 396
+  APOE e4 carriers 201 (50.9%) of 395 genotyped
+  diagnosis: cognitively unimpaired 397 (99.7%); MCI 0 (0.0%); dementia 0 (0.0%); not recorded <10
+  race and ethnicity: non-Hispanic White 351 (88.2%); non-Hispanic Black <10; Hispanic 17 (4.3%); Asian 14 (3.5%); other <10; not recorded <10
+
+-- ADNI (C1 + C2 + E)
+  participants 973
+  women 502 (51.6%); men 471 (48.4%); sex not recorded 0 (0.0%)
+  age mean (s.d.) 72.3 (7.7), n 973; age not recorded 0 (0.0%)
+  education years mean (s.d.) 16.3 (2.6), n 973
+  APOE e4 carriers 410 (43.9%) of 933 genotyped
+  diagnosis: cognitively unimpaired 415 (42.7%); MCI 417 (42.9%); dementia 140 (14.4%); not recorded <10
+  race and ethnicity: non-Hispanic White 733 (75.3%); non-Hispanic Black 119 (12.2%); Hispanic 69 (7.1%); Asian 34 (3.5%); other 13 (1.3%); not recorded <10
+
+-- ADNI-DoD (C1 + C2 + E)
+  participants 93
+  women <10; men 91 (97.8%); sex not recorded 0 (0.0%)
+  age mean (s.d.) 70.3 (5.4), n 93; age not recorded 0 (0.0%)
+  education years mean (s.d.) 15.3 (2.4), n 93
+  APOE e4 carriers 24 (27.0%) of 89 genotyped
+  diagnosis: cognitively unimpaired 81 (87.1%); MCI 12 (12.9%); dementia 0 (0.0%); not recorded 0 (0.0%)
+  race and ethnicity: non-Hispanic White 78 (83.9%); non-Hispanic Black <10; Hispanic <10; Asian <10; other 0 (0.0%); not recorded 0 (0.0%)
+
+-- HABS (C1 + C2 + E)
+  participants 138
+  women 86 (62.3%); men 52 (37.7%); sex not recorded 0 (0.0%)
+  age mean (s.d.) 72.0 (7.9), n 138; age not recorded 0 (0.0%)
+  education years mean (s.d.) 15.8 (3.0), n 138
+  APOE e4 carriers 39 (28.3%) of 138 genotyped
+  diagnosis: cognitively unimpaired 135 (97.8%); MCI <10; dementia 0 (0.0%); not recorded <10
+  race and ethnicity: non-Hispanic White 109 (79.0%); non-Hispanic Black 24 (17.4%); Hispanic <10; Asian <10; other <10; not recorded 0 (0.0%)
+
+-- HABS-HD (C1 + C2 + E)
+  participants 1298
+  women 844 (65.0%); men 454 (35.0%); sex not recorded 0 (0.0%)
+  age mean (s.d.) 61.3 (12.6), n 1298; age not recorded 0 (0.0%)
+  education years mean (s.d.) 14.2 (3.7), n 1298
+  APOE e4 carriers 384 (30.7%) of 1251 genotyped
+  diagnosis: cognitively unimpaired 948 (73.0%); MCI 270 (20.8%); dementia 53 (4.1%); not recorded 27 (2.1%)
+  race and ethnicity: non-Hispanic White 419 (32.3%); non-Hispanic Black 460 (35.4%); Hispanic 419 (32.3%); Asian 0 (0.0%); other 0 (0.0%); not recorded 0 (0.0%)
+
+-- MCSA (C1 + C2 + E)
+  participants 830
+  women 384 (46.3%); men 446 (53.7%); sex not recorded 0 (0.0%)
+  age mean (s.d.) 69.9 (11.4), n 830; age not recorded 0 (0.0%)
+  education years mean (s.d.) 14.9 (2.6), n 830
+  APOE e4 carriers 242 (29.5%) of 821 genotyped
+  diagnosis: cognitively unimpaired 730 (88.0%); MCI 88 (10.6%); dementia 10 (1.2%); not recorded <10
+  race and ethnicity: non-Hispanic White 807 (97.2%); non-Hispanic Black 0 (0.0%); Hispanic <10; Asian 0 (0.0%); other 14 (1.7%); not recorded <10
+
+-- U.S. POINTER (C1 + C2 + E)
+  participants 355
+  women 208 (58.6%); men 147 (41.4%); sex not recorded 0 (0.0%)
+  age mean (s.d.) 69.6 (5.1), n 242; age not recorded 113 (31.8%)
+  education years mean (s.d.) n<10
+  APOE e4: not genotyped in this cohort
+  diagnosis: cognitively unimpaired 294 (82.8%); MCI 0 (0.0%); dementia 0 (0.0%); not recorded 61 (17.2%)
+  race and ethnicity: not recorded in this cohort
+
+-- SCAN (C1 + C2 + E)
+  participants 1093
+  women 592 (54.2%); men 410 (37.5%); sex not recorded 91 (8.3%)
+  age mean (s.d.) 71.9 (8.2), n 1003; age not recorded 90 (8.2%)
+  education years mean (s.d.) 16.3 (2.5), n 1003
+  APOE e4 carriers 344 (38.6%) of 892 genotyped
+  diagnosis: cognitively unimpaired 607 (55.5%); MCI 224 (20.5%); dementia 89 (8.1%); not recorded 173 (15.8%)
+  race and ethnicity: non-Hispanic White 700 (64.0%); non-Hispanic Black 164 (15.0%); Hispanic 78 (7.1%); Asian 21 (1.9%); other 39 (3.6%); not recorded 91 (8.3%)
+
+-- OASIS-3 (C1 + C2 + E)
+  participants 738
+  women 409 (55.4%); men 329 (44.6%); sex not recorded 0 (0.0%)
+  age mean (s.d.) 71.0 (8.6), n 738; age not recorded 0 (0.0%)
+  education years mean (s.d.) 16.1 (2.5), n 738
+  APOE e4 carriers 297 (40.5%) of 734 genotyped
+  diagnosis: cognitively unimpaired 574 (77.8%); MCI 27 (3.7%); dementia 92 (12.5%); not recorded 45 (6.1%)
+  race and ethnicity: non-Hispanic White 612 (82.9%); non-Hispanic Black 94 (12.7%); Hispanic <10; Asian <10; other <10; not recorded 25 (3.4%)
+
+-- AIBL (C1 + C2 + E)
+  participants 673
+  women 371 (55.1%); men 302 (44.9%); sex not recorded 0 (0.0%)
+  age mean (s.d.) 73.3 (6.6), n 673; age not recorded 0 (0.0%)
+  education years mean (s.d.) n<10
+  APOE e4 carriers 237 (36.2%) of 655 genotyped
+  diagnosis: cognitively unimpaired 466 (69.2%); MCI 106 (15.8%); dementia 78 (11.6%); not recorded 23 (3.4%)
+  race and ethnicity: not recorded in this cohort

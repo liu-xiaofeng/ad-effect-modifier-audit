@@ -1,0 +1,73 @@
+AMENDMENT MG-A1 to plan MG (provenance/posthoc_MG_magnitude_families_20261214.txt, sha 42174440). Written 2026-12-14 10:27
+before its code existed. Three descriptive tabulations asked for by a further AI-assisted review of the draft
+(paper/latex/Review_2026-12-14_0931_Nature_Communications.md), which printed its own versions (so these numbers have been
+seen: 143 / 66 / 3 / 21 / 42; 25 of 45 and 3 of 26; 96 and 93 of 189); this amendment fixes how the study computes them.
+Sealed claim-level results of the ensemble annotation and the audit consensus of plan MA only; no e-BH is re-run within a
+subset; source cohorts are not removed again; runs once; descriptive; no earlier result changes.
+
+A1-1 Named-group detections by audit category. Set and R1 discoveries exactly as plan RS-1 (226 paired claims with an R1
+  e-value; e-BH at q = 0.10 over the R1 e-values of the F-R2 claims; code check 226 / 96 and 4 / 31 / 61). For the tests
+  judged strict or related, for those judged strict, and for those judged not a test of the claim: claims with R1, R1
+  discovered, and the sealed R2 verdicts of the R1-discovered claims.
+A1-2 Verdicts by modifier family within the audited tests judged strict or related: per family, the counts of the sealed R2
+  verdicts; sex against clinical stage, the two shares bounded small with a 95% CI of their difference by a percentile
+  cluster bootstrap over papers (2,000 resamples; seed 20261214; a resample without claims of one family is skipped).
+  Also the audit categories of the 67 sex claims and of the 50 clinical-stage claims.
+A1-3 Why a modification is inconclusive. For each claim with the sealed verdict inconclusive, over its options with an
+  e-value: "width" if at least one option has no pooled estimate or a pooled 90% CI at least as wide as the bounds
+  (0.30 s.d.; for binary outcomes 2 log 1.5), so that it could not lie within them wherever it were centered; "location"
+  otherwise (every interval is narrower than the bounds and at least one reaches beyond them). Counts for all 281 paired
+  claims, for sex and for clinical stage, and for the audited strict or related tests of the two families. Code check:
+  width plus location equals the number of sealed inconclusive verdicts in every row.
+Output: results/posthoc/MG/mg_a1.txt, mg_a1.json. Code: scripts/posthoc/mg_a1.py (hash recorded in the run log before the run).
+
+AMENDMENT MG-A2 (appended 2026-12-14 11:33; the file with MG-A1 alone had sha256 7d8b585bd25534c0). Written before its code
+existed. A further AI-assisted review (paper/latex/Review_2026-12-14_1101_Nature_Communications.md) pointed out that the
+contrast among the audited tests (3 against 102 of 185) removes the source cohorts found in the full texts, whereas the
+named-group split (96 -> 4 / 31 / 61, and 66 -> 3 / 21 / 42 among the audited tests) uses the cohort exclusions of the
+primary analysis, and it printed its own source-cleaned version (so these numbers have been seen: 94 -> 4 / 31 / 59 and
+65 -> 3 / 21 / 41). This amendment fixes how the study computes it. Stored chunk-level aggregates of the ensemble annotation
+only (p, n, standardized estimate and its error for each chunk); no participant data; runs once; descriptive.
+  Cohorts removed from a claim: the cohorts that the consensus of the source check (plan MA) found in the paper's full
+  text. R2 and ME discoveries after removal: exactly as plan MA (ma_audit.cleaned_flags over the 281 paired claims with
+  plan MA's cohorts; code check 6 and 145, and 3 and 102 among the 185). R1 after removal: the e-value of each option from
+  its remaining chunks (analyze_main_A1.option_e unchanged), the minimum over options, e-BH at q = 0.10 over the same 226
+  claims as plan RS-1 (a claim left without any chunk keeps e = 1 and is counted); code check: without removal the 96
+  discoveries of plan RS-1 are reproduced. R2 verdict after removal: replicated if discovered after removal; otherwise
+  bounded small if, for every option with a remaining chunk, the 90% CI of the estimate pooled over the remaining chunks
+  (engine p4_core.pool unchanged, sample-size weights) lies within the bounds (0.15 s.d.; log 1.5 for binary outcomes);
+  otherwise inconclusive. Code check: without removal the sealed R2 verdicts of all 281 claims are reproduced.
+  Reported: claims with an R1 reading that keeps a chunk, R1 discovered, and the R2 verdicts of the R1-discovered claims,
+  for all claims and for the tests judged strict or related; and how many R1-discovered claims of plan RS-1 had used a
+  confirmed source cohort in R1.
+  Output: results/posthoc/MG/mg_a2.txt, mg_a2.json. Code: scripts/posthoc/mg_a2.py.
+
+AMENDMENT MG-A3 (appended 2026-12-14 13:57; the file with MG-A1 and MG-A2 had sha256 b0add2b14011901f). Written before its code
+existed. A further AI-assisted review (paper/latex/Review_2026-12-14_1200_Nature_Communications.md) asked whether the share
+of sex claims bounded small depends on the population tested, and printed its own tabulation under the population rules
+of plan NR-1b (seen: sex 20 of 59 and clinical stage 1 of 39; among the tests judged strict or related, 14 of 41 and 1 of
+18; among the same 41 sex tests, 25 before the rules). This amendment fixes how the study computes it. Stored claim-level
+results of plan NR-1b for the ensemble annotation only (results/posthoc/NR_1b_ens: restricted_tests.jsonl and
+families_restricted.json); no participant data; no new fit; no e-BH re-run; runs once; descriptive.
+  Verdict of the modification under the population rules: replicated if discovered in the restricted F-R2 family of plan
+  NR-1b; otherwise bounded small if the pooled 90% CI of every option with an e-value lies within the bounds (0.15 s.d.;
+  log 1.5 for binary outcomes); otherwise inconclusive. Claims that plan NR-1b could not test under their rule are counted
+  as not testable. Code check: the restricted family has 234 claims with 0 discoveries (Supplementary Table 6); and for the
+  claims whose rule is ALL with unchanged chunks the verdict equals the sealed verdict (reported as a count of agreements).
+  Reported: per modifier family, claims testable under the rules and their verdicts; the same within the tests judged
+  strict or related; for sex and for clinical stage, the sealed verdicts of exactly those claims (the same claims before
+  and after the rules), and how many of the sex claims bounded small under the rules had the rule ALL.
+  Output: results/posthoc/MG/mg_a3.txt, mg_a3.json. Code: scripts/posthoc/mg_a3.py.
+
+AMENDMENT MG-A4 (appended 2026-12-14 15:18; the file with MG-A1 to MG-A3 had sha256 58e217436904414b). Written before its code
+existed. The same review asked how far the tests behind the verdicts by modifier family represent their claims, and gave
+its own reading of 25 source papers; nothing of the table below has been seen. This amendment tabulates what the two
+annotators of the audit (plan MA) recorded themselves: the reason codes of question 10 for a looser test, a code counting
+for a test if either annotator named it, as in Supplementary Table 2. No rating is changed; descriptive; runs once.
+  Counts per reason code (population, measure, coding, region, direction, time, construct, other) for the 185 tests judged
+  strict or related, and within them for the tests about sex whose modification was bounded small and inconclusive, and
+  for the tests about clinical stage likewise (sealed verdicts of the ensemble annotation); also the number judged strict
+  in each of these sets.
+  Code check: over all 281 tests the counts of Supplementary Table 2 (population 172, measure 133, coding 111, region 74,
+  direction 58, time 35, construct 21, other 18).
+  Output: results/posthoc/MG/mg_a4.txt, mg_a4.json. Code: scripts/posthoc/mg_a4.py.

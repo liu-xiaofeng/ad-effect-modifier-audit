@@ -1,0 +1,59 @@
+POST HOC PLAN PN: label-permutation null for F4a and PH-A3 on the confirmation cohorts.
+STATUS: APPROVED (2026-11-22 11:53 EST) by the corresponding author, together with plan PC (the corresponding
+author may stop it at any time). The draft was written 2026-11-22 before any PN code
+existed; this final version adds only the stratification detail below and the output paths.
+
+Why
+  - Methods validation M3 on development data D (T0 and amendment M-2) showed two things:
+    - The cluster bootstrap over papers, which gives the F4a and PH-A3 CIs, ignores participant-level sampling. Claims
+      share participants, so one random 50/50 split of a single population gave a gap of +0.042 with a "95% CI" of
+      [+0.002, +0.082]. Across 50 splits the gap had SD 0.036 and a 95% range of [-0.067, +0.066]. The bootstrap
+      half-width is therefore about 1.7x too small for group comparisons.
+    - Exposure matching shifts the gap even under exchangeability: x - c had a null mean of +0.010 and a 97.5th
+      percentile of +0.032.
+  - The real F4a gaps (NH_Black -0.057, Hispanic -0.163) and the PH-A3 matching changes (+0.035 and +0.068; q38_r2
+    +0.028 and +0.066) have to be read against a null of the right scale. The D null has larger groups than the real
+    minority strata, so it understates the real null spread.
+
+Null
+  - Run separately for G = NH_Black and G = Hispanic.
+  - Within each F4 cohort (HABS_HD, ADNI, SCAN), and within each confirmation role (C1 / C2 / E) of that cohort, the
+    labels G and NH_White are permuted among the union of G and NH_White participants. The number of G and of NH_White
+    participants per stratum is preserved.
+  - k = 0 is the observed labelling. It must reproduce the PH-A3 values (results/posthoc/PH_A_*/ph_f4.txt) exactly,
+    which is the code check.
+  - Nothing else changes: same claims, same rows, same source-cohort exclusion, same code.
+  - K = 200 permutations per G, seed [20261126, g, k].
+
+Statistics per permutation (the code of scripts/posthoc/ph_f4_diag.py, unchanged)
+  - F4a gap, mode n (the original equal-n subsampling, 200 subsamples).
+  - Control gap, mode c.
+  - Exposure-matched gap, mode x.
+  - Matching change, x - c.
+  - Claims: ensemble_v1 (main text) and full_q38_v1.1_r2 (secondary), as in PH-A.
+
+Reported
+  - The null mean, SD and 2.5 / 97.5 percentiles of each statistic.
+  - The observed value, and the one-sided permutation p = (1 + #{null <= observed}) / (K + 1) for the gaps (direction:
+    G lower).
+  - For the matching change: p = (1 + #{null >= observed}) / (K + 1), and the null-centred change, observed - null mean.
+  - The "share of the control gap closed" recomputed from the null-centred change.
+
+Readings, fixed now
+  - F4a gap for G: "calibrated" if the permutation p < 0.05; otherwise "within label-exchangeability noise".
+  - Matching change for G: "exceeds the matching artefact" if p < 0.05. The size quoted in the text is the null-centred
+    change.
+  - The prespecified F4 kill-criterion reading in confirm/UNSEAL_RECORD_20261121.txt is NOT changed. The paper reports
+    the prespecified reading and this calibration side by side.
+
+Cost: CPU only. Rough estimate 3-5 h on 32 CPUs: 2 groups x 200 permutations x 3 modes, two claim sets.
+Data handling: aggregates only; DUA unchanged.
+Code: scripts/posthoc/pn_null.py. Output: results/posthoc/PN_<claims>_<G>/pn.txt / pn.json.
+
+RESULT (2026-11-22 13:50 EST; jobs 34249666-81; three groups summarised with --summarize, srun):
+  k = 0 reproduces PH-A3 in all four runs (YES); exceptions 0.
+  ens NH_Black: gap_n -0.057 P 0.025; change +0.035 P 0.005; share net of null 0.55.
+  q38 NH_Black: gap_n -0.053 P 0.020; change +0.028 P 0.005; share 0.34.
+  ens Hispanic: gap_n -0.163 P 0.005; change +0.068 P 0.015; share 0.38.
+  q38 Hispanic: gap_n -0.144 P 0.005; change +0.066 P 0.010; share 0.50.
+  Readings (fixed above): all four F4a gaps "calibrated"; all four matching changes "exceed the matching artefact".

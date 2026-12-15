@@ -1,0 +1,49 @@
+POST HOC PLAN HR2: a second human reference round for the agreement of the model annotations (Fig. 1e).
+STATUS: APPROVED (2026-12-11). Asked which further model runs or human annotations would strengthen the paper, the
+answer listed a larger human reference as optional (the agreement with the first reference rests on 60 abstracts, and
+on the 20 fresh ones only one abstract had a testable claim); the author agreed, should it be judged necessary, and
+named the coders and the adjudicator. Judged worth doing because two further models are
+being compared with the reference (plan NF). Written and hashed before the sample was drawn and before the kit
+existed; no output of the plan NF models is read by this plan's sampling.
+
+Question. How well does each annotation agree with people on whether an abstract makes an effect-modifier claim and a
+testable claim, on abstracts not used for development, coded by two people other than the first reference coders?
+
+Seen before this plan. All results of the study, including the agreement of every annotation with the first
+reference (60 abstracts coded by S.L. and Y.G.).
+
+1. Frame. The 2,567 corpus abstracts, excluding the 60 abstracts of the first reference, the 200 corpus abstracts of
+   the development pilot (lit/pilot300.jsonl) and the 126 abstracts of the plan OA audit (whose compiled tests the new
+   coders have seen): 2,237 abstracts. Two strata, from the records of the five annotations that existed before this
+   plan (ensemble, Claude Opus 5.5, Qwen3.8, Gemma 4, Qwen4; claim lists only): T = at least one annotation compiled a
+   testable claim from the abstract (268 abstracts); R = the others (1,969).
+2. Sample. numpy default_rng(20261212): 30 abstracts from T, then 30 from R, without replacement on the sorted PubMed
+   identifiers; then shuffled with the same generator and numbered K01-K60.
+3. Kit (forms/human_round_v2/, built once by scripts/make_human_round_v2.py). As the first round: abstracts rendered
+   exactly as the models see them, with K ids instead of indices (no PubMed identifier, journal, stratum or model
+   output); guideline 1.1 (lit/GUIDELINE_P4_v1.1.md, the guideline the models used); the coding sheet with the fields
+   of the first round; README; statement. The key (K id -> corpus index, stratum) stays in forms/human_round_v2_internal/.
+4. Coders. F.Z. and X.Y., independently, from the abstract text only, without AI
+   tools. Each signs a statement: worked independently; used no AI tool; had not seen any model annotation of these
+   abstracts. Completeness: scripts/human_ingest.py (format conversion and validation only; generalized to the K key
+   without changing its rules) on each sheet; invalid entries go back to the coder before any agreement is computed.
+5. Adjudication, as in the first round. Abstracts on which the two differ (the agreement rule of
+   scripts/build_adjudication.py) are resolved by F.Z. and X.Y. together, every changed field with a written reason;
+   an abstract they cannot resolve is decided by X.L., recorded as such. A frozen script merges agreed and
+   adjudicated abstracts into the consensus (runs/human2_consensus).
+6. Analyses (results/posthoc/HR2/; the functions of scripts/safeguard_select.py as used by scripts/posthoc/nm_kappa.py:
+   compile_into, indicators, kap_ci, lines_of; strict frozen compile):
+   H1 (primary). For each annotation (ensemble, Qwen3.8, Claude Opus 5.5, Gemma 4, Qwen4, and Gemini 4 and GPT 6 if
+      plan NF completes them), Cohen's kappa against the consensus for "any testable claim" and "any modification
+      claim", with design weights (stratum size / stratum sample size) and a 95% CI from a bootstrap over abstracts
+      within strata (2,000 resamples, seed 20261121); the unweighted kappa on the 60 abstracts beside it.
+   H2. The claim-level agreement of modifier, form and evidence on matched lines (as nm_kappa.py).
+   H3. Agreement between F.Z. and X.Y. before adjudication (kappa for the two indicators; abstracts needing
+      adjudication).
+   H4. Kappa against the first reference and against this one side by side for every annotation.
+7. Reading (descriptive; no criterion changes any number of the paper; the ensemble stays the main-text annotation and
+   Qwen3.8 the prespecified one whatever H1 shows). Reported whatever it shows: one sentence in the Methods, a paragraph
+   in Supplementary Note 3, the numbers of H1 to H4 in the Supplement; how Fig. 1e shows the second reference is
+   decided with the author. If the round is not complete before submission, the paper goes without it and the result
+   is kept for the revision. The authors' internal notes record the result in every case.
+Output: results/posthoc/HR2/.

@@ -1,0 +1,134 @@
+{
+ "paired": 272,
+ "audited": 179,
+ "attrition": {
+  "audited": 179,
+  "Q9 strict or related": 123,
+  "and Q2-Q4 same": 25,
+  "and Q7 respected or no_limit (NR-1a set)": 7,
+  "Q7 respected or no_limit among Q9 strict or related": 51,
+  "NR-1a set by Q9": {
+   "strict": 7
+  },
+  "NR-1a set by Q7": {
+   "no_limit": 6,
+   "respected": 1
+  }
+ },
+ "family_counts": {
+  "sex": 4,
+  "clinical_stage": 1,
+  "amyloid": 1,
+  "apoe4": 1
+ },
+ "MA_flags_ebh": {
+  "R2": {
+   "m": 272,
+   "R": 7,
+   "t": 388.57142857142856,
+   "readings_without_chunk": 0
+  },
+  "ME": {
+   "m": 272,
+   "R": 135,
+   "t": 20.14814814814815,
+   "readings_without_chunk": 0
+  }
+ },
+ "MA_decision_set": {
+  "contrast": {
+   "n": 123,
+   "papers": 92,
+   "O": 1,
+   "Q": 64,
+   "diff": -0.5121951219512195,
+   "ci": [
+    -0.6129032258064516,
+    -0.4214876033057851
+   ]
+  },
+  "rstar": {
+   "claims": 113,
+   "without_P": 3,
+   "rstar": null,
+   "bound": "<0.25",
+   "O": 1.0,
+   "expected_r1": 31.639000001630766,
+   "ci": [
+    -Infinity,
+    0.3186915327232902
+   ],
+   "text": "r* = <0.25  95% CI [<0.25, 0.319]  (sum O 1)"
+  }
+ },
+ "NR1a": {
+  "n": 7,
+  "affected": 0,
+  "ebh": {
+   "R2": {
+    "m": 7,
+    "R": 0,
+    "t": 70.0,
+    "readings_without_chunk": 0
+   },
+   "ME": {
+    "m": 7,
+    "R": 5,
+    "t": 14.0,
+    "readings_without_chunk": 0
+   }
+  },
+  "contrast": {
+   "n": 7,
+   "papers": 6,
+   "O": 0,
+   "Q": 5,
+   "diff": -0.7142857142857143,
+   "ci": [
+    -1.0,
+    -0.3333333333333333
+   ]
+  },
+  "rstar": {
+   "claims": 7,
+   "without_P": 0,
+   "rstar": null,
+   "bound": "<0.25",
+   "O": 0.0,
+   "expected_r1": 4.074349756147914,
+   "ci": [
+    -Infinity,
+    -Infinity
+   ],
+   "text": "r* = <0.25  95% CI [<0.25, <0.25]  (sum O 0)",
+   "t": 70.0
+  }
+ },
+ "NR1a_with_MA_flags": {
+  "contrast": {
+   "n": 7,
+   "papers": 6,
+   "O": 0,
+   "Q": 5,
+   "diff": -0.7142857142857143,
+   "ci": [
+    -1.0,
+    -0.3333333333333333
+   ]
+  },
+  "rstar": {
+   "claims": 7,
+   "without_P": 0,
+   "rstar": null,
+   "bound": "<0.25",
+   "O": 0.0,
+   "expected_r1": 4.034000000018267,
+   "ci": [
+    -Infinity,
+    -Infinity
+   ],
+   "text": "r* = <0.25  95% CI [<0.25, <0.25]  (sum O 0)",
+   "t": 388.57142857142856
+  }
+ }
+}

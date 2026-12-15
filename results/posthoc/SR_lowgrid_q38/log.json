@@ -1,0 +1,27 @@
+{
+ "name": "confirm_q38_r2",
+ "claims": "full_q38_v1.1_r2",
+ "roles": [
+  "C1",
+  "C2",
+  "E"
+ ],
+ "mode": "confirmation",
+ "tag": "q38",
+ "grid": [
+  0.0,
+  0.05,
+  0.1,
+  0.15,
+  0.2,
+  0.25
+ ],
+ "draws": 1000,
+ "jobs": 272,
+ "exceptions": 0,
+ "not_usable": 6,
+ "self_check_r025_max_abs_diff": 0.0,
+ "self_check_pairs": 3458,
+ "wall_s": 264.1,
+ "finished": "2026-12-05 16:27:30"
+}

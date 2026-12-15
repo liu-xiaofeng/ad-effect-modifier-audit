@@ -1,0 +1,25 @@
+POST HOC plan NF (provenance/posthoc_NF_frontier_models_20261211.txt) - result summary, written 2026-12-11 after both sealed analyses.
+Sources: confirm/confirm_gem4_r2/SEALED_A1/analysis.txt, confirm/confirm_gpt6_r2/SEALED_A1/analysis.txt (run once, sealed),
+results/posthoc/T5_fullprec/confirm_{gem4,gpt6}_r2.txt (six-decimal re-print, 0 mismatches), results/posthoc/NF/nf_kappa.txt,
+results/posthoc/NF/nf_ro6.txt. Aggregates only.
+
+                       Gemini 4 (gemini-4-carbon)          GPT 6 (gpt-6.2-sol, Codex CLI)
+valid abstracts        2486/2567 (81 cut at 32,768)        2567/2567
+abstracts with a mod.  1001/2486 (40.3%)                   1231/2567 (48.0%)
+testable (7 families)  332/1643                            398/1972
+paired claims/papers   242 / 171                           255 / 173
+mod. replicated (O)    7/242 = 2.9%                        4/255 = 1.6%
+main eff. detected (Q) 119/242 = 49.2%                     138/255 = 54.1%
+O - Q (cluster boot)   -0.463 [-0.538, -0.384]             -0.525 [-0.603, -0.448]
+r* primary             0.304759 [<0.25, 0.388015]          0.261472 [<0.25, 0.327629]
+r* sensitivity range   0.279 to 0.408 (all upper < 1)      <0.25 to 0.324 (all upper < 1)
+kappa any testable     1.000 (60) / 1.000 (fresh 20)       1.000 / 1.000
+kappa any modification 0.735 [0.557, 0.897] / 0.737        0.867 [0.731, 0.967] / 1.000
+DECISION RULE          HOLDS (CI < 0; upper r* < 1)        HOLDS
+
+Both hold -> per plan: ranges extended to six annotations. Six-annotation ranges (with Claude Opus 5.5, Qwen3.8, Gemma 4, Qwen4):
+  modifications replicated 0.8% to 4.3% (unchanged); main effects detected 49.2% to 56.1% (was 50.7%); difference 46 to 53 pp
+  (was 48); r* 0.26 to 0.38 (unchanged; GPT 6 0.26, Gemini 4 0.30); kappa any testable 0.40 to 1.00 (was 0.88).
+RO key (descriptive, nf_ro6.txt): four-annotation frame reproduced exactly (574 / 55); six annotations: union 669,
+  intersection 36, by count {1: 335, 2: 115, 3: 71, 4: 52, 5: 60, 6: 36}; shared tests with differing e-values 0.
+Paper not yet edited (report to the author first, plan NF).

@@ -1,0 +1,214 @@
+NR-4 record (part of provenance/posthoc_NR_record_20261207.txt; plan provenance/posthoc_NR_nature_review_20261207.txt,
+sha256 5ab345a0c0dc23ab09158c93bec4026e2f4652946033a359e4b3fbc74fe63149). Dated entries, appended in order. An entry
+before a run on C1, C2 or E gives the sha256 of every script; an entry after the run gives the output files and their
+sha256. Aggregates only.
+
+2026-12-07  Code (development side; no NR code has run on C1, C2 or E). New files: scripts/posthoc/nr_power.py (shared
+            with NR-2 and NR-1b) and scripts/posthoc/nr4_powermodel.py (driver). Frozen files imported unchanged (see the
+            NR-2 record). Implementation:
+              (a) P_i(r) on the NR grid (0, 0.05, ..., 0.45, 0.5, 0.75, 1, 1.5), 1,000 draws, seed 20261207, marginal
+              yardstick, residuals permuted within modifier group x exposure tertile of each chunk; r* under HC3 (power
+              stage with HC3, read against the sealed primary F-R2) and under model-based errors (power stage with
+              model-based variances, as run_power_A1 --variant modelbased, read against the observed discoveries and depth
+              of confirm/<name>_modelbased/SEALED). Cells: modifier group = the 0 / 1 modifier of the R2 reading; a
+              continuous modifier (no groups) is split at its chunk median, as the engine's median split; exposure tertile
+              = cut at the chunk's 1/3 and 2/3 quantiles, an exposure with at most three distinct values (group-valued
+              exposures) uses its values. Binary outcomes have no residuals: drawn from the fitted logistic model as now.
+              (b) r* with monotone cubic interpolation: the summed curve S(r) = sum_i P_i(r) through the grid values is
+              interpolated by PCHIP (scipy.interpolate.PchipInterpolator) instead of a line, first crossing, bounds as
+              solve_rstar; same bootstrap stream. On the prespecified grid with the stored A1 P_i(r); on the NR grid with
+              the base model (chunk permutation, as now; seed 20261207).
+              (c) Leave one cohort out (each of the 10 cohorts): the stored power files keep only P_i(r), no per-chunk
+              draws (checked: SEALED_A1/power.jsonl holds P and P_primary per threshold and grid value), so P_i(r) is
+              re-simulated without the cohort (base model, HC3, NR grid, 1,000 draws, seed 20261207). The observed side
+              is recomputed without the cohort as well: option e-value = product over the remaining non-failed chunks
+              (analyze_main_A1.option_e), claim e = min over options, e-BH (q 0.10) re-run within the remaining F-R2
+              family, which gives O_i and the depth t; with no cohort left out this must reproduce the sealed family.
+              (d) D only: an observed bank planted at r = 0.3 (M1 generator 'obs|0.3|<claim>', 300 draws) is added to the
+              stored M1 banks; the M1 scenarios (same scenario draws and bootstrap seeds as M1, 200 literatures, B 300)
+              are run on the prespecified grid (stored M1 P bank) and on the NR grid (a marginal NR-grid P bank of the M1
+              claims, seed 20261207), each with linear and PCHIP interpolation.
+              Rule (plan): "excluded 0.5" stays in the Results only if every upper limit of this part is below 0.5,
+              otherwise the sentence gives the largest upper limit. Upper limits counted: (a) HC3 and model-based, (b) the
+              prespecified grid with PCHIP and the NR grid with linear and with PCHIP interpolation, (c) every cohort left
+              out, for both annotations. Shown beside them as references, not counted: the primary r* and the stored
+              model-based variant (prespecified grid), and the chunk permutation under model-based errors on the NR grid.
+
+2026-12-07  AMENDMENT NR4-A1 (written before any NR-4 run on C1, C2 or E). The plan says: "P_i(r) re-simulated with
+            residuals permuted within modifier group by exposure tertile of each chunk (keeps unequal variance)". As
+            written, the residuals of the fitted main-effects model would be permuted within each cell without change.
+            The cell means of those residuals carry the step-function part of the data's own interaction (modifier
+            group x exposure tertile), so a within-cell permutation of uncentred residuals plants the observed
+            interaction again in every simulated draw: P_i(0) would no longer describe a world without modification,
+            and P_i(r) would describe r x |ME_i| plus the observed interaction. Change: the residuals are centred
+            within each cell before the within-cell permutation (expected_power_A1.ChunkData.coef then uses the centred
+            residuals, so the planted size keeps its definition). Each cell keeps its residual spread, the unequal
+            variance the plan asks to keep; only the cell means are removed. Two specifications the plan leaves open
+            are fixed at the same time: a modifier without groups (continuous) is split at its chunk median (the
+            engine's median split) to form the groups, and an exposure with at most three distinct values uses its
+            values instead of tertiles. Binary outcomes are drawn from their fitted logistic model as now.
+            Development check (D only; results/posthoc/NR_4_dev/dev_null.txt, job 36086543; F-R2 of the D rehearsal
+            rehearsal_D_q38_r2, 269 claims with P, 16 replicated; 1,000 draws; seed 20261207): expected replications
+            at r = 0 / 0.25 / 0.5 were 0.05 / 5.07 / 33.74 with the chunk permutation (as now), 10.98 / 28.97 / 55.93
+            with the uncentred within-cell permutation (mean P_i(0) 0.68 for the 16 replicated claims and > 0.01 for 22
+            claims), and 0.00 / 2.31 / 25.01 with the centred within-cell permutation (no claim with P_i(0) > 0.01).
+            Only the centred version (nr_power perm 'group') is run on C1, C2 and E; the uncentred one ('group_raw')
+            exists for this check only.
+
+2026-12-07  Development tests (role D only; code versions nr_power.py 794fd612..., nr4_powermodel.py 9d79576f...; job
+            36086542 was preempted and re-run unchanged as 36088351-36088352).
+            (a) power --model base / group on rehearsal_D_q38_r2 (276 claims each, 0 exceptions, 269 usable, executor
+                self-check 1.4e-9) and --variant modelbased on rehearsal_D_relay_r2 (the only D rehearsal with a
+                model-based variant; 266 claims, 0 exceptions, 258 usable, 10 capped chunk-sizes in both models as in
+                its A1 stage); analyze (results/posthoc/NR_4_dev/nr4.txt, NR_4_devmb/nr4.txt) produced every row; on D the
+                centred group permutation gave r* 0.431 against 0.354 with the chunk permutation (same grid and seed).
+            (b) PCHIP and linear on both grids produced (D: prespecified grid 0.345 linear / 0.352 PCHIP; NR grid 0.354 /
+                0.354).
+            (c) loco for ADNI, HABS_HD and SCAN on D: the recomputed F-R2 without a cohort left out reproduced the sealed
+                D family exactly (checked in each run); 0 exceptions; r* produced for each.
+            (d) results/posthoc/NR_4_dev/dev_m1_h30.txt (276 M1 claims, 200 literatures, B 300, M1 scenario draws and
+                seeds; observed bank at r = 0.3 added; NR-grid P bank of the M1 claims, seed 20261207): the prespecified
+                grid with linear interpolation reproduces the stored M1 results exactly (max difference 0). Planted 0.3:
+                prespecified grid, linear: median 0.288 (bias -0.012), coverage 0.84; prespecified grid, PCHIP: 0.294
+                (-0.006), 0.93; NR grid, linear: 0.300 (0.000), 0.94; NR grid, PCHIP: 0.300 (0.000), 0.94. Planted 0.25:
+                NR grid 0.245 (linear) / 0.246 (PCHIP), coverage 0.90, below the grid in 1% (57% on the prespecified grid).
+                Planted 0.5 and 1, MIX and HET: every configuration within 0.01 of its target, coverage 0.93-1.00.
+                Planted 0: r* at the lower edge of the grid in 99-100% of literatures, upper limit < 0.5 in all.
+            Amendment NR4-A1 and its development check: entry above.
+
+2026-12-07  BEFORE THE RUNS ON C1, C2 AND E (no NR-4 output exists for them). Scripts (sha256), checked by nr_power.gate:
+              794fd612c5545da107a918ae81e7ad02b8774d0ff5443d6317e4f1fc08b6c60d  main/scripts/posthoc/nr_power.py
+              9d79576ffae37d3dbaa02f2b6645488e4a26a2c3641874a6a8c302f39224d9da  main/scripts/posthoc/nr4_powermodel.py
+            Imported unchanged (checked by run_confirm.gate / run_power_A1.a1_gate): run_confirm.py 0068a0b0...,
+            expected_power_A1.py 8113b808..., run_power_A1.py bb9d3db1..., analyze_main_A1.py 9945f0ba...,
+            engine/p4_core.py d9365017..., shared/paths.py 37e05056...
+            Runs, once each, partition day (no preemption), 32 CPUs, for ens = confirm_ensemble_v1 / ensemble_v1 and
+            q38 = confirm_q38_r2 / full_q38_v1.1_r2, roles C1,C2,E:
+              nr4_powermodel.py power --model base --variant primary       -> NR_4_<tag>/power_base_hc3.jsonl
+              nr4_powermodel.py power --model group --variant primary      -> NR_4_<tag>/power_group_hc3.jsonl
+              nr4_powermodel.py power --model group --variant modelbased   -> NR_4_<tag>/power_group_mb.jsonl
+              nr4_powermodel.py power --model base --variant modelbased    -> NR_4_<tag>/power_base_mb.jsonl (reference)
+              nr4_powermodel.py loco --cohort K for K in A4LEARN ADNI ADNI_DOD HABS HABS_HD MCSA POINTER SCAN OASIS AIBL
+                                                                           -> NR_4_<tag>/loco/power_<K>.jsonl, family_<K>.json
+              then nr4_powermodel.py analyze --tags ens,q38                -> NR_4_<tag>/nr4.txt, nr4.json
+
+2026-12-07 22:59  The confirmation jobs listed above (36090066-36090075, partition day, 32 CPUs, several runs per job)
+            were still pending on scheduler priority after almost two hours and never started; they are cancelled and
+            every run is resubmitted as its own job (one run per job), partition day or scavenge (whichever starts first),
+            16 CPUs, automatic requeue. Scripts, commands, data and seeds are unchanged (sha256 as in the entry above);
+            the number of CPUs does not change any result (one job per claim, generators fixed per claim and size). A run
+            interrupted by preemption has written nothing and restarts from the beginning; any such restart is noted
+            after the run.
+
+2026-12-08  AFTER THE RUNS ON C1, C2 AND E. Single-run jobs (scripts unchanged: nr_power.py 794fd612..., nr4_powermodel.py
+            9d79576f...): ensemble 36101784 (base_hc3), 36101786 (group_hc3), 36101787 (group_mb), 36101788 (base_mb,
+            reference), 36101789-36101798 (cohort left out: A4LEARN, ADNI, ADNI_DOD, HABS, HABS_HD, MCSA, POINTER, SCAN,
+            OASIS, AIBL); Qwen3.8 36101800, 36101802, 36101803, 36101804, 36101805-36101814 (same order); analysis
+            36107127 (nr4_powermodel.py analyze --tags ens,q38, run once). Logs: logs/nrc_<tag>_<run>_<jobid>.log.
+            Every run: 0 exceptions, executor self-check passed (max |dp| <= 8.8e-9); the recomputed F-R2 without a cohort
+            left out reproduced the sealed family in each leave-one-out run. Scheduler events, noted as the plan requires:
+            36101784 (ensemble base_hc3) and 36101803 (Qwen3.8 group_mb) finished and wrote complete outputs (log 'done'
+            at 23:27:24 and 23:42:06), after which the scheduler marked them preempted and requeued them; the requeued
+            copies were cancelled before they started (no second run). 36101804 (Qwen3.8 base_mb, the reference model-
+            based chunk permutation) was preempted at 23:32:26 during its run, before writing anything, and restarted
+            automatically (restart count 1; same code, data and seed); the restarted run completed at 00:00:36 and is the
+            only run of record (re-run after an interruption, allowed by the rules common to all plans).
+            Results (results/posthoc/NR_4_<tag>/nr4.txt; r* with 95% cluster-bootstrap CI; NR grid unless stated):
+              (a) group permutation (amendment NR4-A1), HC3: ensemble 0.368 (0.263-0.505), Qwen3.8 0.345 (0.263-0.486);
+                  model-based errors: ensemble 0.430 (0.334-0.536), Qwen3.8 0.460 (0.344-0.567). References, not counted:
+                  chunk permutation HC3 0.308 (0.228-0.407) / 0.301 (0.231-0.386); chunk permutation model-based 0.414
+                  (0.325-0.510) / 0.431 (0.338-0.530); primary (prespecified grid) 0.289 (<0.25-0.370) / 0.290
+                  (<0.25-0.361); stored model-based variant 0.391 (0.309-0.512) / 0.417 (0.332-0.531).
+              (b) prespecified grid, PCHIP: 0.298 (<0.25-0.396) / 0.297 (<0.25-0.382); NR grid, linear: 0.308
+                  (0.228-0.407) / 0.301 (0.231-0.386); NR grid, PCHIP: 0.309 (0.232-0.408) / 0.301 (0.234-0.387).
+              (c) one cohort left out, ensemble: A4LEARN 0.300 (0.216-0.403), ADNI 0.331 (0.254-0.432), ADNI_DOD 0.344
+                  (0.262-0.448), HABS 0.330 (0.246-0.447), HABS_HD 0.394 (0.276-0.503), MCSA 0.318 (0.249-0.415), POINTER
+                  0.306 (0.227-0.401), SCAN 0.341 (0.254-0.438), OASIS 0.304 (0.227-0.402), AIBL 0.257 (<0-0.343);
+                  Qwen3.8: A4LEARN 0.304 (0.229-0.393), ADNI 0.319 (0.256-0.407), ADNI_DOD 0.317 (0.253-0.408), HABS 0.318
+                  (0.245-0.417), HABS_HD 0.363 (0.273-0.468), MCSA 0.312 (0.248-0.398), POINTER 0.287 (0.214-0.365), SCAN
+                  0.332 (0.260-0.419), OASIS 0.300 (0.229-0.382), AIBL 0.264 (<0-0.326).
+              Rule (plan): 30 upper limits counted (a, b, c; both annotations); 4 reach 0.5 (ensemble group HC3 0.505,
+              group model-based 0.536, without HABS_HD 0.503; Qwen3.8 group model-based 0.567). 'Excluded 0.5' does NOT
+              stay; the sentence gives the largest upper limit, 0.567 (Qwen3.8, group permutation, model-based errors);
+              ensemble largest 0.536.
+            Output files (sha256):
+              02e8d8866a728ca9698ac928a8cce5c770ab37fee1c53c887df7f8350b6da431  main/results/posthoc/NR_4_ens/loco/family_A4LEARN.json
+              5f7b65978d7e0bb38a54e43367d6156725d7f7f27bf91a3e52c6e55cc93bc81f  main/results/posthoc/NR_4_ens/loco/family_ADNI.json
+              0d208abfdfc3b508e5d730540f3d931001f4a8b4fc242d80594e2639e27015c5  main/results/posthoc/NR_4_ens/loco/family_ADNI_DOD.json
+              e8750ff7d1d8ac30113426d903785607425f11776a77807d48caa324008cd0f8  main/results/posthoc/NR_4_ens/loco/family_AIBL.json
+              7843db8821a48fc9302dcb464048228dc2b0d970ec83648f0d4a9df2734dda78  main/results/posthoc/NR_4_ens/loco/family_HABS.json
+              92d669cbcb164776fb635ff1eeefc5e967d81b14a5b9dc148ccf3f842133d431  main/results/posthoc/NR_4_ens/loco/family_HABS_HD.json
+              91770e85fce3fbef9c5b251329cde95c6e56b5fc91ec6e49df5634b4a56cbf30  main/results/posthoc/NR_4_ens/loco/family_MCSA.json
+              6c0af8a1f0efd11d63053691636577f5b4fc37aafced1d517fd0f85341013b53  main/results/posthoc/NR_4_ens/loco/family_OASIS.json
+              26c600af2543467ad4b3e748b3e579c36ff04f05a641a28d7fcfc7261d5ea2fc  main/results/posthoc/NR_4_ens/loco/family_POINTER.json
+              3e5407a2f413d17a987b6619d0a26526887a261b535a2cc505ae4056a46a6941  main/results/posthoc/NR_4_ens/loco/family_SCAN.json
+              4cc1bd485207df7d1916d434ef87ecacf59adc5cee81ddd91866f8e3fd6ab2bd  main/results/posthoc/NR_4_ens/loco/power_A4LEARN.jsonl
+              077d29fcfec13f6acf7f506d316d98f85df260df8bbff9de18546973a6481d72  main/results/posthoc/NR_4_ens/loco/power_A4LEARN_log.json
+              5799576be159630f32bd18e8bc866380b3166f30a9ccf8594df48ec2284532ee  main/results/posthoc/NR_4_ens/loco/power_ADNI.jsonl
+              ced4b3b0e20f38a1a93f01351982f21eaa28dfe0ce9a4f8111378769748edaae  main/results/posthoc/NR_4_ens/loco/power_ADNI_DOD.jsonl
+              997a380dc9ea7ce8a920b89552e689f275848a97fc4c5b31f27a4805c3311cab  main/results/posthoc/NR_4_ens/loco/power_ADNI_DOD_log.json
+              d76b04b087b00c4118bf9359c6765f90b6612e8c2d69ad928be1daa1fe58aef8  main/results/posthoc/NR_4_ens/loco/power_ADNI_log.json
+              e914a2eb3686fb0486970a67411f3c091d1554df5a93754141c6eda87e3fed46  main/results/posthoc/NR_4_ens/loco/power_AIBL.jsonl
+              41c979cc5a6e9bf4b6cabcd63aac08dd5953f1987771ef9751c58230305a79ec  main/results/posthoc/NR_4_ens/loco/power_AIBL_log.json
+              8a710d6af33e447c19231813f6cea2a960d8cc57d420b814c8a2ea884cbd8b72  main/results/posthoc/NR_4_ens/loco/power_HABS.jsonl
+              13ae387d4fa0726829d88f9ff77c0bdbce75d609d43cd2a67c791f9502bd2dfc  main/results/posthoc/NR_4_ens/loco/power_HABS_HD.jsonl
+              7fdc61d60bad3fd2fbab9c6b369a6e98e2346b20e98295128269f5a9218c6125  main/results/posthoc/NR_4_ens/loco/power_HABS_HD_log.json
+              a69fd1e5431a82486974935e78326f2b19f576d9a85340501cec884e7b6fc5f2  main/results/posthoc/NR_4_ens/loco/power_HABS_log.json
+              a28c54b552fbda990c094891047c0d6dbb25fc2a4fb7df169f321fc57e9b40b0  main/results/posthoc/NR_4_ens/loco/power_MCSA.jsonl
+              7f81ca9ec37cc0b99a31198ac3ecc5506d1e7d3bc3f234cfdef2375618a998bf  main/results/posthoc/NR_4_ens/loco/power_MCSA_log.json
+              e568e09e74e7ebde9c0df959e4ebc9fde8eac45707b9c6d972d743454359f8c3  main/results/posthoc/NR_4_ens/loco/power_OASIS.jsonl
+              6811603fb89ae0921af9b7d8877f791c3ca1ab5e045aa927ca66451e843e1c1e  main/results/posthoc/NR_4_ens/loco/power_OASIS_log.json
+              b5118e2ea1bad0bc1b3298751bd320280899c4a9c6b4110f3ce8940e6e1312fc  main/results/posthoc/NR_4_ens/loco/power_POINTER.jsonl
+              3a23b7098d5218b79aed5d1cb2a51c4d89e58bcb482134f81d74409b01e5a9f1  main/results/posthoc/NR_4_ens/loco/power_POINTER_log.json
+              af5d496a1d12702901b2062e415375510b425188a5fcc044c90c345e2f5af826  main/results/posthoc/NR_4_ens/loco/power_SCAN.jsonl
+              d2795b4b7dd4e6b794dc8421f1f0a727579333f3e2e4d23f92e1fd85cfd9e797  main/results/posthoc/NR_4_ens/loco/power_SCAN_log.json
+              ede0c3921203ee497cf9654c504ac824e6c65da702d793d41cf05cacad9afff5  main/results/posthoc/NR_4_ens/nr4.json
+              700937c0ad58a08ffae942f5c422be68bb4ac05b4d175a7f8f72210507fff86d  main/results/posthoc/NR_4_ens/nr4.txt
+              aae07eeeffd11ab2c3545bd019df88185efe2b6a008efe728702ef917792ddb9  main/results/posthoc/NR_4_ens/power_base_hc3.jsonl
+              240c63e5252dc1e58a33db25e25b7a55cf01be7c9f63cca2220391ea7fb49389  main/results/posthoc/NR_4_ens/power_base_hc3_log.json
+              2e81c1fc3154009c5e1ad9ebf09aba3a6904f49fac8a74c6e3d49f6d1249010b  main/results/posthoc/NR_4_ens/power_base_mb.jsonl
+              9007a6f2f5d450067493238c2ea8202443966cb7146e3bbe54e301347f56e4e7  main/results/posthoc/NR_4_ens/power_base_mb_log.json
+              7a5f7d77beb60e5f2f4d595ea3b7ace4e488f52d15ecfc848883e35a4ac99c4b  main/results/posthoc/NR_4_ens/power_group_hc3.jsonl
+              0d62d5e5f4ebb9b43a7d625401264690fd56a55b892da89fa6de678d3e1b43ef  main/results/posthoc/NR_4_ens/power_group_hc3_log.json
+              91131ff24d7cf8b3a1fd35bbedd9a7575b09ca7a04f66536e7b82a036299e69e  main/results/posthoc/NR_4_ens/power_group_mb.jsonl
+              faeb309a0001044b75fcb30485931bb259b40942364feb6eced2b7cdf56e5b3a  main/results/posthoc/NR_4_ens/power_group_mb_log.json
+              5937c2fe16068e3c0edff534bebab85448050fde38b05d6d9fae3fd6dde7749f  main/results/posthoc/NR_4_q38/loco/family_A4LEARN.json
+              f505dfd56bb98ec3f595bbeb057327eaf12193e59345d992cdb648ce5737fd77  main/results/posthoc/NR_4_q38/loco/family_ADNI.json
+              189cf19663bf7b9ed6b566eec78cb2bba716507df7ac29da8767519ae4131220  main/results/posthoc/NR_4_q38/loco/family_ADNI_DOD.json
+              328e1651edf9d3fadc498995385717d536c4d6de3c83316ec0c87193d99c643b  main/results/posthoc/NR_4_q38/loco/family_AIBL.json
+              ad066413535fd4a419a4c10afed7d87a5b15baa517e63155b1e920d8997bfd6a  main/results/posthoc/NR_4_q38/loco/family_HABS.json
+              bb21c2578665f1d5b6de3d2a394791967999e24dea497b39f5fc8a5fc791474d  main/results/posthoc/NR_4_q38/loco/family_HABS_HD.json
+              a5c30bbce3b7e54fa3632660c13a5f76a091208471e1d6b036ad7feaa5c1b5a1  main/results/posthoc/NR_4_q38/loco/family_MCSA.json
+              cda127179637319b5cbc85b4b54e336fea212f95d0af61df445a09de8a33ceff  main/results/posthoc/NR_4_q38/loco/family_OASIS.json
+              787be63aacb75bc3945a8196999127e9219765b1181040d79ec2bf6515b74a5f  main/results/posthoc/NR_4_q38/loco/family_POINTER.json
+              b464c6c406efc4dc8c9b7f0a73bfb0633f5ae2b93fd21a89ac03f3b87c318d1d  main/results/posthoc/NR_4_q38/loco/family_SCAN.json
+              6968508e20ba8b94268b04a5dd88c2f25d7bbe2588175ba9391cf153fc463171  main/results/posthoc/NR_4_q38/loco/power_A4LEARN.jsonl
+              9185286d1f2d290e79a6aff4a4fdc6759ddaa9b11609ffc19cbad4025b078147  main/results/posthoc/NR_4_q38/loco/power_A4LEARN_log.json
+              cfbb2dcfcd9da63a6f031e6634fa225d2d4a906e1b0d04f4e3a893e4c0b26080  main/results/posthoc/NR_4_q38/loco/power_ADNI.jsonl
+              c0699211ada098a35f81b0c49698ac06a2d91437e22ccb116c64ea36fd0b42ca  main/results/posthoc/NR_4_q38/loco/power_ADNI_DOD.jsonl
+              6dbc0e92128b460250e8af8e0ecebab2270f433e9193da5d7ecec9646d3e8e57  main/results/posthoc/NR_4_q38/loco/power_ADNI_DOD_log.json
+              946175d7b2ac5a6a5a979109371db2d85e150c61363c78eaa6f17ed6caaa77d4  main/results/posthoc/NR_4_q38/loco/power_ADNI_log.json
+              36bcc1d900d998918c26afee21270383da549aa7376093de063f5ee289a44c7a  main/results/posthoc/NR_4_q38/loco/power_AIBL.jsonl
+              6b06e8a9a70626497067d7ed4c64bd7ab54de8f8b76da4145bb1239981b1df08  main/results/posthoc/NR_4_q38/loco/power_AIBL_log.json
+              52f1fa0a22d661f335a2fcd1a4c800ceaebac68997c64999ad5d2f0bf9c3ce82  main/results/posthoc/NR_4_q38/loco/power_HABS.jsonl
+              e0c2920c8cee854386f016ca9ab03d760615418c447e055fa83fcee528b1e9d1  main/results/posthoc/NR_4_q38/loco/power_HABS_HD.jsonl
+              945fa6a04caa9725a5931e31be9d234d47e4a86696900991be136eeb19b9483e  main/results/posthoc/NR_4_q38/loco/power_HABS_HD_log.json
+              fc183e38c61e496012a27d55871aaf15ab50292d448d980b01c674448ec38a1d  main/results/posthoc/NR_4_q38/loco/power_HABS_log.json
+              65fe7c95eca83ec406498a058166f2111a1f6a94be86a6d53e5974f2b231817f  main/results/posthoc/NR_4_q38/loco/power_MCSA.jsonl
+              ddea292822ae6e18a8fcc91f337ee75ac6d7fb4785e11ce08277ea52ee8d6055  main/results/posthoc/NR_4_q38/loco/power_MCSA_log.json
+              b1a4ae36ecbec2d4ae4b2b29ed9498649095fe1308626e0acbd7387946577234  main/results/posthoc/NR_4_q38/loco/power_OASIS.jsonl
+              c4e28d742250441c108cde060c51a465d9e2726d8064feb88ab38184b6be0cc6  main/results/posthoc/NR_4_q38/loco/power_OASIS_log.json
+              8e8f45e0eb4d1846a440ad9d03ea09f9f61086167c592d74da217f3eaab87ef1  main/results/posthoc/NR_4_q38/loco/power_POINTER.jsonl
+              263f904aecefb30c2a895eba9446e7485300245b5efaf16aed52f95812fc26d6  main/results/posthoc/NR_4_q38/loco/power_POINTER_log.json
+              ecdff75be4ebec3e73caf1e0863a422256ef915237c5943f5e36e1e2d0a73997  main/results/posthoc/NR_4_q38/loco/power_SCAN.jsonl
+              f883fcad2d9115f5520b4995960a2c18415a919e89771086ffca087438d6a659  main/results/posthoc/NR_4_q38/loco/power_SCAN_log.json
+              9dad0ae71cde6458c7974f1d9c4303e4f62e7d87e6e390fcaa711c1b18080a87  main/results/posthoc/NR_4_q38/nr4.json
+              5cd5dda8f24856bc2a6e53e9ff362d6e118f334fbfb71daac5001472839f9203  main/results/posthoc/NR_4_q38/nr4.txt
+              89c4ed3cc1c9d55d220a406d076e18c825cd6fd70c922ba63f9216dc4b0c7cc4  main/results/posthoc/NR_4_q38/power_base_hc3.jsonl
+              4c53033fc37c122e6003d43049d092d764e154eb5d25e9ef27d26dcb9a317a3c  main/results/posthoc/NR_4_q38/power_base_hc3_log.json
+              087e9a44e5deaa566cd9fd3345ea18957aa3f8f0a065cdb812e34e245afe62d2  main/results/posthoc/NR_4_q38/power_base_mb.jsonl
+              505da38e63302fc08308f176d23f4cce724b945657627b1adbc5f4ef84f96805  main/results/posthoc/NR_4_q38/power_base_mb_log.json
+              dbac5037ce935680b7cde20ee0c348d12ffa92d475b254a43f8fdb781ed95666  main/results/posthoc/NR_4_q38/power_group_hc3.jsonl
+              09838b2fccdb20dec71ff5e2ade32305e9c672a98eeeb861e832d2da994161c5  main/results/posthoc/NR_4_q38/power_group_hc3_log.json
+              97c21ab3285b66fa2b9aed112801bce81caa564397e6ae00eee87360f388360d  main/results/posthoc/NR_4_q38/power_group_mb.jsonl
+              e39c8a9c649069953fb39c1b9f1a0615fdd455003eb9954ff0e3e0a37e066b84  main/results/posthoc/NR_4_q38/power_group_mb_log.json

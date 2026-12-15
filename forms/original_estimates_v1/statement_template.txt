@@ -1,0 +1,14 @@
+P4 original estimates v1 (guide v1.0): extractor statement
+
+I extracted the claims of batch ____ (extraction_sheet_batch____.xlsx) myself, following
+GUIDE_original_estimates_v1.md, from the full texts and supplementary material of the papers.
+I worked independently of the other extractor of this batch and did not discuss individual papers before handing in
+my sheet. I did not use any AI tool to read the papers or to decide an entry. I did not contact the authors of the
+papers. I did not see any result of the study (any test, estimate or outcome of any claim).
+
+Papers without an accessible full text (number): ______
+Time spent (hours): ______
+File handed in: extraction_sheet_batch____________.xlsx
+
+Name: ____________________     Role / affiliation: ____________________
+Signature: ____________________     Date: ____________________

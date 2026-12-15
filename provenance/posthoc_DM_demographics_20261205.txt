@@ -1,0 +1,41 @@
+PLAN DM: descriptive characteristics of the participants (Reporting Summary and a Supplementary table)
+Written 2026-12-05 (EST), before any of these counts existed for C1, C2 or E; author approval 2026-12-06. Finalized
+2026-12-06 after the development run on D (section 5); no code had been run on C1, C2 or E for this plan.
+
+1. PURPOSE
+  The Nature Portfolio Reporting Summary asks for the overall numbers of women and men and for the covariate-relevant
+  characteristics of the participants. The manuscript gives only the number of participants per split. DM tabulates
+  them. It is descriptive: no test, no outcome, no claim and no reading rule. No analysis or result of the paper can
+  change.
+
+2. INPUTS
+  The analysis tables of C1, C2 and E exactly as merged for the confirmation runs (run_confirm.load_tables:
+  p4ext.merge_base_ext of <cohort>.csv and <cohort>_p4ext.csv; their SHA-256 values in
+  results/confirm_tables_sha256.txt are verified before reading), and those of D for comparison. Columns read: cohort,
+  age, sex, education_years, apoe4_carrier, diagnosis and, where the cohort records it, race_ethnicity (person_code
+  only for the merge). No other column is read.
+
+3. OUTPUT (aggregates only)
+  For each split (D, C1, C2, E and C1 + C2 + E together), and for each cohort within C1 + C2 + E:
+    - participants with data;
+    - women and men, n (%), and sex not recorded;
+    - age at the anchor scan, mean (s.d.), and not recorded;
+    - years of education, mean (s.d.);
+    - APOE e4 carriers, % of those genotyped;
+    - diagnosis: cognitively unimpaired, MCI, dementia, not recorded, n (%);
+    - race and ethnicity (non-Hispanic White, non-Hispanic Black, Hispanic, Asian, other, not recorded), n (%), for
+      the cohorts that record it.
+  Any count from 1 to 9 is printed as "<10" and its percentage is suppressed; a mean or s.d. is printed only when at
+  least 10 values enter it.
+  Files: results/posthoc/DM/dm_table.txt and results/posthoc/DM/dm.json.
+
+4. USE
+  The overall numbers enter the Reporting Summary (sex and gender; population characteristics). The table by cohort
+  becomes a Supplementary Table, cited where Methods describe the splits, and this plan is listed in Supplementary
+  Table 4.
+
+5. CODE AND RUN RULES
+  Code (sha256 at finalizing; development run on D, roles D only, passed):
+    38e03dbf5e42ba316ca36271cec485fbd61a4b9e0751ca9d924e0aab151a7646  main/scripts/posthoc/dm_describe.py
+  The single run on the confirmation data is dm_describe.py --roles D,C1,C2,E. A re-run is allowed only for a crash or
+  a demonstrable code error, with a dated note in results/posthoc/DM/.

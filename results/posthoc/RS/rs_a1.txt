@@ -1,0 +1,10 @@
+POST HOC RS-A1. Aggregates only.
+
+R1 discovered (RS-1) (n = 96): verdict totals {'inconclusive': 61, 'replicated': 4, 'bounded_small': 31}
+   replicated     claimed direction   4 | includes zero   0 | opposite   0 | no estimate 0
+   bounded_small  claimed direction   0 | includes zero  30 | opposite   1 | no estimate 0
+   inconclusive   claimed direction  25 | includes zero  31 | opposite   5 | no estimate 0
+all paired claims (n = 281): verdict totals {'inconclusive': 189, 'replicated': 6, 'bounded_small': 86}
+   replicated     claimed direction   6 | includes zero   0 | opposite   0 | no estimate 0
+   bounded_small  claimed direction   5 | includes zero  79 | opposite   2 | no estimate 0
+   inconclusive   claimed direction  40 | includes zero 129 | opposite  13 | no estimate 7

@@ -1,0 +1,256 @@
+P4 DESIGN DECISIONS after WP5 (main session, 2026-11-21). These are inputs to prespecified_P4_main.txt.
+All were made on D-only results, before any C1 / C2 / E table exists. The corresponding author delegated design details within the
+approved direction and is informed in the stage report.
+
+D1  Variance. Primary: HC3 for every OLS reading (R2, R1, ME, EQ). Sensitivity: model-based OLS variance.
+    Logistic readings keep the model-based MLE variance.
+    Why: G1 failed under group-specific noise with model-based SEs. In template J (dementia vs MCI) R2 size was
+    0.168. With HC3 every cell passed (post-hoc check, Amendment 2; results/WP5_gates_HC3.txt), and power was the
+    same or higher.
+    Consequence: P4's R2 is no longer numerically identical to the snapshot executor. The Fig 3 comparison is the
+    paired main effect, computed with the same estimator.
+    This reverses the default in the pilot report (§4: snapshot compiler primary, HC3 sensitivity). Reason: a failed gate.
+
+D2  Scale reading. Kept on R2, as G2 requires: raw-scale-only claim-level e ≥ 10 reached 0.96–1.00 at k = 3. Also
+    kept on ME for symmetry. The e-value is the minimum over readings, as in the snapshot.
+
+D3  Adjustment. Primary: none beyond the design terms (snapshot convention; each claim is tested as stated).
+    Sensitivity: + age + sex (+ education where available). Agreement between the two is reported.
+
+D4  Multi-level modifiers.
+    - "Stronger in A than in B" is tested on A ∪ B only.
+    - When only A is named, A is tested against all other levels present.
+    - "Impaired" / "patients" means MCI + dementia.
+
+D5  M-null claims. Pooled TOST of the interaction at ±0.15 SD (binary outcomes: odds-ratio ratio within [1/1.5, 1.5]),
+    90% CI, outside e-BH. Verdicts: "no modification supported" (CI within the bounds), "modification found"
+    (R2 discovered in either direction), or "inconclusive".
+
+D6  NEW. Three-way verdict for EVERY claim.
+    - M-sub / M-cont, R2 reading:
+      - "replicated": e-BH discovery at q = 0.10;
+      - "bounded small": not discovered, and the pooled 90% CI of the interaction lies within ±0.15 SD (same
+        bounds as D5);
+      - "inconclusive": otherwise.
+    - Paired main effect: same three verdicts.
+    Why: at confirmation size, R2 power at 0.1 SD is 0.00–0.07 and at 50% of the main effect 0.00–0.94. Without
+    this rule, most non-replications could not be interpreted. "Bounded small" is itself a finding: a claimed
+    modification that, if it exists, is too small to matter at the 0.15 SD scale.
+
+D7  Fig 3 "beyond power" analysis. For each claim, the expected R2 replication probability is computed under
+    assumed true modification sizes (0.1 / 0.2 / 0.3 SD, and 50% / 100% of the claim's own main effect estimated in
+    the confirmation data). It uses planted-truth simulation on that claim's own eligible chunks, with the same source
+    exclusion, readings and e-BH depth approximation.
+    - The observed replication rate is compared with the expected curve. The implied typical size is the assumed
+      size at which expected = observed, with a bootstrap CI over claims, clustered by paper.
+    - The same is done for the paired main effects.
+    - The headline contrast becomes: observed / expected for modifications versus observed / expected for their
+      paired main effects. This replaces a raw difference in rates, which power alone would make large (WP5 power
+      table).
+    - The reported-effect-size (winner's-curse) analysis is NOT planned: abstracts rarely give an interaction size
+      in convertible units (effect_reported = "effect" for 31 of 147 claims in the Qwen v1 pilot run).
+
+D8  G5 redesigned. 2,000 draws per sign per cell. Gate: mean size over cells ≤ 0.06 and every cell ≤ 0.08.
+    The 400-draw version could not tell a 0.05 rate from noise (P(any cell > 0.07 | 0.05) ≈ 0.5).
+
+RUN OF RECORD FOR THE GATES
+  All gates (G1–G5) are rerun on the P4 D tables (WP4 build), with D1 and D8 prespecified, before the freeze. That
+  rerun is the run of record for Fig 2. The 34084473 / 34084858 runs are development runs on the reference D tables and are
+  reported in the Supplement as such.
+
+ADDITIONS after WP5 round 2 (main session, 2026-11-21; still D-only, before any C1 / C2 / E table)
+D9  Precedence when a claim is both discovered and bounded.
+    - M-sub / M-cont R2, and the paired ME: discovery wins. The claim is reported as "replicated", and the
+      *_also_bounded flag gives the sub-category "replicated, small".
+    - M-null: equivalence wins. The claim is "no modification supported", with the flag "trivial difference
+      detected". Reason: an M-null claim reads as "no meaningful modification", and a CI inside ±0.15 SD supports
+      that even when the difference is statistically non-zero.
+    Flagged cases are counted and reported in both directions.
+D10 "Bounded small" requires every option to be bounded: every column choice and both scales. This mirrors the snapshot's
+    minimum over readings (conservative).
+D11 G4 stays descriptive on the sd(residual) scale. Fig 3 uses only the D7 machinery (z(Y) scale).
+D12 Ownership: WP5 owns grammar/concept_columns_P4.json and grammar/polarity_P4.json. WP4 may add entries but must
+    not overwrite or remove any. Any change after prespecified_WP5_gates_record.txt is written needs a dated
+    amendment to that file before the run of record.
+
+ADDITIONS after WP4 (main session, 2026-11-21; D-only, before any C1 / C2 / E table)
+D13 Instrument heterogeneity tag. Each concept in concept_columns_P4.json carries "instrument_equivalent":
+    - true for PET SUVR / Centiloid-type measures (within tracer family), label-map volumes, diagnosis, sex, age,
+      APOE ε4 and race / ethnicity;
+    - false for memory, executive, depression, NPI-Q, vascular history items, physical activity, WMH and
+      cohort-released thickness.
+    Fig 3 reports the primary analysis on all claims, and a prespecified sensitivity analysis restricted to claims whose
+    X, Y and M are all instrument-equivalent. Within-cohort tests are valid either way. Across cohorts, the tag tells
+    the reader when an instrument difference could explain a cohort-to-cohort disagreement.
+D14 A4 executive_score (Digit Symbol) is NOT mapped to executive function, because it measures processing speed. A4
+    has no executive column in P4.
+D15 ADNI hypertension / diabetes come from fixed regexes over the medical-history free text; every other cohort uses
+    coded items. Kept, with the instrument_equivalent = false tag. Sensitivity: vascular claims tested without ADNI.
+D16 No polarity for bmi, sleep_hours or race_ethnicity as outcomes. Claims with these as Y are compiled only when the
+    claim states the direction in words that need no polarity table (e.g. "higher BMI"). Otherwise they are
+    "untestable: polarity".
+D17 E cohorts (OASIS, AIBL): the extension loaders are written from headers and data dictionaries only. No E values
+    are read before the freeze. Integrity counts follow the freeze, as for C1 / C2.
+
+ADDITION after the WP5 run of record (main session, 2026-11-21; D only)
+D18 Pooling for equivalence and "bounded small" (D5 / D6), in p4_core.pool(): sample-size weights, with HC3
+    per-chunk standard errors propagated as var = Σ w_i² v_i / (Σ w_i)².
+    - Replaces inverse-variance weights. In run 34087024, G5 failed in one cell (L at +δ, 0.086 > 0.08) because, in
+      small unbalanced chunks, the inverse-HC3-variance weights correlate with the estimates. The planted 0.150 was
+      recovered as 0.139 (L) and 0.161 (N).
+    - The post-hoc diagnostic on the same draws passed (≤ 0.0585). Those draws chose the fix, so the G5 re-run of
+      record uses NEW seeds and is prespecified in Amendment 3 before it runs.
+    - Not affected: the R2 / R1 / ME e-values and e-BH (no pooling), so G1–G4 of run 34087024 stand.
+    - The cost (wider CIs, hence fewer "bounded small" / "no modification supported" verdicts) is measured as
+      equivalence power in the same re-run and reported.
+    - Not adopted: a minimum group size of 30 for pooling. It would drop the smallest race strata, which are the
+      subject of Fig 4.
+D19 Binary outcomes in D5 / D6 pooling. A chunk is excluded from the equivalence / bounded-small pooling when its
+    logistic fit did not converge or its log-OR standard error is > 2. R2 / R1 / ME e-values and e-BH are unchanged.
+    Why: under the sample-size weights of D18, near-separated logistic fits in small chunks inflated the pooled SE of
+    template F (mean 8.4 at D size, 39.9 at confirmation size). Excluded chunks are counted and reported per claim.
+    The rule is prespecified in Amendment 4, and a G5 re-run for the binary template(s) uses new seeds (base 20261123).
+D20 Note for the Fig 4 prereg (no change to the gates). Equivalence power for race-modifier claims at confirmation
+    size is low under D18: template L, NH_Black vs NH_White, 0.07. Fig 4 therefore cannot rest on "bounded"
+    verdicts for race. Its primary readout must be within-stratum replication: the paired main effect, and the
+    replicated modifications, tested inside each ethnic group. Heterogeneity comes from R2 with race as M.
+    Equivalence is a secondary readout. To be fixed in prespecified_P4_main.txt.
+
+D21 Fig 3 PRIMARY ENDPOINT, fixed 2026-11-21 before any confirmation data exist.
+
+    Population: testable M-sub / M-cont claims with a stated direction (7 modifier families), each with its paired
+    main effect (ME). Both are tested on the same eligible non-source chunks of C1 + C2 + E.
+
+    Observed:
+    - O_i = 1 if claim i's R2 is an e-BH discovery (q = 0.10, family = all modification claims);
+    - Q_i = 1 likewise for its paired ME (family = all paired MEs).
+
+    Expected under "claims true, at relative size r":
+    - P_i(r) = D7 probability that claim i's R2 is discovered when the planted interaction equals r × ME_i, where
+      ME_i is the claim's own main effect estimated in the same confirmation chunks (z(Y) scale);
+    - r grid: 0.25, 0.5, 0.75, 1.0, 1.5, with linear interpolation.
+
+    E1 (primary). Implied relative modification size r* = the r that solves Σ_i P_i(r) = Σ_i O_i.
+    - 95% CI: cluster bootstrap over papers (2,000 resamples, seed 20261121). r* is re-solved in each resample;
+      the per-claim P_i(r) are not re-simulated.
+    - Reference values: r = 1, which is what "present in G, absent / not significant in the complement" literally
+      asserts; and r = 0.5.
+    - Headline reading: r* well below 1 means "claimed modifications behave as if they were a fraction r* of what
+      the claims assert".
+    - If Σ_i O_i is below Σ_i P_i(0.25), report r* < 0.25 (a bound); if above Σ_i P_i(1.5), report r* > 1.5.
+
+    E2 (key secondary). r* by evidence type: interaction_reported vs (subgroup_contrast + interaction_methods_only +
+    comparative_unspecified). Report the difference with the same bootstrap.
+
+    E3 (descriptive). Raw paired rates: share of claims with O_i = 1 vs share with Q_i = 1 (paired, cluster
+    bootstrap), and the three-way verdicts of D6 for R2 and for ME.
+
+    Kill / flip (replaces the plan's "± 0.10" rule, which compared raw rates and would be driven by power):
+    - if the E1 95% CI includes 1, the headline flips to "AD effect-modifier claims behave as stated when tested in
+      independent cohorts", and Fig 4 leads;
+    - if E1 < 1 but E2 shows no difference by evidence type, the headline keeps E1 and drops the
+      "subgroup-only claims are the problem" sub-claim.
+
+    Sensitivity analyses:
+    - model-based variance (D1);
+    - adjustment for age + sex (+ education) (D3);
+    - the instrument-equivalent subset (D13);
+    - excluding vascular claims tested in ADNI (D15);
+    - claims whose own |ME_i| < 0.05 SD excluded, since a tiny ME makes r × ME uninformative;
+    - P_i computed at the e ≥ 10 claim-level threshold instead of the e-BH depth approximation.
+D22 (after the D21 smoke test on D)
+    a. In the confirmation analysis, P_i(r) is simulated with at least 1,000 draws per r per claim. At 200 draws, the
+       Monte Carlo error in P visibly moved r*, and the D21 bootstrap does not include that error by design.
+    b. The tiny-ME sensitivity cutoff in D21 becomes |ME_i| < 0.10 SD (was 0.05). In D, templates K and N had main
+       effects of 0.063 and 0.084: their P_i(r) is about 0 across the whole grid, so a chance discovery there pushes
+       r* upward without carrying information on relative size.
+
+D23 (after WP4 round 2: E loaders written from headers and dictionary only; freeze gate built; no D table changed)
+    a. OASIS race codes are not documented in the dictionary. The post-freeze integrity counts may fix the code
+       MAPPING only (category labels to groups), before any test. This is written into the prereg.
+    b. OASIS memory = MEMUNITS (Logical Memory IIA delayed) only: one instrument per cohort; no mixing with craftdre
+       or lmdelay. Coverage near the PET date is known only after the freeze (integrity count).
+    c. OASIS WMH: TRUENet volume (probability threshold 0.5, native space), with no %-of-cranial-volume reading. The
+       minimum over mri_wmh readings must tolerate a reading missing in a cohort: such a cohort contributes only the
+       readings it has, and this is logged per claim.
+    d. ADD OASIS education_years and APOE ε4 as extension columns from OASIS3_demographics (EDUC, APOE), header and
+       dictionary only. The apoe4 modifier family is the second largest in the pilot (257 projected). Without
+       these columns, OASIS could not test any apoe4 or education claim.
+    e. Prereg format: a "FILES TO FREEZE:" block listing every required builder file for every cohort to be built.
+    f. Added integrity check after the freeze: P4's C2 and E BASE tables must reproduce the reference C2 / E tables
+       (read-only) byte for byte. A mismatch stops the confirmation build until it is explained.
+    g. A4 executive_score remains in the pinned A4LEARN_p4ext.csv (built with round-1 code). D14 is enforced in the
+       grammar (no A4 mapping), not in the table.
+
+D24 Corpus compiler (after its first build on full_q38_v1.1, a sensitivity annotator; no confirmation data). Decided
+    before the production (relay) run is compiled.
+    a. Source rule (b), alias matching on the abstract text: the generic aliases "scan", "learn", "a4" and "pointer"
+       match CASE-SENSITIVELY (SCAN, LEARN, A4, POINTER). Reason: "PET scan" made SCAN a source in 82 abstracts.
+       The ADRC → SCAN and Washington University → OASIS aliases stay; excluding those cohorts is conservative.
+    b. Abstracts naming only non-bundle cohorts (UK Biobank, WRAP, ALFA, BioFINDER, ...) are testable in every bundle
+       cohort, ADNI included (pilot rule).
+    c. Several bundle cohorts named: all are excluded as sources (conservative).
+    d. Parser fixes in p4_core (dated amendment; gate templates must compile identically, checked by hash of the
+       compiled records):
+       - fix the bug where "patients" / "impaired" widened a named stage ("MCI patients" must mean MCI only);
+       - new untestable reason codes:
+         - "other_dementia_contrast" (AD vs DLB / FTD / vascular / PD);
+         - "stronger_in_missing" (M-sub with an empty stronger_in);
+         - "apoe_non_e4_contrast" (ε2 / ε3 contrasts: no column for them);
+       - parse age phrasings (mid-life / late-life, numeric cut-offs such as "≥ 75", "older than 70") and amyloid
+         "high / low burden" as subgroups. A cut-off stated in the claim is used as stated; "high / low" without a
+         cut-off uses the cohort median.
+    e. Text-rule misses (about 200): add a mapping rule ONLY where the construct is the same as an existing column:
+       - "episodic memory", "delayed recall", "verbal memory" → memory_score;
+       - "executive function", "TMT-B" → executive_score;
+       - named hypertension / diabetes / smoking items → their columns.
+       NO proxies. PACC, "global composite", "vascular risk score" and similar composites stay untestable unless a
+       column for that exact composite exists. Every added rule carries the instrument_equivalent tag of its target
+       column. These rules use the concept definitions only, and no outcome data exist yet.
+    f. Several column options per claim: keep the minimum over options (snapshot rule) and D10 for "bounded". Sensitivity
+       analysis: the primary column only.
+
+D25 "No proxies" applies to EXISTING mappings as well (after WP5 Amendment 5; Qwen sensitivity list only, no
+    confirmation data).
+    a. PRIMARY compile is strict. A claim about a named region, measure or construct is tested only on a column for
+       that same region, measure or construct. Regional cortical thickness or volume no longer falls back to the
+       AD-signature or cortical grey-matter columns. Generic "sleep" no longer maps to sleep duration. Glucose,
+       blood pressure and obesity are no longer vascular proxies. "Attention" is no longer executive.
+       Effect on full_q38_v1.1: testable 534 → 425.
+    b. The same rule applies to change concepts. When the claim names a sub-region (for example "precuneus tau
+       accumulation" or "entorhinal atrophy rate"), the whole-region or composite slope is NOT used, and the claim
+       becomes untestable ("subregion_no_column") unless that sub-region's slope exists.
+    c. SENSITIVITY compile, "proxy rules": the pre-D24e mappings, i.e. the WP4 default columns and broader text rules,
+       compiled into a second claim list per annotator. Fig 3 E1 is repeated on it and reported in the Supplement.
+    d. The 128 unparsed modifier phrasings stay untestable, with reason "modifier_group_unparsed", reported in Fig 1.
+       Parsing them would need per-phrase rules written after seeing them, so they are not added.
+
+D26 Design gaps exposed by the D rehearsal (WP5 Notes 6–8, Amendments 7–8). Fixed before the freeze; the D rehearsal
+    results are sealed and unread.
+    1. F4a power equalisation: subsample WHICHEVER stratum is larger (NH_White or G) down to the smaller one's n per
+       chunk. In HABS_HD, NH_White is often the smaller group.
+    2. Relay x_equals_m_or_y = 164 (local models 5–6). This is an annotation-level defect of the production
+       annotator. These claims stay untestable, are counted and reported, and are flagged for the human round. No
+       re-annotation.
+    3. Claims whose own main effect has no eligible chunk are excluded from E1 and counted (8–10 per list).
+    4. Fig 4 tests ONLY the paired main effects. The draft's "plus every claim replicated in Fig 3" is removed:
+       modification tests inside one ethnic stratum would have negligible power.
+    5. F4a and F4b use the race-contrast rows: X, Y and race observed. The claim's own modifier is not required.
+    6. F4b / F4c reweighting covers continuous outcomes only. Binary-outcome main effects are reported unweighted and
+       labelled "not reweighted".
+    7. F4 e-BH families: one family per comparison group G (NH_Black, Hispanic) over the paired main effects. For the
+       subsampled reference stratum, e-BH is run within each subsample and the discovery rate is averaged over the
+       200 subsamples.
+    8. Section 5 details accepted as implemented:
+       - "primary column only" re-runs e-BH;
+       - the "larger group" rule uses the n-weighted share across chunks, with continuous modifiers exempt;
+       - vascular-without-ADNI affects only vascular claims that had ADNI chunks;
+       - P_i is interpolated in log t on the stored threshold grid.
+    9. Amendment 7 (rank-deficient designs are not estimable; fast path = pseudo-inverse, as statsmodels) and
+       Amendment 8 (a modifier computed from the outcome is untestable) are binding.
+       Amendment 8 is EXTENDED: an amyloid-status modifier with ANY cross-sectional amyloid-PET outcome (composite
+       or regional) is untestable, because status is a threshold of a near-collinear copy of Y and the
+       restriction is mechanical. Amyloid status with an amyloid SLOPE outcome stays testable.
+       Likewise tau status with a cross-sectional tau-PET outcome is untestable.
+   10. Atrophy rate maps to the hippocampal slope ONLY when the hippocampus is named; otherwise it is untestable
+       (D25b reading confirmed).

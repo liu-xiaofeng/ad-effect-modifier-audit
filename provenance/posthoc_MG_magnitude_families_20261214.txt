@@ -1,0 +1,36 @@
+POST HOC PLAN MG: paired magnitudes of the estimates and verdicts by modifier family. Descriptive tabulations asked for
+by an AI-assisted review of a draft (paper/latex/Review_2026-12-14_Independent_Nature_Communications.md). Written
+2026-12-14 00:52 before the code below existed. The review printed its own versions of MG-1 and MG-2 for its own
+selection of claims (so numbers of this kind have been seen: 138 of 198, 185 of 252, 39 of 67 and 3 of 50); this plan
+fixes how the study computes them. Sealed claim-level results only; no new test on participant data; no e-BH is re-run.
+Each part runs once; descriptive; no decision rule changes any earlier result; every number is recorded in
+the authors' internal notes.
+
+MG-1 Is the estimate of the modification smaller in absolute size than the estimate of its own main effect?
+  Set (a): the claims drawn in Fig. 3c, that is the F-R2 claims of the ensemble annotation (confirm_ensemble_v1) with a
+  numeric outcome and a stored pooled standardized estimate of the first R2 option and of the ME option with the same
+  exposure, outcome and scale (paper/figures/figdata_claims.build imported unchanged). Code check: n = 252 and the
+  direct ratio of plan PH-B (0.11) are reproduced.
+  Statistic: the number and share of claims with |R2| < |ME| (ties count as not smaller); the medians of |R2| and of
+  |ME|; a 95% CI of the share by a percentile cluster bootstrap over papers (pmid; 2,000 resamples; seed 20261214).
+  Set (b): set (a) restricted to modifiers that compare two groups (the modifier of the R2 specification is not
+  continuous) and to claims whose two readings were pooled over identical chunks (the same chunk labels with the same n
+  among the chunks that entered each pooled estimate: not failed, finite estimate, positive finite standard error).
+  Set (c): set (a) restricted to the audited tests judged strict or related (consensus of plan MA).
+  Set (d): sets (a) and (b) under each single-model annotation (confirm_q38_r2, confirm_relay_r2, confirm_gemma_r2,
+  confirm_q4_r2, confirm_gem4_r2, confirm_gpt6_r2, each with its own claim list); count and share only.
+  Reading: descriptive. The two estimates of a claim are correlated and of unequal precision (the interaction is the
+  noisier one), so the share describes estimates, not true sizes, and is not compared with r*.
+
+MG-2 Verdicts of the modification by modifier family.
+  For the 281 paired claims of the ensemble annotation: per family, the counts of the sealed R2 verdicts (replicated /
+  bounded small / inconclusive). Code check: the counts of Fig. 3e (sex 0 and 39 of 67; clinical stage 0 and 3 of 50).
+  Sex against clinical stage: the difference between the two shares bounded small, with a 95% CI by the same cluster
+  bootstrap over papers (a resample without claims of one family is skipped and counted).
+  The same per-family counts for sex and clinical stage under each single-model annotation.
+  Width of the bound (descriptive; the prespecified bound stays 0.15): for the sex and the clinical-stage claims with a
+  numeric outcome whose modification was not discovered, the number whose pooled 90% CI lies within +-0.10, +-0.15 and
+  +-0.20 s.d. under every option with an estimate. Code check: the +-0.15 count equals the number of these claims with
+  the sealed verdict bounded small.
+
+Output: results/posthoc/MG/. Code: scripts/posthoc/mg_tabulate.py (hash recorded in the run log before the run).

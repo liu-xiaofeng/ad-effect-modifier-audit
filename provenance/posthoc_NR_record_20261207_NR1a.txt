@@ -1,0 +1,81 @@
+NR record, part NR-1a (claim-to-test fidelity on existing claim-level results; no new test). Part of
+provenance/posthoc_NR_record_20261207.txt; plan provenance/posthoc_NR_nature_review_20261207.txt (sha256
+5ab345a0c0dc23ab09158c93bec4026e2f4652946033a359e4b3fbc74fe63149, verified 2026-12-07 20:22 EST). Dated entries, appended
+in order. No NR-1a quantity had been computed on the confirmation results when the entries before the run entry were
+written (the tests below reproduce only numbers already sealed by plan MA). Aggregates only.
+
+2026-12-07 20:23 EST  Script scripts/posthoc/nr1_fidelity.py written. It imports, unchanged:
+            scripts/posthoc/ma_audit.py (plan MA)       fb0b73504024c25f9082035c0862a7bdeff1d645026920852de9978ac956f627
+            scripts/analyze_main_A1.py                   9945f0bab63310053aff2ca58ceee5e1b4236fd1986fd260975a4c73c6cd4a80
+            scripts/audit/agree_mapping.py (plan MA)     730f00b3ace95e1917b819ecdf8a4fff64b107c65ebbe1bf614fcc80e4831083
+            and reads, unchanged:
+            results/posthoc/MA/mapping_consensus.json    d0d9ed7b04bfe8bb5a166de7a716865c43c2e42119f96449491fd7df5036fdfd
+            results/posthoc/MA/source_consensus.json     d60758f713d43750dc3108821055d1a21543d46772aafeb9b29565109fd6b264
+            results/posthoc/MA/agreement.json            47b95894a5c6dea4c8e5c3b54d5ae3a2422d604f7974161865b2edf4ab104817
+            results/posthoc/MA_ens/ma.json               9ecd77aba092b3b7ac453981cff0171a2817782160b256416767f32c5e4a31e2
+            forms/mapping_audit_v1_internal/mapping_audit_v1_key.json  5c56c1b55f08b33650ab15fc60a35863a2f1e00e125d2b0bb6dccc07eccfa354
+            the source-check sheets through ma_audit.source_consensus (checked equal to source_consensus.json), and the
+            sealed claim-level results of confirm_ensemble_v1 and confirm_q38_r2 (SEALED, SEALED_A1/power.jsonl).
+            Details the plan leaves open, fixed here before any NR-1a run on C1, C2 or E. None changes the plan.
+  (a) Item answers. Plan MA settled Q9 and Q8 jointly (scripts/audit/finalize_mapping_consensus.py); Q1-Q7 and Q10 were
+      kept per annotator, so the plan's "population item" and "exposure, outcome and modifier items" have no joint
+      answer. The plan-MA rule for unresolved disagreements (step 5: the less faithful category is recorded) is applied
+      to them: blank (allowed only after Q1 = no) < different < close < same; blank < reversed < not_stated < agrees;
+      blank < different < broader < respected < no_limit; blank < no < yes; Q10 = the union of the two annotators'
+      reason codes. A claim therefore enters the NR-1a set only if both annotators answered Q2, Q3 and Q4 'same' and Q7
+      'respected' or 'no_limit', and its consensus Q9 is strict or related.
+  (b) Qwen3.8 annotation: its paired claims that share a test key (PMID, compiled R2 and ME readings, source cohorts)
+      with an audited ensemble test, as plan MA S1; a claim that matches several audited tests takes the less faithful
+      answer over them (as S1 does for Q9). Source cleaning with the confirmed sources of its own paper (plan MA).
+  (c) e-BH (q 0.10) re-run within F-R2 and within F-ME restricted to the NR-1a set, on the source-cleaned e-values
+      (ma_audit.cleaned_flags with the set as the family). Paired contrast by ma_audit.contrast (cluster bootstrap over
+      papers, 2,000, seed 20261121). r* by analyze_main_A1.e1 on the set without the claims that lost a cohort, with
+      the replications of that e-BH run and P_i(r) at its depth t = m / (q R) (log-t interpolation on the stored
+      threshold grid, as e1 does); if no modification replicates, r* is reported as below the grid with the expected
+      count at r = 1 (plan MA A4). Shown alongside for comparison with plan MA, which re-ran e-BH over all paired
+      claims: the same set with those flags and the full-family depth (ma_audit.rstar).
+  (d) Per-item audit table: agreement before consensus (tests both annotators answered; Q10 as the exact set of reason
+      codes, blank = no code) with Cohen's kappa and its bootstrap CI over abstracts (agree_mapping.kappa / boot, 2,000,
+      seed 20261121), the two binary Q9 kappas of plan MA, and the consensus answers of (a), by the modifier family of
+      the claim (claim list, checked equal to the results) and over all 281 tests. The audit rated the ensemble's tests;
+      the table is written once, with the ensemble output.
+  (e) The run mode refuses unless the script's sha256 is in this record and its outputs do not exist yet; it repeats
+      the reproduction checks of T1 before computing anything new.
+
+2026-12-07 20:24 EST  Tests (development side and reproduction of sealed numbers; no NR-1a quantity on C1, C2 or E):
+  T1  nr1_fidelity.py check (Slurm job 36084803): PASSED. Source consensus = results/posthoc/MA/source_consensus.json
+      (agreed 187, joint 3, undetermined 5 papers); per-item agreement over the 281 tests reproduces
+      results/posthoc/MA/agreement.json exactly (n, agreement, kappa and bootstrap CI; Q1-Q9 and the two binary Q9
+      kappas). Plan MA reproduced exactly from this script's code paths: decision set (ii) 185 claims (137 papers),
+      3 against 102, difference -0.535 (-0.618 to -0.459), r* 0.262 (<0.25 to 0.325; 165 claims); the subset-scope
+      e-BH path applied to all 281 claims = plan MA (i) source-cleaned, 6 against 145, r* 0.291 (<0.25 to 0.373; 255
+      claims); Qwen3.8 (plan MA S1): paired 272, shared by test key 179, set (ii) 123 claims, 1 against 64, r* <0.25
+      (<0.25 to 0.319; 113 claims).
+  T2  nr1_fidelity.py dev --label rehearsal_D_relay_r2 --claims full_claude_relay_v1.1_r2 (role D; Slurm job 36084850;
+      output in scratch, not kept in the project): full pipeline through the test-key path ran without error. 266
+      paired claims, 116 matched to audited tests; attrition 116 -> 79 (Q9 strict or related) -> 15 (and Q2-Q4 same)
+      -> 3 (and Q7 respected or no_limit); subset e-BH m 3 (R2 0 discoveries, depth 30.0; ME 3, depth 10.0); contrast
+      0/3 against 3/3; r* below the grid (expected 2.9 at r = 1, against 2.8 at the full-family depth 295.6). Per-item
+      table computed with pseudo-families (test id modulo 7; no real family split before the run) and its 'all' rows
+      equal to agreement.json.
+            sha256 scripts/posthoc/nr1_fidelity.py   aff9528c3cf3819465dfcbeca04d7c33935127f4d8732adb965a0e0ff4f3216f
+
+2026-12-07 20:25 EST  Single run on the confirmation results: nr1_fidelity.py run (Slurm job 36086503; script sha256 as
+            above, checked by the run). The reproduction checks of T1 passed again inside the run. Outputs:
+            sha256 results/posthoc/NR_1a_ens/nr1a.txt    1b2bb421112858b2f2a90513537d109eaa37ecc917e46539a139ccecf467b726
+            sha256 results/posthoc/NR_1a_ens/nr1a.json   89d8eca6d1c76fcbd0ae6b58d753ce7286fc3e07902b56f348dbcb1c9504da01
+            sha256 results/posthoc/NR_1a_q38/nr1a.txt    331205d58dd7079d63462a94e6b1e2f6d9f7993698e54891e2e91c711120746b
+            sha256 results/posthoc/NR_1a_q38/nr1a.json   3d880f25ee53bc1b551627833950cdaf55b119d1aec742b6026315c33db28139
+            Result (aggregates). Ensemble: 281 -> 185 (Q9 strict or related) -> 38 (and Q2-Q4 same) -> 11 (and Q7
+            respected or no_limit; all 11 consensus strict; 10 papers; none lost a source cohort). e-BH within the set:
+            modifications replicated 0/11 (F-R2 m 11, depth 110.0), main effects detected 9/11 (F-ME m 11, depth 12.2);
+            difference -0.818 (-1.000 to -0.538); r* below the grid (<0.25; 95% CI <0.25 to <0.25), 7.1 replications
+            expected at r = 1. With the plan-MA flags: the same 0 against 9; 7.0 expected at r = 1. Qwen3.8 (179 claims
+            matched by test key): 179 -> 123 -> 25 -> 7 (all strict; 6 papers); 0/7 against 5/7; difference -0.714
+            (-1.000 to -0.333); r* <0.25 (<0.25 to <0.25), 4.1 expected at r = 1. The plan's reading applies to NR-1b.
+            Clock note: the two entries above were written at 20:22 EST (file saved 20:22:46), before the run (outputs
+            20:23:11); their labels 20:23 and 20:24 were typed ahead of the clock. Their content is unchanged.
+
+2026-12-07 20:44 EST  Clarification of T2: the development test ran twice with the same script and command. Job 36084850
+            printed its report but wrote its files to node-local storage; job 36084907 repeated it with the files in
+            shared scratch. The two reports are identical.

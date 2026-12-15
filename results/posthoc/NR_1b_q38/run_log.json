@@ -1,0 +1,102 @@
+{
+ "part": "NR-1b",
+ "mode": "confirmation",
+ "roles": [
+  "C1",
+  "C2",
+  "E"
+ ],
+ "claims": "full_q38_v1.1_r2",
+ "name": "confirm_q38_r2",
+ "ann": "q38",
+ "tag": "q38",
+ "codes_file": "main/results/posthoc/NR_1b_map/population_codes_checked.csv",
+ "codes_sha256": "6f2db4833d97a0adaaa2bc34ac1523b733b6537028e48dad3a054ada8a2af5a7",
+ "map_sha256": "ca93e7b944be866584ce0f6311e8b0c85cbacbb319512b87124c956e79d46b7e",
+ "files_sha256": {
+  "main/scripts/expected_power_A1.py": "8113b808b0276c5619a28c1dbec8e804edab121c49ce1e84cf0184ca22bb8eb9",
+  "main/scripts/run_power_A1.py": "bb9d3db15be44458611bd81e48da74a1748bc863acabae74a1018c4b3543bee3",
+  "main/scripts/analyze_main_A1.py": "9945f0bab63310053aff2ca58ceee5e1b4236fd1986fd260975a4c73c6cd4a80",
+  "main/scripts/posthoc/nr1b_population.py": "cf49664029a195011423a78e576defc73cf544732a34b69f83df4d6882dffbb9",
+  "main/scripts/posthoc/nr_power.py": "794fd612c5545da107a918ae81e7ad02b8774d0ff5443d6317e4f1fc08b6c60d",
+  "main/results/posthoc/NR_1b_map/population_map.tsv": "ca93e7b944be866584ce0f6311e8b0c85cbacbb319512b87124c956e79d46b7e",
+  "main/results/posthoc/NR_1b_map/population_codes_checked.csv": "6f2db4833d97a0adaaa2bc34ac1523b733b6537028e48dad3a054ada8a2af5a7"
+ },
+ "compile": {
+  "testable": 390,
+  "recompile_failed": 0,
+  "record_mismatch_vs_stored": 0,
+  "grammar": "concept_columns_P4.json",
+  "claims_sha256": "23392abb581b852298ec4927795ca665887653a1496e7477e4f54d6bb16005a8"
+ },
+ "paired": 272,
+ "coded": {
+  "ALL": 92,
+  "ND": 58,
+  "MCI": 11,
+  "CU": 57,
+  "DEM": 11,
+  "NONE": 18,
+  "APOS": 17,
+  "IMP": 3,
+  "AGE>=65": 2,
+  "ANEG": 1,
+  "AGE>=60": 2
+ },
+ "tested": 254,
+ "test_exceptions": 0,
+ "restricted_R2": {
+  "m": 239,
+  "R": 2
+ },
+ "restricted_ME": {
+  "m": 239,
+  "R": 108
+ },
+ "rows_kept": {
+  "AGE>=60": 5474,
+  "AGE>=65": 4737,
+  "ALL": 6589,
+  "ANEG": 4059,
+  "APOS": 1744,
+  "CU": 4647,
+  "DEM": 462,
+  "IMP": 1607,
+  "MCI": 1145,
+  "ND": 5792
+ },
+ "power": {
+  "grid": [
+   0.0,
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "draws": 1000,
+  "seed": 20261207,
+  "thresholds": 13,
+  "jobs": 239,
+  "exceptions": 0,
+  "exception_kinds": [],
+  "usable": 233,
+  "not_usable": 6,
+  "verify_max_dp": 3.2221280088506887e-09,
+  "self_check_pass": true,
+  "capped_chunk_sizes": 0,
+  "routed_chunks": 18,
+  "routed_log_draws": 0,
+  "sec_per_job_median": 22.672318696975708
+ },
+ "wall_s": 878.8,
+ "finished": "2026-12-07 23:53:47"
+}

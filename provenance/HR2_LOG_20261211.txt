@@ -1,0 +1,36 @@
+Plan HR2 (sha f8957170...) log.
+2026-12-11 21:43  returned: forms/04_dec11_human_round_v2_FZ/coding_sheet_FZ_review.csv (sha256 7cb04dc33f8d...),
+  statement_FZ.txt (4cc3b1193f76...; signed, 8 h); forms/04_dec11_human_round_v2_XY/coding_sheet_K_XY.csv
+  (b5b552240cf1...), statement_XY.txt (20deebfc30c2...; signed, 8.2 h). Both statements: independent, abstract text only,
+  no AI tool, no model annotation seen.
+2026-12-11 21:45-21:47  step 4: scripts/human_ingest.py generalized without changing its rules (sha 4f9f4aea... ->
+  10eac2bc...): optional key argument, K ids from the key's "k" field, header-less spreadsheet columns dropped after
+  checking they are empty (all empty in both sheets). runs/human2_FZ: 60/60 valid, 155 claim lines, 9 no-claim
+  abstracts; runs/human2_XY: 60/60 valid, 134 claim lines, 11 no-claim. No correction requested.
+  compile_corpus.py (unchanged, strict) -> claims/human2_FZ (testable papers 13), claims/human2_XY (14).
+  step 5: scripts/build_adjudication_v2.py (new; agreement rule, matching and field lists of build_adjudication.py
+  imported unchanged) -> forms/human_round_v2_adjudication/ + .zip: 23 agree (9 both no claim), 37 to adjudication
+  (any modification differs 3, any testable differs 3, unmatched lines 23, field differences 27; most frequent field
+  stronger_in). Guard: 0 PubMed ids, no model output in the pack (the guideline's history line names the pilot model,
+  as in the kit). Pack goes to F.Z. + X.Y. through the author; unresolved abstracts -> X.L.
+2026-12-11 22:39  adjudication returned: forms/adjudication_sheet_K.csv (sha256 7e0cfa2fcade...), forms/statement_adjudication_K.txt
+  (89797d64f6ef...; signed by F.Z. and X.Y.: 37 adjudicated, 0 unresolved, 1 h; abstract text + guideline only, no AI tool,
+  no model annotation). Checks: the 266 FZ / XY / ABSTRACT rows unchanged (0 cells); 37 of 37 abstracts with a usable
+  CONSENSUS row; 119 consensus rows, 117 with a written reason; no "unresolved"; header-less columns empty. X.L. not needed.
+2026-12-11 22:40  scripts/build_consensus.py generalized without changing its rules (sha cfe1601a... -> 9e9ad3dd...): --key
+  (K ids, passed on to human_ingest.py), --statement / --statement-blank for the round-2 statement. Run with the round-2
+  files -> forms/consensus_v2/coding_sheet_consensus_K.csv + consensus_status.json; runs/human2_consensus (60/60 valid,
+  148 claim lines, 11 no-claim abstracts); claims/human2_consensus (strict; 49 abstracts with claims, 19 testable lines).
+  37 completed consensus, 23 prefill agreed, 0 unresolved, 0 missing.
+2026-12-11 22:45  step 6: scripts/posthoc/hr2_kappa.py (new; safeguard_select / nm_kappa functions imported unchanged) started
+  once -> results/posthoc/HR2/hr2.{txt,json}, log logs/hr2_kappa.log.
+2026-12-11 ~22:55  step 6 done (exit 0; code checks passed: Qwen3.8 reproduces the stored first-reference kappas; weighted =
+  unweighted with equal weights on 16 pairs). Results in results/posthoc/HR2/hr2.txt. Weighted kappa, any testable:
+  ensemble 0.73, Qwen3.8 0.65, Claude 0.54, Gemma 4 0.58, Qwen4 0.72, Gemini 4 0.82, GPT 6 0.79; any modification: 0.70,
+  0.65, 0.33, 0.68, 0.72, 0.74, 0.87. H3 F.Z. vs X.Y.: 0.88 / 0.87 (weighted), 0.86 / 0.90 (unweighted).
+2026-12-12 00:35  FREEZE GATE: the confirmation gate (freeze_p4.verify) flagged scripts/human_ingest.py (frozen) as changed by the
+  in-place generalization of 2026-12-11 21:45 (and scripts/repair_consistency.py, changed for plan SN). Both restored to their
+  frozen content (sha 4f9f4aea / 44a46982, as in provenance/FILES_TO_FREEZE_candidate.txt); the generalized code moved to
+  scripts/human_ingest_v2.py (rules unchanged) and scripts/build_consensus.py now calls it. Check: human_ingest_v2.py re-run on
+  the two coding sheets and the consensus sheet reproduces runs/human2_FZ, human2_XY and human2_consensus record for record
+  (60/60 each, 0 differences apart from the run name). The gate passes again. No HR2 number changes.

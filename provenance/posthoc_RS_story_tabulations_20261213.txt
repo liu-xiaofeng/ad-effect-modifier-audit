@@ -1,0 +1,26 @@
+POST HOC PLAN RS: descriptive tabulations asked for by a review of the story line (paper/latex/
+Review_2026-12-13_2103_Story_and_Innovation.md). Written 2026-12-13 21:53 before the code below existed. The review printed
+its own versions of RS-1 to RS-3 (so these numbers have been seen); this plan fixes how the study computes them. Sealed
+claim-level results and stored power curves only; no new test on participant data. Each part runs once; descriptive; no
+decision rule changes any earlier result; every number is recorded in the authors' internal notes.
+
+RS-1 Named-group detections by the verdict of the modification (ensemble, confirm_ensemble_v1). Set and R1 discoveries exactly
+  as plan MX-1 (paired claims with an R1 e-value; e-BH at q = 0.10 over the R1 e-values of the F-R2 claims;
+  analyze_main_A1.ebh_flags unchanged). Among the claims with R1 discovered, and among those with R1 and ME discovered:
+  counts by the sealed R2 verdict (replicated / bounded small / inconclusive). No e-BH is re-run inside the subsets.
+  Code check: n = 226, R1 96, ME 119, R2 6, and the MX-1 cross-table (4 and 88) are reproduced.
+RS-2 The same table under each single-model annotation (confirm_q38_r2, confirm_relay_r2, confirm_gemma_r2, confirm_q4_r2,
+  confirm_gem4_r2, confirm_gpt6_r2 with their claim lists), each with its own sealed families and its own R1 e-BH.
+  Reported as counts and the share of R1-discovered claims whose modification replicated.
+RS-3 Power strata (ensemble). Claims with a usable power curve; P_i(r) at the primary e-BH depth as plan RV13-1
+  (analyze_main_A1.interp_P unchanged). Strata P_i(1) >= 0.8 and the rest: claims, expected replications at r = 1 and
+  r = 0.5, observed replications, sealed R2 verdicts. Code check: 70 claims in the first stratum; totals 83.00 and 24.65.
+RS-4 Two illustrative claims for a figure panel and two sentences: the claim of Fig. 1a (a01153_c4) and a01859_c1, both
+  claims that an association is stronger in women, both judged strict in the audit of plan MA, proposed by the review
+  after the results were known. Display of stored estimates only: the pooled standardized estimate and 90% CI of the
+  first option of ME, R1 and R2, the participants behind each, the cohorts, and the sealed verdicts. For context the
+  script also lists how many audited-strict paired claims have R1 and ME discovered, by R2 verdict.
+RS-5 Pairs of annotations (six single-model annotations, test key of plan RO): the number of distinct tests of each
+  annotation and the range of tests shared by two annotations (minimum and maximum over the 15 pairs), as counts and as
+  shares of the smaller list. Code check: the six-way counts of plan NF (669 distinct, 36 under all six).
+Output: results/posthoc/RS/.

@@ -1,0 +1,35 @@
+ENGINE SNAPSHOT for P4 (main/engine): read-only snapshot of the test engine, copied 2026-11-20 20:37.
+Copied read-only (cp -p). P4 imports ONLY this snapshot from now on, so later edits to the source cannot change P4
+results. The layout keeps the source's relative paths:
+  fig3/ <- {scripts/harmonise,scripts/stats/evalues.py,grammar,_pylib};  fig2_typed/ <- fig2_typed/{scripts/typed_core.py,grammar};
+  fig_xg/scripts/typed_core_xg.py (reference for the grammar extension).
+Any P4 change to a snapshot file is logged in ENGINE_CHANGES.md with old and new sha256.
+
+sha256 (identical in source and copy at copy time):
+65c7772753b1a6041a38288abcdfbb23223ace3f448b6f7f9f952303b28fa2e8  ./fig2_typed/grammar/columns.json  [same]
+a34ecd69301c9b7550b9d32e78a08e01b8e3f633aed52715e908fd4a27c3bf41  ./fig2_typed/grammar/polarity.json  [same]
+6d9ac6b62878e1dc41d36b7f4445211c8dd6908c9f6675a5cd79ca020475b90e  ./fig2_typed/grammar/subgroups.json  [same]
+207011a0a2d8129e3e1d51258c3c0a1fc27bb4c60a6d6e1af14220530b08fe0b  ./fig2_typed/scripts/typed_core.py  [same]
+137772456e5265d376da6b6d8b9780c82e30a509826513bc80ab4947f1444b6b  ./fig3/grammar/amyloid_cutoffs.json  [same]
+59fd0f9e105e4a858ae45d03bfedcd08a6e2843fa592bba1a2f64e89018a2581  ./fig3/grammar/fig3_columns.json  [same]
+daf18efaff4b0e14b886bd72c7b843ad99fa9f6ac19832be97cded6ffd6e7729  ./fig3/scripts/harmonise/availability.py  [same]
+2497f728f4e760c29721a038633ea56112b1c83fd933fdf082aa428e4b379201  ./fig3/scripts/harmonise/build_tables.py  [same]
+771da51de032f448af1c9582570441c144fb75cddee36ed6467dcdd2c57000db  ./fig3/scripts/harmonise/common.py  [same]
+52cf8942aad5775995be43e3edfce789e0588d6b30de9df00e4a0c53fc5d5851  ./fig3/scripts/harmonise/derive_amyloid_cutoffs.py  [same]
+c9c75dfe448033780ecd77df372c812add803a001faaa3dcf13fe033d23c56b3  ./fig3/scripts/harmonise/exec_core.py  [same]
+25cc63bf37ba558a60e11c588e8a1ca9de160dbf3a26ce2d0768935f72f586c7  ./fig3/scripts/harmonise/labels_a4learn.py  [same]
+2a22df71a6c5b4fe023b431b22d24f0967612fdda6d8083382d456ec46d393a1  ./fig3/scripts/harmonise/labels_adni.py  [same]
+836118fecc9a00569a5cdc87c74962399db971c4a7557d595d94b1a48494de29  ./fig3/scripts/harmonise/labels_adni_dod.py  [same]
+7df5abcc2f5241497f8fafd1fde5e5cf8ce028e88511b1f2aa451b35416178fc  ./fig3/scripts/harmonise/labels_aibl.py  [same]
+8882cf0d90116999d46cdd85c6802508120dbdb29251c275709a239420fcd8f8  ./fig3/scripts/harmonise/labels_habs.py  [same]
+6839cf0c70e95feaf888bd09c28ec50be7b434df5fe7d2a89acd2e7893fe69ff  ./fig3/scripts/harmonise/labels_habs_hd.py  [same]
+26ff6288ec842117cc8cb020f2e95ac87e603f9752e216c9867dfaba6350d013  ./fig3/scripts/harmonise/labels_habs_mk.py  [same]
+c78967e911dfd8979e0f780e5b003626c0f6563d97fa7de5d94721236b6e9713  ./fig3/scripts/harmonise/labels_mcsa.py  [same]
+8d6cd09a4703ef9d23f08338a63141a9db26c164406cf0d2ef3bd979b1921202  ./fig3/scripts/harmonise/labels_oasis.py  [same]
+ca5fee160f0bdeaebb443c3602fe72135800529637835a1252e5ea1313337313  ./fig3/scripts/harmonise/labels_pointer.py  [same]
+1d86d820d990f8feaea307e306fd0e2e8b5f6193cc75a4e36f576e0e0f28172a  ./fig3/scripts/harmonise/labels_scan.py  [same]
+bb46797e91d4349228e48d3bc20dff63553f1d5885e23d9695d54e1d9ef3c00c  ./fig3/scripts/harmonise/validate_adni.py  [same]
+063b5031327a06b214d79a641492f3ab4b648c027e2eec7cb91158768a0c027e  ./fig3/scripts/harmonise/write_dictionary.py  [same]
+1bc37c6225384516a8ba185c2f51138a4a3fa69b60c9f68f7fb9019dcfd2259f  ./fig3/scripts/stats/evalues.py  [same]
+12a30fd408585e37c09239457938e38dac52a24fa38b032a68258c1e65ccfa06  ./fig_xg/scripts/typed_core_xg.py  [same]
+_pylib: 460 files, tar-sha256 a28dea49fabc62a375eddd434d6096011947618473dc4a7ab36625f19d3e24c0

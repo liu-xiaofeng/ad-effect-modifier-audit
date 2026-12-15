@@ -1,0 +1,58 @@
+A1 RUN RECORD, P4 (WP5, 2026-11-21). Addendum A1 (provenance/addendum_A1_post_freeze.txt, sha256 7f96488f... incl. the
+"A1 implementation" section, appended before these runs). No result value appears in this file.
+Pre-run: freeze_p4.verify True; paths.py sha256 matches; A1 code hashes match the addendum (run_power_A1 gate).
+Power stage only (run_power_A1.py, expected_power_A1.py; 1,000 draws; 32 CPUs, 16 GB, 1 h), then analyze_main_A1.py.
+All 18 jobs COMPLETED, exit 0, 0 exceptions, 0 tracebacks, 0 analysis warnings, all analysis sections computed.
+Original SEALED folders: untouched (all 61 hashes in CONFIRMATION_RUN_RECORD_20261121.txt re-verified after the runs);
+their power.jsonl / analysis.txt are superseded (numerical defect in the fast path).
+run                          job       power exc  routed chunks (primary jobs / no-ADNI jobs / chunks)  jobs w/ routed  routed log draws  self-check max
+confirm_relay_r2             34135298   274   0   17 / 0 / 2181                                   13                0          2.79e-09
+confirm_relay_r2_proxy       34135299   380   0   18 / 0 / 3092                                   14                0          2.79e-09
+confirm_relay_r2_modelbased  34135300   274   0   17 / 0 / 2181                                   13                0          2.79e-09
+confirm_relay_r2_adjusted    34135301   274   0   23 / 0 / 1945                                   19                0          3.87e-09
+confirm_relay_r1             34135302   276   0   17 / 0 / 2173                                   13                0          2.79e-09
+confirm_q38_r2               34135303   281   0   24 / 0 / 2049                                   17                0          4.55e-09
+confirm_q38_r2_proxy         34135304   381   0   29 / 0 / 2726                                   20                0          4.55e-09
+confirm_q38_r2_modelbased    34135305   281   0   24 / 0 / 2049                                   17                0          4.55e-09
+confirm_q38_r2_adjusted      34135306   280   0   30 / 0 / 1849                                   23                0          1.58e-09
+confirm_q38_r1               34135307   281   0   24 / 0 / 2049                                   17                0          4.55e-09
+confirm_gemma_r2             34135308   285   0   25 / 0 / 2155                                   18                0          4.55e-09
+confirm_gemma_r2_proxy       34135309   432   0   31 / 0 / 3590                                   22                0          4.55e-09
+confirm_gemma_r2_modelbased  34135310   285   0   25 / 0 / 2155                                   18                1          4.55e-09
+confirm_gemma_r2_adjusted    34135311   284   0   37 / 0 / 1970                                   30                0          2.78e-15
+confirm_gemma_r1             34135312   285   0   25 / 0 / 2155                                   18                0          4.55e-09
+Analyses (afterok on all 15): relay 34135313, Qwen 34135314, Gemma 34135315.
+SEALED_A1 files (sha256):
+  ce78444c3acf1dc041016986a6ca8c38ded14cbb402e0054c0e499e88639af6c  main/confirm/confirm_gemma_r1/SEALED_A1/power.jsonl
+  08b56dbfd6684a848cb2ea428159972f2e5b88fb773516d92296d6ef3983af86  main/confirm/confirm_gemma_r1/SEALED_A1/stage_log.json
+  68f0b15c018fa21c8505a9b28d9551798892327b6468bbb2ea0bca2b2fac8758  main/confirm/confirm_gemma_r2/SEALED_A1/analysis.txt
+  d90eeea9ee0c62a1bdbba1967a92b9fd67a75788dc2c3339d703970c1123c22a  main/confirm/confirm_gemma_r2/SEALED_A1/power.jsonl
+  e9fff7150a641ed8b95d7624f61b88e84ac084cefb597eab949870f48a7e3dba  main/confirm/confirm_gemma_r2/SEALED_A1/stage_log.json
+  d671699a553c84b953b4e4a41748c42c6c4a8a54570cb2278467db09653eda7c  main/confirm/confirm_gemma_r2_adjusted/SEALED_A1/power.jsonl
+  50dfcc81bbda398194f338312183c57d68b9dd1916ac27322dd905f694d8e46a  main/confirm/confirm_gemma_r2_adjusted/SEALED_A1/stage_log.json
+  46cda457eca2dcbaaeb11e263e5cd2db13f27f847383d97eb12c45081caa9f57  main/confirm/confirm_gemma_r2_modelbased/SEALED_A1/power.jsonl
+  cfe0b9c6a75d28252f6eefaf14c029fd0274e89bcfb1cd22ff169f20fb0ad67d  main/confirm/confirm_gemma_r2_modelbased/SEALED_A1/stage_log.json
+  cea01af9a994db9e5b56054e865151910be01ee33c0bc2259a90e6ec0f37bdb9  main/confirm/confirm_gemma_r2_proxy/SEALED_A1/power.jsonl
+  023f3d2efc1e006ec04bae805699d1a593cc459a791fe325421e9a26fd846c70  main/confirm/confirm_gemma_r2_proxy/SEALED_A1/stage_log.json
+  bf0df728db7bca19e03cdb92a0807f773c60a0029761d086a59e02fb59c03603  main/confirm/confirm_q38_r1/SEALED_A1/power.jsonl
+  5cdfc0e391c3cf9f70e8b9c3f702a0cc709a51770a95995a29e02a41729494be  main/confirm/confirm_q38_r1/SEALED_A1/stage_log.json
+  e92b86cdb9e7e46781c3f1731ad0d11695f02de5c450a63fb675d244fb06a718  main/confirm/confirm_q38_r2/SEALED_A1/analysis.txt
+  11064a95838bc3fd2947bc491ad49a7d36e8847083f26786f9083c1d1cfe3138  main/confirm/confirm_q38_r2/SEALED_A1/power.jsonl
+  9c650d988d227b2e1fd7434b3ad4a195b146e21ba95893c6515d4bf919e3b6b4  main/confirm/confirm_q38_r2/SEALED_A1/stage_log.json
+  c583446bb61b21ac3526bec89b581128137dae55d8e1834dac391cf6b4c5af70  main/confirm/confirm_q38_r2_adjusted/SEALED_A1/power.jsonl
+  510196da5a8359459a27503510be3245a69aa118f210271a45336627a16826d8  main/confirm/confirm_q38_r2_adjusted/SEALED_A1/stage_log.json
+  154cbbde4c7f0ecd28d428d3cb9e5b05652186d588d17e93430c92124a26bfd0  main/confirm/confirm_q38_r2_modelbased/SEALED_A1/power.jsonl
+  df5c2326ae0222be8ac3bd1a2f67dc86898bfe0535b6439cc2b0234fa2356283  main/confirm/confirm_q38_r2_modelbased/SEALED_A1/stage_log.json
+  2324fec4753d3747e13e38b991cb878fcc059066d6bc0e368b61a33c20c77c03  main/confirm/confirm_q38_r2_proxy/SEALED_A1/power.jsonl
+  e716efed85cfaa648a47a1c9e6da1e09013aa40e0e7b0b9ea843e1d0a8367035  main/confirm/confirm_q38_r2_proxy/SEALED_A1/stage_log.json
+  d90f34f00bfd4dc2ca70dbd76699b4a86b606b84385321b809f8e271ee32f179  main/confirm/confirm_relay_r1/SEALED_A1/power.jsonl
+  bb39686af827606e22fb1b4f1b5ac3fee3d5c51406c0e3f5802cf7accea4ed57  main/confirm/confirm_relay_r1/SEALED_A1/stage_log.json
+  f07b9ea80c22a7ccb1b03a5b167c68effa59ffaefd518cd18aaf5da38644fb58  main/confirm/confirm_relay_r2/SEALED_A1/analysis.txt
+  7f5ffa2aa7062031f48b672b12b020a0afe53bc02741533316cb0a21e46599f4  main/confirm/confirm_relay_r2/SEALED_A1/power.jsonl
+  c90b6a1269561373d93f5b461ab8c42cdafe6ded8d2ab9fa41af01d39c171234  main/confirm/confirm_relay_r2/SEALED_A1/stage_log.json
+  fe152e9787ec26cede4c367444a677da6933519c5ba9aa6d47def7a483a5f284  main/confirm/confirm_relay_r2_adjusted/SEALED_A1/power.jsonl
+  7e42035982b79c5b925c32ed9e2c7b664d0c2f4b785a70c075e6c7cfab41e769  main/confirm/confirm_relay_r2_adjusted/SEALED_A1/stage_log.json
+  216be59461f04a5445bd748627aab29afe134f153eefd72ba9d5d5097818578f  main/confirm/confirm_relay_r2_modelbased/SEALED_A1/power.jsonl
+  29ea5b4040f5ef6b62dc8197abe2e2d747cf0a1bda9f233219e3bb680210860e  main/confirm/confirm_relay_r2_modelbased/SEALED_A1/stage_log.json
+  97b9b19da18afa76130badaa221a3682b98dcf7766bf1e1f564ca77ca496b499  main/confirm/confirm_relay_r2_proxy/SEALED_A1/power.jsonl
+  6a13735bc0f6e1fa94a832c9d1c3700e0eed863ace9e3e47f7aaa70fe95c40cd  main/confirm/confirm_relay_r2_proxy/SEALED_A1/stage_log.json

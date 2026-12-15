@@ -1,0 +1,26 @@
+POST HOC OE (plan sha 8ac68eff; amendments OE-A1, OE-A2). Bootstrap over papers, 2,000 resamples, seed 20261121.
+code check: replication loader reproduces the stored PH-B1 counts {'r2_n': 274, 'r2_pos': 163, 'me_n': 274, 'me_pos': 234}
+
+O1 (primary): n 128 claims (89 papers): median rho_orig 1.440 [1.119, 1.693]; median rho_rep 0.226 [0.137, 0.327]; median paired difference 1.533 [0.977, 1.902]; share rho_rep < rho_orig 0.789 [0.718, 0.860]
+   reading (step 8): larger: the source papers reported modifications larger, relative to their main effects, than the replication observed
+
+O2 coverage: {"claims": 281, "E1": {"subgroup_estimates": 70, "both": 80, "interaction_test": 102, "mentioned_only": 26, "not_found": 3}, "convertible": 130, "convertible_with_rho_rep": 128, "not_convertible_why": {"no main effect": 75, "mentioned_only": 26, "metric other": 31, "not_found": 3, "no interaction size": 13, "E14 unclear": 3}, "I_from": {"E6-E7": 78, "E5": 52}, "with_se_or_ci": 87, "standardized_I": 31, "metric_convertible": {"unstandardized_beta": 61, "standardized_beta": 26, "odds_ratio": 12, "correlation_r": 20, "hazard_ratio": 11}, "formal_tests": 182, "formal_with_p": 162, "formal_p_lt_05": 147, "share_formal_p_lt_05": 0.9074074074074074, "papers_with_any_convertible": 90}
+
+O3 shrinkage ratio k: n 30: median k 0.124 [-0.020, 0.522]; share k < 1 0.767 [0.615, 0.900]
+
+O4 strict_or_related (89 convertible of 185): O1 n 88 claims (63 papers): median rho_orig 1.440 [1.165, 1.626]; median rho_rep 0.221 [0.125, 0.330]; median paired difference 1.561 [1.036, 1.903]; share rho_rep < rho_orig 0.841 [0.762, 0.911]
+   O3 n 27: median k 0.030 [-0.028, 0.280]; share k < 1 0.852 [0.724, 0.963]
+O4 interaction_test (79 convertible of 182): O1 n 78 claims (65 papers): median rho_orig 1.692 [1.200, 2.363]; median rho_rep 0.186 [-0.027, 0.252]; median paired difference 1.712 [1.044, 2.420]; share rho_rep < rho_orig 0.833 [0.740, 0.912]
+   O3 n 22: median k 0.020 [-0.030, 0.247]; share k < 1 0.864 [0.667, 1.000]
+O4 subgroup_only (51 convertible of 70): O1 n 50 claims (28 papers): median rho_orig 1.215 [0.860, 1.522]; median rho_rep 0.349 [0.216, 0.571]; median paired difference 1.098 [0.337, 1.747]; share rho_rep < rho_orig 0.720 [0.604, 0.833]
+   O3 n 8: median k 1.651 [0.251, 7.355]; share k < 1 0.500 [0.167, 0.800]
+
+O5 direction (E14 x sign of the aligned replication estimate): {"agrees": {"claimed": 141, "opposite": 90}, "reversed": {"opposite": 4, "claimed": 2}, "unclear": {"claimed": 8}, "not_applicable": {"claimed": 12, "opposite": 17}, "no_rep_estimate": 7}
+
+O6 without figure-read numbers: n 91 claims (64 papers): median rho_orig 1.565 [1.208, 2.021]; median rho_rep 0.223 [0.119, 0.355]; median paired difference 1.714 [1.110, 2.250]; share rho_rep < rho_orig 0.780 [0.697, 0.863]
+O6 trimmed 5% each side: n 101 claims (71 papers): median rho_orig 1.467 [1.165, 1.658]; median rho_rep 0.232 [0.186, 0.352]; median paired difference 1.522 [0.994, 1.898]; share rho_rep < rho_orig 0.832 [0.752, 0.905]
+O7 with the P013 dissertation ({'conv': False, 'why': 'mentioned_only'}): n 128 claims (89 papers): median rho_orig 1.440 [1.119, 1.693]; median rho_rep 0.226 [0.137, 0.327]; median paired difference 1.533 [0.977, 1.902]; share rho_rep < rho_orig 0.789 [0.718, 0.860]
+O8 disagreeing claims from YH: O1 n 123 claims (85 papers): median rho_orig 1.414 [1.088, 1.626]; median rho_rep 0.219 [0.118, 0.302]; median paired difference 1.522 [0.951, 1.902]; share rho_rep < rho_orig 0.789 [0.714, 0.859]
+   O3 n 28: median k 0.045 [-0.028, 0.334]; share k < 1 0.786 [0.640, 0.926]
+O8 disagreeing claims from SL: O1 n 126 claims (87 papers): median rho_orig 1.469 [1.165, 1.723]; median rho_rep 0.231 [0.137, 0.346]; median paired difference 1.533 [0.994, 1.902]; share rho_rep < rho_orig 0.770 [0.692, 0.844]
+   O3 n 33: median k 0.061 [-0.003, 0.366]; share k < 1 0.848 [0.727, 0.949]

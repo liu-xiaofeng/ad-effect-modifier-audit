@@ -1,0 +1,141 @@
+P4 confirmation integrity (aggregates only); registry 85410cc26f4e7fa9; prespecification sha256 76b91d50a77c35db
+
+== a. people, scans and complete cases per cohort x role
+cohort   role    reg  rows           age           sex  education_ye  apoe4_carrie  race_ethnici     diagnosis  amyloid_cort  tau_temporal  fdg_metaroi_  hippocampus_          mmse        cdr_sb  cdr_sb_slope  progressed_t  memory_score  executive_sc  tau_choroid_
+ADNI     C1      493   493           493           493           493           469           492           492           435           281           312           489           491           491           375           400           399           398           281
+ADNI_DOD C1       49    49            49            49            49            47            49            49            48            23             0            48            48            46            36            38            48            49            23
+A4LEARN  C1      199   199           199           199           198           197           198           199           197            32             0           199           199           199             0             0           199             0            32
+HABS     C1       71    71            71            71            71            71            71            71            71            52            64            65            71            71            69            69             0             0            52
+HABS_HD  C1      651   651           651           651           651           629           651           634           627           382             0           643           631           640           291           294           640           635           382
+MCSA     C1      416   416           416           416           416           409           413           415           416             0             0           416             0           411           350           350           415           400             0
+POINTER  C1      185   179           126           179             0             0             0           147           175           173             0           177             0             0             0             0             0             0           173
+SCAN     C1      558   558           510           510           510           450           509           462           410           345            81           518           <10           491           316           336           483           438           345
+ADNI     C2      480   480           480           480           480           464           476           480           425           277           306           477           480           479           365           391           376           375           277
+ADNI_DOD C2       44    44            44            44            44            42            44            44            44            19             0            43            42            42            33            37            42            44            19
+A4LEARN  C2      199   199           199           199           198           198           197           198           197            32             0           199           198           198             0             0           198             0            32
+HABS     C2       67    67            67            67            67            67            67            65            67            51            62            66            65            65            65            64             0             0            51
+HABS_HD  C2      647   647           647           647           647           622           647           637           624           379             0           640           627           638           292           296           638           630           379
+MCSA     C2      414   414           414           414           414           412           411           413           414             0             0           414             0           410           345           343           410           399             0
+POINTER  C2      181   176           116           176             0             0             0           147           173           171             0           176             0             0             0             0             0             0           171
+SCAN     C2      535   535           493           492           493           442           493           458           397           336            68           491           <10           481           311           329           470           432           336
+OASIS    E       738   738           738           738           738           734           713           693           629           463           106           690           714           714           623           600           346           701           463
+AIBL     E       673   673           673           673             0           655             0           650           673             0             0           647           653             0             0           351           645             0             0
+
+   baseline scans by tracer family / tracer:
+   ADNI     C1  amyloid AV45 295, FBB 115, PIB 20, NAV4694 <10
+   ADNI     C1  tau     AV1451 250, MK6240 18, PI2620 13
+   ADNI     C1  fdg     312
+   ADNI_DOD C1  amyloid AV45 48
+   ADNI_DOD C1  tau     AV1451 23
+   ADNI_DOD C1  fdg     0
+   A4LEARN  C1  amyloid AV45 197
+   A4LEARN  C1  tau     AV1451 32
+   A4LEARN  C1  fdg     0
+   HABS     C1  amyloid PIB 71
+   HABS     C1  tau     AV1451 52
+   HABS     C1  fdg     64
+   HABS_HD  C1  amyloid FBB 627
+   HABS_HD  C1  tau     PI2620 382
+   HABS_HD  C1  fdg     0
+   MCSA     C1  amyloid PIB 416
+   MCSA     C1  tau     
+   MCSA     C1  fdg     0
+   POINTER  C1  amyloid FBB 175
+   POINTER  C1  tau     MK6240 173
+   POINTER  C1  fdg     0
+   SCAN     C1  amyloid PIB 165, FBB 159, AV45 63, NAV4694 21, FMM <10
+   SCAN     C1  tau     AV1451 230, MK6240 76, PI2620 39
+   SCAN     C1  fdg     81
+   ADNI     C2  amyloid AV45 294, FBB 97, NAV4694 18, PIB 16
+   ADNI     C2  tau     AV1451 239, MK6240 26, PI2620 12
+   ADNI     C2  fdg     306
+   ADNI_DOD C2  amyloid AV45 44
+   ADNI_DOD C2  tau     AV1451 19
+   ADNI_DOD C2  fdg     0
+   A4LEARN  C2  amyloid AV45 197
+   A4LEARN  C2  tau     AV1451 32
+   A4LEARN  C2  fdg     0
+   HABS     C2  amyloid PIB 67
+   HABS     C2  tau     AV1451 51
+   HABS     C2  fdg     62
+   HABS_HD  C2  amyloid FBB 624
+   HABS_HD  C2  tau     PI2620 379
+   HABS_HD  C2  fdg     0
+   MCSA     C2  amyloid PIB 414
+   MCSA     C2  tau     
+   MCSA     C2  fdg     0
+   POINTER  C2  amyloid FBB 173
+   POINTER  C2  tau     MK6240 171
+   POINTER  C2  fdg     0
+   SCAN     C2  amyloid PIB 171, FBB 146, AV45 54, NAV4694 19, FMM <10
+   SCAN     C2  tau     AV1451 210, MK6240 92, PI2620 34
+   SCAN     C2  fdg     68
+   OASIS    E   amyloid AV45 629
+   OASIS    E   tau     AV1451 463
+   OASIS    E   fdg     106
+   AIBL     E   amyloid PIB 343, FMM 210, AV45 120
+   AIBL     E   tau     
+   AIBL     E   fdg     0
+
+== b. D23f: P4 C2 / E BASE tables vs reference build (read-only), sha256
+   C2/ADNI.csv: MATCH  (P4 f1655d2c6ba77fa6 / reference f1655d2c6ba77fa6)
+   C2/ADNI_key.csv: MATCH  (P4 6c78544290309701 / reference 6c78544290309701)
+   C2/ADNI_DOD.csv: MATCH  (P4 d17157eebd1da5eb / reference d17157eebd1da5eb)
+   C2/ADNI_DOD_key.csv: MATCH  (P4 5abcb09fa505f81e / reference 5abcb09fa505f81e)
+   C2/A4LEARN.csv: MATCH  (P4 92708cccb3fa0413 / reference 92708cccb3fa0413)
+   C2/A4LEARN_key.csv: MATCH  (P4 721f89cb52ac232c / reference 721f89cb52ac232c)
+   C2/HABS.csv: MATCH  (P4 43691c614251799f / reference 43691c614251799f)
+   C2/HABS_key.csv: MATCH  (P4 e85002d836c63a35 / reference e85002d836c63a35)
+   C2/HABS_HD.csv: MATCH  (P4 17e1676bc03a8270 / reference 17e1676bc03a8270)
+   C2/HABS_HD_key.csv: MATCH  (P4 bb909b573fb35dce / reference bb909b573fb35dce)
+   C2/MCSA.csv: MATCH  (P4 b896fe1f27921956 / reference b896fe1f27921956)
+   C2/MCSA_key.csv: MATCH  (P4 5bf253c8e1527411 / reference 5bf253c8e1527411)
+   C2/POINTER.csv: MATCH  (P4 74839198fd033333 / reference 74839198fd033333)
+   C2/POINTER_key.csv: MATCH  (P4 0592bb967ca9b831 / reference 0592bb967ca9b831)
+   C2/SCAN.csv: MATCH  (P4 375633e4a289b9c3 / reference 375633e4a289b9c3)
+   C2/SCAN_key.csv: MATCH  (P4 e02ddbc46d6bb42d / reference e02ddbc46d6bb42d)
+   E/OASIS.csv: MATCH  (P4 831f05f67027efce / reference 831f05f67027efce)
+   E/OASIS_key.csv: MATCH  (P4 71a45d1047ff8e28 / reference 71a45d1047ff8e28)
+   E/AIBL.csv: MATCH  (P4 7647ced8b93053ed / reference 7647ced8b93053ed)
+   E/AIBL_key.csv: MATCH  (P4 d413d9bc76c5e72a / reference d413d9bc76c5e72a)
+   D23f overall: ALL MATCH
+
+== c. D23a: OASIS race / ETHNIC / EDUC / APOE labels among built E OASIS people (counts; < 10 suppressed)
+   E OASIS people in the built table: 738; with a demographics row: 738
+   ETHNIC: 0.0: 712, NA: 25, 1.0: <10
+   race: White: 633, Black: 97, ASIAN: <10, more than one: <10, AIAN: <10
+   racecode: 5: 633, 4: 97, 2: <10, 6: <10, 1: <10
+   WHITE: 1.0: 634, 0.0: 101, NA: <10
+   AA: 0.0: 629, 1.0: 97, NA: 12
+   ASIAN: 0.0: 717, NA: 15, 1.0: <10
+   AIAN: 0.0: 721, NA: 15, 1.0: <10
+   NHPI: 0.0: 723, NA: 15
+   APOE: 33.0: 351, 34.0: 236, 23.0: 82, 44.0: 37, 24.0: 24, 22.0: <10, NA: <10
+   EDUC: numeric in 0-30 738; outside 0-30 (codes) none
+   mapped race_ethnicity: NH_White: 612, NH_Black: 94, missing: 25, Asian: <10, Other: <10, Hispanic: <10
+   APOE parsed to an e4 count: 734; unparsed non-missing labels: none
+   ETHNIC labels outside the frozen mapping: none
+   E OASIS ext race_ethnicity: non-missing 713
+   E OASIS ext education_years: non-missing 738
+   E OASIS ext apoe4_count: non-missing 734
+   E OASIS ext apoe4_carrier: non-missing 734
+
+== d. ext2 choroid plexus vs baseline tau scans
+   ADNI     C1  tau scans 281, choroid present 281, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   ADNI_DOD C1  tau scans 23, choroid present 23, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   A4LEARN  C1  tau scans 32, choroid present 32, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   HABS     C1  tau scans 52, choroid present 52, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   HABS_HD  C1  tau scans 382, choroid present 382, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   MCSA     C1  tau scans 0, choroid present 0, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   POINTER  C1  tau scans 173, choroid present 173, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   SCAN     C1  tau scans 345, choroid present 345, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   ADNI     C2  tau scans 277, choroid present 277, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   ADNI_DOD C2  tau scans 19, choroid present 19, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   A4LEARN  C2  tau scans 32, choroid present 32, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   HABS     C2  tau scans 51, choroid present 51, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   HABS_HD  C2  tau scans 379, choroid present 379, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   MCSA     C2  tau scans 0, choroid present 0, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   POINTER  C2  tau scans 171, choroid present 171, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   SCAN     C2  tau scans 336, choroid present 336, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   OASIS    E   tau scans 463, choroid present 463, tau without choroid 0, choroid without tau 0, tracer mismatches 0
+   AIBL     E   tau scans 0, choroid present 0, tau without choroid 0, choroid without tau 0, tracer mismatches 0

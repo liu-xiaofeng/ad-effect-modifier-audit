@@ -1,0 +1,14 @@
+== confirm_ensemble_v1 (POST-HOC; e-BH depth t = 468.3)
+  interaction_reported   claims 108 papers  88  sum O 0  expected sum P at r 0.25 / 0.5 / 1: 1.7 / 14.5 / 38.6
+                         R2 verdicts {'bounded_small': 46, 'inconclusive': 62}; ME verdicts {'replicated': 55, 'inconclusive': 32, 'bounded_small': 21}
+  other                  claims 166 papers 108  sum O 6  expected sum P at r 0.25 / 0.5 / 1: 0.8 / 10.1 / 44.4
+                         R2 verdicts {'inconclusive': 120, 'replicated': 6, 'bounded_small': 40}; ME verdicts {'inconclusive': 45, 'replicated': 93, 'bounded_small': 28}
+  replicated R2 (e-BH discoveries) by family: {'age': 1, 'apoe4': 3, 'amyloid': 2}
+  F-R2 claims by family: {'amyloid': 75, 'clinical_stage': 50, 'age': 15, 'education_reserve': 18, 'apoe4': 43, 'race_ethnicity': 13, 'sex': 67}
+== confirm_q38_r2 (POST-HOC; e-BH depth t = 388.6)
+  interaction_reported   claims 102 papers  84  sum O 0  expected sum P at r 0.25 / 0.5 / 1: 2.0 / 15.7 / 38.2
+                         R2 verdicts {'bounded_small': 44, 'inconclusive': 58}; ME verdicts {'inconclusive': 30, 'replicated': 51, 'bounded_small': 21}
+  other                  claims 164 papers 111  sum O 7  expected sum P at r 0.25 / 0.5 / 1: 1.0 / 12.1 / 49.1
+                         R2 verdicts {'inconclusive': 120, 'bounded_small': 37, 'replicated': 7}; ME verdicts {'inconclusive': 46, 'replicated': 87, 'bounded_small': 31}
+  replicated R2 (e-BH discoveries) by family: {'age': 1, 'apoe4': 2, 'clinical_stage': 1, 'amyloid': 3}
+  F-R2 claims by family: {'amyloid': 82, 'clinical_stage': 42, 'age': 17, 'education_reserve': 15, 'apoe4': 41, 'race_ethnicity': 17, 'sex': 58}

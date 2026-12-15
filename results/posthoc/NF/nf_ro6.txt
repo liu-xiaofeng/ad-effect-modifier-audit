@@ -1,0 +1,16 @@
+POST HOC NF item 5 - plan RO key over six single-model annotations (descriptive counts only)
+
+claude  paired claims 265; distinct tests 253
+q38     paired claims 272; distinct tests 263
+gemma   paired claims 280; distinct tests 269
+q4      paired claims 257; distinct tests 250
+gem4    paired claims 242; distinct tests 230
+gpt6    paired claims 255; distinct tests 237
+
+four (plan RO frame; reproduces results/posthoc/RO): union 574; intersection 55; tests by number of annotations that compiled them {1: 313, 2: 116, 3: 90, 4: 55}
+   shared tests whose e-values differ between annotations: 1
+
+all six (with Gemini 4, GPT 6): union 669; intersection 36; tests by number of annotations that compiled them {1: 335, 2: 115, 3: 71, 4: 52, 5: 60, 6: 36}
+   shared tests whose e-values differ between annotations: 0
+
+pairwise shared tests: claude-q38 113; claude-gemma 97; claude-q4 107; claude-gem4 78; claude-gpt6 89; q38-gemma 135; q38-q4 149; q38-gem4 134; q38-gpt6 141; gemma-q4 115; gemma-gem4 111; gemma-gpt6 121; q4-gem4 118; q4-gpt6 127; gem4-gpt6 145

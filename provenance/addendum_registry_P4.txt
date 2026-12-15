@@ -1,0 +1,46 @@
+REGISTRY USE ADDENDUM: P4 (effect-modifier claim audit) uses C1 + C2 + E for confirmation
+Written 2026-11-20, BEFORE any P4 table or test exists for C1, C2 or E.
+
+Approval: corresponding author, 2026-11-20. The three items were:
+  (1) C1, together with C2 and E, is the P4 confirmation set, recorded in a registry addendum;
+  (2) two human annotators;
+  (3) an AD clinical / epidemiology collaborator.
+This file records item 1.
+
+1. WHAT DOES NOT CHANGE
+  The role registry: shared/registry/role_registry.csv, sha256 85410cc26f4e7fa93a269f19584fa26139aa94b5447be80a17d210702784572e,
+  verified on 2026-11-20. Nobody changes a person's role. This addendum says which roles P4 uses and under what conditions.
+  Role sizes: D 7,804; C1 2,622; C2 2,567; E 1,490; C_overlap 24; C_autopsy 138.
+
+2. P4 ROLE USE
+  D               : development only. This covers adapters, grammar, planted-truth gates, power simulation, code
+                    tests and every exploratory count. Nothing on D is reported as confirmation.
+  C1 + C2 + E     : confirmation. Each claim is tested once, after the P4 prespecification is frozen, and only in
+                    cohorts the source paper did not use.
+  C_overlap, C_autopsy : not used by P4.
+  Cohort HABS_MK  : not used. It falls below the pilot's size rule, and its image grid has a known registration issue
+                    (README section 6).
+  IDEAS / NACC full tabular tables: not used. Using them would need a separate addendum.
+
+3. HISTORY OF THE ROLES (why this use is allowed)
+  C1 : reserved earlier for an analysis of our group that never ran a confirmation. No C1 table had been built. P4 is
+       the first use of C1.
+  C2, E : used earlier by our group to confirm an audit of main-effect claims from the literature (2026-11-17), and in
+       later analyses of that work. P4 tests a different set of claims: effect-modifier claims, each with its paired
+       main effect taken from the same abstract. Each paper controls its own error rate. Running a second family of
+       tests on the same people is disclosed in Methods as a limitation (sequential reuse of open data, Thompson et
+       al., eLife 2020). It is not hidden. P4 does not use the confirmation results of that earlier work to choose
+       P4's claims, readings or analyses.
+
+4. CONDITIONS
+  a. No C1, C2 or E table is built for P4, and no test is run on them, until the P4 prespecification
+     (main/provenance/prespecified_P4_main.txt) and the hashes of every script, grammar file, adapter and corpus file
+     have been frozen. The P4 build script refuses confirmation roles unless that freeze verifies. This is the same
+     mechanism as the engine's earlier freeze verification.
+  b. Before the first test, only integrity counts (people, scans and complete cases per cohort and role) are looked at
+     on C1, C2 and E.
+  c. No selection on the confirmation set (hard rule 3). After the freeze, any change is a dated, labelled
+     addendum written before its output exists. The prespecified analysis stays the analysis of record.
+  d. DUA unchanged: aggregates only in the conversation; individual-level tables live under main/engine/fig3/data/
+     and stay on local disk.
+  e. The test engine is used as the read-only snapshot in main/engine/ (SNAPSHOT.txt).

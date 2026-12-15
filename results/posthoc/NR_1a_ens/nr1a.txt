@@ -1,0 +1,132 @@
+POST HOC NR-1a (provenance/posthoc_NR_nature_review_20261207.txt) - planned after unsealing - label confirm_ensemble_v1; claims ensemble_v1
+
+paired claims 281; with an audit answer 281
+attrition: audited 281; Q9 strict or related 185; and Q2-Q4 same 38; and Q7 respected or no_limit (NR-1a set) 11; Q7 respected or no_limit among Q9 strict or related 73
+NR-1a set by consensus Q9 {'strict': 11}; by Q7 {'no_limit': 10, 'respected': 1}
+NR-1a set by modifier family: {'sex': 5, 'amyloid': 2, 'age': 2, 'clinical_stage': 1, 'apoe4': 1}
+
+=== NR-1a (e-BH re-run within each family of the subset; source-cleaned) ===
+claims 11 (claims whose tests used a confirmed source cohort: 0); e-BH R2: m 11, discoveries 0, depth t 110.0; ME: m 11, discoveries 9, depth t 12.2
+paired contrast: n 11 (10 papers): modifications 0/11 = 0.000 [0.000, 0.285]; main effects 9/11 = 0.818 [0.482, 0.977]; difference -0.818 [-1.000, -0.538]
+implied size (P_i(r) at the subset depth; claims that lost a cohort left out): r* = <0.25  95% CI [<0.25, <0.25]  (sum O 0); claims 11 (without P: 0); expected replications at r = 1: 7.1
+
+--- the same set with the flags of plan MA (e-BH over all paired claims, full-family depth), for comparison ---
+paired contrast: n 11 (10 papers): modifications 0/11 = 0.000 [0.000, 0.285]; main effects 9/11 = 0.818 [0.482, 0.977]; difference -0.818 [-1.000, -0.538]
+implied size: r* = <0.25  95% CI [<0.25, <0.25]  (sum O 0); claims 11 (without P: 0); expected replications at r = 1: 7.0
+
+--- plan-MA decision set (ii), strict + related (reproduction) ---
+e-BH after source cleaning over all paired claims: R2: m 281, discoveries 6, depth t 468.3; ME: m 281, discoveries 145, depth t 19.4
+paired contrast: n 185 (137 papers): modifications 3/185 = 0.016 [0.003, 0.047]; main effects 102/185 = 0.551 [0.477, 0.624]; difference -0.535 [-0.618, -0.459]
+implied size: r* = 0.262  95% CI [<0.25, 0.325]  (sum O 2); claims 165 (without P: 6); expected replications at r = 1: 46.5
+
+=== READING ===
+The plan fixes its reading ('holds' / 'unchanged') on NR-1b; NR-1a is reported as it is.
+For information: NR-1a modification rate below main-effect rate with the 95% CI of the difference below 0: True; upper 95% limit of r* below 1: True (CI [-inf, -inf])
+
+code checks passed: plan-MA source consensus, agreement (all tests) and ens (ii); ens (i) via subset path; q38 S1
+
+=== per-item audit table: agreement before consensus (both annotators answered; Q10 exact set of codes) and consensus answers (Q9, Q8 plan-MA consensus; other items the less faithful answer; Q10 codes named by either annotator), by modifier family ===
+-- modifier family age: 15 tests, 13 abstracts
+   Q1 claim                 n  15  agree 1.000  kappa n/a (n/a); consensus yes 15
+   Q2 exposure              n  15  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus close 8, same 7
+   Q3 outcome               n  15  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus same 8, close 7
+   Q4 modifier              n  15  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus same 13, close 2
+   Q5 X-Y direction         n  15  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus agrees 13, not_stated 1, reversed 1
+   Q6 stronger in           n  15  agree 1.000  kappa n/a (n/a); consensus agrees 15
+   Q7 population            n  15  agree 0.933  kappa 0.87 (0.51 to 1.00); consensus broader 10, no_limit 4, different 1
+   Q8 own cohort in test    n  15  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus no 10, cannot_tell 5
+   Q9 OVERALL               n  15  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus related 11, not_a_test 2, strict 2
+   Q10 reasons              n  15  agree 0.667  kappa 0.63 (0.30 to 1.00); consensus population 11, coding 8, measure 6, (none) 2, region 2, direction 1, time 1
+   Q9 strict vs other       n  15  agree 1.000  kappa 1.00 (1.00 to 1.00)
+   Q9 not_a_test vs other   n  15  agree 1.000  kappa 1.00 (1.00 to 1.00)
+-- modifier family amyloid: 75 tests, 58 abstracts
+   Q1 claim                 n  75  agree 0.947  kappa 0.58 (0.00 to 1.00); consensus yes 68, no 7
+   Q2 exposure              n  68  agree 0.985  kappa 0.97 (0.90 to 1.00); consensus close 35, same 32, (blank) 7, different 1
+   Q3 outcome               n  68  agree 0.926  kappa 0.85 (0.71 to 0.97); consensus same 37, close 30, (blank) 7, different 1
+   Q4 modifier              n  68  agree 0.926  kappa 0.82 (0.62 to 0.97); consensus same 47, close 20, (blank) 7, different 1
+   Q5 X-Y direction         n  68  agree 0.985  kappa 0.96 (0.82 to 1.00); consensus agrees 54, not_stated 9, (blank) 7, reversed 5
+   Q6 stronger in           n  68  agree 0.941  kappa 0.71 (0.35 to 1.00); consensus agrees 59, (blank) 7, reversed 6, not_stated 3
+   Q7 population            n  68  agree 0.971  kappa 0.95 (0.86 to 1.00); consensus broader 39, no_limit 23, (blank) 7, different 5, respected 1
+   Q8 own cohort in test    n  75  agree 0.973  kappa 0.49 (0.00 to 1.00); consensus no 73, cannot_tell 2
+   Q9 OVERALL               n  75  agree 0.907  kappa 0.82 (0.68 to 0.93); consensus related 41, not_a_test 30, strict 4
+   Q10 reasons              n  75  agree 0.747  kappa 0.74 (0.62 to 0.85); consensus population 48, measure 38, direction 25, region 24, coding 22, time 10, no_claim 7, other 4, construct 3, (none) 2
+   Q9 strict vs other       n  75  agree 0.973  kappa 0.65 (0.00 to 1.00)
+   Q9 not_a_test vs other   n  75  agree 0.933  kappa 0.86 (0.71 to 0.97)
+-- modifier family apoe4: 43 tests, 33 abstracts
+   Q1 claim                 n  43  agree 1.000  kappa n/a (n/a); consensus yes 43
+   Q2 exposure              n  43  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus same 30, close 12, different 1
+   Q3 outcome               n  43  agree 0.953  kappa 0.91 (0.68 to 1.00); consensus close 23, same 20
+   Q4 modifier              n  43  agree 0.977  kappa 0.92 (0.65 to 1.00); consensus same 35, close 8
+   Q5 X-Y direction         n  43  agree 0.930  kappa 0.54 (-0.04 to 1.00); consensus agrees 38, not_stated 4, reversed 1
+   Q6 stronger in           n  43  agree 0.930  kappa -0.03 (-0.07 to 0.00); consensus agrees 40, not_stated 3
+   Q7 population            n  43  agree 0.907  kappa 0.77 (0.55 to 0.95); consensus broader 32, no_limit 10, different 1
+   Q8 own cohort in test    n  43  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus no 41, cannot_tell 2
+   Q9 OVERALL               n  43  agree 0.837  kappa 0.55 (0.22 to 0.79); consensus related 32, not_a_test 10, strict 1
+   Q10 reasons              n  43  agree 0.628  kappa 0.60 (0.43 to 0.75); consensus population 33, measure 18, coding 13, region 12, direction 8, other 5, time 5, construct 1, (none) 1
+   Q9 strict vs other       n  43  agree 0.977  kappa 0.66 (0.63 to 0.66)
+   Q9 not_a_test vs other   n  43  agree 0.860  kappa 0.54 (0.16 to 0.83)
+-- modifier family clinical_stage: 50 tests, 37 abstracts
+   Q1 claim                 n  50  agree 0.980  kappa 0.66 (0.00 to 1.00); consensus yes 48, no 2
+   Q2 exposure              n  48  agree 0.979  kappa 0.95 (0.78 to 1.00); consensus same 36, close 10, different 2, (blank) 2
+   Q3 outcome               n  48  agree 0.854  kappa 0.74 (0.51 to 0.89); consensus close 31, same 12, different 5, (blank) 2
+   Q4 modifier              n  48  agree 0.729  kappa 0.53 (0.29 to 0.76); consensus close 28, same 18, (blank) 2, different 2
+   Q5 X-Y direction         n  48  agree 0.938  kappa 0.76 (0.35 to 1.00); consensus agrees 40, not_stated 5, reversed 3, (blank) 2
+   Q6 stronger in           n  48  agree 0.917  kappa 0.47 (-0.08 to 1.00); consensus agrees 42, not_stated 4, (blank) 2, reversed 2
+   Q7 population            n  48  agree 0.833  kappa 0.73 (0.50 to 0.92); consensus no_limit 24, broader 12, respected 9, different 3, (blank) 2
+   Q8 own cohort in test    n  50  agree 0.980  kappa 0.95 (0.78 to 1.00); consensus no 38, cannot_tell 12
+   Q9 OVERALL               n  50  agree 0.840  kappa 0.71 (0.50 to 0.89); consensus related 25, not_a_test 24, strict 1
+   Q10 reasons              n  50  agree 0.320  kappa 0.30 (0.16 to 0.44); consensus coding 39, measure 26, population 15, region 14, direction 12, construct 10, time 4, other 4, no_claim 2, (none) 1
+   Q9 strict vs other       n  50  agree 0.920  kappa 0.30 (-0.06 to 1.00)
+   Q9 not_a_test vs other   n  50  agree 0.920  kappa 0.84 (0.65 to 0.96)
+-- modifier family education_reserve: 18 tests, 17 abstracts
+   Q1 claim                 n  18  agree 0.944  kappa 0.00 (0.00 to 0.00); consensus yes 17, no 1
+   Q2 exposure              n  17  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus same 11, close 6, (blank) 1
+   Q3 outcome               n  17  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus same 10, close 7, (blank) 1
+   Q4 modifier              n  17  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus same 9, close 5, different 3, (blank) 1
+   Q5 X-Y direction         n  17  agree 0.941  kappa 0.82 (0.00 to 1.00); consensus agrees 13, not_stated 4, (blank) 1
+   Q6 stronger in           n  17  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus agrees 16, (blank) 1, not_stated 1
+   Q7 population            n  17  agree 0.941  kappa 0.88 (0.61 to 1.00); consensus broader 9, no_limit 8, (blank) 1
+   Q8 own cohort in test    n  18  agree 1.000  kappa n/a (n/a); consensus no 18
+   Q9 OVERALL               n  18  agree 0.944  kappa 0.85 (0.00 to 1.00); consensus related 13, not_a_test 5
+   Q10 reasons              n  18  agree 0.833  kappa 0.82 (0.60 to 1.00); consensus population 10, measure 8, region 6, coding 5, direction 4, construct 3, time 1, no_claim 1, other 1
+   Q9 strict vs other       n  18  agree 1.000  kappa n/a (n/a)
+   Q9 not_a_test vs other   n  18  agree 0.944  kappa 0.85 (0.00 to 1.00)
+-- modifier family race_ethnicity: 13 tests, 10 abstracts
+   Q1 claim                 n  13  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus yes 12, no 1
+   Q2 exposure              n  12  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus same 11, (blank) 1, close 1
+   Q3 outcome               n  12  agree 0.750  kappa 0.50 (0.07 to 1.00); consensus close 7, same 5, (blank) 1
+   Q4 modifier              n  12  agree 0.833  kappa 0.56 (0.00 to 1.00); consensus close 10, same 2, (blank) 1
+   Q5 X-Y direction         n  12  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus agrees 11, (blank) 1, reversed 1
+   Q6 stronger in           n  12  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus agrees 11, (blank) 1, reversed 1
+   Q7 population            n  12  agree 0.417  kappa 0.30 (0.08 to 0.70); consensus respected 7, broader 4, (blank) 1, no_limit 1
+   Q8 own cohort in test    n  13  agree 0.923  kappa 0.63 (0.00 to 1.00); consensus no 12, cannot_tell 1
+   Q9 OVERALL               n  13  agree 0.923  kappa 0.81 (0.28 to 1.00); consensus related 10, not_a_test 3
+   Q10 reasons              n  13  agree 0.692  kappa 0.63 (0.35 to 1.00); consensus coding 10, measure 6, population 4, direction 2, no_claim 1
+   Q9 strict vs other       n  13  agree 0.923  kappa 0.00 (0.00 to 0.00)
+   Q9 not_a_test vs other   n  13  agree 1.000  kappa 1.00 (1.00 to 1.00)
+-- modifier family sex: 67 tests, 45 abstracts
+   Q1 claim                 n  67  agree 0.985  kappa 0.66 (0.00 to 1.00); consensus yes 65, no 2
+   Q2 exposure              n  65  agree 0.954  kappa 0.90 (0.66 to 1.00); consensus same 41, close 21, different 3, (blank) 2
+   Q3 outcome               n  65  agree 0.938  kappa 0.87 (0.76 to 0.97); consensus close 41, same 23, (blank) 2, different 1
+   Q4 modifier              n  65  agree 1.000  kappa n/a (n/a); consensus same 65, (blank) 2
+   Q5 X-Y direction         n  65  agree 0.969  kappa 0.83 (0.49 to 1.00); consensus agrees 58, not_stated 5, (blank) 2, reversed 2
+   Q6 stronger in           n  65  agree 1.000  kappa n/a (n/a); consensus agrees 65, (blank) 2
+   Q7 population            n  65  agree 0.938  kappa 0.85 (0.66 to 0.97); consensus broader 48, no_limit 15, (blank) 2, different 2
+   Q8 own cohort in test    n  67  agree 1.000  kappa 1.00 (1.00 to 1.00); consensus no 64, cannot_tell 3
+   Q9 OVERALL               n  67  agree 0.910  kappa 0.83 (0.68 to 0.94); consensus related 40, not_a_test 22, strict 5
+   Q10 reasons              n  67  agree 0.761  kappa 0.75 (0.61 to 0.85); consensus population 51, measure 31, region 16, time 14, coding 14, direction 6, (none) 5, construct 4, other 4, no_claim 2
+   Q9 strict vs other       n  67  agree 0.985  kappa 0.90 (0.79 to 1.00)
+   Q9 not_a_test vs other   n  67  agree 0.925  kappa 0.82 (0.63 to 0.96)
+-- modifier family all: 281 tests, 195 abstracts
+   Q1 claim                 n 281  agree 0.975  kappa 0.62 (0.24 to 0.89); consensus yes 268, no 13
+   Q2 exposure              n 268  agree 0.981  kappa 0.96 (0.90 to 1.00); consensus same 168, close 93, (blank) 13, different 7
+   Q3 outcome               n 268  agree 0.922  kappa 0.85 (0.79 to 0.91); consensus close 146, same 115, (blank) 13, different 7
+   Q4 modifier              n 268  agree 0.922  kappa 0.80 (0.70 to 0.89); consensus same 189, close 73, (blank) 13, different 6
+   Q5 X-Y direction         n 268  agree 0.963  kappa 0.85 (0.73 to 0.93); consensus agrees 227, not_stated 28, reversed 13, (blank) 13
+   Q6 stronger in           n 268  agree 0.959  kappa 0.62 (0.35 to 0.82); consensus agrees 248, (blank) 13, not_stated 11, reversed 9
+   Q7 population            n 268  agree 0.899  kappa 0.82 (0.74 to 0.90); consensus broader 154, no_limit 85, respected 17, (blank) 13, different 12
+   Q8 own cohort in test    n 281  agree 0.986  kappa 0.92 (0.79 to 0.98); consensus no 256, cannot_tell 25
+   Q9 OVERALL               n 281  agree 0.893  kappa 0.79 (0.71 to 0.86); consensus related 172, not_a_test 96, strict 13
+   Q10 reasons              n 281  agree 0.655  kappa 0.64 (0.57 to 0.71); consensus population 172, measure 133, coding 111, region 74, direction 58, time 35, construct 21, other 18, no_claim 13, (none) 11
+   Q9 strict vs other       n 281  agree 0.968  kappa 0.69 (0.46 to 0.86)
+   Q9 not_a_test vs other   n 281  agree 0.925  kappa 0.83 (0.75 to 0.90)

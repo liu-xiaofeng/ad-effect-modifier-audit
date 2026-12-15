@@ -1,0 +1,84 @@
+P4 MAIN ANALYSIS - label confirm_q38_r2 - claim list full_q38_v1.1_r2
+
+=== FIG 1 ===
+P4 Fig 1 descriptive tables - run full_q38_v1.1_r2 (annotator local-qwen3.8-27b). Aggregates only; Clopper-Pearson 95% CIs.
+MODEL annotation unless the run is the human round.
+
+Abstracts: 2567 in the corpus; valid 2566; invalid 1; missing 0.
+T1  Abstracts with >= 1 modification claim (M-sub / M-cont / M-null, any modifier): 1183/2566 = 0.461 [0.442, 0.481]
+T2  Claimed modifications (M-sub / M-cont / U-nodirection) that do not say which group is stronger: 221/1961 = 0.113 [0.099, 0.128]
+T3  Evidence type of claimed modifications (M-sub / M-cont / U-nodirection):
+      interaction_reported       845/1961 = 0.431 [0.409, 0.453]
+      interaction_methods_only   268/1961 = 0.137 [0.122, 0.153]
+      subgroup_contrast          611/1961 = 0.312 [0.291, 0.333]
+      comparative_unspecified    237/1961 = 0.121 [0.107, 0.136]
+    Evidence of M-null claims:
+      null_test                  170/510 = 0.333 [0.293, 0.376]
+      null_similar               340/510 = 0.667 [0.624, 0.707]
+T4  Testable share by modifier family (M-sub / M-cont / M-null; eligible non-source cohort with X, Y, M):
+      sex                82/345 = 0.238 [0.194, 0.286]
+      apoe4              60/374 = 0.160 [0.125, 0.202]
+      race_ethnicity     22/97 = 0.227 [0.148, 0.323]
+      age                26/172 = 0.151 [0.101, 0.214]
+      education_reserve  22/49 = 0.449 [0.307, 0.598]
+      amyloid            124/441 = 0.281 [0.240, 0.326]
+      clinical_stage     54/291 = 0.186 [0.143, 0.235]
+      all 7 families     390/1769 = 0.220 [0.201, 0.241]
+T5  Untestable reasons (7-family modification claims):
+      no_column                        1180/1379 = 0.856 [0.836, 0.874]
+      modifier_group_unparsed          128/1379 = 0.093 [0.078, 0.109]
+      subregion_no_column              23/1379 = 0.017 [0.011, 0.025]
+      other_dementia_contrast          17/1379 = 0.012 [0.007, 0.020]
+      direction_unparsed               11/1379 = 0.008 [0.004, 0.014]
+      amyloid_cutoff_not_applicable    7/1379 = 0.005 [0.002, 0.010]
+      apoe_non_e4_contrast             4/1379 = 0.003 [0.001, 0.007]
+      stronger_in_missing              4/1379 = 0.003 [0.001, 0.007]
+      direction_unclear                3/1379 = 0.002 [0.000, 0.006]
+      modifier_from_outcome            1/1379 = 0.001 [0.000, 0.004]
+      x_equals_m_or_y                  1/1379 = 0.001 [0.000, 0.004]
+T6  Claim lines by modifier family x form:
+              M-sub        M-cont        M-null        S-only U-nodirection        U-form       U-vague
+      sex                         279             0            66            60            17            46            10
+      apoe4                       283             4            87            50            50            61            14
+      race_ethnicity               60             0            37            21             7            16             6
+      age                          77            53            42            15            22            35             9
+      education_reserve            17            18            14             3             9             7             1
+      amyloid                     280            58           103           123            49            69             6
+      clinical_stage              227             2            62           148            17            47            10
+      other                       252           130            99            49            50            72            11
+Sources: rule (a) annotator cohorts vs (b) alias matching on the abstract text, abstracts with claims: a_subset_b 6, b_subset_a 3, both_empty 1080, differ 2, equal 444, only_a_names_bundle 11, only_b_names_bundle 20
+
+=== FIG 3 ===
+E1 PRIMARY: r* = 0.290  95% CI [<0.25, 0.361]  (sum O 7); claims 266 (without usable P_i: 6); t = 388.6 (m 272, R 7)
+   kill / flip: E1 CI includes 1 -> False
+E2 other: r* = 0.385  95% CI [0.277, 0.538]  (sum O 7)
+E2 interaction_reported: r* = <0.25  95% CI [<0.25, <0.25]  (sum O 0)
+E2 difference (other - interaction_reported): 95% CI [nan, nan] (undefined share 1.000)
+E3 paired rates over 272 claims: O (R2) 7/272 = 0.026 [0.010, 0.052]; Q (ME) 138/272 = 0.507 [0.446, 0.568]; O - Q -0.482 [-0.552, -0.409]
+E3 verdicts R2 (n 280): bounded_small 81/280 = 0.289 [0.237, 0.346]; inconclusive 184/280 = 0.657 [0.598, 0.713]; replicated 7/280 = 0.025 [0.010, 0.051]; untestable 8/280 = 0.029 [0.012, 0.056]
+E3 verdicts ME (n 369): bounded_small 73/369 = 0.198 [0.158, 0.242]; inconclusive 150/369 = 0.407 [0.356, 0.459]; replicated 138/369 = 0.374 [0.324, 0.426]; untestable 8/369 = 0.022 [0.009, 0.042]
+E3 verdicts M-null (n 110): inconclusive 59/110 = 0.536 [0.439, 0.632]; modification_found 4/110 = 0.036 [0.010, 0.090]; no_modification_supported 47/110 = 0.427 [0.333, 0.525]
+=== SENSITIVITY (section 5) ===
+  instrument-equivalent subset: r* = 0.287  95% CI [<0.25, 0.364]  (sum O 4); claims 163 (without P: 0)
+  vascular claims without ADNI: r* = 0.290  95% CI [<0.25, 0.361]  (sum O 7); claims 266 (without P: 6)
+  |ME| >= 0.10 SD: r* = 0.290  95% CI [<0.25, 0.361]  (sum O 7); claims 179 (without P: 0)
+  primary column only: r* = 0.276  95% CI [<0.25, 0.332]  (sum O 8); claims 266 (without P: 6)
+  e >= 10 instead of e-BH depth: r* = 0.315  95% CI [0.255, 0.396]  (sum O 18); claims 266 (without P: 6)
+  excluding M-sub claims whose named group is the larger group: r* = 0.279  95% CI [<0.25, 0.364]  (sum O 5); claims 174 (without P: 6)
+  variant modelbased (confirm_q38_r2_modelbased): r* = 0.417  95% CI [0.332, 0.531]  (sum O 21); claims 266 (without P: 6)
+  variant adjusted (confirm_q38_r2_adjusted): r* = 0.282  95% CI [<0.25, 0.351]  (sum O 5); claims 265 (without P: 6)
+  variant proxy (confirm_q38_r2_proxy): r* = 0.277  95% CI [<0.25, 0.334]  (sum O 7); claims 363 (without P: 6)
+  variant annotator_relay (confirm_relay_r2): r* = 0.257  95% CI [<0.25, 0.315]  (sum O 2); claims 258 (without P: 7)
+  variant annotator_gemma (confirm_gemma_r2): r* = 0.284  95% CI [<0.25, 0.365]  (sum O 8); claims 271 (without P: 9)
+  variant annotation_r1 (confirm_q38_r1): r* = 0.290  95% CI [<0.25, 0.361]  (sum O 7); claims 266 (without P: 6)
+=== FIG 4 ===
+F4a NH_Black: claims 322; power-equalised within-NH_Black rate 0.222; NH_White rate 0.275; gap -0.053 [-0.092, -0.014]
+F4b NH_Black: claims 332; heterogeneity discoveries 0/332 = 0.000 [0.000, 0.011] (not reweighted: binary outcomes 0, no chunk reweighted (A1.2) 0); continuous-outcome discoveries persisting after reweighting 0/0
+F4a Hispanic: claims 314; power-equalised within-Hispanic rate 0.102; NH_White rate 0.245; gap -0.144 [-0.196, -0.093]
+F4b Hispanic: claims 326; heterogeneity discoveries 4/326 = 0.012 [0.003, 0.031] (not reweighted: binary outcomes 0, no chunk reweighted (A1.2) 0); continuous-outcome discoveries persisting after reweighting 4/4 = 1.000 [0.398, 1.000]
+F4c PI2620 (primary) NH_Black: claims 47; heterogeneity discoveries without choroid adjustment 0/47 = 0.000 [0.000, 0.075]; with adjustment 0/47 = 0.000 [0.000, 0.075]; unadjusted discoveries kept after adjustment 0/0; adjusted discoveries not reweighted (no chunk reweighted, A1.2) 0; adjusted discoveries persisting after reweighting 0/0
+F4c PI2620 (primary) Hispanic: claims 47; heterogeneity discoveries without choroid adjustment 0/47 = 0.000 [0.000, 0.075]; with adjustment 0/47 = 0.000 [0.000, 0.075]; unadjusted discoveries kept after adjustment 0/0; adjusted discoveries not reweighted (no chunk reweighted, A1.2) 0; adjusted discoveries persisting after reweighting 0/0
+F4c MK6240 (descriptive) NH_Black: claims 29; heterogeneity discoveries without choroid adjustment 0/29 = 0.000 [0.000, 0.119]; with adjustment 0/29 = 0.000 [0.000, 0.119]; unadjusted discoveries kept after adjustment 0/0; adjusted discoveries not reweighted (no chunk reweighted, A1.2) 0; adjusted discoveries persisting after reweighting 0/0
+F4c AV1451 (descriptive) NH_Black: claims 34; heterogeneity discoveries without choroid adjustment 0/34 = 0.000 [0.000, 0.103]; with adjustment 0/34 = 0.000 [0.000, 0.103]; unadjusted discoveries kept after adjustment 0/0; adjusted discoveries not reweighted (no chunk reweighted, A1.2) 0; adjusted discoveries persisting after reweighting 0/0
+F4c AV1451 (descriptive) Hispanic: claims 11; heterogeneity discoveries without choroid adjustment 0/11 = 0.000 [0.000, 0.285]; with adjustment 0/11 = 0.000 [0.000, 0.285]; unadjusted discoveries kept after adjustment 0/0; adjusted discoveries not reweighted (no chunk reweighted, A1.2) 0; adjusted discoveries persisting after reweighting 0/0
+A1.2 entropy-balancing failures (chunks left out of the reweighted estimates, all options and groups): F4b 60, F4c 48

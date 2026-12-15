@@ -1,0 +1,65 @@
+POST HOC PLAN PC: calibration of r* for multi-option claims and for participants shared across claims.
+STATUS: APPROVED (2026-11-22) by the corresponding author, together with plan PN.
+Written before any PC code exists. Step 1 uses development data D only. Step 2 touches confirmation data and runs only
+if step 1 meets its criteria. If step 1 fails, step 2 is not run, and both the failure and the reason are reported.
+
+Background (methods validation, M-4; results/methods/m1s_results.txt, m1s_diag.txt)
+  - When claims share participants, the cluster-bootstrap CI of r* covers the truth in 0.86 (H50) and 0.84 (H100) of
+    replicates, against a nominal 0.95. The SD of r* is 1.2-1.26 times its value with independent claims.
+  - r* is also biased upward by +0.011 (H50) and +0.041 (H100). The bias comes only from the 92 / 276 claims with
+    several (X, Y) options. The expected-power simulation draws each option with independent noise, whereas in real data
+    the options of a claim share participants. Their P_i(r) is therefore too low.
+
+Remedy A, the joint-option power simulation
+  - In each draw, every option and chunk of a claim permutes its residuals by the rank order of participant keys
+    u1[k, p] that are shared across the options (binary outcomes: y = 1 if u2[k, p] < p_i).
+  - Nothing else changes: expected_power_A1, A1 routing, chunks, product over chunks, min over options.
+  - Keys are seeded [20261128, k], k = 0..999.
+
+Remedy B, the design-effect CI
+  - f = SD(r*, literatures with participant keys shared across claims) / SD(r*, literatures with claim-specific keys).
+    Both kinds of literature are simulated at the point estimate on the data at hand, with the same machinery as M1.
+  - CI_B = r_hat + f (CI_cluster - r_hat), applied to both limits.
+
+STEP 1 (D only), validation
+  Banks, with m12_banks.py conditions added for this step:
+    - "joint": P bank with Remedy A (1,000 draws per r).
+    - "claimkeys": OBSERVED bank, keys specific to each claim (seed [20261129, k, crc32(claim)]). Options are joint
+      within a claim; claims are independent.
+    - "shared2": OBSERVED bank, keys shared across all claims (seed [20261130, k]). This is a fresh replica of
+      "shared", used only to estimate f.
+  Analysis (m12_analyze.py --pc), with the replicate machinery and scenario draws of M1:
+    - A1. Bias: M1-S literatures ("shared" OBSERVED bank) with the "joint" P bank, scenarios H50 and H100.
+      Criterion: |median r* - target| <= 0.01 (H50) and <= 0.02 (H100).
+    - B1. f(H50) and f(H100) from "shared2" vs "claimkeys" with the "joint" P bank, 200 replicates each.
+    - B2. Coverage: on the M1-S literatures ("shared" + "joint"), CI_B uses the f of the nearer grid scenario,
+      estimated in B1 from the independent replica.
+      Criterion: coverage >= 0.90 at H50 and at H100, and H0 / MIX / HET still meet the M1 criteria.
+
+STEP 2 (confirmation; only if step 1 is MET)
+  - Claims: ensemble_v1 (main text); full_q38_v1.1_r2 (secondary, as in PH-A).
+  - Roles: C1, C2, E. Same F-R2 family, O and depth t as the sealed analysis.
+  - A. Joint-option power stage: the run_power_A1.py power stage with Remedy A (1,000 draws, the same threshold grid,
+    same claims). Output: results/posthoc/PC_<claims>/power_joint.jsonl. The sealed SEALED_A1 is not touched.
+    r*_joint = analyze_main_A1.e1 with this power as power_override.
+  - B. Design effect: OBSERVED banks on the confirmation data at r_hat = r*_joint, 300 draws per bank, one with
+    claim-specific keys and one with shared keys. Literature simulation as in M1, with P from step 2A. This gives f and
+    CI_B for r*_joint, and for the sealed r* as well.
+  - Reported: the sealed r* with its CI (unchanged, prespecified); r*_joint with its cluster CI and with CI_B; f.
+  - Reading fixed now: the headline r* in the text becomes r*_joint with CI_B if step 1 is MET. The sealed value is
+    shown alongside as prespecified. The E1 kill-criterion reading in the unseal record is not changed.
+
+STEP 1 RESULT (2026-11-22 12:04 EST; results/methods/pc_step1.txt, job 34248683): MET, all criteria.
+  - Remedy A bias: median r* 0.501 (H50), 1.006 (H100).
+  - f(H50) = 1.116, f(H100) = 1.077.
+  - CI_B coverage 0.93 (H50), 0.92 (H100).
+  - H0, MIX and HET still meet the M1 criteria.
+  - With the joint P bank alone, the cluster-CI coverage is 0.90 / 0.90 (0.86 / 0.84 with the original P).
+STEP 2 submitted (superseded by resubmission: ensemble 34249682 -> 34249683; q38 34249684 -> 34249685):
+  - ensemble_v1: power 34249366 -> de 34249367.
+  - q38_r2: power 34249368 -> de 34249369.
+STEP 2 RESULT (2026-11-22 13:09 EST; results/posthoc/PC_{ens,q38}/pc.txt):
+  ensemble_v1: sealed 0.289 [<0.25, 0.370]; r*_joint 0.286 [<0.25, 0.362]; f 1.137; CI_B [<0.25, 0.372].
+  q38_r2:      sealed 0.290 [<0.25, 0.361]; r*_joint 0.287 [<0.25, 0.353]; f 1.114; CI_B [<0.25, 0.361].
+  Headline (reading fixed above) = r*_joint with CI_B = 0.29 (<0.25 to 0.37), identical to the sealed value at two
+  decimals. The E1 reading in the unseal record is unchanged.

@@ -1,0 +1,15 @@
+P4 WP2 AGREEMENT - POST HOC DIAGNOSTIC (not prespecified; does not change the gate result)
+
+any testable (ext) claim: discordant abstracts 16
+  pilot_no_qwen_yes  modifier_family        1
+  pilot_no_qwen_yes  no_mod_one_side        6
+  pilot_yes_qwen_no  modifier_family        3
+  pilot_yes_qwen_no  no_mod_one_side        4
+  pilot_yes_qwen_no  six_but_not_testable   2
+
+any modification claim: discordant abstracts 41
+  pilot_no_qwen_yes  no_mod_one_side        19
+  pilot_yes_qwen_no  no_mod_one_side        18
+  pilot_yes_qwen_no  qwen_non_human         4
+
+Qwen 'non-human' abstracts: 18 (by cell {'S1-P': 4, 'S2-P': 11, 'S1-N': 3}); of these, the pilot had >= 1 modification claim in 4 and >= 1 testable claim in 0

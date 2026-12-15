@@ -1,0 +1,20 @@
+POST HOC PLAN RV: the shared tests and the paired contrast among abstracts with a valid annotation under all four models.
+STATUS: APPROVED (2026-12-09). The author asked to include the reasonable points of a further AI review; one of them is
+this check. Written and hashed before scripts/posthoc/rv_valid_in_all.py was run.
+
+Question. Is the small overlap of plan RO (55 of 574 tests) a consequence of replies that failed validation (81
+abstracts for Qwen4, 39 for Gemma 4), and does the paired contrast hold when every model is restricted to the abstracts
+that all four annotated validly?
+
+Seen before this plan. All results of plans PH to RO. From the reviewing AI's own computation, relayed by the author and
+not checked here: 2,437 abstracts valid under all four; 55 of 539 shared tests; modifications replicated 0.4% to 3.9%
+and paired main effects detected 49.6% to 56.3% across the four annotations.
+
+Definitions. Valid abstract: the final reply of the run passed validation (runs/full_*_v1.1, field "final"). Set V: the
+abstracts valid in all four runs (Claude Opus 5.5, Qwen3.8, Gemma 4, Qwen4). Paired claims, test key and e-values exactly
+as in plan RO (functions of scripts/posthoc/ro_overlap.py are imported or copied unchanged), restricted to claims whose
+abstract is in V. Verdicts are those of each annotation's own sealed families (no e-BH is re-run for the rates).
+Statistics. |V|; per annotation: paired claims in V, modifications replicated, main effects detected, both rates; the
+union and intersection of tests over the four annotations and the count by number of annotations.
+Rule. Descriptive; no criterion. Every number is reported in Supplementary Note 4 in one or two sentences.
+Output: results/posthoc/RV/.

@@ -1,0 +1,68 @@
+POST HOC PLAN SN: how many testable effect-modifier claims the prescreen left out.
+STATUS: APPROVED (2026-12-12). A pre-submission review (paper/Review.md, point 3) noted that the low replication rate
+applies to the prescreened and compiled claims, and that the only evidence on the 9,138 prescreen-negative abstracts is
+a model annotation of 40 of them (6 with an effect-modifier claim, none testable; upper 95% limit 0.088). It asked for
+a blind human review of prescreen-negative abstracts and the recall of the prescreen with its uncertainty. The author
+asked for the full design at once, with enough people available. Written and hashed before any sample was drawn and before
+any kit or annotation of prescreen-negative abstracts existed.
+
+Question. Of the abstracts in the search frame that contain a testable effect-modifier claim (and, more broadly, any
+effect-modifier claim), what share did the prescreen keep, and what do the claims it left out look like?
+
+Seen before this plan. All results of the study. Of the prescreen-negative abstracts, only the 40 of the pilot sample
+have been annotated (by a language model).
+
+Frame. The search frame of 11,705 abstracts (stratum S1 of pilot/lit/prescreen_P4.jsonl): 2,567 prescreen-positive
+(the corpus) and 9,138 prescreen-negative. Prescreen-negative abstracts are rendered with the corpus code
+(scripts/build_corpus.py render and the pilot sentence splitter, unchanged) into lit/corpus_S1N.jsonl, with indices
+a = 10001 onward in PubMed-identifier order (no overlap with the corpus indices), by scripts/build_corpus_negatives.py.
+
+Phase 1, human sample (kit forms/screen_check_v1/, built once by scripts/make_screen_check_kit.py, seed 20261213).
+  Sample: 600 abstracts drawn at random from the 9,138 prescreen-negative abstracts, and 100 drawn at random from the
+  prescreen-positive abstracts that are not in either human reference (120), the plan OA audit (126) or the pilot
+  sample (200), so that coders who saw those abstracts do not meet them again. Shuffled with the same generator and
+  numbered N001-N700, in 7 batches of 100. The kit is the human-round kit (guideline 1.1, the coding sheet of the human
+  rounds, README, statement) with abstracts rendered as the models see them; it says that the abstracts come from a
+  literature search and that many contain no claim; it does not show the prescreen result, the stratum or any model
+  output. The key (N id -> PubMed id, index, prescreen status) stays in forms/screen_check_v1_internal/.
+  Coders: each batch is coded independently by two people, from the abstract text only, without AI tools; each signs
+  a statement. The author assigns people to batches. Completeness: scripts/human_ingest.py (format and validation only;
+  given the key and the corpus file of each abstract, as generalized for plan HR2, without changing its rules);
+  invalid entries go back to the coder. Adjudication as in plan HR2 (scripts/build_adjudication_v2.py rule): the two
+  coders of a batch resolve their disagreements together with a written reason for each changed field; an abstract
+  they cannot resolve is decided by a third person, recorded as such. A frozen script merges the consensus
+  (scripts/build_consensus.py), which is compiled with the strict compiler (scripts/compile_corpus.py, unchanged,
+  --corpus for each file).
+
+Phase 2, model pass over all prescreen-negative abstracts. Qwen3.8 (the prespecified annotator) with the settings of
+  its corpus run (scripts/annotate_local.py, guideline 1.1, BF16, thinking on at effort "medium", temperature 0, at
+  most 16,384 output tokens, one retry; the consistency repair pass of scripts/repair_consistency.py), compiled with
+  the strict compiler -> claims/full_q38_neg_v1.1_r2. Phase 1 and phase 2 do not read each other.
+
+Phase 3, human check of the model's finds (kit forms/screen_check_v2/, after phase 2, before any phase-1 sheet is
+  compared with the model). All prescreen-negative abstracts outside the phase-1 sample from which Qwen3.8 compiled at
+  least one testable claim (at most 400, drawn at random if more), and 50 drawn at random from those without one, so
+  that coders cannot infer the selection. Kit, coding and adjudication as in phase 1 (numbered M001 onward).
+
+Analyses (results/posthoc/SN/; stratified bootstrap within the sampling strata, 2,000 resamples, seed 20261121).
+  N1 (primary). Recall of the prescreen for abstracts with at least one testable claim, from phase 1:
+     recall = 2,567 p_pos / (2,567 p_pos + 9,138 p_neg), with p_pos and p_neg the shares of abstracts with a testable
+     claim in the human consensus among the sampled prescreen-positive and prescreen-negative abstracts; and the same
+     with p_pos taken from the ensemble annotation of the whole corpus (all 2,567 abstracts).
+  N2. The same for abstracts with any effect-modifier claim (the indicator of the prespecified Fig. 1 endpoint).
+  N3. Model-assisted estimate over all 9,138: the number of prescreen-negative abstracts with a testable claim,
+     estimated as (abstracts with a model-testable claim) x (share confirmed by people in phase 3) + (abstracts without
+     one) x (share with a human testable claim among the phase-1 negatives without a model-testable claim); recall
+     recomputed with it.
+  N4. Agreement of Qwen3.8 with the human consensus on the phase-1 negatives (kappa for the two indicators).
+  N5. Description of the testable claims in prescreen-negative abstracts (family, form, evidence, modality, year), and
+     why the prescreen missed them (no modification wording, no modifier word, wording outside the patterns),
+     against the claims of the corpus.
+  N6 (conditional extension). If Qwen3.8 compiles at least 30 paired claims (both an R2 and an ME reading) from the
+     prescreen-negative abstracts, its claim list goes once through the frozen confirmation pipeline
+     (scripts/run_confirm.py --roles C1,C2,E; scripts/run_power_A1.py; scripts/analyze_main_A1.py), and the paired
+     contrast (E3) and r* (E1) of these claims are reported, descriptively. Otherwise the count is reported.
+Reading (descriptive; fixed here). The Results or Supplement state the recall with its CI and, if run, the paired
+contrast of the claims the prescreen left out; no number of the paper changes and the corpus stays as it is.
+The authors' internal notes record the result in every case.
+Output: results/posthoc/SN/.

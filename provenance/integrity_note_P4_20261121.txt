@@ -1,0 +1,25 @@
+INTEGRITY NOTE, P4 confirmation build (prespecified_P4_main.txt section 3; FROZEN 2026-11-21 11:53, sha256 76b91d50a77c35db...)
+Written 2026-11-21, after the build and BEFORE any test (run_confirm not run). WP4.
+
+Builds (scripts/build_confirm.sbatch -> build_tables_p4.py --confirm; freeze_p4.verify passed for every build):
+  Slurm 34130173  C1  ADNI SCAN HABS_HD MCSA POINTER A4LEARN HABS ADNI_DOD   COMPLETED 0:0
+  Slurm 34130174  C2  same 8 cohorts                                         COMPLETED 0:0
+  Slurm 34130175  E   OASIS AIBL                                             COMPLETED 0:0
+  Tables: main/engine/fig3/data/{C1,C2,E}/<cohort>{,_key,_p4ext,_p4ext2}.csv; sha256 in main/results/confirm_tables_sha256.txt
+  (72 files).
+
+a. People / scans / complete cases: main/results/integrity_confirm_P4.txt. Table rows equal registry people except
+   POINTER (C1 179 of 185, C2 176 of 181: people without a usable baseline PET; same pattern as D, 533 of 550).
+b. D23f: every P4 C2 and E BASE table and key is byte-identical to the reference build of C2 and E: 20 of 20 MATCH.
+c. D23a, OASIS code mapping, from category labels and counts only:
+     ETHNIC labels 0.0 / 1.0 / NA; race flags WHITE / AA / ASIAN / AIAN / NHPI coded 0.0 / 1.0 / NA; APOE genotype labels
+     22 / 23 / 24 / 33 / 34 / 44 (as 'NN.0'); EDUC all within 0-30.
+     Every observed label is handled by the frozen mapping (ETHNIC NA -> race_ethnicity missing, the same rule as the
+     internal cohorts: 25 people). NO MAPPING FIX was made; p4ext_labels.py is unchanged (frozen hash).
+d. Choroid-plexus ext2: present for every baseline tau scan in every cohort and role; 0 tracer mismatches.
+
+Coverage notes, as designed and not errors:
+  - OASIS memory_score (MEMUNITS within +-365 d of the anchor): 346 of 738 (D23b: known only after the freeze).
+  - A4LEARN executive_score: 0 in C1 / C2 (D14 applied in the round-2 loader; the pinned D table still has the column).
+  - AIBL: no education, race, cdr_sb or executive score in the release.
+  - MCSA and AIBL: no tau PET. SCAN mmse < 10 per role (UDS3 era).
