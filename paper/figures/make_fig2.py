@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Fig 2 | The test instrument and what it returns.
-v3 (2026-12-13, story revision): a = one typed claim, its three readings (and EQ for claims of no modification), evidence combined into a verdict;
-b = two claims of a stronger association in women (display of stored estimates, results/posthoc/RS/rs.json, plan RS-4:
-main effect, effect within women, modification; no new statistic); c = r* recovers planted sizes (the former panel f;
-results/methods/pc_step1.json). The validation panels with planted truths (former b-e) are Supplementary Fig. 1
-(make_suppfig1.py)."""
+v4 (2026-12-17) includes two panels from the Supplement.
+a = one typed claim, its three readings (and EQ for claims of no modification), evidence combined into a verdict;
+b = two claims of a stronger association in women (stored estimates, results/posthoc/RS/rs.json, plan RS-4);
+c = with no interaction planted, 'significant in one group only' is common while the interaction test holds its level
+    (development gate G1, figdata.json; drawing code of the former Supplementary Fig. 1a, unchanged);
+d = r* recovers planted sizes (results/methods/pc_step1.json; the former panel c);
+e = replication rate and r* when the sample is halved or the outcome is less reliable (results/methods/m12_results.json,
+    m2own_results.json; drawing code of the former Supplementary Fig. 2, unchanged)."""
 import json
 import sys
 from pathlib import Path
@@ -22,6 +25,9 @@ import schem4 as sc  # noqa: E402
 ps.apply()
 SRC = ps.Source("Fig2")
 RS4 = json.load(open(ps.P4 / "results/posthoc/RS/rs.json"))["RS-4"]["claims"]
+G1 = json.load(open(HERE / "figdata.json"))["fig2"]["G1"]
+M1 = json.load(open(ps.P4 / "results/methods/m12_results.json"))
+M2 = json.load(open(ps.P4 / "results/methods/m2own_results.json"))["M2"]
 
 
 # ------------------------------------------------------------------------------------------------ a: schematic
@@ -176,12 +182,12 @@ def panel_b(F, x0, y0):
     SRC.add("b", pd.DataFrame(out))
 
 
-# ------------------------------------------------------------------------------------------------ c: r* recovers sizes
+# ------------------------------------------------------------------------------------------------ d: r* recovers sizes
 PC = json.load(open(ps.P4 / "results/methods/pc_step1.json"))
 
 
-def panel_c(F, x0, y0):
-    """r* (median, IQR over 200 simulated literatures of the 276 development claims) against the planted size (panel f until 2026-12-13;
+def panel_d(F, x0, y0):
+    """r* (median, IQR over 200 simulated literatures of the 276 development claims) against the planted size (panel c until 2026-12-17;
     results/methods/pc_step1.json)."""
     ax = F.ax(x0 + 10.0, y0 + 13.5, 25.0, 30.0)
     ax.plot([0, 1.08], [0, 1.08], color=ps.G2, lw=0.6, ls=(0, (3, 2)), zorder=1)
@@ -209,13 +215,82 @@ def panel_c(F, x0, y0):
     ax.set_yticklabels(["0", "0.5", "1"])
     ax.set_xlabel("Planted or count-equivalent size")
     ax.set_ylabel("Implied size r*")
-    F.key(x0 + 4.0, y0 + 7.6, [("dot", ps.MOD, "r* (median, IQR)")], size=5.6)
+    F.key(x0 + 4.0, y0 + 7.6, [("dot", ps.MOD, "r* (median, IQR of 200 literatures)")], size=5.6)
     F.key(x0 + 4.0, y0 + 10.5, [("line", ps.G2, "equal to planted")], size=5.6)
-    SRC.add("c", pd.DataFrame(rows))
+    SRC.add("d", pd.DataFrame(rows))
+
+
+# ------------------------------------------------------------------------------------------------ c: subgroup contrasts
+def panel_c(F, x0, y0):
+    """Former Supplementary Fig. 1a, code unchanged: with no interaction planted, the rate of 'significant in the named
+    group, not in the other' (violet) and the rejection rate of R2 (red) for the 14 development templates."""
+    ax = F.ax(x0 + 10.0, y0 + 13.5, 24.0, 30.0)
+    TPL = sorted(G1)
+    has = [t for t in TPL if np.isfinite(G1[t]["contrast"])]          # templates that compare subgroups
+    order = sorted(has, key=lambda t: G1[t]["contrast"]) + [t for t in TPL if t not in has]   # continuous modifiers last
+    for i, t in enumerate(order):
+        if t in has:
+            ax.plot([i, i], [G1[t]["r2"], G1[t]["contrast"]], color=ps.tint(ps.NAIVE, 0.70), lw=2.2, solid_capstyle="round", zorder=1)
+            ax.plot(i, G1[t]["contrast"], "o", ms=3.8, color=ps.NAIVE, mec=ps.WHITE, mew=0.3, zorder=3)
+        ax.plot(i, G1[t]["r2"], "o", ms=3.8, color=ps.MOD, mec=ps.WHITE, mew=0.3, zorder=4)
+    ps.nominal(ax, 0.10)
+    ps.grid(ax, "y")
+    ax.set_xlim(-0.7, len(order) - 0.3)
+    ax.set_xticks([])
+    ax.set_ylim(0, 0.27)
+    ax.set_yticks([0, 0.1, 0.2])
+    ax.set_yticklabels(["0", "10%", "20%"])
+    ax.set_ylabel("Rate with no true interaction")
+    ax.set_xlabel("14 claim templates")
+    mx = max(G1[t]["contrast"] for t in has)
+    ax.text(len(has) - 1.6, mx, f"{100 * mx:.0f}%", fontsize=5.6, ha="right", va="center")
+    F.key(x0 + 4.0, y0 + 7.6, [("dot", ps.NAIVE, "‘significant in one group only’")], size=5.6)
+    F.key(x0 + 4.0, y0 + 10.5, [("dot", ps.MOD, "interaction test (R2)")], size=5.6)
+    SRC.add("c", pd.DataFrame([dict(template=t, **G1[t]) for t in TPL]))
+
+
+# ------------------------------------------------------------------------------------------------ e: rate against r*
+def conds():
+    return [("Full", M1["H50"], "sample"), ("Half", M1["POWER"], "sample"),
+            ("1.0", M2["clean_same"], "reliability"), ("0.7", M2["noise70own"], "reliability"), ("0.5", M2["noise50own"], "reliability")]
+
+
+def panel_e(F, x0, y0, w=48.0, gap=16.0):
+    """Former Supplementary Fig. 2a,b, code unchanged apart from positions: replication rate (left) and r* (right) with a
+    modification of 0.5 times each claim's own main effect planted, for a halved sample and a less reliable outcome."""
+    shade = {"Full": (ps.STEEL, 0.0), "Half": (ps.STEEL, 0.45), "1.0": (ps.TEAL, 0.0), "0.7": (ps.TEAL, 0.35), "0.5": (ps.TEAL, 0.62)}
+    ax = F.ax(x0 + 11.0, y0 + 13.5, w, 30.0)
+    ax2 = F.ax(x0 + 11.0 + w + gap, y0 + 13.5, w, 30.0)
+    rows = []
+    for i, (lab, d, kind) in enumerate(conds()):
+        x = i + (0.4 if kind == "reliability" else 0)
+        ax.bar(x, d["raw_rate"], width=0.66, color=ps.tint(*shade[lab]), lw=0, zorder=2)
+        ax.text(x, d["raw_rate"] + 0.004, f"{100 * d['raw_rate']:.0f}%" if d["raw_rate"] >= 0.02 else f"{100 * d['raw_rate']:.1f}%",
+                ha="center", va="bottom", fontsize=5.6)
+        ps.pt(ax2, x, d["median"], d["iqr"][0], d["iqr"][1], c=ps.MOD, ms=3.4)
+        rows.append(dict(condition=f"{kind} {lab}", raw_replication_rate=d["raw_rate"], mean_replications=d["mean_R"],
+                         median_rstar=d["median"], iqr_lo=d["iqr"][0], iqr_hi=d["iqr"][1], ci_coverage=d["coverage"]))
+    for a in (ax, ax2):
+        a.set_xticks([0, 1, 2.4, 3.4, 4.4])
+        a.set_xticklabels([c[0] for c in conds()])
+        a.text(0.5, -0.2, "Sample", transform=a.get_xaxis_transform(), ha="center", fontsize=6.0)
+        a.text(3.4, -0.2, "Outcome reliability", transform=a.get_xaxis_transform(), ha="center", fontsize=6.0)
+    ax.set_ylim(0, 0.17)
+    ax.set_yticks([0, 0.05, 0.1, 0.15])
+    ax.set_yticklabels(["0", "5%", "10%", "15%"])
+    ax.set_ylabel("Replication rate")
+    ps.grid(ax, "y")
+    ax2.axhline(0.5, color=ps.ORACLE, lw=0.8, zorder=0)
+    ax2.set_ylim(0, 1.0)
+    ax2.set_yticks([0, 0.5, 1.0])
+    ax2.set_yticklabels(["0", "0.5", "1"])
+    ax2.set_ylabel("Implied size r*")
+    ax2.text(0.5, 0.55, "planted 0.5", fontsize=5.6, ha="center", va="bottom")
+    SRC.add("e", pd.DataFrame(rows))
 
 
 def main():
-    F = ps.Fig(108.5)
+    F = ps.Fig(164.0)
     F.label("a", 0.0, 0.0, "Three questions about an interaction and a separate test of equivalence",
             sub="For the example in Fig. 1a, an interaction tests whether the association differs between groups.")
     panel_a(F, 7.4)
@@ -223,8 +298,13 @@ def main():
     F.label("b", 0.0, r, "Two claims of a stronger association in women",
             sub="the association is detected in women in both; only one modification is bounded small")
     panel_b(F, 0.0, r)
-    F.label("c", 139.0, r, "Estimated and planted sizes", sub="200 simulated literatures each")
+    F.label("c", 139.0, r, "Subgroup contrasts", sub="No interaction planted")
     panel_c(F, 139.0, r)
+    r3 = 110.0
+    F.label("d", 0.0, r3, "Estimated and planted sizes", sub="Development data, 7,787 participants")
+    panel_d(F, 0.0, r3)
+    F.label("e", 52.0, r3, "Replication rate and implied size", sub="Planted size 0.5; 200 simulated literatures per condition")
+    panel_e(F, 52.0, r3)
     ps.save(F, "Fig2")
     SRC.save()
 

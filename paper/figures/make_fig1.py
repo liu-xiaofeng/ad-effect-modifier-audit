@@ -191,6 +191,7 @@ def panel_a(F, y_top):
     sc.txt(ax, xb + ps.tw("6,589", 11.0, True) + 1.4, y0 + 11.8, "participants", size=5.9, ha="left")
     sc.txt(ax, xb, y0 + 6.6, "Cohorts named in the abstract", size=5.6, ha="left", color=ps.INK2)
     sc.txt(ax, xb, y0 + 3.4, "are left out; if none, ADNI is.", size=5.6, ha="left", color=ps.INK2)
+    sc.txt(ax, xb, y0 + 0.2, "Tests built on 7,787 others (8 cohorts)", size=5.6, ha="left", color=ps.INK2)
     # ---------------------------------------------------------------- 3 two tests on the same participants
     xc = xb + wb + 5.4
     col_head(ax, xc, yh, 3, "Two tests on the same participants")

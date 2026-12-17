@@ -1,7 +1,7 @@
 # Audit of effect-modifier claims in Alzheimer's disease imaging abstracts
 
 Code, prespecification records, claim lists and aggregate results for the manuscript
-"A multicohort audit of interaction claims in Alzheimer's disease imaging using language models".
+"Auditing interaction claims across Alzheimer's disease imaging cohorts with language models".
 
 The main text reports a **three-model annotation workflow**. Each of the 2,567 prescreened abstracts was
 annotated independently in three runs labelled Claude Opus 5.5, Gemma 4 and Qwen3.8. Disagreements triggered
@@ -41,7 +41,7 @@ below explains how these records relate to the single-model analyses.
 | `forms/` | The instruments of the human annotation rounds (instructions, blank coding sheets, statement templates, adjudication instructions) and their adjudicated consensus sheets; the per-test consensus of the audits (`audit_release/`); the blank full-text extraction kit of plan OE with its adjudication instructions, and the final extractions (`original_estimates_v1_release/`) |
 | `results/` | Aggregate results: annotation agreement, development-split validation of the test instrument, safeguard selection, and the outputs of the additional analyses |
 | `confirm/` | Run records with the SHA-256 of every sealed output, the analysis reports, stage logs and claim-level verdicts of every confirmation run |
-| `paper/figures/` | Figure scripts, the numbers they read (`figdata.json`, `figdata_claims.json`) and the source data of each figure: main Figs. 1-4 (`make_fig1.py` to `make_fig4.py`) and Supplementary Figs. 1-4 (`make_suppfig1.py`, validation of the test instrument with planted truths; `make_suppfig2.py`, recovery of planted sizes by r*; `make_suppfig3.py`, main effects in Hispanic and non-Hispanic Black participants; `make_suppfig4.py`, selection on significance in the source studies) |
+| [`paper/figures/`](paper/figures/) | Plotting scripts and [source workbooks](paper/figures/source_data/) for Figs. 1–4 (`make_fig1.py` through `make_fig4.py`) and Supplementary Figs. 1–3 (`make_suppfig1.py` through `make_suppfig3.py`). The supplementary figures cover simulation checks, main effects in Hispanic and non-Hispanic Black participants, and selection on significance in the source studies, respectively. |
 
 ## Annotation workflow
 
@@ -282,6 +282,18 @@ Fig. 3f. The Fig. 3 Source Data sheets are `a_robustness`, `a`, `a_no_modificati
 `c`, `d`, `d_direct`, `e` (sensitivity analyses; formerly sheet `f`), `f` (evidence in the abstract; formerly sheet `e`)
 and `g`.
 
+The 2026-12-17 revision adds the development sample size to Fig. 1a and Fig. 2d. The following table maps the
+previous panels to the current figures and [source data](paper/figures/source_data/).
+
+| Previous panel | Current panel | Source workbook and sheets |
+| --- | --- | --- |
+| Supplementary Fig. 1a | Fig. 2c | [Fig2.xlsx](paper/figures/source_data/Fig2.xlsx), `c` |
+| Fig. 2c | Fig. 2d | [Fig2.xlsx](paper/figures/source_data/Fig2.xlsx), `d` |
+| Supplementary Fig. 2a and b | Fig. 2e | [Fig2.xlsx](paper/figures/source_data/Fig2.xlsx), `e` |
+| Supplementary Fig. 1b–d | Supplementary Fig. 1a–c | [SuppFig1.xlsx](paper/figures/source_data/SuppFig1.xlsx), `a`–`c` |
+| Supplementary Fig. 3 | Supplementary Fig. 2 | [SuppFig2.xlsx](paper/figures/source_data/SuppFig2.xlsx), all sheets |
+| Supplementary Fig. 4 | Supplementary Fig. 3 | [SuppFig3.xlsx](paper/figures/source_data/SuppFig3.xlsx), all sheets |
+
 Four plans carry their results appended after the run (SC, PN, PC and the validation plan). For plan SC, the hash recorded before the run
 (`provenance/posthoc_SC_source_cohort_20261123.sha256` and Supplementary Table 4) is that of the text above its RESULT
 line, and `release_edits.tsv` gives the hash of the whole file; for the other three, Supplementary Table 4 gives the
@@ -300,7 +312,7 @@ edited file.
 
 ## Running
 
-Python 3.12 with numpy, pandas, scipy, statsmodels and matplotlib, and openpyxl for the kit and audit scripts. Scripts
+Python 3.12 with numpy, pandas, scipy, statsmodels and matplotlib, and openpyxl for the kit, audit scripts and figure workbooks. Scripts
 are run with `python -B`.
 
 The scripts address files relative to the parent of this repository, as in the records (`main/...`, `pilot/...`).
@@ -331,8 +343,12 @@ records (default `~/.codex`).
 python -B scripts/compile_corpus.py --help      # claim lists from annotations
 python -B scripts/run_confirm.py --help         # tests, e-values, e-BH, power, transport
 python -B scripts/analyze_main_A1.py --help     # implied size r*, verdicts, sensitivity analyses
-python -B paper/figures/make_fig3.py            # one figure
+python -B paper/figures/make_fig2.py            # Fig. 2 and source_data/Fig2.xlsx
 ```
+
+Each plotting script writes the figure to `paper/figures/` and its workbook to `paper/figures/source_data/`.
+The scripts read the two JSON files in `paper/figures/` and aggregate results in `results/`. In Fig. 1a the public
+script uses the marker shapes from Fig. 1e because the third-party model logos are omitted from this release.
 
 Only aggregates are stored in this repository: counts, rates, estimates pooled over cohorts or within a cohort, and their
 intervals.

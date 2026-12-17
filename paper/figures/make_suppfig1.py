@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Supplementary Fig 1 | Validation of the test instrument with planted truths on development data only.
-(2026-12-13, story revision: these four panels were Fig. 2b-e; the drawing code is unchanged.) a = subgroup contrasts
-err where the interaction test holds its level; b = scale artifacts removed by the log-scale reading; c = power at the
-size of the confirmation cohorts; d = the equivalence reading rarely errs. Numbers from figdata.json (gates G1, G2, G4,
-G5). The former Supplementary Fig. 1 (replication rate against power) is Supplementary Fig. 2 (make_suppfig2.py)."""
+2026-12-17: the subgroup-contrast panel (former a) is main Fig. 2c; the remaining panels are relettered a-c (scale, power,
+equivalence); functions keep their old names (panel_b -> a, panel_c -> b, panel_d -> c).
+Numbers from figdata.json (gates G1, G2, G4, G5). The replication rate and implied size are in Fig. 2e."""
 import json
 import sys
 from pathlib import Path
@@ -22,33 +21,6 @@ J = json.load(open(HERE / "figdata.json"))
 G = J["fig2"]
 SRC = ps.Source("SuppFig1")
 TPL = sorted(G["G1"])
-
-
-# ------------------------------------------------------------------------------------------------ a: subgroup contrast
-def panel_a(F, x0, y0):
-    ax = F.ax(x0 + 10.0, y0 + 13.5, 24.0, 30.0)
-    g1 = G["G1"]
-    has = [t for t in TPL if np.isfinite(g1[t]["contrast"])]          # templates that compare subgroups
-    order = sorted(has, key=lambda t: g1[t]["contrast"]) + [t for t in TPL if t not in has]   # continuous modifiers last
-    for i, t in enumerate(order):
-        if t in has:
-            ax.plot([i, i], [g1[t]["r2"], g1[t]["contrast"]], color=ps.tint(ps.NAIVE, 0.70), lw=2.2, solid_capstyle="round", zorder=1)
-            ax.plot(i, g1[t]["contrast"], "o", ms=3.8, color=ps.NAIVE, mec=ps.WHITE, mew=0.3, zorder=3)
-        ax.plot(i, g1[t]["r2"], "o", ms=3.8, color=ps.MOD, mec=ps.WHITE, mew=0.3, zorder=4)
-    ps.nominal(ax, 0.10)
-    ps.grid(ax, "y")
-    ax.set_xlim(-0.7, len(order) - 0.3)
-    ax.set_xticks([])
-    ax.set_ylim(0, 0.27)
-    ax.set_yticks([0, 0.1, 0.2])
-    ax.set_yticklabels(["0", "10%", "20%"])
-    ax.set_ylabel("Rate with no true interaction")
-    ax.set_xlabel("14 claim templates")
-    mx = max(g1[t]["contrast"] for t in has)
-    ax.text(len(has) - 1.6, mx, f"{100 * mx:.0f}%", fontsize=5.6, ha="right", va="center")
-    F.key(x0 + 4.0, y0 + 7.6, [("dot", ps.NAIVE, "‘significant in one group only’")], size=5.6)
-    F.key(x0 + 4.0, y0 + 10.5, [("dot", ps.MOD, "interaction test (R2)")], size=5.6)
-    SRC.add("a", pd.DataFrame([dict(template=t, **g1[t]) for t in TPL]))
 
 
 # ------------------------------------------------------------------------------------------------ b: scale artifact
@@ -78,7 +50,7 @@ def panel_b(F, x0, y0):
     ax.text(len(ts) - 1.55, mx, f"{100 * mx:.0f}%", fontsize=5.6, ha="right", va="center")
     F.key(x0 + 4.0, y0 + 7.6, [("dot", ps.NAIVE, "raw-scale test")], size=5.6)
     F.key(x0 + 4.0, y0 + 10.5, [("dot", ps.MOD, "with a log-scale reading")], size=5.6)
-    SRC.add("b", pd.DataFrame(rows))
+    SRC.add("a", pd.DataFrame(rows))
 
 
 # ------------------------------------------------------------------------------------------------ c: power
@@ -105,7 +77,7 @@ def panel_c(F, x0, y0):
     ax.set_ylabel("Claims detected")
     F.key(x0 + 4.0, y0 + 7.6, [("line", ps.ME, "main effect")], size=5.6)
     F.key(x0 + 4.0, y0 + 10.5, [("line", ps.MOD, "modification (thin: templates)")], size=5.6)
-    SRC.add("c", pd.DataFrame([dict(template=t, r=r, r2=g4[t][r]["r2"], me=g4[t][r]["me"]) for t in sorted(g4) for r in rs]))
+    SRC.add("b", pd.DataFrame([dict(template=t, r=r, r2=g4[t][r]["r2"], me=g4[t][r]["me"]) for t in sorted(g4) for r in rs]))
 
 
 # ------------------------------------------------------------------------------------------------ d: equivalence
@@ -130,7 +102,7 @@ def panel_d(F, x0, y0):
     ax.set_ylabel("Wrongly called ‘no modification’")
     ax.set_xlabel("14 claim templates")
     F.key(x0 + 4.0, y0 + 10.5, [("box", ps.MOD, "+0.15 s.d."), ("box", ps.tint(ps.MOD, 0.50), "−0.15 s.d.")], gap=2.0, size=5.6, plain=True)
-    SRC.add("d", g5)
+    SRC.add("c", g5)
 
 
 def main():
@@ -141,17 +113,15 @@ def main():
     sc.txt(sc_ax, 178.0, 2.75, "14 templates simulated on development data from 7,787 participants",
            size=5.8, ha="right", color=ps.INK2)
     r = 9.0
-    xs = [3.0, 48.0, 93.0, 138.0]
-    heads = [("a", "Subgroup contrasts", "planted: no interaction"),
-             ("b", "Effect of scale", "planted: multiplicative effect"),
-             ("c", "Template power", "planted: r × own main effect"),
-             ("d", "Equivalence errors", "planted: ±0.15 s.d.")]
+    xs = [3.0, 63.0, 123.0]
+    heads = [("a", "Effect of scale", "planted: multiplicative effect"),
+             ("b", "Template power", "planted: r × own main effect"),
+             ("c", "Equivalence errors", "planted: ±0.15 s.d.")]
     for (letter, title, pl), x in zip(heads, xs):
         F.label(letter, x, r, title, sub=pl)
-    panel_a(F, xs[0], r)
-    panel_b(F, xs[1], r)
-    panel_c(F, xs[2], r)
-    panel_d(F, xs[3], r)
+    panel_b(F, xs[0], r)
+    panel_c(F, xs[1], r)
+    panel_d(F, xs[2], r)
     ps.save(F, "SuppFig1")
     SRC.save()
 
